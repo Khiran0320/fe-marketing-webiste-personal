@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Logo from "../fragments/logo";
 import ThemeSwitcher from "../fragments/theme-switcher";
-import styles from "../styles/Header.module.css";
 
 export default function Header() {
   const [scroll, setScroll] = useState(false);
@@ -15,12 +14,7 @@ export default function Header() {
   return (
     <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${scroll ? "navbar-stuck" : ""} `}>
       <div className="container px-3">
-        <Link href="/" passHref>
-          <a className="navbar-brand pe-3">
-            <Image src="/assets/img/fineqia_blue.png" width="64" height="64" alt="Fineqia" />
-            <span className={styles.company}>Fineqia</span>
-          </a>
-        </Link>
+        <Logo />
         <div id="navbarNav" className="offcanvas offcanvas-end">
           <div className="offcanvas-header border-bottom">
             <h5 className="offcanvas-title">Menu</h5>
@@ -29,7 +23,7 @@ export default function Header() {
           <div className="offcanvas-body">
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
               <li className="nav-item">
-                <Link href="/" passHref>
+                <Link href="/investor-relations" passHref>
                   <span className="nav-link pointer">Investor Relations</span>
                 </Link>
               </li>
@@ -39,7 +33,7 @@ export default function Header() {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link href="/" passHref>
+                <Link href="/services" passHref>
                   <span className="nav-link pointer">Services</span>
                 </Link>
               </li>

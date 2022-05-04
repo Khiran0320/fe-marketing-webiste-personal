@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import styles from "../styles/Footer.module.css";
+import Logo from "../fragments/logo";
 
 export default function Footer({ darkMode }) {
   return (
@@ -8,9 +7,8 @@ export default function Footer({ darkMode }) {
       <div className="container pt-lg-4">
         <div className="row pb-5">
           <div className="col-lg-4 col-md-6">
-            <div className="navbar-brand text-dark p-0 me-0 mb-3 mb-lg-4">
-              <Image src="/assets/img/fineqia_blue.png" width="47" height="47" alt="Fineqia" />
-              <span className={styles.company}>Fineqia</span>
+            <div className="text-dark">
+              <Logo />
             </div>
             <p className="fs-sm pb-lg-3 mb-4">Proin ipsum pharetra, senectus eget scelerisque varius pretium platea velit. Lacus, eget eu vitae nullam proin turpis etiam mi sit. Non feugiat feugiat egestas nulla nec. Arcu tempus, eget elementum dolor ullamcorper sodales ultrices eros.</p>
             <form className="needs-validation" noValidate>

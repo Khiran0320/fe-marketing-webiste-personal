@@ -113,12 +113,12 @@ img {
 
 .nav-link:hover,
 .nav-link:focus {
-  color: #f99172;
+  color: #a3bfc1;
 }
 
 .dark-mode .nav-link:hover,
 .dark-mode .nav-link:focus {
-  color: #f99172;
+  color: #a3bfc1;
 }
 
 .btn-primary:hover,
@@ -132,4 +132,60 @@ img {
 
 .greyscale {
   filter: grayscale(1);
+}
+
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+  background-color: #f99172;
+  border-color: #f99172;
+}
+
+.nav-tabs .nav-link:hover:not(.active),
+.nav-tabs .nav-link.show:not(.active) {
+  color: #f99172;
+}
+
+.font-white {
+  color: white;
+}
+
+a:hover,
+.breadcrumb-item.active {
+  color: #a3bfc1;
+}
+
+.dark-mode .navbar-light .nav-item > .nav-link:hover {
+  color: #a3bfc1;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus {
+  color: #a3bfc1;
+}
+
+.navbar-light .navbar-nav .nav-link {
+  color: black;
+}
+
+.navbar-light .nav-item:hover > .nav-link:not(.disabled) {
+  color: #a3bfc1;
+}
+
+.page-item.active .page-link {
+  background-color: #f99172;
+  border-color: #f99172;
+}
+
+.pagination .page-item.active .page-link {
+  box-shadow: 0 0.5rem 1.125rem -0.5rem #f99172;
+}
+
+.arrow-ping {
+  left: 100%;
+  fill: #a3bfc1;
+}
+
+.form-check-input:checked {
+  background-color: #a3bfc1;
+  border-color: #a3bfc1;
 }
