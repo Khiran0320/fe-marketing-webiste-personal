@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "../styles/Footer.module.css";
 
-export default function Footer() {
+export default function Footer({ darkMode }) {
   return (
-    <footer className="footer pt-5 pb-4 pb-lg-5 mt-2 mt-md-0">
+    <footer className={`footer px-2 pt-5 pb-4 pb-lg-5 mt-2 mt-md-0 ${darkMode ? "dark-mode bg-dark" : ""}`}>
       <div className="container pt-lg-4">
         <div className="row pb-5">
           <div className="col-lg-4 col-md-6">
             <div className="navbar-brand text-dark p-0 me-0 mb-3 mb-lg-4">
-              <Image src="/assets/img/logo.svg" width="47" height="47" alt="Fineqia" />
+              <Image src="/assets/img/fineqia_blue.png" width="47" height="47" alt="Fineqia" />
               <span className={styles.company}>Fineqia</span>
             </div>
             <p className="fs-sm pb-lg-3 mb-4">Proin ipsum pharetra, senectus eget scelerisque varius pretium platea velit. Lacus, eget eu vitae nullam proin turpis etiam mi sit. Non feugiat feugiat egestas nulla nec. Arcu tempus, eget elementum dolor ullamcorper sodales ultrices eros.</p>

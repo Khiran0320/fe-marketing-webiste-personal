@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 
 export default function BlogFragment() {
@@ -28,7 +29,7 @@ export default function BlogFragment() {
             </div>
             <div className="card-footer py-4">
               <div className="d-inline-flex align-items-center position-relative me-3">
-                <Image src="/assets/img/avatar/10.jpg" className="rounded-circle me-3" width="48" height="48" alt="Avatar" />
+                <img src="assets/img/avatar/10.jpg" className="rounded-circle me-3" width="48" height="48" alt="Avatar" />
                 <div>
                   <a href="#" className="nav-link p-0 fw-bold text-decoration-none stretched-link">
                     Jerome Bell
@@ -43,7 +44,7 @@ export default function BlogFragment() {
           {/* Article */}
           <article className="card border-0 shadow-sm overflow-hidden mb-4">
             <div className="row g-0">
-              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover" style={{ backgroundImage: "url(assets/img/landing/digital-agency/blog/02.jpg)", minHeight: "15rem" }}>
+              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(assets/img/landing/digital-agency/blog/02.jpg)", minHeight: "15rem" }}>
                 <a href="blog-single.html" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
                 <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                   <i className="bx bx-bookmark"></i>
@@ -63,7 +64,7 @@ export default function BlogFragment() {
                   <hr className="my-4" />
                   <div className="d-flex flex-sm-nowrap flex-wrap align-items-center justify-content-between">
                     <div className="d-flex align-items-center position-relative me-3">
-                      <Image src="/assets/img/avatar/08.jpg" className="rounded-circle me-3" width="48" height="48" alt="Avatar" />
+                      <img src="assets/img/avatar/08.jpg" className="rounded-circle me-3" width="48" height="48" alt="Avatar" />
                       <div>
                         <a href="#" className="nav-link p-0 fw-bold text-decoration-none stretched-link">
                           Annette Black
@@ -94,7 +95,7 @@ export default function BlogFragment() {
           {/* Article */}
           <article className="card border-0 shadow-sm overflow-hidden">
             <div className="row g-0">
-              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover" style={{ backgroundImage: "url(assets/img/landing/digital-agency/blog/03.jpg)", minHeight: "15rem" }}>
+              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(assets/img/landing/digital-agency/blog/03.jpg)", minHeight: "15rem" }}>
                 <a href="blog-single.html" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
                 <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                   <i className="bx bx-bookmark"></i>
@@ -114,7 +115,7 @@ export default function BlogFragment() {
                   <hr className="my-4" />
                   <div className="d-flex flex-sm-nowrap flex-wrap align-items-center justify-content-between">
                     <div className="d-flex align-items-center position-relative me-3">
-                      <Image src="/assets/img/avatar/09.jpg" className="rounded-circle me-3" width="48" height="48" alt="Avatar" />
+                      <img src="assets/img/avatar/09.jpg" className="rounded-circle me-3" width="48" height="48" alt="Avatar" />
                       <div>
                         <a href="#" className="nav-link p-0 fw-bold text-decoration-none stretched-link">
                           Marvin McKinney

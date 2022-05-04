@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 // Import Swiper
 import { Pagination } from "swiper";
 import "swiper/css";
@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 export default function Testimonials() {
   const sliderRef = useRef(null);
+  const [isActiveTab, setIsActiveTab] = useState(0);
 
   const handlePrev = useCallback(() => {
     if (!sliderRef.current) return;
@@ -21,7 +22,7 @@ export default function Testimonials() {
   }, []);
 
   return (
-    <section className="container mb-5 pt-2 pb-3 py-md-4 py-lg-5">
+    <section className="container mb-5 pt-2 pb-3 py-md-4 py-lg-5 ">
       <h2 className="h1 pb-2 pb-lg-0 mb-4 mb-lg-5 text-center">What They Say About Us</h2>
       <div className="row">
         <div className="col-md-8">
@@ -34,10 +35,11 @@ export default function Testimonials() {
 
             <div className="swiper mx-0 mb-md-n2 mb-xxl-n3">
               <Swiper
+                onSlideChange={(slider) => {
+                  setIsActiveTab(slider.activeIndex);
+                }}
                 modules={[Pagination]}
                 ref={sliderRef}
-                loop="true"
-                slidesPerView={1}
                 pagination={{
                   el: ".paginate",
                   type: "bullets",
@@ -51,7 +53,7 @@ export default function Testimonials() {
                 }}
               >
                 <SwiperSlide>
-                  <div className="swiper-slide h-auto" data-swiper-tab="#author-1">
+                  <div className="swiper-slide h-auto">
                     <figure className="card h-100 position-relative border-0 bg-transparent">
                       <blockquote className="card-body p-0 mb-0">
                         <p className="fs-lg mb-0">Dolor, a eget elementum, integer nulla volutpat, nunc, sit. Quam iaculis varius mauris magna sem. Egestas sed sed suscipit dolor faucibus dui imperdiet at eget. Tincidunt imperdiet quis hendrerit aliquam feugiat neque cras sed. Dictum quam integer volutpat tellus, faucibus platea. Pulvinar turpis proin faucibus at mauris. Sagittis gravida vitae porta enim, nulla arcu fermentum massa. Tortor ullamcorper lacus. Pellentesque lectus adipiscing aenean volutpat tortor habitant.</p>
@@ -71,7 +73,7 @@ export default function Testimonials() {
                 </SwiperSlide>
 
                 <SwiperSlide>
-                  <div className="swiper-slide h-auto" data-swiper-tab="#author-2">
+                  <div className="swiper-slide h-auto">
                     <figure className="card h-100 position-relative border-0 bg-transparent">
                       <blockquote className="card-body p-0 mb-0">
                         <p className="fs-lg mb-0">Mi semper risus ultricies orci pulvinar in at enim orci. Quis facilisis nunc pellentesque in ullamcorper sit. Lorem blandit arcu sapien, senectus libero, amet dapibus cursus quam. Eget pellentesque eu purus volutpat adipiscing malesuada. Purus nisi, tortor vel lacus. Donec diam molestie ultrices vitae eget pulvinar fames. Velit lacus mi purus velit justo, amet. Nascetur lobortis diam, duis orci.</p>
@@ -91,7 +93,7 @@ export default function Testimonials() {
                 </SwiperSlide>
 
                 <SwiperSlide>
-                  <div className="swiper-slide h-auto" data-swiper-tab="#author-3">
+                  <div className="swiper-slide h-auto">
                     <figure className="card h-100 position-relative border-0 bg-transparent">
                       <blockquote className="card-body p-0 mb-0">
                         <p className="fs-lg mb-0">Ac at sed sit senectus massa. Massa ante amet ultrices magna porta tempor. Aliquet diam in et magna ultricies mi at. Lectus enim, vel enim egestas nam pellentesque et leo. Elit mi faucibus laoreet aliquam pellentesque sed aliquet integer massa. Orci leo tortor ornare id mattis auctor aliquam volutpat aliquet. Odio lectus viverra eu blandit nunc malesuada vitae eleifend pulvinar. In ac fermentum sit in orci.</p>
@@ -130,7 +132,7 @@ export default function Testimonials() {
 
         <div className="col-md-4 d-none d-md-block">
           <div className="swiper-tabs">
-            <div id="author-1" className="card bg-transparent border-0 swiper-tab active">
+            <div id="author-1" className={`greyscale card bg-transparent border-0 swiper-tab ${isActiveTab == 0 ? "active" : ""}`}>
               <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ backgroundImage: "url(assets/img/testimonials/01.jpg)" }}></div>
               <div className="card-footer d-flex w-100 border-0 pb-0">
                 <img src="/assets/img/brands/01.svg" width="160" className="d-none d-xl-block" alt="Company logo" />
@@ -143,7 +145,7 @@ export default function Testimonials() {
               </div>
             </div>
 
-            <div id="author-2" className="card bg-transparent border-0 swiper-tab">
+            <div id="author-2" className={`greyscale card bg-transparent border-0 swiper-tab ${isActiveTab == 1 ? "active" : ""}`}>
               <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ backgroundImage: "url(assets/img/testimonials/02.jpg)" }}></div>
               <div className="card-footer d-flex w-100 border-0 pb-0">
                 <img src="/assets/img/brands/02.svg" width="160" className="d-none d-xl-block" alt="Company logo" />
@@ -156,8 +158,8 @@ export default function Testimonials() {
               </div>
             </div>
 
-            <div id="author-3" className="card bg-transparent border-0 swiper-tab">
-              <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ backgroundImage: "url(assets/img/testimonials/03.jpg)" }}></div>
+            <div id="author-3" className={`greyscale card bg-transparent border-0 swiper-tab ${isActiveTab == 2 ? "active" : ""}`}>
+              <div className=" card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ backgroundImage: "url(assets/img/testimonials/03.jpg)" }}></div>
               <div className="card-footer d-flex w-100 border-0 pb-0">
                 <img src="/assets/img/brands/04.svg" width="160" className="d-none d-xl-block" alt="Company logo" />
                 <div className="border-start-xl ps-xl-4 ms-xl-2">

@@ -7,8 +7,16 @@ a {
   box-sizing: border-box;
 }
 
+body {
+  overflow: auto !important;
+}
+
 .pointer {
   cursor: pointer;
+}
+
+.capitalize {
+  text-transform: capitalize;
 }
 
 .page-link {
@@ -19,4 +27,109 @@ a {
   color: #fff;
   background-color: #6366f1;
   border-color: #6366f1;
+}
+
+.text-gradient-primary {
+  background: linear-gradient(to right, #a3bfc1, #c6d6db, #f99172);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.swiper-pagination-bullet {
+  width: 0.3125rem !important;
+  height: 0.3125rem !important;
+  transition: width 0.2s ease-in-out, height 0.2s ease-in-out, background-color 0.2s ease-in-out !important;
+  border-radius: 50rem !important;
+  background-color: #b4b7c9 !important;
+  opacity: 1 !important;
+}
+
+.swiper-horizontal > .swiper-pagination-bullets .swiper-pagination-bullet-active,
+.swiper-pagination-bullets.swiper-pagination-horizontal .swiper-pagination-bullet-active {
+  width: 1.5rem !important;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #6366f1 !important;
+}
+
+.btn-primary {
+  background-color: #f99172;
+  border-color: #f99172;
+}
+
+.form-switch.mode-switch .form-check-input,
+.form-switch.price-switch .form-check-input {
+  background-color: #f99172;
+  box-shadow: 0 0.5rem 1.125rem -0.5rem #f99172;
+}
+
+.dark-mode .form-switch.mode-switch .form-check-input,
+.dark-mode .form-switch.price-switch .form-check-input {
+  background-color: #f99172;
+  box-shadow: 0 0.5rem 1.125rem -0.5rem #f99172;
+}
+
+.accordion-button:not(.collapsed)::after {
+  background-color: #a1bfbe;
+}
+
+.page-link.active {
+  background-color: #f99172;
+  border-color: #f99172;
+  font-weight: bold;
+}
+
+img {
+  filter: grayscale(1);
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(90deg, #a3bfc1 40%, #f99172 100%) !important;
+}
+
+.dark-mode .bg-gradient-primary {
+  background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%) !important;
+}
+
+.dark-mode .accordion-item:not(.bg-white) .accordion-button:not(.collapsed)::after {
+  background-color: #f99172;
+  box-shadow: 0 -0.5rem 1.125rem -0.5rem #f99172;
+}
+
+.shadow-primary {
+  box-shadow: 0 0.5rem 1.125rem -0.5rem #f99172 !important;
+}
+
+.btn-outline-primary {
+  color: #f99172;
+  border-color: #f99172;
+}
+
+.btn-outline-primary:hover {
+  background-color: #f99172;
+  border-color: #f99172;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: #f99172;
+}
+
+.dark-mode .nav-link:hover,
+.dark-mode .nav-link:focus {
+  color: #f99172;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active,
+.btn-primary.show {
+  background-color: #f99172;
+  border-color: #f99172;
+}
+
+.greyscale {
+  filter: grayscale(1);
 }

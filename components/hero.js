@@ -5,10 +5,6 @@ export default function Hero() {
         <div className="row justify-content-md-start justify-content-center">
           <div className="col-md-6 col-sm-8 order-md-1 order-2 d-flex flex-column justify-content-between mt-4 pt-2 text-md-start text-center">
             <div className="mb-md-5 pb-xl-5 mb-4">
-              <div className="d-inline-flex align-items-center position-relative mb-3">
-                <h4 className="mb-0">Some nice intro here</h4>
-              </div>
-
               {/* Text */}
               <h1 className="display-2 mb-md-5 mb-3 pb-3">
                 We <span className="text-gradient-primary">Transform</span> Your Ideas into Reality
@@ -31,7 +27,7 @@ export default function Hero() {
           </div>
 
           {/* Animated gfx */}
-          <div className="col-sm-6 col-sm-6 col-9 order-md-2 order-1">
+          <div className="col-sm-6 col-sm-6 col-9 order-md-2 order-1" style={{ filter: "grayscale(1)" }}>
             <lottie-player className="mx-auto" src="assets/json/animation-digital-agency.json" background="transparent" speed="1" loop autoplay></lottie-player>
           </div>
         </div>

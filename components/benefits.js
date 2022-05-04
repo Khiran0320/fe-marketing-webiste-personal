@@ -1,13 +1,32 @@
 import Image from "next/image";
+import { Pagination } from "swiper";
 import "swiper/css";
-// Import Swiper
 import { Swiper, SwiperSlide } from "swiper/react";
 import styles from "../styles/Benefits.module.css";
 
 export default function Benefits() {
   return (
-    <section className="container mb-5 pt-lg-5" id="benefits">
-      <Swiper slidesPerView={3}>
+    <section className="container mb-5 mt-5 pt-lg-5" id="benefits" style={{ filter: "grayscale(1)" }}>
+      <Swiper
+        modules={[Pagination]}
+        slidesPerView={3}
+        breakpoints={{
+          0: { slidesPerView: 1 },
+          768: { slidesPerView: 2 },
+          960: { slidesPerView: 3 },
+        }}
+        pagination={{
+          el: ".swiper-pagination",
+          type: "bullets",
+          bulletElement: "span",
+          clickable: true,
+          bulletClass: "swiper-pagination-bullet",
+          bulletActiveClass: "swiper-pagination-bullet-active",
+          renderBullet: function (index, className) {
+            return `<span class="${className}"></span>`;
+          },
+        }}
+      >
         <SwiperSlide>
           <div className="swiper-slide border-end-lg px-2">
             <div className="text-center">
@@ -42,6 +61,7 @@ export default function Benefits() {
           </div>
         </SwiperSlide>
       </Swiper>
+      <div className="swiper-pagination position-relative bottom-0 pt-3 mt-4"></div>
     </section>
   );
 }
