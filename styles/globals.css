@@ -189,3 +189,8 @@ a:hover,
   background-color: #a3bfc1;
   border-color: #a3bfc1;
 }
+
+.text-primary,
+.btn-link {
+  color: #f99172 !important;
+}
