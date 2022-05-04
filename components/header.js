@@ -38,12 +38,12 @@ export default function Header() {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link href="/" passHref>
+                <Link href="/resources" passHref>
                   <span className="nav-link pointer">Resources</span>
                 </Link>
               </li>
               <li className="nav-item">
-                <Link href="/" passHref>
+                <Link href="/contact" passHref>
                   <span className="nav-link pointer">Contact</span>
                 </Link>
               </li>
