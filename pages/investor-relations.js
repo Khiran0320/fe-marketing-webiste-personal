@@ -1,7 +1,7 @@
+import Layout from "@components/layout";
+import Newsletter from "@components/newsletter";
+import Breadcrumb from "@fragments/breadcrumb";
 import Image from "next/image";
-import Layout from "../components/layout";
-import Newsletter from "../components/newsletter";
-import Breadcrumb from "../fragments/breadcrumb";
 
 export default function InvestorsRelations() {
   return (

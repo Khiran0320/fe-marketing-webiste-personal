@@ -1,6 +1,6 @@
-import Layout from "../components/layout";
-import ResourcesCTA from "../components/resources-cta";
-import Breadcrumb from "../fragments/breadcrumb";
+import Layout from "@components/layout";
+import ResourcesCTA from "@components/resources-cta";
+import Breadcrumb from "@fragments/breadcrumb";
 
 export default function Resources() {
   return (

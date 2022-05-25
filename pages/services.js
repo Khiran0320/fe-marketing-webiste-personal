@@ -1,8 +1,8 @@
+import Clients from "@components/clients";
+import ContactForm from "@components/contact-form";
+import Layout from "@components/layout";
+import Breadcrumb from "@fragments/breadcrumb";
 import Image from "next/image";
-import Clients from "../components/clients";
-import ContactForm from "../components/contact-form";
-import Layout from "../components/layout";
-import Breadcrumb from "../fragments/breadcrumb";
 
 export default function Services() {
   return (

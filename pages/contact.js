@@ -1,5 +1,5 @@
-import Layout from "../components/layout";
-import Breadcrumb from "../fragments/breadcrumb";
+import Layout from "@components/layout";
+import Breadcrumb from "@fragments/breadcrumb";
 
 export default function About() {
   return (
