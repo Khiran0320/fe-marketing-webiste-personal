@@ -57,7 +57,7 @@ export default function InvestorsRelations() {
                     <h3 className="h4">
                       <a href="https://investors.fineqia.com/2022-04-05-Fineqia-Announces-Votes-at-Its-2022-Annual-General-Meeting">Fineqia Announces Votes at Its 2022 Annual General Meeting</a>
                     </h3>
-                    <p>LONDON, April 5, 2022 /CNW/ - Fineqia International Inc. (the "Company" or "Fineqia") (CSE: FNQ) is pleased to announce the voting results of its Annual General Meeting (the "AGM" or "Meeting") held on March 31, 2022. A total of 503,075,098 common shares denoting 55.88% of the issued shares of the Company were represented at the Meeting.</p>
+                    <p>LONDON, April 5, 2022 /CNW/ - Fineqia International Inc. (the &quot;Company&quot; or &quot;Fineqia&quot;) (CSE: FNQ) is pleased to announce the voting results of its Annual General Meeting (the &quot;AGM&quot; or &quot;Meeting&quot;) held on March 31, 2022. A total of 503,075,098 common shares denoting 55.88% of the issued shares of the Company were represented at the Meeting.</p>
                     {/* <hr className="my-4" /> */}
                     {/* <div className="d-flex align-items-center justify-content-between">
                       <a href="" className="d-flex align-items-center fw-bold text-dark text-decoration-none me-3">
@@ -89,7 +89,7 @@ export default function InvestorsRelations() {
                     <h3 className="h4">
                       <a href="https://investors.fineqia.com/2022-03-16-Fineqia-International-Joins-the-Global-Blockchain-Business-Council">Fineqia International Joins the Global Blockchain Business Council</a>
                     </h3>
-                    <p>LONDON, March 16, 2022 /CNW/ - Fineqia International Inc. (the "Company" or "Fineqia") (CSE: FNQ) (OTC: FNQQF) (Frankfurt: FNQA) joins the Global Blockchain Business Council (GBBC), a global industry non-profit organisation for the development and advocacy of blockchain technology towards the future of the growing digital economy.</p>
+                    <p>LONDON, March 16, 2022 /CNW/ - Fineqia International Inc. (the &quot;Company&quot; or &quot;Fineqia&quot;) (CSE: FNQ) (OTC: FNQQF) (Frankfurt: FNQA) joins the Global Blockchain Business Council (GBBC), a global industry non-profit organisation for the development and advocacy of blockchain technology towards the future of the growing digital economy.</p>
                   </div>
                 </div>
               </div>

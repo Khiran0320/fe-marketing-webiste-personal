@@ -40,7 +40,7 @@ export default function Services() {
                   <div className="d-flex flex-md-row flex-column align-items-md-center">
                     <img src="https://pbs.twimg.com/profile_images/1387856636019044354/dtCjdKx0_400x400.jpg" width="200" height="200" alt="Web Development" className="me-md-4 mb-md-0 mb-3" />
                     <div className="ps-md-3">
-                      <p className="mb-0">Along with Fineqia, the fund is backed by global design company IDEO known for iconic designs such as Apple's first computer mouse and for tackling complex challenges across business, social, and government sectors, Avanta Ventures (the venture capital arm of CSAA Insurance Group), Korea's GS Group, and other institutional investors, as well as executives from IDEO, Coinbase, Twitter and Fortress, among those from other tech companies and financial institutions.</p>
+                      <p className="mb-0">Along with Fineqia, the fund is backed by global design company IDEO known for iconic designs such as Apple&apos;s first computer mouse and for tackling complex challenges across business, social, and government sectors, Avanta Ventures (the venture capital arm of CSAA Insurance Group), Korea&apos;s GS Group, and other institutional investors, as well as executives from IDEO, Coinbase, Twitter and Fortress, among those from other tech companies and financial institutions.</p>
                     </div>
                   </div>
                 </div>
@@ -59,7 +59,7 @@ export default function Services() {
                   <div className="d-flex flex-md-row flex-column align-items-md-center">
                     <img src="https://res.cloudinary.com/crunchbase-production/image/upload/c_lpad,h_256,w_256,f_auto,q_auto:eco,dpr_1/b0oouf0igfj6bitj1bw2" width="200" height="200" alt="Application Development" className="me-md-4 mb-md-0 mb-3" />
                     <div className="ps-md-3">
-                      <p className="mb-0">Nivaura is a blockchain company building a new way for automated issuance of financial products under the auspices of the U.K. Financial Conduct Authority's "sandbox" regime. Their end-to-end system is capable of managing complexities such as onboarding, structuring and execution. The platform can also maintain control of asset administration/servicing to achieve truly vertical integration.</p>
+                      <p className="mb-0">Nivaura is a blockchain company building a new way for automated issuance of financial products under the auspices of the U.K. Financial Conduct Authority&apos;s &quot;sandbox&quot; regime. Their end-to-end system is capable of managing complexities such as onboarding, structuring and execution. The platform can also maintain control of asset administration/servicing to achieve truly vertical integration.</p>
                     </div>
                   </div>
                 </div>
