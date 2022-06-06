@@ -13,8 +13,8 @@ export default function SocialMedia() {
           0: { slidesPerView: 2 },
           500: { slidesPerView: 3 },
           650: { slidesPerView: 4 },
-          900: { slidesPerView: 5 },
-          1100: { slidesPerView: 6 },
+          900: { slidesPerView: 4 },
+          1100: { slidesPerView: 4 },
         }}
         pagination={{
           el: ".swiper-pagination-social",
@@ -35,7 +35,7 @@ export default function SocialMedia() {
             </a>
             <div className="pt-4">
               <h6 className="mb-1">Facebook</h6>
-              <p className="fs-sm text-muted mb-0">silicon</p>
+              <p className="fs-sm text-muted mb-0">fineqia</p>
             </div>
           </div>
         </SwiperSlide>
@@ -46,7 +46,7 @@ export default function SocialMedia() {
             </a>
             <div className="pt-4">
               <h6 className="mb-1">Instagram</h6>
-              <p className="fs-sm text-muted mb-0">@silicon</p>
+              <p className="fs-sm text-muted mb-0">@fineqia</p>
             </div>
           </div>
         </SwiperSlide>
@@ -57,7 +57,7 @@ export default function SocialMedia() {
             </a>
             <div className="pt-4">
               <h6 className="mb-1">Twitter</h6>
-              <p className="fs-sm text-muted mb-0">@silicon</p>
+              <p className="fs-sm text-muted mb-0">@fineqia</p>
             </div>
           </div>
         </SwiperSlide>
@@ -68,29 +68,7 @@ export default function SocialMedia() {
             </a>
             <div className="pt-4">
               <h6 className="mb-1">LinkedIn</h6>
-              <p className="fs-sm text-muted mb-0">Silicon Inc.</p>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="#" className="btn btn-icon btn-secondary btn-youtube btn-lg stretched-link">
-              <i className="bx bxl-youtube"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">YouTube</h6>
-              <p className="fs-sm text-muted mb-0">Silicon</p>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="#" className="btn btn-icon btn-secondary btn-dribbble btn-lg stretched-link">
-              <i className="bx bxl-dribbble"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">Dribbble</h6>
-              <p className="fs-sm text-muted mb-0">Silicon</p>
+              <p className="fs-sm text-muted mb-0">fineqia Inc.</p>
             </div>
           </div>
         </SwiperSlide>

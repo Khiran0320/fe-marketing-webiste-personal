@@ -16,7 +16,7 @@ export default function About() {
                   <div className="ps-4">
                     <h3 className="h4 pb-1 mb-2">Email us</h3>
                     <p className="pb-1 mb-2">Please feel free to drop us a line. We will respond as soon as possible.</p>
-                    <a href="mailto:silicon@example.com" className="btn btn-link stretched-link fs-base px-0">
+                    <a href="mailto:contact@fineqia.com" className="btn btn-link stretched-link fs-base px-0">
                       Leave a message
                       <i className="bx bx-right-arrow-alt fs-4 ms-1"></i>
                     </a>
@@ -30,7 +30,7 @@ export default function About() {
                     <h3 className="h4 pb-1 mb-2">Call any time</h3>
                     <p className="pb-1 mb-2">If you need immediate assistance feel free to call us any time.</p>
                     <a href="tel:4065550120" className="btn btn-link stretched-link fs-base px-0">
-                      (406) 555-0120
+                      +44 330 165 9367
                     </a>
                   </div>
                 </div>
@@ -40,7 +40,10 @@ export default function About() {
                   <i className="bx bx-map fs-3 bg-secondary text-primary d-inline-block rounded-circle p-3"></i>
                   <div className="ps-4">
                     <h3 className="h4 pb-1 mb-2">Our Office</h3>
-                    <p className="pb-1 mb-2">Suite 760 - 777 Hornby Street, Vancouver, BC V6Z 1S4, Canada</p>
+                    <p className="pb-1 mb-2">
+                      Lansdowne House (1st Floor) <br /> 57 Berkeley Square <br /> Mayfair <br />
+                      <br /> London United Kingdom <br /> W1J 6ER
+                    </p>
                     <a href="#" className="btn btn-link stretched-link fs-base px-0">
                       Get directions
                       <i className="bx bx-right-arrow-alt fs-4 ms-1"></i>
@@ -52,7 +55,7 @@ export default function About() {
 
             <div className="col-md-6 offset-xl-1">
               <div className="d-flex flex-column h-100 shadow-sm rounded-3 overflow-hidden">
-                <iframe className="d-block h-100" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2602.6452140698143!2d-123.12383504863458!3d49.28311957855908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54867180299bf13d%3A0xe7c9cd304ba8f78c!2s777%20Hornby%20St%20%23760%2C%20Vancouver%2C%20BC%20V6Z%201S4%2C%20Kanada!5e0!3m2!1spl!2spl!4v1651663851788!5m2!1spl!2spl" style={{ border: 0, minHeight: "300px" }} allowFullScreen="" loading="lazy"></iframe>
+                <iframe className="d-block h-100" src="https://maps.google.com/maps?q=Lansdowne%20House%201st%20floor%2057%20Berkeley%20Square%20Mayfair,%20London%20United%20Kingdom%20W1J%206ER&t=&z=17&ie=UTF8&iwloc=&output=embed" style={{ border: 0, minHeight: "300px" }} allowFullScreen="" loading="lazy"></iframe>
               </div>
             </div>
           </div>

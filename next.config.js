@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: false,
   images: {
-    domains: ["images.ctfassets.net"],
+    domains: ["images.ctfassets.net", "media-exp1.licdn.com", "images.squarespace-cdn.com", "pbs.twimg.com", "mma.prnewswire.com", "static.tildacdn.com", "media-exp1.licdn.com"],
   },
 };
 

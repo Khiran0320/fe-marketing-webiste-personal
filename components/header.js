@@ -22,11 +22,11 @@ export default function Header() {
           </div>
           <div className="offcanvas-body">
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-              <li className="nav-item">
+              {/* <li className="nav-item">
                 <Link href="/investor-relations" passHref>
                   <span className="nav-link pointer">Investor Relations</span>
                 </Link>
-              </li>
+              </li> */}
               <li className="nav-item">
                 <Link href="/about" passHref>
                   <span className="nav-link pointer">About</span>
@@ -38,8 +38,8 @@ export default function Header() {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link href="/resources" passHref>
-                  <span className="nav-link pointer">Resources</span>
+                <Link href="/news" passHref>
+                  <span className="nav-link pointer">News</span>
                 </Link>
               </li>
               <li className="nav-item">

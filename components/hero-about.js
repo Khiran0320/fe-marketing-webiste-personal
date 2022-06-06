@@ -21,23 +21,24 @@ export default function HeroAbout() {
               <p className="fs-xl pb-4 mb-1 mb-md-2 mb-lg-3" style={{ maxWidth: "526px" }}>
                 Fineqia International is a listed Canadian company with its operational centre in London, UK. Its stock is quoted on the Canadian Securities Exchange (CSE) in Toronto. Its activities include managing a growing portfolio of blockchain, fintech and cryptocurrency technology investments worldwide, which are part of an ambitious plan to build a unique business centered on digital asset management.
               </p>
+
               <div className="row row-cols-3 pt-4 pt-md-5 mt-2 mt-xl-4">
                 <div className="col">
-                  <h3 className="h2 mb-2">2,480</h3>
+                  <h3 className="h2 mb-2">FNQ</h3>
                   <p className="mb-0">
-                    <strong>Remote</strong> Sales Experts
+                    <strong>CSE</strong>
                   </p>
                 </div>
                 <div className="col">
-                  <h3 className="h2 mb-2">760</h3>
+                  <h3 className="h2 mb-2">FNQQF</h3>
                   <p className="mb-0">
-                    <strong>New Clients</strong> per Month
+                    <strong>OTC</strong>
                   </p>
                 </div>
                 <div className="col">
-                  <h3 className="h2 mb-2">1,200</h3>
+                  <h3 className="h2 mb-2">FNQA</h3>
                   <p className="mb-0">
-                    <strong>Requests</strong> per Week
+                    <strong>Frankfurt</strong>
                   </p>
                 </div>
               </div>

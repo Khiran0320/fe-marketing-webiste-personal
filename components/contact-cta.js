@@ -9,7 +9,7 @@ export default function ContactCTA() {
               contact@fineqia.com
             </a>
             <div className="pt-md-5 pt-4 pb-md-2">
-              <a href="contacts-v1.html" className="btn btn-lg btn-light">
+              <a href="contact" className="btn btn-lg btn-light">
                 Contact us
               </a>
             </div>
