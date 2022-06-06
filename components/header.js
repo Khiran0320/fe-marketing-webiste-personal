@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "../fragments/logo";
-import ThemeSwitcher from "../fragments/theme-switcher";
 
 export default function Header() {
   const [scroll, setScroll] = useState(false);
@@ -50,7 +49,7 @@ export default function Header() {
             </ul>
           </div>
         </div>
-        <ThemeSwitcher />
+        {/* <ThemeSwitcher /> */}
         <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span className="navbar-toggler-icon"></span>
         </button>

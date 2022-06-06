@@ -10,24 +10,24 @@ export default function BlogFragment() {
           {/* Article */}
           <article className="card h-100 border-0 shadow-sm">
             <div className="position-relative">
-              <a href="blog-single.html" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
+              <a href="https://investors.fineqia.com/2022-04-05-Fineqia-Announces-Votes-at-Its-2022-Annual-General-Meeting" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
               <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                 <i className="bx bx-bookmark"></i>
               </a>
-              <Image src="/assets/img/landing/digital-agency/blog/01.jpg" layout="responsive" width="450" height="250" className="card-img-top" alt="Image" />
+              <Image src="/assets/img/landing/digital-agency/blog/02.jpg" layout="responsive" width="450" height="250" className="card-img-top" alt="Image" />
             </div>
             <div className="card-body pb-4">
               <div className="d-flex align-items-center justify-content-between mb-3">
                 <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                  Digital
+                  Company News
                 </a>
-                <span className="fs-sm text-muted">12 hours ago</span>
+                <span className="fs-sm text-muted">APR 5, 2022</span>
               </div>
               <h3 className="h5 mb-0">
-                <a href="blog-single.html">A study on smartwatch design qualities and people&apos;`s preferences</a>
+                <a href="https://investors.fineqia.com/2022-04-05-Fineqia-Announces-Votes-at-Its-2022-Annual-General-Meeting">Fineqia Announces Votes at Its 2022 Annual General Meeting</a>
               </h3>
             </div>
-            <div className="card-footer py-4">
+            {/* <div className="card-footer py-4">
               <div className="d-inline-flex align-items-center position-relative me-3">
                 <img src="assets/img/avatar/10.jpg" className="rounded-circle me-3" width="48" height="48" alt="Avatar" />
                 <div>
@@ -37,15 +37,15 @@ export default function BlogFragment() {
                   <span className="fs-sm text-muted">Marketing Specialist</span>
                 </div>
               </div>
-            </div>
+            </div> */}
           </article>
         </div>
         <div className="col">
           {/* Article */}
           <article className="card border-0 shadow-sm overflow-hidden mb-4">
             <div className="row g-0">
-              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(assets/img/landing/digital-agency/blog/02.jpg)", minHeight: "15rem" }}>
-                <a href="blog-single.html" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
+              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(assets/img/landing/digital-agency/blog/01.jpg)", minHeight: "15rem" }}>
+                <a href="https://investors.fineqia.com/2022-03-16-Fineqia-International-Joins-the-Global-Blockchain-Business-Council" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
                 <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                   <i className="bx bx-bookmark"></i>
                 </a>
@@ -54,39 +54,13 @@ export default function BlogFragment() {
                 <div className="card-body">
                   <div className="d-flex align-items-center mb-3">
                     <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                      Design
+                      Company News
                     </a>
-                    <span className="fs-sm text-muted border-start ps-3 ms-3">1 day ago</span>
+                    <span className="fs-sm text-muted border-start ps-3 ms-3">MAR 16, 2022</span>
                   </div>
                   <h3 className="h5">
-                    <a href="blog-single.html">Brand analysis: second step to the brand identity</a>
+                    <a href="https://investors.fineqia.com/2022-03-16-Fineqia-International-Joins-the-Global-Blockchain-Business-Council">Fineqia International Joins the Global Blockchain Business Council</a>
                   </h3>
-                  <hr className="my-4" />
-                  <div className="d-flex flex-sm-nowrap flex-wrap align-items-center justify-content-between">
-                    <div className="d-flex align-items-center position-relative me-3">
-                      <img src="assets/img/avatar/08.jpg" className="rounded-circle me-3" width="48" height="48" alt="Avatar" />
-                      <div>
-                        <a href="#" className="nav-link p-0 fw-bold text-decoration-none stretched-link">
-                          Annette Black
-                        </a>
-                        <span className="fs-sm text-muted">Product Manager</span>
-                      </div>
-                    </div>
-                    <div className="d-flex align-items-center mt-sm-0 mt-4 text-muted">
-                      <div className="d-flex align-items-center me-3">
-                        <i className="bx bx-like fs-lg me-1"></i>
-                        <span className="fs-sm">8</span>
-                      </div>
-                      <div className="d-flex align-items-center me-3">
-                        <i className="bx bx-comment fs-lg me-1"></i>
-                        <span className="fs-sm">7</span>
-                      </div>
-                      <div className="d-flex align-items-center">
-                        <i className="bx bx-share-alt fs-lg me-1"></i>
-                        <span className="fs-sm">4</span>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -96,7 +70,7 @@ export default function BlogFragment() {
           <article className="card border-0 shadow-sm overflow-hidden">
             <div className="row g-0">
               <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(assets/img/landing/digital-agency/blog/03.jpg)", minHeight: "15rem" }}>
-                <a href="blog-single.html" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
+                <a href="https://investors.fineqia.com/2022-03-08-Fineqia-Makes-Second-Investment-Into-Blockchain-Company-Nivaura" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
                 <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                   <i className="bx bx-bookmark"></i>
                 </a>
@@ -105,49 +79,23 @@ export default function BlogFragment() {
                 <div className="card-body">
                   <div className="d-flex align-items-center mb-3">
                     <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                      Tips &amp; Advice
+                      Company News
                     </a>
-                    <span className="fs-sm text-muted border-start ps-3 ms-3">May 24, 2021</span>
+                    <span className="fs-sm text-muted border-start ps-3 ms-3">March 8, 2022</span>
                   </div>
                   <h3 className="h5">
-                    <a href="blog-single.html">How to check the website before releasing it?</a>
+                    <a href="https://investors.fineqia.com/2022-03-08-Fineqia-Makes-Second-Investment-Into-Blockchain-Company-Nivaura">Fineqia Makes Second Investment Into Blockchain Company Nivaura</a>
                   </h3>
-                  <hr className="my-4" />
-                  <div className="d-flex flex-sm-nowrap flex-wrap align-items-center justify-content-between">
-                    <div className="d-flex align-items-center position-relative me-3">
-                      <img src="assets/img/avatar/09.jpg" className="rounded-circle me-3" width="48" height="48" alt="Avatar" />
-                      <div>
-                        <a href="#" className="nav-link p-0 fw-bold text-decoration-none stretched-link">
-                          Marvin McKinney
-                        </a>
-                        <span className="fs-sm text-muted">Senior UI/UX Designer</span>
-                      </div>
-                    </div>
-                    <div className="d-flex align-items-center mt-sm-0 mt-4 text-muted">
-                      <div className="d-flex align-items-center me-3">
-                        <i className="bx bx-like fs-lg me-1"></i>
-                        <span className="fs-sm">8</span>
-                      </div>
-                      <div className="d-flex align-items-center me-3">
-                        <i className="bx bx-comment fs-lg me-1"></i>
-                        <span className="fs-sm">7</span>
-                      </div>
-                      <div className="d-flex align-items-center">
-                        <i className="bx bx-share-alt fs-lg me-1"></i>
-                        <span className="fs-sm">4</span>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
           </article>
         </div>
-        <div className="col-12 mt-4 pt-lg-4 pt-3 text-center">
+        {/* <div className="col-12 mt-4 pt-lg-4 pt-3 text-center">
           <a href="blog-grid-no-sidebar.html" className="btn btn-lg btn-outline-primary w-sm-auto w-100">
             More blog posts
           </a>
-        </div>
+        </div> */}
       </div>
     </section>
   );
