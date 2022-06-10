@@ -151,7 +151,13 @@ img {
 
 a:hover,
 .breadcrumb-item.active {
-  color: #a3bfc1;
+  color: black;
+  font-weight: bold;
+}
+
+.breadcrumb-item > a,
+.breadcrumb-item + .breadcrumb-item::before {
+  color: black;
 }
 
 .dark-mode .navbar-light .nav-item > .nav-link:hover {

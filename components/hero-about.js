@@ -5,12 +5,6 @@ export default function HeroAbout() {
   return (
     <>
       <section className="position-relative pt-5">
-        {/* Background */}
-        <div className="position-absolute top-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ backgroundImage: "url(assets/img/about/hero-bg.svg)" }}>
-          <div className="d-lg-none" style={{ height: "960px" }}></div>
-          <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
-        </div>
-
         {/* Content */}
         <div className="container position-relative zindex-5 pt-5 px-3">
           <div className="row">

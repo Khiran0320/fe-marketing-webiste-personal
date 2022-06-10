@@ -33,7 +33,7 @@ export default function Footer({ darkMode }) {
                     Useful Links
                   </a>
                 </h6>
-                <div id="useful-links" className="collapse d-lg-block" data-bs-parent="#footer-links">
+                {/* <div id="useful-links" className="collapse d-lg-block" data-bs-parent="#footer-links">
                   <ul className="nav flex-column pb-lg-1 mb-lg-3">
                     <li className="nav-item">
                       <a href="#" className="nav-link d-inline-block px-0 pt-1 pb-2">
@@ -73,9 +73,9 @@ export default function Footer({ darkMode }) {
                       </a>
                     </li>
                   </ul>
-                </div>
+                </div> */}
               </div>
-              <div className="col-xl-4 col-lg-3">
+              {/* <div className="col-xl-4 col-lg-3">
                 <h6 className="mb-2">
                   <a href="#social-links" className="d-block text-dark dropdown-toggle d-lg-none py-2" data-bs-toggle="collapse">
                     Socials
@@ -105,13 +105,13 @@ export default function Footer({ darkMode }) {
                     </li>
                   </ul>
                 </div>
-              </div>
-              <div className="col-xl-4 col-lg-5 pt-2 pt-lg-0">
+              </div> */}
+              {/* <div className="col-xl-4 col-lg-5 pt-2 pt-lg-0">
                 <h6 className="mb-2">Contact Us</h6>
                 <a href="mailto:contact@fineqia.com" className="fw-medium">
                   contact@fineqia.com
                 </a>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
