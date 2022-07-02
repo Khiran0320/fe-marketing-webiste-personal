@@ -81,7 +81,7 @@ export default function Testimonials() {
                       <blockquote className="card-body p-0 mb-0">
                         <p className="fs-lg mb-0">
                           <h3>Investment management</h3>
-                          <p>We continue making investments in early and growth stage blockchain and crypto companies that will be part of the next generation of the Internet (Web 3.0).</p>
+                          <p>We make investments in early and growth stage blockchain and crypto companies that will be part of the next generation of the Internet (Web 3.0).</p>
                         </p>
                       </blockquote>
                       <figcaption className="card-footer border-0 d-sm-flex d-md-none w-100 pb-2">

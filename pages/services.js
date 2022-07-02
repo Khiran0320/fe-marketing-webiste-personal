@@ -28,18 +28,18 @@ export default function Services() {
               <h2 className="h3 mb-sm-4">Asset and Investment Management</h2>
               <div className="border rounded-3 mb-4 mb-lg-5">
                 <div className="row row-cols-1 row-cols-sm-2 g-0">
-                  <div className="col d-flex align-items-center border-end-sm border-bottom p-3">
-                    <Image src="/assets/img/services/icons/digital.svg" width="48" height="48" alt="Icon" />
+                  <div className="col d-flex align-items-center  border-end-sm border-bottom p-3">
+                    <Image src="/assets/img/services/icons/chart.svg" width="48" height="48" alt="Icon" />
                     <div className="ps-2 ms-1">
-                      <h3 className="h6 mb-0">Asset management</h3>
-                      <p className="fs-xs mb-0">Fineqia is a managing administrator of an ESG friendly crypto Exchange Traded Product (ETP) business in Europe, learning from the success and shortcomings of early entrants and before the foray of large financial institutions while there is a unique window for new disruptors.</p>
+                      <h3 className="h6 mb-2">Investment management</h3>
+                      <p className="fs-xs mb-0">We make investments in early and growth stage blockchain and crypto companies that will be part of the next generation of the Internet (Web 3.0).</p>
                     </div>
                   </div>
                   <div className="col d-flex align-items-center border-bottom p-3">
-                    <Image src="/assets/img/services/icons/chart.svg" width="48" height="48" alt="Icon" />
+                    <Image src="/assets/img/services/icons/digital.svg" width="48" height="48" alt="Icon" />
                     <div className="ps-2 ms-1">
-                      <h3 className="h6 mb-0">Investment management</h3>
-                      <p className="fs-xs mb-0">We continue making investments in early and growth stage blockchain and crypto companies that will be part of the next generation of the Internet (Web 3.0).</p>
+                      <h3 className="h6 mb-2">Asset management</h3>
+                      <p className="fs-xs mb-0">Fineqia is a managing administrator of an ESG friendly crypto Exchange Traded Product (ETP) business in Europe, learning from the success and shortcomings of early entrants and before the foray of large financial institutions while there is a unique window for new disruptors.</p>
                     </div>
                   </div>
                 </div>

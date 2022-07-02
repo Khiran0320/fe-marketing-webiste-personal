@@ -21,7 +21,7 @@ export default function Services() {
                   <div className="d-flex flex-md-row flex-column align-items-md-center">
                     <img src="https://avatars.githubusercontent.com/u/779298?s=280&v=4" width="200" height="200" alt="Digital Marketing" className="me-md-4 mb-md-0 mb-3" />
                     <div className="ps-md-3">
-                      <p className="mb-0">Wave Financial is a Limited Liable Company (LLC) and a leading diversified digital asset management company. Offering early-stage investment, treasury management and asset management strategies & indices to further the growth of the digital asset ecosystem. They are the first asset management company to have created a template issuing private funds which retain most of the attributes of exchange-traded funds (ETFs) whilst removing the largest barriers of crypto investing.</p>
+                      <p className="mb-0">Wave Financial is a Limited Liability Company (LLC) and a leading diversified digital asset management company. Offering early-stage investment, treasury management and asset management strategies & indices to further the growth of the digital asset ecosystem. They are the first asset management company to have created a template issuing private funds which retain most of the attributes of exchange-traded funds (ETFs) whilst removing the largest barriers of crypto investing.</p>
                     </div>
                   </div>
                 </div>
