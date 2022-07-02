@@ -30,7 +30,7 @@ body {
 }
 
 .text-gradient-primary {
-  background: linear-gradient(to right, #a3bfc1, #c6d6db, #f99172);
+  background: linear-gradient(to right, #80b8bc, #c6d6db, #f99172);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -80,12 +80,12 @@ body {
   font-weight: bold;
 }
 
-img {
+/* img {
   filter: grayscale(1);
-}
+} */
 
 .bg-gradient-primary {
-  background: linear-gradient(90deg, #a3bfc1 40%, #f99172 100%) !important;
+  background: linear-gradient(90deg, #80b8bc 20%, #f16f47 100%) !important;
 }
 
 .dark-mode .bg-gradient-primary {
@@ -130,9 +130,9 @@ img {
   border-color: #f99172;
 }
 
-.greyscale {
+/* .greyscale {
   filter: grayscale(1);
-}
+} */
 
 .nav-tabs .nav-link.active,
 .nav-tabs .nav-item.show .nav-link {
@@ -199,4 +199,48 @@ a:hover,
 .text-primary,
 .btn-link {
   color: #f99172 !important;
+}
+
+.team-avatar-image {
+  filter: none !important;
+}
+
+.hero-big-text {
+  font-size: 8rem;
+  margin-top: 70px;
+}
+
+.btn-xl {
+  padding: 1.5rem 4rem;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 1231px) {
+  .hero-big-text {
+    font-size: 6rem;
+  }
+  .btn-xl {
+    padding: 1.5rem 4rem;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-big-text {
+    font-size: 5rem;
+  }
+  .btn-xl {
+    padding: 1rem 3rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 786px) {
+  .hero-big-text {
+    font-size: 3rem;
+  }
+  .btn-xl {
+    padding: 1rem 3rem;
+    font-size: 1rem;
+  }
 }

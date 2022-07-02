@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 export default function Team() {
   return (
     <section className="container py-5 my-md-3 my-lg-5">
@@ -9,7 +7,7 @@ export default function Team() {
         <div className="col">
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
-              <Image width="254" height="265" layout="responsive" src="https://pbs.twimg.com/profile_images/1044127775924326400/jyU0pCM4_400x400.jpg" className="rounded-3" alt="Jenny Wilson" />
+              <img src="/assets/team/bundeep.png" className="rounded-3 team-avatar-image" />
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
                 {/* <div className="position-relative d-flex zindex-2">
@@ -36,7 +34,7 @@ export default function Team() {
         <div className="col">
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
-              <Image width="254" height="265" layout="responsive" src="https://static.tildacdn.com/tild3562-6139-4837-a433-323133383963/Martin_Graham_team_m.jpg" className="rounded-3" alt="Ralph Edwards" />
+              <img src="/assets/team/martin.png" className="rounded-3 team-avatar-image" />{" "}
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
                 {/* <div className="position-relative d-flex zindex-2">
@@ -63,7 +61,7 @@ export default function Team() {
         <div className="col">
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
-              <Image width="254" height="265" layout="responsive" src="https://media-exp1.licdn.com/dms/image/C4E03AQHzXbgYRLTFCg/profile-displayphoto-shrink_800_800/0/1559559406633?e=1660176000&v=beta&t=nXx_txrzaZlGGqspOTeWXJeGeXWpetROq1wNZQWpBpQ" className="rounded-3" alt="Cameron Williamson" />
+              <img src="/assets/team/michael.png" className="rounded-3 team-avatar-image" />
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
                 {/* <div className="position-relative d-flex zindex-2">
@@ -90,7 +88,7 @@ export default function Team() {
         <div className="col">
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
-              <Image width="254" height="265" layout="responsive" src="https://media-exp1.licdn.com/dms/image/C4D03AQFEjQ9aIFHFsw/profile-displayphoto-shrink_800_800/0/1590520404711?e=1660176000&v=beta&t=DMZQyX6BDhPPRYUEDSfnDZuoo46HXu-5Rabuh27dUbs" className="rounded-3" alt="Jerome Bell" />
+              <img src="/assets/team/cheryl.png" className="rounded-3 team-avatar-image" />
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
                 {/* <div className="position-relative d-flex zindex-2">
@@ -117,7 +115,7 @@ export default function Team() {
         <div className="col">
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
-              <Image width="254" height="265" layout="responsive" src="https://mma.prnewswire.com/media/1762187/Fineqia_International_Inc__Nirosh_Wijewardene_Joins_Fineqia_as_H.jpg?p=publish" className="rounded-3" alt="Marvin McKinney" />
+              <img src="/assets/team/nirosh.png" className="rounded-3 team-avatar-image" />
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
                 {/* <div className="position-relative d-flex zindex-2">
