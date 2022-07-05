@@ -45,12 +45,12 @@ export default function HeroAbout() {
             <div className="col-lg-6 mt-xl-3 pt-5 pt-lg-4">
               <div className="row row-cols-2 gx-3 gx-lg-4">
                 <div className="col pt-lg-5 mt-lg-1">
-                  <img src="assets/img/about/hero/01.jpg" className="d-block rounded-3 mb-3 mb-lg-4" alt="Image" />
-                  <img src="assets/img/about/hero/02.jpg" className="d-block rounded-3" alt="Image" />
+                  <img src="assets/team/group/_DSC0929.png" style={{ filter: "brightness(0.9)" }} className="d-block rounded-3 mb-3 mb-lg-4" alt="Image" />
+                  <img src="assets/team/group/_DSC1038.png" style={{ filter: "brightness(0.9)" }} className="d-block rounded-3" alt="Image" />
                 </div>
                 <div className="col">
-                  <img src="assets/img/about/hero/03.jpg" className="d-block rounded-3 mb-3 mb-lg-4" alt="Image" />
-                  <img src="assets/img/about/hero/04.jpg" className="d-block rounded-3" alt="Image" />
+                  <img src="assets/team/group/_DSC1248.png" style={{ filter: "brightness(0.9)" }} className="d-block rounded-3 mb-3 mb-lg-4" alt="Image" />
+                  <img src="assets/team/group/_DSC1004.png" style={{ filter: "brightness(0.9)" }} className="d-block rounded-3" alt="Image" />
                 </div>
               </div>
             </div>

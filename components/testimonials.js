@@ -119,7 +119,7 @@ export default function Testimonials() {
         <div className="col-md-4 d-none d-md-block">
           <div className="swiper-tabs">
             <div id="author-1" className={`greyscale card bg-transparent border-0 swiper-tab ${isActiveTab == 0 ? "active" : ""}`}>
-              <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ backgroundImage: "url(assets/img/surface-81OnSSXJo-I-unsplash.jpg)" }}></div>
+              <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ filter: "brightness(0.9)", backgroundImage: "url(assets/team/group/_DSC0908.jpg)" }}></div>
               <div className="card-footer d-flex w-100 border-0 pb-0">
                 {/* <img src="/assets/img/brands/01.svg" width="160" className="d-none d-xl-block" alt="Company logo" /> */}
                 {/* <div className="border-start-xl ps-xl-4 ms-xl-2">
@@ -132,7 +132,7 @@ export default function Testimonials() {
             </div>
 
             <div id="author-2" className={`greyscale card bg-transparent border-0 swiper-tab ${isActiveTab == 1 ? "active" : ""}`}>
-              <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ backgroundImage: "url(assets/img/surface-aWnQDA39C_g-unsplash.jpg)" }}></div>
+              <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ filter: "brightness(0.9)", backgroundImage: "url(assets/team/group/_DSC1038.png)" }}></div>
               <div className="card-footer d-flex w-100 border-0 pb-0">
                 {/* <img src="/assets/img/brands/02.svg" width="160" className="d-none d-xl-block" alt="Company logo" />
                 <div className="border-start-xl ps-xl-4 ms-xl-2">
