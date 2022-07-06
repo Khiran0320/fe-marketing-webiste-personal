@@ -14,7 +14,7 @@ export default function BlogFragment() {
               <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                 <i className="bx bx-bookmark"></i>
               </a>
-              <Image src="/assets/img/landing/digital-agency/blog/02.jpg" layout="responsive" width="450" height="250" className="card-img-top" alt="Image" />
+              <Image src="https://img.freepik.com/free-photo/wooden-table-product-background_53876-89448.jpg?w=1380&t=st=1657101961~exp=1657102561~hmac=290012ad534d2c0b571784f51ac60538d31ac97d8bd7a86d6ab815caf38b0dd8" layout="responsive" width="450" height="250" className="card-img-top" alt="Image" />
             </div>
             <div className="card-body pb-4">
               <div className="d-flex align-items-center justify-content-between mb-3">
@@ -44,7 +44,7 @@ export default function BlogFragment() {
           {/* Article */}
           <article className="card border-0 shadow-sm overflow-hidden mb-4">
             <div className="row g-0">
-              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(assets/img/landing/digital-agency/blog/01.jpg)", minHeight: "15rem" }}>
+              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(https://img.freepik.com/free-photo/group-diverse-people-having-business-meeting_53876-25060.jpg?w=1380&t=st=1657102032~exp=1657102632~hmac=f573190191e9b4c824e36ac07aa37dc775757e1c73a15650f496e8cc46c37547)", minHeight: "15rem" }}>
                 <a href="https://investors.fineqia.com/2022-03-16-Fineqia-International-Joins-the-Global-Blockchain-Business-Council" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
                 <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                   <i className="bx bx-bookmark"></i>
@@ -69,7 +69,7 @@ export default function BlogFragment() {
           {/* Article */}
           <article className="card border-0 shadow-sm overflow-hidden">
             <div className="row g-0">
-              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(assets/img/landing/digital-agency/blog/03.jpg)", minHeight: "15rem" }}>
+              <div className="col-sm-5 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(https://img.freepik.com/free-photo/still-life-assortment-with-cryptocurrency_23-2149102072.jpg?w=1380&t=st=1657102085~exp=1657102685~hmac=7839e3e809d09a749bfcdeb50ef6bc45e35c2f6c7d2051fdcbcd37e9957aba86)", minHeight: "15rem" }}>
                 <a href="https://investors.fineqia.com/2022-03-08-Fineqia-Makes-Second-Investment-Into-Blockchain-Company-Nivaura" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
                 <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                   <i className="bx bx-bookmark"></i>

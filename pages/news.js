@@ -40,7 +40,7 @@ export default function InvestorsRelations() {
 
             <article className="card border-0 shadow-sm overflow-hidden mb-4">
               <div className="row g-0">
-                <div className="col-sm-4 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(assets/img/blog/01.jpg)", minHeight: "15rem" }}>
+                <div className="col-sm-4 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(https://img.freepik.com/free-photo/wooden-table-product-background_53876-89448.jpg?w=1380&t=st=1657101961~exp=1657102561~hmac=290012ad534d2c0b571784f51ac60538d31ac97d8bd7a86d6ab815caf38b0dd8)", minHeight: "15rem" }}>
                   <a href="https://investors.fineqia.com/2022-04-05-Fineqia-Announces-Votes-at-Its-2022-Annual-General-Meeting" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
                   <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                     <i className="bx bx-bookmark"></i>
@@ -72,7 +72,7 @@ export default function InvestorsRelations() {
 
             <article className="card border-0 shadow-sm overflow-hidden mb-4">
               <div className="row g-0">
-                <div className="col-sm-4 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(assets/img/blog/06.jpg)", minHeight: "15rem" }}>
+                <div className="col-sm-4 position-relative bg-position-center bg-repeat-0 bg-size-cover greyscale" style={{ backgroundImage: "url(https://img.freepik.com/free-photo/group-diverse-people-having-business-meeting_53876-25060.jpg?w=1380&t=st=1657102032~exp=1657102632~hmac=f573190191e9b4c824e36ac07aa37dc775757e1c73a15650f496e8cc46c37547)", minHeight: "15rem" }}>
                   <a href="https://investors.fineqia.com/2022-03-16-Fineqia-International-Joins-the-Global-Blockchain-Business-Council" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
                   <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
                     <i className="bx bx-bookmark"></i>
