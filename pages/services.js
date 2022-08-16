@@ -32,24 +32,24 @@ export default function Services() {
                     <Image src="/assets/img/services/icons/chart.svg" width="48" height="48" alt="Icon" />
                     <div className="ps-2 ms-1">
                       <h3 className="h6 mb-2">Investment management</h3>
-                      <p className="fs-xs mb-0">We make investments in early and growth stage blockchain and crypto companies that will be part of the next generation of the Internet (Web 3.0).</p>
+                      <p className="fs-xs mb-0">Fineqia makes investments in early and growth stage blockchain and crypto companies that are defining the future of finance and the next generation of the Internet (Web 3.0) ​</p>
                     </div>
                   </div>
                   <div className="col d-flex align-items-center border-bottom p-3">
                     <Image src="/assets/img/services/icons/digital.svg" width="48" height="48" alt="Icon" />
                     <div className="ps-2 ms-1">
                       <h3 className="h6 mb-2">Asset management</h3>
-                      <p className="fs-xs mb-0">Fineqia is a managing administrator of an ESG friendly crypto Exchange Traded Product (ETP) business in Europe, learning from the success and shortcomings of early entrants and before the foray of large financial institutions while there is a unique window for new disruptors.</p>
+                      <p className="fs-xs mb-0">Fineqia&apos;s new asset management function providers broader access to a unique investment products in crypto by creating a suite of European domiciled Exchange Traded Products (ETPs) that go beyond the current market. By being a later entrant Fineqia applies the learnings from early entrants by bringing institution grade benchmarks, sustainability focused, and yield bearing strategies to the exchange traded crypto space.​</p>
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="d-flex flex-column flex-sm-row">
+              {/* <div className="d-flex flex-column flex-sm-row">
                 <a href="#" className="btn btn-outline-primary">
                   Learn more
                   <i className="bx bx-right-arrow-alt fs-xl ms-2 me-n1"></i>
                 </a>
-              </div>
+              </div> */}
             </div>
           </div>
         </section>
@@ -69,18 +69,22 @@ export default function Services() {
                   <i className="bx bx-check lead text-primary me-2"></i>
                   Growing maturity of crypto currencies as an asset class;
                 </li>
-                <li className="d-flex align-items-center">
+                <li className="d-flex align-items-center mb-2">
                   <i className="bx bx-check lead text-primary me-2"></i>
                   Greater investment in cryptos by financial institutions, and increased flow of funds into sustainable ESG products.
                 </li>
+                <li className="d-flex align-items-center">
+                  <i className="bx bx-check lead text-primary me-2"></i>
+                  Increased Flow of funds
+                </li>
               </ul>
 
-              <div className="d-flex flex-column flex-sm-row">
+              {/* <div className="d-flex flex-column flex-sm-row">
                 <a href="#" className="btn btn-outline-primary">
                   Learn more
                   <i className="bx bx-right-arrow-alt fs-xl ms-2 me-n1"></i>
                 </a>
-              </div>
+              </div> */}
             </div>
           </div>
         </section>

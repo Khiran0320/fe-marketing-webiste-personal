@@ -33,8 +33,8 @@ export default function Footer({ darkMode }) {
                     Useful Links
                   </a>
                 </h6>
-                {/* <div id="useful-links" className="collapse d-lg-block" data-bs-parent="#footer-links">
-                  <ul className="nav flex-column pb-lg-1 mb-lg-3">
+                <div id="useful-links" className="collapse d-lg-block" data-bs-parent="#footer-links">
+                  {/* <ul className="nav flex-column pb-lg-1 mb-lg-3">
                     <li className="nav-item">
                       <a href="#" className="nav-link d-inline-block px-0 pt-1 pb-2">
                         Home
@@ -60,20 +60,20 @@ export default function Footer({ darkMode }) {
                         Blog
                       </a>
                     </li>
-                  </ul>
-                  <ul className="nav flex-column mb-2 mb-lg-0">
+                  </ul> */}
+                  {/* <ul className="nav flex-column mb-2 mb-lg-0">
                     <li className="nav-item">
-                      <a href="#" className="nav-link d-inline-block px-0 pt-1 pb-2">
-                        Terms &amp; Conditions
-                      </a>
+                      <Link href="/cookies" passHref>
+                        <a className="nav-link d-inline-block px-0 pt-1 pb-2">Cookies</a>
+                      </Link>
                     </li>
                     <li className="nav-item">
-                      <a href="#" className="nav-link d-inline-block px-0 pt-1 pb-2">
-                        Privacy Policy
-                      </a>
+                      <Link href="/privacy" passHref>
+                        <a className="nav-link d-inline-block px-0 pt-1 pb-2">Privacy Policy</a>
+                      </Link>
                     </li>
-                  </ul>
-                </div> */}
+                  </ul> */}
+                </div>
               </div>
               {/* <div className="col-xl-4 col-lg-3">
                 <h6 className="mb-2">
@@ -121,6 +121,14 @@ export default function Footer({ darkMode }) {
             &nbsp; Fineqia
           </Link>
         </p>
+        <div className="fs-xs text-center text-md-start pb-2 pb-lg-0 mb-2 mt-2">
+          <Link href="/cookies" passHref>
+            <a style={{ margin: "5px 5px 5px 0" }}>Cookies</a>
+          </Link>
+          <Link href="/privacy" passHref>
+            <a style={{ margin: "5px" }}> Privacy Policy</a>
+          </Link>
+        </div>
       </div>
     </footer>
   );
