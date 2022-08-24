@@ -1,4 +1,3 @@
-import ContactForm from "@components/contact-form";
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import Image from "next/image";
@@ -90,7 +89,7 @@ export default function Services() {
         </section>
 
         {/* <Clients /> */}
-        <ContactForm />
+        {/* <ContactForm /> */}
       </div>
     </Layout>
   );

@@ -1,5 +1,4 @@
 import Layout from "@components/layout";
-import Newsletter from "@components/newsletter";
 import Breadcrumb from "@fragments/breadcrumb";
 
 export default function InvestorsRelations() {
@@ -133,7 +132,7 @@ export default function InvestorsRelations() {
               </ul>
             </nav> */}
           </section>
-          <Newsletter />
+          {/* <Newsletter /> */}
         </div>
       </div>
     </Layout>

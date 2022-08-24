@@ -11,7 +11,7 @@ export default function Footer({ darkMode }) {
               <Logo />
             </div>
             <p className="fs-sm pb-lg-3 mb-4">Fineqia International is a listed Canadian company with its operational centre in London, UK. Its stock is quoted on the Canadian Securities Exchange (CSE) in Toronto. Its activities include managing a growing portfolio of blockchain, fintech and cryptocurrency technology investments worldwide, which are part of an ambitious plan to build a unique business centered on digital asset management.</p>
-            <form className="needs-validation" noValidate>
+            {/* <form className="needs-validation" noValidate>
               <label htmlFor="subscr-email" className="form-label">
                 Subscribe to our newsletter
               </label>
@@ -23,7 +23,7 @@ export default function Footer({ darkMode }) {
                   Subscribe
                 </button>
               </div>
-            </form>
+            </form> */}
           </div>
           <div className="col-xl-6 col-lg-7 col-md-5 offset-xl-2 offset-md-1 pt-4 pt-md-1 pt-lg-0">
             <div id="footer-links" className="row">

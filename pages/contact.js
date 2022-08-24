@@ -60,7 +60,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="bg-secondary rounded-3 py-5 px-3 px-sm-0 mb-xl-4">
+          {/* <div className="bg-secondary rounded-3 py-5 px-3 px-sm-0 mb-xl-4">
             <form className="needs-validation row justify-content-center py-lg-3 py-xl-4" noValidate>
               <div className="col-xl-8 col-lg-9 col-md-10 col-sm-11">
                 <h2 className="h1 pb-lg-1 mb-4">Leave Us a Message</h2>
@@ -99,7 +99,7 @@ export default function About() {
                 </button>
               </div>
             </form>
-          </div>
+          </div> */}
         </div>
       </div>
     </Layout>
