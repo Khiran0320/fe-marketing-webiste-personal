@@ -42,6 +42,13 @@ export default function Header() {
                 </Link>
               </li>
               <li className="nav-item">
+                <Link href="https://investors.fineqia.com/" passHref>
+                  <a target="_blank">
+                    <span className="nav-link pointer">Investors relations</span>
+                  </a>
+                </Link>
+              </li>
+              <li className="nav-item">
                 <Link href="/contact" passHref>
                   <span className="nav-link pointer">Contact</span>
                 </Link>

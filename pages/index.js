@@ -10,7 +10,6 @@ import { fetchContent } from "@lib/contenful";
 
 export default function Home({ content }) {
   const getContent = (type) => content.find((item) => item.type === type);
-
   return (
     <Layout>
       <Hero content={getContent("homeHero")} />

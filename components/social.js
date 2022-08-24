@@ -30,7 +30,7 @@ export default function SocialMedia() {
       >
         <SwiperSlide>
           <div className="position-relative text-center border-end mx-n1">
-            <a href="#" className="btn btn-icon btn-secondary btn-facebook btn-lg stretched-link">
+            <a href="https://www.facebook.com/Fineqia/" target="_blank" className="btn btn-icon btn-secondary btn-facebook btn-lg stretched-link" rel="noreferrer">
               <i className="bx bxl-facebook"></i>
             </a>
             <div className="pt-4">
@@ -41,7 +41,7 @@ export default function SocialMedia() {
         </SwiperSlide>
         <SwiperSlide>
           <div className="position-relative text-center border-end mx-n1">
-            <a href="#" className="btn btn-icon btn-secondary btn-instagram btn-lg stretched-link">
+            <a href="https://www.instagram.com/fineqia.international/" target="_blank" className="btn btn-icon btn-secondary btn-instagram btn-lg stretched-link" rel="noreferrer">
               <i className="bx bxl-instagram"></i>
             </a>
             <div className="pt-4">
@@ -52,7 +52,7 @@ export default function SocialMedia() {
         </SwiperSlide>
         <SwiperSlide>
           <div className="position-relative text-center border-end mx-n1">
-            <a href="#" className="btn btn-icon btn-secondary btn-twitter btn-lg stretched-link">
+            <a href="https://twitter.com/fineqiaplatform?lang=en" target="_blank" className="btn btn-icon btn-secondary btn-twitter btn-lg stretched-link" rel="noreferrer">
               <i className="bx bxl-twitter"></i>
             </a>
             <div className="pt-4">
@@ -63,7 +63,7 @@ export default function SocialMedia() {
         </SwiperSlide>
         <SwiperSlide>
           <div className="position-relative text-center border-end mx-n1">
-            <a href="#" className="btn btn-icon btn-secondary btn-linkedin btn-lg stretched-link">
+            <a href="https://www.linkedin.com/company/fineqia/" target="_blank" className="btn btn-icon btn-secondary btn-linkedin btn-lg stretched-link" rel="noreferrer">
               <i className="bx bxl-linkedin"></i>
             </a>
             <div className="pt-4">
