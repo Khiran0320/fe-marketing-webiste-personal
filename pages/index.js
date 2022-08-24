@@ -9,8 +9,8 @@ import BlogFragment from "@fragments/blog";
 import { fetchContent } from "@lib/contenful";
 
 export default function Home({ content }) {
+  // get content
   const getContent = (type) => content.find((item) => item.type === type);
-
   return (
     <Layout>
       <Hero content={getContent("homeHero")} />
