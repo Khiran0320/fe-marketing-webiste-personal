@@ -1,4 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
+
+import Link from "next/link";
+
 export default function Services() {
   return (
     <section className="container mb-5 pb-2 pb-md-4 pb-lg-5">
@@ -18,11 +21,18 @@ export default function Services() {
               </h3>
               <div className="accordion-collapse collapse show" id="collapse-1" aria-labelledby="heading-1" data-bs-parent="#accordion-services">
                 <div className="accordion-body pt-0">
-                  <div className="d-flex flex-md-row flex-column align-items-md-center">
+                  <div className="d-flex flex-md-row  flex-column align-items-md-center">
                     <img src="https://avatars.githubusercontent.com/u/779298?s=280&v=4" width="200" height="200" alt="Digital Marketing" className="me-md-4 mb-md-0 mb-3" />
                     <div className="ps-md-3">
                       <p className="mb-0">Wave Financial is a Limited Liability Company (LLC) and a leading diversified digital asset management company. Offering early-stage investment, treasury management and asset management strategies & indices to further the growth of the digital asset ecosystem. They are the first asset management company to have created a template issuing private funds which retain most of the attributes of exchange-traded funds (ETFs) whilst removing the largest barriers of crypto investing.</p>
                     </div>
+                  </div>
+                  <div className="d-flex flex-md-row align-items-md-end justify-content-md-end w-100">
+                    <Link href="https://www.prnewswire.com/news-releases/fineqia-announces-investment-in-blockchain-focused-wave-financial-group-300842136.html">
+                      <a target="_blank" className="btn btn-sx flex-shrink-0 me-md-4 mb-md-3 mt-md-3 mb-sm-4 mb-5 p-0" style={{ color: "purple" }}>
+                        Find out more
+                      </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -43,6 +53,13 @@ export default function Services() {
                       <p className="mb-0">Along with Fineqia, the fund is backed by global design company IDEO known for iconic designs such as Apple&apos;s first computer mouse and for tackling complex challenges across business, social, and government sectors, Avanta Ventures (the venture capital arm of CSAA Insurance Group), Korea&apos;s GS Group, and other institutional investors, as well as executives from IDEO, Coinbase, Twitter and Fortress, among those from other tech companies and financial institutions.</p>
                     </div>
                   </div>
+                  <div className="d-flex flex-md-row align-items-md-end justify-content-md-end w-100">
+                    <Link href="https://www.prnewswire.co.uk/news-releases/fineqia-invests-in-blockchain-fund-ideo-colab-ventures-877131557.html">
+                      <a target="_blank" className="btn btn-sx flex-shrink-0 me-md-4 mb-md-3 mt-md-3 mb-sm-4 mb-5 p-0" style={{ color: "purple" }}>
+                        Find out more
+                      </a>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -62,6 +79,13 @@ export default function Services() {
                       <p className="mb-0">Nivaura is a blockchain company building a new way for automated issuance of financial products under the auspices of the U.K. Financial Conduct Authority&apos;s &quot;sandbox&quot; regime. Their end-to-end system is capable of managing complexities such as onboarding, structuring and execution. The platform can also maintain control of asset administration/servicing to achieve truly vertical integration.</p>
                     </div>
                   </div>
+                  <div className="d-flex flex-md-row align-items-md-end justify-content-md-end w-100">
+                    <Link href="https://markets.businessinsider.com/news/stocks/fineqia-invests-with-digital-currency-group-in-blockchain-co-nivaura-1014448054">
+                      <a target="_blank" className="btn btn-sx flex-shrink-0 me-md-4 mb-md-3 mt-md-3 mb-sm-4 mb-5 p-0" style={{ color: "purple" }}>
+                        Find out more
+                      </a>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -76,10 +100,17 @@ export default function Services() {
               <div className="accordion-collapse collapse" id="collapse-4" aria-labelledby="heading-4" data-bs-parent="#accordion-services">
                 <div className="accordion-body pt-0">
                   <div className="d-flex flex-md-row flex-column align-items-md-center">
-                    <img src="https://scontent-frx5-1.xx.fbcdn.net/v/t1.6435-9/30727482_206703783260538_122921147967733760_n.png?_nc_cat=100&ccb=1-7&_nc_sid=09cbfe&_nc_ohc=pFHWfCVedIEAX90e2h9&_nc_ht=scontent-frx5-1.xx&oh=00_AT_cZWzpYoiicVjQIGLv4vYi-St5VUtSQymZ90Z7M4XdSA&oe=62C4DA94" width="200" height="200" alt="Strategy" className="me-md-4 mb-md-0 mb-3" />
+                    <img style={{ filter: "invert(1)" }} src="https://black.insure/images/logo-1.svg" width="200" height="200" alt="Strategy" className="me-md-4 mb-md-0 mb-3" />
                     <div className="ps-md-3">
                       <p className="mb-0">Black Insurance is a digital insurance company on blockchain. The platform connects insurance brokers directly with capital enabling them to launch their own virtual insurance companies. Thus removing the trusted third parties (Insurance Companies) from the value chain. The company has been in the insurance industry for over 18 years.</p>
                     </div>
+                  </div>
+                  <div className="d-flex flex-md-row align-items-md-end justify-content-md-end w-100">
+                    <Link href="https://www.prnewswire.com/news-releases/fineqia-announces-stake-in-blockchain-insurance-company-black-insurance-300677560.html">
+                      <a target="_blank" className="btn btn-sx flex-shrink-0 me-md-4 mb-md-3 mt-md-3 mb-sm-4 mb-5 p-0" style={{ color: "purple" }}>
+                        Find out more
+                      </a>
+                    </Link>
                   </div>
                 </div>
               </div>

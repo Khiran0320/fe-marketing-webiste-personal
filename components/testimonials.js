@@ -52,37 +52,37 @@ export default function Testimonials() {
                   },
                 }}
               >
-                <SwiperSlide>
+                {/* <SwiperSlide>
                   <div className="swiper-slide h-auto">
                     <figure className="card h-100 position-relative border-0 bg-transparent">
                       <blockquote className="card-body p-0 mb-0">
-                        <p className="fs-lg mb-0">
+                        <div className="fs-lg mb-0">
                           <h3>Asset management </h3>
                           <p>Fineqia learns from the success and shortcomings of early entrants in digital asset management and understands the window that exists before the foray of large financial institutions.</p>
-                        </p>
+                        </div>
                       </blockquote>
                       <figcaption className="card-footer border-0 d-sm-flex d-md-none w-100 pb-2">
                         <div className="d-flex align-items-center border-end-sm pe-sm-4 me-sm-2">
-                          {/* <img src="/assets/img/avatar/01.jpg" width="48" className="rounded-circle" alt="Ralph Edwards" />
+                          <img src="/assets/img/avatar/01.jpg" width="48" className="rounded-circle" alt="Ralph Edwards" />
                           <div className="ps-3">
                             <h5 className="fw-semibold lh-base mb-0">Ralph Edwards</h5>
                             <span className="fs-sm text-muted">Head of Marketing</span>
-                          </div> */}
+                          </div>
                         </div>
-                        {/* <img src="/assets/img/brands/01.svg" width="160" className="d-block mt-2 ms-5 mt-sm-0 ms-sm-0" alt="Company logo" /> */}
+                        <img src="/assets/img/brands/01.svg" width="160" className="d-block mt-2 ms-5 mt-sm-0 ms-sm-0" alt="Company logo" />
                       </figcaption>
                     </figure>
                   </div>
-                </SwiperSlide>
+                </SwiperSlide> */}
 
                 <SwiperSlide>
                   <div className="swiper-slide h-auto">
                     <figure className="card h-100 position-relative border-0 bg-transparent">
                       <blockquote className="card-body p-0 mb-0">
-                        <p className="fs-lg mb-0">
-                          <h3>Investment management</h3>
+                        <div className="fs-lg mb-0">
+                          <h3>Primary Investments</h3>
                           <p>We make investments in early and growth stage blockchain and crypto companies that will be part of the next generation of the Internet (Web 3.0).</p>
-                        </p>
+                        </div>
                       </blockquote>
                       <figcaption className="card-footer border-0 d-sm-flex d-md-none w-100 pb-2">
                         <div className="d-flex align-items-center border-end-sm pe-sm-4 me-sm-2">
@@ -100,7 +100,7 @@ export default function Testimonials() {
               </Swiper>
             </div>
           </div>
-
+          {/* 
           <nav className="pagination d-flex justify-content-center justify-content-md-start">
             <div className="page-item pointer me-2" onClick={handlePrev}>
               <a className="page-link page-prev btn-icon btn-sm">
@@ -113,7 +113,7 @@ export default function Testimonials() {
                 <i className="bx bx-chevron-right"></i>
               </a>
             </div>
-          </nav>
+          </nav> */}
         </div>
 
         <div className="col-md-4 d-none d-md-block">
