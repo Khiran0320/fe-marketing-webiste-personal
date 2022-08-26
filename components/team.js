@@ -1,8 +1,7 @@
 export default function Team() {
   return (
     <section className="container py-5 my-md-3 my-lg-5">
-      <h2 className="h1 text-center pt-1 pb-3 mb-3 mb-lg-4">Our Leadership</h2>
-      <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 g-4">
         {/* Member */}
         <div className="col">
           <div className="card card-hover border-0 bg-transparent">
@@ -133,7 +132,7 @@ export default function Team() {
             </div>
             <div className="card-body text-center p-3">
               <h3 className="fs-lg fw-semibold pt-1 mb-2">Nirosh Wijewardene</h3>
-              <p className="fs-sm mb-0">Global Distribution</p>
+              <p className="fs-sm mb-0">Global Head of Distribution</p>
             </div>
           </div>
         </div>

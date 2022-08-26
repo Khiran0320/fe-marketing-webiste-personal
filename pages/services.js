@@ -24,7 +24,7 @@ export default function Services() {
               </div>
             </div>
             <div className="col-md-6">
-              <h2 className="h3 mb-sm-4">Asset and Investment Management</h2>
+              <h2 className="h3 mb-sm-4">Primary Investments</h2>
               <div className="border rounded-3 mb-4 mb-lg-5">
                 <div className="row row-cols-1 row-cols-sm-2 g-0">
                   <div className="col d-flex align-items-center  border-end-sm border-bottom p-3">

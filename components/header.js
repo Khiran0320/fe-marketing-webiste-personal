@@ -14,6 +14,7 @@ export default function Header() {
     <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${scroll ? "navbar-stuck" : ""} `}>
       <div className="container px-3">
         <Logo />
+
         <div id="navbarNav" className="offcanvas offcanvas-end">
           <div className="offcanvas-header border-bottom">
             <h5 className="offcanvas-title">Menu</h5>
@@ -21,15 +22,27 @@ export default function Header() {
           </div>
           <div className="offcanvas-body">
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-              {/* <li className="nav-item">
-                <Link href="/investor-relations" passHref>
-                  <span className="nav-link pointer">Investor Relations</span>
-                </Link>
-              </li> */}
-              <li className="nav-item">
-                <Link href="/about" passHref>
-                  <span className="nav-link pointer">About</span>
-                </Link>
+              <li className="nav-item dropdown dropdown-hover">
+                <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  About
+                </a>
+                <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
+                  <li>
+                    <Link href="/board" passHref>
+                      <a className="dropdown-item">Board</a>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/management" passHref>
+                      <a className="dropdown-item">Management</a>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/advisory" passHref>
+                      <a className="dropdown-item">Advisory</a>
+                    </Link>
+                  </li>
+                </ul>
               </li>
               <li className="nav-item">
                 <Link href="/services" passHref>
@@ -37,17 +50,34 @@ export default function Header() {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link href="/news" passHref>
-                  <span className="nav-link pointer">News</span>
+                <Link href="/press" passHref>
+                  <span className="nav-link pointer">Press</span>
                 </Link>
               </li>
-              <li className="nav-item">
-                <Link href="https://investors.fineqia.com/" passHref>
-                  <a target="_blank">
-                    <span className="nav-link pointer">Investors relations</span>
-                  </a>
-                </Link>
+
+              <li className="nav-item dropdown dropdown-hover">
+                <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Investor Relations
+                </a>
+                <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2">
+                  <li>
+                    <Link href="/committees" passHref>
+                      <a className="dropdown-item">Committees</a>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/" passHref>
+                      <a className="dropdown-item">News</a>
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/" passHref>
+                      <a className="dropdown-item">SEDAR® FILINGS</a>
+                    </Link>
+                  </li>
+                </ul>
               </li>
+
               <li className="nav-item">
                 <Link href="/contact" passHref>
                   <span className="nav-link pointer">Contact</span>

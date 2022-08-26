@@ -152,7 +152,7 @@ body {
 a:hover,
 .breadcrumb-item.active {
   color: black;
-  font-weight: bold;
+  /* font-weight: bold; */
 }
 
 .breadcrumb-item > a,
@@ -184,6 +184,10 @@ a:hover,
 
 .pagination .page-item.active .page-link {
   box-shadow: 0 0.5rem 1.125rem -0.5rem #f99172;
+}
+
+.navbar-light .nav-item:hover > .nav-link:not(.disabled) {
+  color: #6366f1;
 }
 
 .arrow-ping {
@@ -253,4 +257,10 @@ a:hover,
 .navbar-light .navbar-nav .nav-link:focus,
 .navbar-light .navbar-nav .nav-link:hover {
   color: #673ab7 !important;
+}
+
+.col-2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
 }
