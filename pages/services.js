@@ -25,23 +25,27 @@ export default function Services() {
             </div>
             <div className="col-md-6">
               <h2 className="h3 mb-sm-4">Primary Investments</h2>
-              <div className="border rounded-3 mb-4 mb-lg-5">
+              {/* <div className="border rounded-3 mb-4 mb-lg-5"> */}
                 <div className="row row-cols-1 row-cols-sm-2 g-0">
                   <div className="col d-flex align-items-center  border-end-sm border-bottom p-3">
                     <Image src="/assets/img/services/icons/chart.svg" width="48" height="48" alt="Icon" />
                     <div className="ps-2 ms-1">
-                      <h3 className="h6 mb-2">Investment management</h3>
+                      {/* <h3 className="h6 mb-2">Investment management</h3> */}
                       <p className="fs-xs mb-0">Fineqia makes investments in early and growth stage blockchain and crypto companies that are defining the future of finance and the next generation of the Internet (Web 3.0) ​</p>
                     </div>
                   </div>
+                  {/*}
                   <div className="col d-flex align-items-center border-bottom p-3">
                     <Image src="/assets/img/services/icons/digital.svg" width="48" height="48" alt="Icon" />
                     <div className="ps-2 ms-1">
                       <h3 className="h6 mb-2">Asset management</h3>
                       <p className="fs-xs mb-0">Fineqia&apos;s new asset management function providers broader access to a unique investment products in crypto by creating a suite of European domiciled Exchange Traded Products (ETPs) that go beyond the current market. By being a later entrant Fineqia applies the learnings from early entrants by bringing institution grade benchmarks, sustainability focused, and yield bearing strategies to the exchange traded crypto space.​</p>
                     </div>
-                  </div>
-                </div>
+                  </div> 
+                  */}
+                {/* </div>  */}
+
+
               </div>
               {/* <div className="d-flex flex-column flex-sm-row">
                 <a href="#" className="btn btn-outline-primary">

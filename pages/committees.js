@@ -15,7 +15,9 @@ export default function Committees() {
 
                 <ul className="mt-5">
                   <li>Brij Chadda</li>
-                  <li>Stephen John McCann</li>
+                  <li>Martin Graham</li>
+                  <li>Bundeep Singh Rangar</li>
+                  
                 </ul>
               </div>
             </div>
@@ -25,7 +27,7 @@ export default function Committees() {
                 <ul className="mt-5">
                   <li>Brij Chadda</li>
                   <li>Bundeep Singh Rangar</li>
-                  <li>Stephen John McCann</li>
+                  
                 </ul>
               </div>
             </div>
