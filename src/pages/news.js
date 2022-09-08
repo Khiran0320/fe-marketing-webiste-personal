@@ -7,7 +7,7 @@ import { fetchNews } from "@lib/cision";
 // contentful
 import { fetchContent } from "@lib/contenful";
 
-export default function Press({ news }) {
+export default function Press({ news, stockUrl }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
@@ -21,49 +21,58 @@ export default function Press({ news }) {
           </div>
 
           <section className="mb-lg-5 news-cards">
-            {news?.length > 0
-              ? news.map((item, index) => {
-                  return (
-                    <article className="card border-0 shadow-sm overflow-hidden mb-4" key={item.release.id[0]}>
-                      <div className="row g-0">
-                        <div className="col-sm-12">
-                          <div className="card-body news">
-                            {item.images && item.images.length > 0 ? (
-                              <div className="card-image">
-                                <img style={{ maxWidth: "80%" }} src={item.images[0].image} />
-                              </div>
-                            ) : (
-                              <div className="card-image-blank"></div>
-                            )}
-                            <div className="card-body-content">
-                              <div className="d-flex align-items-center mb-3">
-                                <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                                  {item.release.origin[0].toUpperCase()}
-                                </a>
-                                <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.release.releaseDate[0]).toLocaleDateString("en-GB")}</span>
-                              </div>
-                              <h3 className="h4">{item.release.headline[0]}</h3>
-                              <div dangerouslySetInnerHTML={{ __html: item?.release.summary[0] }}></div>
-                              <hr className="my-4"></hr>
-                              <div className="d-flex justify-content-end">
-                                <Link
-                                  href={{
-                                    pathname: "/article",
-                                    query: `id=${item.release.id[0]}`,
-                                  }}
-                                  passHref
-                                >
-                                  <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3">Read More</a>
-                                </Link>
+            <div className="news-wrapper">
+              <div className="myIframe">
+                <iframe src={stockUrl} />
+              </div>
+
+              <div>
+                {" "}
+                {news?.length > 0
+                  ? news.map((item, index) => {
+                      return (
+                        <article className="card border-0 shadow-sm overflow-hidden mb-4" key={item.release.id[0]}>
+                          <div className="row g-0">
+                            <div className="col-sm-12">
+                              <div className="card-body news">
+                                {item.images && item.images.length > 0 ? (
+                                  <div className="card-image">
+                                    <img style={{ maxWidth: "80%" }} src={item.images[0].image} />
+                                  </div>
+                                ) : (
+                                  <div className="card-image-blank"></div>
+                                )}
+                                <div className="card-body-content">
+                                  <div className="d-flex align-items-center mb-3">
+                                    <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
+                                      {item.release.origin[0].toUpperCase()}
+                                    </a>
+                                    <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.release.releaseDate[0]).toLocaleDateString("en-GB")}</span>
+                                  </div>
+                                  <h3 className="h4">{item.release.headline[0]}</h3>
+                                  <div dangerouslySetInnerHTML={{ __html: item?.release.summary[0] }}></div>
+                                  <hr className="my-4"></hr>
+                                  <div className="d-flex justify-content-end">
+                                    <Link
+                                      href={{
+                                        pathname: "/article",
+                                        query: `id=${item.release.id[0]}`,
+                                      }}
+                                      passHref
+                                    >
+                                      <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3">Read More</a>
+                                    </Link>
+                                  </div>
+                                </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })
-              : "no news data found"}
+                        </article>
+                      );
+                    })
+                  : "no news data found"}
+              </div>
+            </div>
           </section>
         </div>
       </div>
@@ -79,6 +88,7 @@ export const getStaticProps = async () => {
   const getContent = (type) => content.find((item) => item.type === type);
   const urls = getContent("urls");
   const newsUrls = urls.data.items[0].fields.news;
+  const stockUrl = urls.data.items[0].fields.stockChart;
 
   let news = await fetchNews(newsUrls);
   // map news items so we pull correct image assets as well
@@ -92,6 +102,6 @@ export const getStaticProps = async () => {
     .filter(Boolean);
 
   return {
-    props: { news },
+    props: { news, stockUrl },
   };
 };
