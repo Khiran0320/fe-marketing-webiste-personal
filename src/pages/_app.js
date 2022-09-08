@@ -20,6 +20,7 @@ function MyApp({ Component, pageProps }) {
       <Script src="assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js" />
       <Script src="assets/vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js" />
       <Script src="assets/vendor/rellax/rellax.min.js" />
+      <Script src="assets/vendor/jarallax/dist/jarallax.min.js" />
       <Script src="assets/vendor/@lottiefiles/lottie-player/dist/lottie-player.js" />
       <Script src="assets/vendor/swiper/swiper-bundle.min.js" />
 
