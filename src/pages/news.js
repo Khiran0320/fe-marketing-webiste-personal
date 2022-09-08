@@ -1,5 +1,6 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
+import Link from "next/link";
 
 // cision news
 import { fetchNews } from "@lib/cision";
@@ -42,11 +43,17 @@ export default function Press({ news }) {
                               <h3 className="h4">{item.release.headline[0]}</h3>
                               <div dangerouslySetInnerHTML={{ __html: item?.release.summary[0] }}></div>
                               <hr className="my-4"></hr>
-                              {/* <div className="d-flex justify-content-end">
-                                <a href={""} target="_blank" className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
-                                  Read More
-                                </a>
-                              </div> */}
+                              <div className="d-flex justify-content-end">
+                                <Link
+                                  href={{
+                                    pathname: "/article",
+                                    query: `id=${item.release.id[0]}`,
+                                  }}
+                                  passHref
+                                >
+                                  <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3">Read More</a>
+                                </Link>
+                              </div>
                             </div>
                           </div>
                         </div>
