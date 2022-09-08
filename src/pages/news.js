@@ -7,7 +7,7 @@ import { fetchNews } from "@lib/cision";
 // contentful
 import { fetchContent } from "@lib/contenful";
 
-export default function Press({ news, stockUrl }) {
+export default function Press({ news, stockUrl, newsAlertUrl }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
@@ -73,6 +73,9 @@ export default function Press({ news, stockUrl }) {
                   : "no news data found"}
               </div>
             </div>
+            <div className="myIframe">
+              <iframe src={newsAlertUrl} />
+            </div>
           </section>
         </div>
       </div>
@@ -89,6 +92,7 @@ export const getStaticProps = async () => {
   const urls = getContent("urls");
   const newsUrls = urls.data.items[0].fields.news;
   const stockUrl = urls.data.items[0].fields.stockChart;
+  const newsAlertUrl = urls.data.items[0].fields.newsAlerts;
 
   let news = await fetchNews(newsUrls);
   // map news items so we pull correct image assets as well
@@ -102,6 +106,6 @@ export const getStaticProps = async () => {
     .filter(Boolean);
 
   return {
-    props: { news, stockUrl },
+    props: { news, stockUrl, newsAlertUrl },
   };
 };
