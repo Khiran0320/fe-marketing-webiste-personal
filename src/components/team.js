@@ -7,19 +7,11 @@ export default function Team() {
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
               <img src="/assets/team/bundeep.png" className="rounded-3 team-avatar-image" />
+              <div className="extra-hover">
+                <p>hover info</p>
+              </div>
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                {/* <div className="position-relative d-flex zindex-2">
-                  <a href="#" className="btn btn-icon btn-secondary btn-facebook btn-sm bg-white me-2">
-                    <i className="bx bxl-facebook"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-linkedin btn-sm bg-white me-2">
-                    <i className="bx bxl-linkedin"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-twitter btn-sm bg-white">
-                    <i className="bx bxl-twitter"></i>
-                  </a>
-                </div> */}
               </div>
             </div>
             <div className="card-body text-center p-3">
@@ -33,20 +25,12 @@ export default function Team() {
         <div className="col">
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
-              <img src="/assets/team/martin.png" className="rounded-3 team-avatar-image" />{" "}
+              <img src="/assets/team/martin.png" className="rounded-3 team-avatar-image" />
+              <div className="extra-hover">
+                <p>hover info</p>
+              </div>
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                {/* <div className="position-relative d-flex zindex-2">
-                  <a href="#" className="btn btn-icon btn-secondary btn-facebook btn-sm bg-white me-2">
-                    <i className="bx bxl-facebook"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-linkedin btn-sm bg-white me-2">
-                    <i className="bx bxl-linkedin"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-twitter btn-sm bg-white">
-                    <i className="bx bxl-twitter"></i>
-                  </a>
-                </div> */}
               </div>
             </div>
             <div className="card-body text-center p-3">
@@ -61,19 +45,11 @@ export default function Team() {
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
               <img src="/assets/team/michael.png" className="rounded-3 team-avatar-image" />
+              <div className="extra-hover">
+                <p>hover info</p>
+              </div>
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                {/* <div className="position-relative d-flex zindex-2">
-                  <a href="#" className="btn btn-icon btn-secondary btn-facebook btn-sm bg-white me-2">
-                    <i className="bx bxl-facebook"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-dribbble btn-sm bg-white me-2">
-                    <i className="bx bxl-dribbble"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-linkedin btn-sm bg-white">
-                    <i className="bx bxl-linkedin"></i>
-                  </a>
-                </div> */}
               </div>
             </div>
             <div className="card-body text-center p-3">
@@ -87,25 +63,17 @@ export default function Team() {
         <div className="col">
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
-              <img src="/assets/team/cheryl.png" className="rounded-3 team-avatar-image" />
+              <img src="https://media-exp1.licdn.com/dms/image/C4D03AQEFmMQ7T8uFCA/profile-displayphoto-shrink_800_800/0/1538572736274?e=1668038400&v=beta&t=rg0g-wa8MbPd-MzuGf6MIegnJgzPXENY8yOQYL8u6vI" className="rounded-3 team-avatar-image" />
+              <div className="extra-hover">
+                <p>hover info</p>
+              </div>
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                {/* <div className="position-relative d-flex zindex-2">
-                  <a href="#" className="btn btn-icon btn-secondary btn-facebook btn-sm bg-white me-2">
-                    <i className="bx bxl-facebook"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-twitter btn-sm bg-white me-2">
-                    <i className="bx bxl-twitter"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-linkedin btn-sm bg-white">
-                    <i className="bx bxl-linkedin"></i>
-                  </a>
-                </div> */}
               </div>
             </div>
             <div className="card-body text-center p-3">
-              <h3 className="fs-lg fw-semibold pt-1 mb-2">Cheryl Kong</h3>
-              <p className="fs-sm mb-0">CFO</p>
+              <h3 className="fs-lg fw-semibold pt-1 mb-2">Steve McCann</h3>
+              <p className="fs-sm mb-0">Interim CFO</p>
             </div>
           </div>
         </div>
@@ -115,19 +83,11 @@ export default function Team() {
           <div className="card card-hover border-0 bg-transparent">
             <div className="position-relative">
               <img src="/assets/team/nirosh.png" className="rounded-3 team-avatar-image" />
+              <div className="extra-hover">
+                <p>hover info</p>
+              </div>
               <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                 <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                {/* <div className="position-relative d-flex zindex-2">
-                  <a href="#" className="btn btn-icon btn-secondary btn-facebook btn-sm bg-white me-2">
-                    <i className="bx bxl-facebook"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-behance btn-sm bg-white me-2">
-                    <i className="bx bxl-behance"></i>
-                  </a>
-                  <a href="#" className="btn btn-icon btn-secondary btn-dribbble btn-sm bg-white">
-                    <i className="bx bxl-dribbble"></i>
-                  </a>
-                </div> */}
               </div>
             </div>
             <div className="card-body text-center p-3">
@@ -140,3 +100,5 @@ export default function Team() {
     </section>
   );
 }
+
+aboutManagement;
