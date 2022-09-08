@@ -8,6 +8,8 @@ export default function Press({ content }) {
   const getContent = (type) => content.find((item) => item.type === type);
   const response = getContent("press");
 
+  console.log(response.data.items);
+
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
@@ -21,37 +23,35 @@ export default function Press({ content }) {
           </div>
 
           <section className="mb-lg-5">
-            {/* Page title + Layout switcher + Search form */}
-
             {response.data.items
-              ? response.data.items.map((item, index) => {
-                  return (
-                    <article className="card border-0 shadow-sm overflow-hidden mb-4" key={index.toString()}>
-                      <div className="row g-0">
-                        <div className="col-sm-12">
-                          <div className="card-body">
-                            <div className="d-flex align-items-center mb-3">
-                              <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                                Company
-                              </a>
-                              <span className="fs-sm text-muted border-start ps-3 ms-3">Apr 5, 2022</span>
-                            </div>
-                            <h3 className="h4">
-                              <a href="https://investors.fineqia.com/2022-04-05-Fineqia-Announces-Votes-at-Its-2022-Annual-General-Meeting">{item.fields.heading}</a>
-                            </h3>
-                            <p>{item.fields.content.content[0].content[0].value}</p>
-                            <hr className="my-4"></hr>
-                            <div className="d-flex justify-content-end">
-                              <a href={item.fields.link} target="_blank" className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
-                                Read More
-                              </a>
+              ? response.data.items
+                  .sort((a, b) => Date.parse(new Date(b.fields.date)) - Date.parse(new Date(a.fields.date)))
+                  .map((item, index) => {
+                    return (
+                      <article className="card border-0 shadow-sm overflow-hidden mb-4" key={index.toString()}>
+                        <div className="row g-0">
+                          <div className="col-sm-12">
+                            <div className="card-body">
+                              <div className="d-flex align-items-center mb-3">
+                                <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
+                                  Company
+                                </a>
+                                <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.fields.date).toDateString()}</span>
+                              </div>
+                              <h3 className="h4">{item.fields.heading}</h3>
+                              <p>{item.fields.content.content[0].content[0].value}</p>
+                              <hr className="my-4"></hr>
+                              <div className="d-flex justify-content-end">
+                                <a href={item.fields.link} target="_blank" className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
+                                  Read More
+                                </a>
+                              </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    </article>
-                  );
-                })
+                      </article>
+                    );
+                  })
               : "no press data found"}
           </section>
         </div>
@@ -67,5 +67,6 @@ export const getStaticProps = async ({ params, query }) => {
 
   return {
     props: { content },
+    revalidate: 300,
   };
 };

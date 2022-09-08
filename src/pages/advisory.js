@@ -1,9 +1,22 @@
 import ContactCTA from "@components/contact-cta";
 import Layout from "@components/layout";
 import SocialMedia from "@components/social";
+import Image from "next/image";
 import Breadcrumb from "../fragments/breadcrumb";
 
-export default function Advisory() {
+// contentful
+import { fetchContent } from "@lib/contenful";
+import { useEffect, useState } from "react";
+
+export default function Advisory({ content }) {
+  const [users, setUsers] = useState(null);
+
+  useEffect(() => {
+    const getContent = (type) => content.find((item) => item.type === type);
+    const response = getContent("aboutAdvisory");
+    setUsers(response.data);
+  }, [content]);
+
   return (
     <Layout darkModeFooter={true} className="position-relative">
       <div className="position-absolute top-0 bottom-0 end-0 vw-100 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_3.png)" }}>
@@ -15,66 +28,32 @@ export default function Advisory() {
           <Breadcrumb />
           <div style={{ marginTop: "-50px" }}>
             <section className="container py-5 my-md-3 my-lg-5">
-              <div className="row row-cols-1 row-cols-sm-2 row-cols-md-4 row-cols-lg-4 g-4">
-                {/* Member */}
-                <div className="col">
-                  <div className="card card-hover border-0 bg-transparent w-100 h-100">
-                    <div className="position-relative">
-                      <img src="https://images.squarespace-cdn.com/content/v1/5c3f283ae17ba3f0664c3bfa/1548853628700-T1K2VK2UMBPLVRATOCNF/Andrew+Martin.png" className="rounded-3 team-avatar-image" />
-                      <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                        <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                      </div>
-                    </div>
-                    <div className="card-body text-center p-3">
-                      <h3 className="fs-lg fw-semibold pt-1 mb-2">Dinesh Dhamija</h3>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Member */}
-                <div className="col">
-                  <div className="card card-hover border-0 bg-transparent w-100 h-100">
-                    <div className="position-relative">
-                      <img src="https://images.squarespace-cdn.com/content/v1/5c3f283ae17ba3f0664c3bfa/1548853718377-CM034ZND2CZ7BNR1Q19I/Julian+Costley.jpg" className="rounded-3 team-avatar-image" />{" "}
-                      <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                        <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                      </div>
-                    </div>
-                    <div className="card-body text-center p-3">
-                      <h3 className="fs-lg fw-semibold pt-1 mb-2">Julian Costley</h3>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Member */}
-                <div className="col">
-                  <div className="card card-hover border-0 bg-transparent w-100 h-100">
-                    <div className="position-relative">
-                      <img src="https://images.squarespace-cdn.com/content/v1/5c3f283ae17ba3f0664c3bfa/1548855959004-50BGWNYXXFXB4FOXGLBW/Dr.+Tryggvi+Thor+Herbertsson.jpg" className="rounded-3 team-avatar-image" />
-                      <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                        <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                      </div>
-                    </div>
-                    <div className="card-body text-center p-3">
-                      <h3 className="fs-lg fw-semibold pt-1 mb-2">Dr. Tryggvi Thor Herbertsson</h3>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Member */}
-                <div className="col">
-                  <div className="card card-hover border-0 bg-transparent w-100 h-100">
-                    <div className="position-relative">
-                      <img src="https://images.squarespace-cdn.com/content/v1/5c3f283ae17ba3f0664c3bfa/1548856118690-RD0HEDQHE5O6MWZUXMCP/Warwick+Hill.jpg" className="rounded-3 team-avatar-image" />
-                      <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                        <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                      </div>
-                    </div>
-                    <div className="card-body text-center p-3">
-                      <h3 className="fs-lg fw-semibold pt-1 mb-2">Warwick Hill</h3>
-                    </div>
-                  </div>
-                </div>
+              <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 g-4">
+                {users && users.items
+                  ? users.items
+                      .sort((a, b) => a.fields.sortOrder - b.fields.sortOrder)
+                      .map((item) => {
+                        return (
+                          <div className="col" key={item.fields.name}>
+                            <div className="card card-hover border-0 bg-transparent">
+                              <div className="position-relative">
+                                <Image alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
+                                <div className="extra-hover">
+                                  <p>{item.fields.description.content[0].content[0].value}</p>
+                                </div>
+                                <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
+                                  <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
+                                </div>
+                              </div>
+                              <div className="card-body text-center p-3">
+                                <h3 className="fs-lg fw-semibold pt-1 mb-2">{item.fields.name}</h3>
+                                <p className="fs-sm mb-0">{item.fields.position}</p>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })
+                  : null}
               </div>
             </section>
           </div>
@@ -85,3 +64,13 @@ export default function Advisory() {
     </Layout>
   );
 }
+
+export const getStaticProps = async () => {
+  const content = await fetchContent({
+    components: ["aboutAdvisory"],
+  });
+
+  return {
+    props: { content },
+  };
+};

@@ -1,9 +1,22 @@
 import ContactCTA from "@components/contact-cta";
 import Layout from "@components/layout";
 import SocialMedia from "@components/social";
+import Image from "next/image";
 import Breadcrumb from "../fragments/breadcrumb";
 
-export default function Board() {
+// contentful
+import { fetchContent } from "@lib/contenful";
+import { useEffect, useState } from "react";
+
+export default function Board({ content }) {
+  const [users, setUsers] = useState(null);
+
+  useEffect(() => {
+    const getContent = (type) => content.find((item) => item.type === type);
+    const response = getContent("aboutBoard");
+    setUsers(response.data);
+  }, [content]);
+
   return (
     <Layout darkModeFooter={true} className="position-relative">
       <div className="position-absolute top-0 bottom-0 end-0 vw-100 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_3.png)" }}>
@@ -16,52 +29,31 @@ export default function Board() {
           <div style={{ marginTop: "-50px" }}>
             <section className="container py-5 my-md-3 my-lg-5">
               <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 g-4">
-                {/* Member */}
-                <div className="col">
-                  <div className="card card-hover border-0 bg-transparent">
-                    <div className="position-relative">
-                      <img src="/assets/team/martin.png" className="rounded-3 team-avatar-image" />{" "}
-                      <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                        <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                      </div>
-                    </div>
-                    <div className="card-body text-center p-3">
-                      <h3 className="fs-lg fw-semibold pt-1 mb-2">Martin Graham</h3>
-                      <p className="fs-sm mb-0">Chairman </p>
-                    </div>
-                  </div>
-                </div>
-                {/* Member */}
-                <div className="col">
-                  <div className="card card-hover border-0 bg-transparent">
-                    <div className="position-relative">
-                      <img src="/assets/team/bundeep.png" className="rounded-3 team-avatar-image" />
-                      <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                        <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                      </div>
-                    </div>
-                    <div className="card-body text-center p-3">
-                      <h3 className="fs-lg fw-semibold pt-1 mb-2">Bundeep Singh Rangar</h3>
-                      <p className="fs-sm mb-0">Board Member</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Member */}
-                <div className="col">
-                  <div className="card card-hover border-0 bg-transparent">
-                    <div className="position-relative">
-                      <img src="https://images.squarespace-cdn.com/content/v1/5c3f283ae17ba3f0664c3bfa/5933a1e1-c9f4-4ee6-844a-8fe45fa5ac75/fineqia+brij.jpg?format=500w" className="rounded-3 team-avatar-image" />
-                      <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                        <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
-                      </div>
-                    </div>
-                    <div className="card-body text-center p-3">
-                      <h3 className="fs-lg fw-semibold pt-1 mb-2">Brij Chadda</h3>
-                      <p className="fs-sm mb-0">Non Executive Director</p>
-                    </div>
-                  </div>
-                </div>
+                {users && users.items
+                  ? users.items
+                      .sort((a, b) => a.fields.sortOrder - b.fields.sortOrder)
+                      .map((item) => {
+                        return (
+                          <div className="col" key={item.fields.name}>
+                            <div className="card card-hover border-0 bg-transparent">
+                              <div className="position-relative">
+                                <Image alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
+                                <div className="extra-hover">
+                                  <p>{item.fields.description.content[0].content[0].value}</p>
+                                </div>
+                                <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
+                                  <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
+                                </div>
+                              </div>
+                              <div className="card-body text-center p-3">
+                                <h3 className="fs-lg fw-semibold pt-1 mb-2">{item.fields.name}</h3>
+                                <p className="fs-sm mb-0">{item.fields.position}</p>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })
+                  : null}
               </div>
             </section>
           </div>
@@ -72,3 +64,14 @@ export default function Board() {
     </Layout>
   );
 }
+
+export const getStaticProps = async () => {
+  const content = await fetchContent({
+    components: ["aboutBoard"],
+  });
+
+  return {
+    props: { content },
+    revalidate: 300,
+  };
+};

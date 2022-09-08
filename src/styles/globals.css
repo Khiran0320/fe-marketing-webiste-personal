@@ -267,7 +267,23 @@ a:hover,
 
 .card-body.news {
   display: grid;
+}
+.card-body.news.has-image {
   grid-template-columns: 1fr 5fr;
+}
+
+a.read-more-home {
+  padding: 25px;
+  position: absolute;
+  left: auto;
+  right: 0;
+  bottom: 0;
+  opacity: 1;
+  transition: all 0.5 ease-in-out;
+}
+
+a.read-more-home:hover {
+  opacity: 0.7;
 }
 
 .card-body.news .card-image {
@@ -373,7 +389,7 @@ a:hover,
 }
 
 .extra-hover p {
-  font-size: 12px;
+  font-size: 10px;
   padding: 20px;
   text-align: justify;
 }
