@@ -264,3 +264,55 @@ a:hover,
   grid-template-columns: 1fr 1fr;
   gap: 15px;
 }
+
+.card-body.news {
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+}
+
+.card-body.news .card-image {
+  display: grid;
+  align-content: center;
+  align-items: center;
+}
+
+.card-image-blank {
+  background: url(/assets/img/fineqia_blue.png);
+  background-size: contain;
+  background-position: -25px center;
+  background-repeat: no-repeat;
+}
+
+.news-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 1231px) {
+  .news-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .news-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 786px) {
+  .news-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .card-image,
+  .card-image-blank {
+    display: none !important;
+  }
+  .card-body.news {
+    grid-template-columns: 1fr;
+  }
+}
