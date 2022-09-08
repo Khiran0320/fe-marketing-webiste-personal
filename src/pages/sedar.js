@@ -18,9 +18,11 @@ export default function Press({ frame }) {
             </div>
           </div>
 
-          <section className="mb-lg-5 news-cards">
-            <div className="myIframe">
-              <iframe src={frame} />
+          <section className="container mb-5 pt-4 pb-2 py-mg-4">
+            <div className="row gy-4">
+              <div className="myIframe">
+                <iframe src={frame} />
+              </div>
             </div>
           </section>
         </div>
