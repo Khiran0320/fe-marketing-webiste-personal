@@ -14,7 +14,6 @@ export default function Management({ content }) {
   useEffect(() => {
     const getContent = (type) => content.find((item) => item.type === type);
     const response = getContent("aboutManagement");
-    console.log(response.data.items);
     setUsers(response.data);
   }, [content]);
 
@@ -38,7 +37,7 @@ export default function Management({ content }) {
                           <div className="col" key={item.fields.name}>
                             <div className="card card-hover border-0 bg-transparent">
                               <div className="position-relative">
-                                <Image alt={item.fields.name} layout="fill" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
+                                <Image alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
                                 <div className="extra-hover">
                                   <p>{item.fields.description.content[0].content[0].value}</p>
                                 </div>
