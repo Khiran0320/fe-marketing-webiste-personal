@@ -1,0 +1,44 @@
+import Layout from "@components/layout";
+import Breadcrumb from "@fragments/breadcrumb";
+
+// contentful
+import { fetchContent } from "@lib/contenful";
+
+export default function Press({ frame }) {
+  console.log(frame);
+  return (
+    <Layout darkModeFooter={true}>
+      <div className="position-relative pt-5">
+        <div className="container position-relative zindex-5 pt-5 px-3">
+          <Breadcrumb />
+
+          <div className="row align-items-end gy-3 mb-4 pb-lg-3 pb-1">
+            <div className="col-lg-4 col-md-4">
+              <h1 className="mb-2 mb-md-0">SEDAR Filings</h1>
+            </div>
+          </div>
+
+          <section className="mb-lg-5 news-cards">
+            <div className="myIframe">
+              <iframe src={frame} />
+            </div>
+          </section>
+        </div>
+      </div>
+    </Layout>
+  );
+}
+
+export const getStaticProps = async () => {
+  const content = await fetchContent({
+    components: ["urls"],
+  });
+
+  const getContent = (type) => content.find((item) => item.type === type);
+  const urls = getContent("urls");
+  const frame = urls.data.items[0].fields.sedar;
+
+  return {
+    props: { frame },
+  };
+};
