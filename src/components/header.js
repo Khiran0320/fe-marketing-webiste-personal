@@ -71,7 +71,7 @@ export default function Header() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/" passHref>
+                    <Link href="/sedar" passHref>
                       <a className="dropdown-item">SEDAR® FILINGS</a>
                     </Link>
                   </li>

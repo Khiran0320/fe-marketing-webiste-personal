@@ -7,7 +7,6 @@ import { fetchNews } from "@lib/cision";
 export default function Article({ news }) {
   const router = useRouter();
   const article = news.filter((item) => item.release.id[0] === router.query.id)[0];
-  console.log(article);
 
   return (
     <Layout darkModeFooter={true}>

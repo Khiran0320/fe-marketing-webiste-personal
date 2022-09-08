@@ -4,6 +4,8 @@ import Link from "next/link";
 
 // cision news
 import { fetchNews } from "@lib/cision";
+// contentful
+import { fetchContent } from "@lib/contenful";
 
 export default function Press({ news }) {
   return (
@@ -70,7 +72,15 @@ export default function Press({ news }) {
 }
 
 export const getStaticProps = async () => {
-  let news = await fetchNews();
+  const content = await fetchContent({
+    components: ["urls"],
+  });
+
+  const getContent = (type) => content.find((item) => item.type === type);
+  const urls = getContent("urls");
+  const newsUrls = urls.data.items[0].fields.news;
+
+  let news = await fetchNews(newsUrls);
   // map news items so we pull correct image assets as well
   news = news
     .map((item) => {
@@ -80,6 +90,7 @@ export const getStaticProps = async () => {
       };
     })
     .filter(Boolean);
+
   return {
     props: { news },
   };
