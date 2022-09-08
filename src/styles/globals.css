@@ -334,3 +334,17 @@ a:hover,
   width: 100%;
   height: 100%;
 }
+
+.news-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 30px;
+}
+
+@media (max-width: 992px) {
+  .news-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
