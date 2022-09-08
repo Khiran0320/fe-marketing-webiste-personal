@@ -35,14 +35,12 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                         <article className="card border-0 shadow-sm overflow-hidden mb-4" key={item.release.id[0]}>
                           <div className="row g-0">
                             <div className="col-sm-12">
-                              <div className="card-body news">
+                              <div className={`card-body news ${item.images && item.images.length > 0 ? "has-image" : null}`}>
                                 {item.images && item.images.length > 0 ? (
                                   <div className="card-image">
                                     <img style={{ maxWidth: "80%" }} src={item.images[0].image} />
                                   </div>
-                                ) : (
-                                  <div className="card-image-blank"></div>
-                                )}
+                                ) : null}
                                 <div className="card-body-content">
                                   <div className="d-flex align-items-center mb-3">
                                     <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
@@ -106,9 +104,8 @@ export const getStaticProps = async () => {
     })
     .filter(Boolean);
 
-  console.log(news);
-
   return {
     props: { news, stockUrl, newsAlertUrl },
+    revalidate: 300,
   };
 };

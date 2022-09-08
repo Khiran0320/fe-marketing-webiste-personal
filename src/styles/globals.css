@@ -267,6 +267,8 @@ a:hover,
 
 .card-body.news {
   display: grid;
+}
+.card-body.news.has-image {
   grid-template-columns: 1fr 5fr;
 }
 
