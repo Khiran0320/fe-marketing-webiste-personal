@@ -48,7 +48,7 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                                     <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
                                       {item.release.origin[0].toUpperCase()}
                                     </a>
-                                    <span className="fs-sm text-muted border-start ps-3 ms-3">{item.release.releaseDate[0].split(" -")[0]}</span>
+                                    <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.release.releaseDate[0]).toDateString()}</span>
                                   </div>
                                   <h3 className="h4">{item.release.headline[0]}</h3>
                                   <div dangerouslySetInnerHTML={{ __html: item?.release.summary[0] }}></div>
