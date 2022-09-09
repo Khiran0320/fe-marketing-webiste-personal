@@ -5,7 +5,7 @@ import Breadcrumb from "@fragments/breadcrumb";
 import Link from "next/link";
 
 // device detect
-import { isMobile } from "react-device-detect";
+import { BrowserView, MobileView } from "react-device-detect";
 
 // cision news
 import { fetchNews } from "@lib/cision";
@@ -41,15 +41,16 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
 
           <section className="mb-lg-5 news-cards">
             <div className="news-wrapper">
-              {!isMobile ? (
+              <BrowserView>
                 <div className="myIframe stocks">
                   <iframe src={stockUrl} />
                 </div>
-              ) : (
-                <div className="myIframe stocks">
+              </BrowserView>
+              <MobileView>
+                <div className="myIframe stocks mobile">
                   <iframe src={stockUrl} />
                 </div>
-              )}
+              </MobileView>
 
               <div>
                 {news?.length > 0

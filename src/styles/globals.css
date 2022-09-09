@@ -362,6 +362,12 @@ a.read-more-home:hover {
   top: 115px;
 }
 
+.myIframe.stocks.mobile {
+  height: 300px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
 .offcanvas.show {
   width: 450px;
   z-index: 999999;
