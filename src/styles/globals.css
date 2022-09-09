@@ -358,10 +358,13 @@ a.read-more-home:hover {
 .myIframe.stocks {
   height: 300px;
   margin-bottom: 30px;
+  position: sticky;
+  top: 115px;
 }
 
 .offcanvas.show {
-  min-width: 30%;
+  width: 450px;
+  z-index: 999999;
 }
 
 .collapse,
@@ -369,19 +372,35 @@ a.read-more-home:hover {
   margin-bottom: 30px;
 }
 
+.offcanvas {
+  visibility: visible !important;
+}
+
+.offcanvas-body {
+  overflow: visible !important;
+}
+
 .offcanvas-btn {
-  position: fixed;
-  right: -90px;
+  position: absolute;
+  right: 250px;
+  top: 300px;
   transform: rotate(90deg);
   background: black !important;
   color: white !important;
   z-index: 99999;
 }
 
+.offcanvas.show .offcanvas-btn {
+  right: 367px;
+}
+
+.offcanvas .offcanvas-btn {
+  right: 252px;
+}
+
 .offcanvas-btn:hover {
   background: black !important;
   color: white !important;
-  opacity: 0.7;
 }
 
 .myIframe iframe {
