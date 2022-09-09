@@ -31,7 +31,7 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
               <h5 className="offcanvas-title">News Alerts</h5>
             </div>
             <div className="offcanvas-body">
-              <div className="myIframe">
+              <div className="myIframe" style={{ minHeight: "700px" }}>
                 <iframe src={newsAlertUrl} />
               </div>
             </div>

@@ -360,6 +360,10 @@ a.read-more-home:hover {
   margin-bottom: 30px;
 }
 
+.offcanvas.show {
+  min-width: 30%;
+}
+
 .collapse,
 .collapse-btn {
   margin-bottom: 30px;
