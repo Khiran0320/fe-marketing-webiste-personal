@@ -65,6 +65,6 @@ export const getStaticProps = async ({ params, query }) => {
 
   return {
     props: { content },
-    // revalidate: 300,
+    revalidate: 300,
   };
 };
