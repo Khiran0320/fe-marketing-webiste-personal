@@ -340,7 +340,6 @@ a.read-more-home:hover {
   height: 0;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  border: solid black 1px;
 }
 
 .myIframe iframe {

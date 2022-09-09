@@ -5,18 +5,17 @@ import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 
 export default function Press({ frame }) {
-  console.log(frame);
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
         <div className="container position-relative zindex-5 pt-5 px-3">
           <Breadcrumb />
 
-          <div className="row align-items-end gy-3 mb-4 pb-lg-3 pb-1">
+          {/* <div className="row align-items-end gy-3 mb-4 pb-lg-3 pb-1">
             <div className="col-lg-4 col-md-4">
               <h1 className="mb-2 mb-md-0">SEDAR Filings</h1>
             </div>
-          </div>
+          </div> */}
 
           <section className="container mb-5 pt-4 pb-2 py-mg-4">
             <div className="row gy-4">
