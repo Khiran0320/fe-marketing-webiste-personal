@@ -8,8 +8,6 @@ export default function Press({ content }) {
   const getContent = (type) => content.find((item) => item.type === type);
   const response = getContent("press");
 
-  console.log(response.data.items);
-
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
