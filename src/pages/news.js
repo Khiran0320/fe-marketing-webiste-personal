@@ -33,7 +33,7 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
               <button className="btn offcanvas-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight">
                 Sign up for News Alerts
               </button>
-              <div className="myIframe">
+              <div className="myIframe" style={{ minHeight: "100%" }}>
                 <iframe src={newsAlertUrl} />
               </div>
             </div>
@@ -42,7 +42,7 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
           <section className="mb-lg-5 news-cards">
             <div className="news-wrapper">
               <BrowserView>
-                <div className="myIframe stocks">
+                <div className="myIframe stocks" style={{ minHeight: "700px" }}>
                   <iframe src={stockUrl} />
                 </div>
               </BrowserView>
@@ -127,6 +127,6 @@ export const getStaticProps = async () => {
 
   return {
     props: { news, stockUrl, newsAlertUrl },
-    // revalidate: 300,
+    // revalidate: 10,
   };
 };
