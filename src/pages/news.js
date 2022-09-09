@@ -4,6 +4,9 @@ import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import Link from "next/link";
 
+// device detect
+import { BrowserView, MobileView } from "react-device-detect";
+
 // cision news
 import { fetchNews } from "@lib/cision";
 // contentful
@@ -22,11 +25,32 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
             </div>
           </div>
 
+          <div className="offcanvas offcanvas-end" id="offcanvasRight" tabIndex="-1">
+            <div className="offcanvas-header border-bottom">
+              <h5 className="offcanvas-title">News Alerts</h5>
+            </div>
+            <div className="offcanvas-body">
+              <button className="btn offcanvas-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight">
+                Sign up for News Alerts
+              </button>
+              <div className="myIframe">
+                <iframe src={newsAlertUrl} />
+              </div>
+            </div>
+          </div>
+
           <section className="mb-lg-5 news-cards">
             <div className="news-wrapper">
-              <div className="myIframe">
-                <iframe src={stockUrl} />
-              </div>
+              <BrowserView>
+                <div className="myIframe stocks">
+                  <iframe src={stockUrl} />
+                </div>
+              </BrowserView>
+              <MobileView>
+                <div className="myIframe stocks mobile">
+                  <iframe src={stockUrl} />
+                </div>
+              </MobileView>
 
               <div>
                 {news?.length > 0
@@ -35,6 +59,12 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                         <article className="card border-0 shadow-sm overflow-hidden mb-4" key={item.release.id[0]}>
                           <div className="row g-0">
                             <div className="col-sm-12">
+                              <div className="d-flex align-items-center mb-3 card-date">
+                                <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
+                                  {item.release.origin[0].toUpperCase()}
+                                </a>
+                                <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.release.releaseDate[0]).toDateString()}</span>
+                              </div>
                               <div className={`card-body news ${item.images && item.images.length > 0 ? "has-image" : null}`}>
                                 {item.images && item.images.length > 0 ? (
                                   <div className="card-image">
@@ -42,12 +72,6 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                                   </div>
                                 ) : null}
                                 <div className="card-body-content">
-                                  <div className="d-flex align-items-center mb-3">
-                                    <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                                      {item.release.origin[0].toUpperCase()}
-                                    </a>
-                                    <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.release.releaseDate[0]).toDateString()}</span>
-                                  </div>
                                   <h3 className="h4">{item.release.headline[0]}</h3>
                                   <div dangerouslySetInnerHTML={{ __html: item?.release.summary[0] }}></div>
                                   <hr className="my-4"></hr>
@@ -71,9 +95,6 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                     })
                   : "no news data found"}
               </div>
-            </div>
-            <div className="myIframe">
-              <iframe src={newsAlertUrl} />
             </div>
           </section>
         </div>

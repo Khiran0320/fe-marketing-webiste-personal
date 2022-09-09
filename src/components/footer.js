@@ -28,11 +28,6 @@ export default function Footer({ darkMode }) {
           <div className="col-xl-6 col-lg-7 col-md-5 offset-xl-2 offset-md-1 pt-4 pt-md-1 pt-lg-0">
             <div id="footer-links" className="row">
               <div className="col-lg-4">
-                <h6 className="mb-2">
-                  <a href="#useful-links" className="d-block text-dark dropdown-toggle d-lg-none py-2" data-bs-toggle="collapse">
-                    Useful Links
-                  </a>
-                </h6>
                 <div id="useful-links" className="collapse d-lg-block" data-bs-parent="#footer-links">
                   {/* <ul className="nav flex-column pb-lg-1 mb-lg-3">
                     <li className="nav-item">
