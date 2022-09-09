@@ -112,7 +112,7 @@ export default function Footer({ darkMode }) {
         </div>
         <p className="fs-xs text-center text-md-start pb-2 pb-lg-0 mb-0">
           &copy; All rights reserved. Made by
-          <Link className="nav-link d-inline-block p-0" href="https://createx.studio/" target="_blank" rel="noopener">
+          <Link className="nav-link d-inline-block p-0" href="https://website.fineqia.com" target="_blank" rel="noopener">
             &nbsp; Fineqia
           </Link>
         </p>
