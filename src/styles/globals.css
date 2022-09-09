@@ -358,6 +358,20 @@ a.read-more-home:hover {
   min-height: 600px;
 }
 
+.offcanvas-btn {
+  position: fixed;
+  right: -90px;
+  transform: rotate(90deg);
+  background: black !important;
+  color: white !important;
+}
+
+.offcanvas-btn:hover {
+  background: black !important;
+  color: white !important;
+  opacity: 0.7;
+}
+
 .myIframe iframe {
   position: absolute;
   top: 0;

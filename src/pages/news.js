@@ -22,6 +22,21 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
             </div>
           </div>
 
+          <button className="btn offcanvas-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight">
+            Sign up for News Alerts
+          </button>
+
+          <div className="offcanvas offcanvas-end" id="offcanvasRight" tabIndex="-1">
+            <div className="offcanvas-header border-bottom">
+              <h5 className="offcanvas-title">News Alerts</h5>
+            </div>
+            <div className="offcanvas-body">
+              <div className="myIframe">
+                <iframe src={newsAlertUrl} />
+              </div>
+            </div>
+          </div>
+
           <section className="mb-lg-5 news-cards">
             <div className="news-wrapper">
               <div className="myIframe stocks">
@@ -71,9 +86,6 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                     })
                   : "no news data found"}
               </div>
-            </div>
-            <div className="myIframe">
-              <iframe src={newsAlertUrl} />
             </div>
           </section>
         </div>
