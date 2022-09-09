@@ -10,6 +10,11 @@ import { useEffect, useState } from "react";
 
 export default function Board({ content }) {
   const [users, setUsers] = useState(null);
+  const [selectedMember, setSelectedMemeber] = useState(null);
+
+  function setMember(text) {
+    setSelectedMemeber(text);
+  }
 
   useEffect(() => {
     const getContent = (type) => content.find((item) => item.type === type);
@@ -38,9 +43,6 @@ export default function Board({ content }) {
                             <div className="card card-hover border-0 bg-transparent">
                               <div className="position-relative">
                                 <Image alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
-                                <div className="extra-hover">
-                                  <p>{item.fields.description.content[0].content[0].value}</p>
-                                </div>
                                 <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                                   <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
                                 </div>
@@ -48,6 +50,9 @@ export default function Board({ content }) {
                               <div className="card-body text-center p-3">
                                 <h3 className="fs-lg fw-semibold pt-1 mb-2">{item.fields.name}</h3>
                                 <p className="fs-sm mb-0">{item.fields.position}</p>
+                                <button type="button" onClick={() => setMember(item.fields.description.content[0].content[0].value)} className="mt-2 btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalId">
+                                  Read More
+                                </button>
                               </div>
                             </div>
                           </div>
@@ -59,6 +64,11 @@ export default function Board({ content }) {
           </div>
           <ContactCTA />
           <SocialMedia />
+        </div>
+      </div>
+      <div className="modal fade" id="modalId" tabIndex="-1" role="dialog">
+        <div className="modal-dialog modal-dialog-centered" role="document">
+          <div className="modal-content">{selectedMember}</div>
         </div>
       </div>
     </Layout>
