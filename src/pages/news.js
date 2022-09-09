@@ -37,55 +37,61 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
             </div>
           </div>
 
-          <section className="mb-lg-5 news-cards">
-            <div className="news-wrapper">
+          <a href="#collapseExample" className="btn btn-outline-primary collapse-btn" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="collapseExample">
+            Link with href
+          </a>
+
+          <div className="collapse" id="collapseExample">
+            <div className="mt-3">
               <div className="myIframe stocks">
                 <iframe src={stockUrl} />
-              </div>
+              </div>{" "}
+            </div>
+          </div>
 
-              <div>
-                {news?.length > 0
-                  ? news.map((item, index) => {
-                      return (
-                        <article className="card border-0 shadow-sm overflow-hidden mb-4" key={item.release.id[0]}>
-                          <div className="row g-0">
-                            <div className="col-sm-12">
-                              <div className="d-flex align-items-center mb-3 card-date">
-                                <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                                  {item.release.origin[0].toUpperCase()}
-                                </a>
-                                <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.release.releaseDate[0]).toDateString()}</span>
-                              </div>
-                              <div className={`card-body news ${item.images && item.images.length > 0 ? "has-image" : null}`}>
-                                {item.images && item.images.length > 0 ? (
-                                  <div className="card-image">
-                                    <img style={{ maxWidth: "80%" }} src={item.images[0].image} />
-                                  </div>
-                                ) : null}
-                                <div className="card-body-content">
-                                  <h3 className="h4">{item.release.headline[0]}</h3>
-                                  <div dangerouslySetInnerHTML={{ __html: item?.release.summary[0] }}></div>
-                                  <hr className="my-4"></hr>
-                                  <div className="d-flex justify-content-end">
-                                    <Link
-                                      href={{
-                                        pathname: "/article",
-                                        query: `id=${item.release.id[0]}`,
-                                      }}
-                                      passHref
-                                    >
-                                      <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3">Read More</a>
-                                    </Link>
-                                  </div>
+          <section className="mb-lg-5 news-cards">
+            <div>
+              {news?.length > 0
+                ? news.map((item, index) => {
+                    return (
+                      <article className="card border-0 shadow-sm overflow-hidden mb-4" key={item.release.id[0]}>
+                        <div className="row g-0">
+                          <div className="col-sm-12">
+                            <div className="d-flex align-items-center mb-3 card-date">
+                              <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
+                                {item.release.origin[0].toUpperCase()}
+                              </a>
+                              <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.release.releaseDate[0]).toDateString()}</span>
+                            </div>
+                            <div className={`card-body news ${item.images && item.images.length > 0 ? "has-image" : null}`}>
+                              {item.images && item.images.length > 0 ? (
+                                <div className="card-image">
+                                  <img style={{ maxWidth: "80%" }} src={item.images[0].image} />
+                                </div>
+                              ) : null}
+                              <div className="card-body-content">
+                                <h3 className="h4">{item.release.headline[0]}</h3>
+                                <div dangerouslySetInnerHTML={{ __html: item?.release.summary[0] }}></div>
+                                <hr className="my-4"></hr>
+                                <div className="d-flex justify-content-end">
+                                  <Link
+                                    href={{
+                                      pathname: "/article",
+                                      query: `id=${item.release.id[0]}`,
+                                    }}
+                                    passHref
+                                  >
+                                    <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3">Read More</a>
+                                  </Link>
                                 </div>
                               </div>
                             </div>
                           </div>
-                        </article>
-                      );
-                    })
-                  : "no news data found"}
-              </div>
+                        </div>
+                      </article>
+                    );
+                  })
+                : "no news data found"}
             </div>
           </section>
         </div>

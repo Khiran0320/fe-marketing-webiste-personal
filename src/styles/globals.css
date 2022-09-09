@@ -281,6 +281,7 @@ a:hover,
 
 .card-body.news.has-image {
   grid-template-columns: 1fr 5fr;
+  margin-top: 0;
 }
 
 a.read-more-home {
@@ -355,7 +356,13 @@ a.read-more-home:hover {
 }
 
 .myIframe.stocks {
-  min-height: 600px;
+  height: 300px;
+  margin-bottom: 30px;
+}
+
+.collapse,
+.collapse-btn {
+  margin-bottom: 30px;
 }
 
 .offcanvas-btn {
@@ -364,6 +371,7 @@ a.read-more-home:hover {
   transform: rotate(90deg);
   background: black !important;
   color: white !important;
+  z-index: 99999;
 }
 
 .offcanvas-btn:hover {
