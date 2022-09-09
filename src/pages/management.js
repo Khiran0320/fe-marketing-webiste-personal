@@ -82,6 +82,6 @@ export const getStaticProps = async () => {
 
   return {
     props: { content },
-    // revalidate: 300,
+    // revalidate: 10,
   };
 };
