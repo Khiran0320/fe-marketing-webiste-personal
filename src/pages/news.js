@@ -12,7 +12,21 @@ import { fetchNews } from "@lib/cision";
 // contentful
 import { fetchContent } from "@lib/contenful";
 
-export default function Press({ news, stockUrl, newsAlertUrl }) {
+export default function Press({ news, newsUrls, stockUrl, newsAlertUrl }) {
+  // needs to call serverless
+  async function loadMore(newsUrls, index) {
+    // let news = await fetchNews(newsUrls, 1);
+    // // map news items so we pull correct image assets as well
+    // news = news
+    //   .map((item) => {
+    //     return {
+    //       ...item,
+    //       images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
+    //     };
+    //   })
+    //   .filter(Boolean);
+  }
+
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
@@ -64,10 +78,7 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                           <div className="row g-0">
                             <div className="col-sm-12">
                               <div className="d-flex align-items-center mb-3 card-date">
-                                <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                                  {item.release.origin[0].toUpperCase()}
-                                </a>
-                                <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.release.releaseDate[0]).toDateString()}</span>
+                                <span className="fs-sm text-muted">{new Date(item.release.releaseDate[0]).toDateString()}</span>
                               </div>
                               <div className={`card-body news ${item.images && item.images.length > 0 ? "has-image" : null}`}>
                                 {item.images && item.images.length > 0 ? (
@@ -98,6 +109,7 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                       );
                     })
                   : "no news data found"}
+                <p onClick={loadMore}>load more</p>
               </div>
             </div>
           </section>
@@ -118,7 +130,7 @@ export const getStaticProps = async () => {
   const stockUrl = urls.data.items[0].fields.stockChart;
   const newsAlertUrl = urls.data.items[0].fields.newsAlerts;
 
-  let news = await fetchNews(newsUrls);
+  let news = await fetchNews(newsUrls, 0);
   // map news items so we pull correct image assets as well
   news = news
     .map((item) => {
@@ -130,7 +142,7 @@ export const getStaticProps = async () => {
     .filter(Boolean);
 
   return {
-    props: { news, stockUrl, newsAlertUrl },
+    props: { news, newsUrls, stockUrl, newsAlertUrl },
     // revalidate: 10,
   };
 };
