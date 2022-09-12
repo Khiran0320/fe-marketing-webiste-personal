@@ -26,15 +26,11 @@ export default function Services() {
             <div className="col-md-6">
               <h2 className="h3 mb-sm-4">Primary Investments</h2>
               {/* <div className="border rounded-3 mb-4 mb-lg-5"> */}
-                <div className="row row-cols-1 row-cols-sm-2 g-0">
-                  <div className="col d-flex align-items-center  border-end-sm border-bottom p-3">
-                    <Image src="/assets/img/services/icons/chart.svg" width="48" height="48" alt="Icon" />
-                    <div className="ps-2 ms-1">
-                      {/* <h3 className="h6 mb-2">Investment management</h3> */}
-                      <p className="fs-xs mb-0">Fineqia makes investments in early and growth stage blockchain and crypto companies that are defining the future of finance and the next generation of the Internet (Web 3.0) ​</p>
-                    </div>
-                  </div>
-                  {/*}
+              <div className="row row-cols-1 row-cols-sm-1 g-0">
+                <div className="col d-flex align-items-center">
+                  <p>Fineqia makes investments in early and growth stage blockchain and crypto companies that are defining the future of finance and the next generation of the Internet (Web 3.0)</p>
+                </div>
+                {/*}
                   <div className="col d-flex align-items-center border-bottom p-3">
                     <Image src="/assets/img/services/icons/digital.svg" width="48" height="48" alt="Icon" />
                     <div className="ps-2 ms-1">
@@ -44,8 +40,6 @@ export default function Services() {
                   </div> 
                   */}
                 {/* </div>  */}
-
-
               </div>
               {/* <div className="d-flex flex-column flex-sm-row">
                 <a href="#" className="btn btn-outline-primary">
@@ -66,8 +60,9 @@ export default function Services() {
             </div>
             <div className="col-md-6 ordr-md-1">
               <h2 className="h3 mb-sm-4">Products</h2>
-              <p>Fineqia captures the void in sustainable and institutional-grade crypto ETP products. It capitalises on three converging forces driving growth:</p>
-              <ul className="list-unstyled d-md-none d-xl-block pb-2 pb-md-3 mb-3">
+              <p>Fineqia provides a UK platform and associated services to support security issuances and manage administration of debt securities such as bonds. It acts as a broker bringing an issuing company&apos;s bonds to market, distributing and marketing such bonds, as well as transparently highlighting the risks and objectively outlining opportunities involved.</p>
+              {/* <p>Fineqia captures the void in sustainable and institutional-grade crypto ETP products. It capitalises on three converging forces driving growth:</p> */}
+              {/* <ul className="list-unstyled d-md-none d-xl-block pb-2 pb-md-3 mb-3">
                 <li className="d-flex align-items-center mb-2">
                   <i className="bx bx-check lead text-primary me-2"></i>
                   Growing maturity of crypto currencies as an asset class;
@@ -80,7 +75,7 @@ export default function Services() {
                   <i className="bx bx-check lead text-primary me-2"></i>
                   Increased Flow of funds
                 </li>
-              </ul>
+              </ul> */}
 
               {/* <div className="d-flex flex-column flex-sm-row">
                 <a href="#" className="btn btn-outline-primary">
