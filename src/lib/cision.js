@@ -34,6 +34,12 @@ const returnChunk = async (newsUrls, index) => {
   };
 };
 
-export async function fetchNews(newsUrls, index) {
+const fetchNews = async (newsUrls, index) => {
   return returnChunk(newsUrls, index);
-}
+};
+
+const fetchAllNews = async (newsUrls, index) => {
+  return await fetchNewsList(newsUrls);
+};
+
+export { fetchNews, fetchAllNews };

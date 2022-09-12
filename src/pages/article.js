@@ -1,13 +1,8 @@
 import Layout from "@components/layout";
+import { fetchAllNews } from "@lib/cision";
 import Link from "next/link";
-import { useRouter } from "next/router";
-// cision news
-import { fetchNews } from "@lib/cision";
 
-export default function Article({ news }) {
-  const router = useRouter();
-  const article = news.filter((item) => item.release.id[0] === router.query.id)[0];
-
+export default function Article({ article }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
@@ -55,7 +50,7 @@ export default function Article({ news }) {
               </section>
             </>
           ) : (
-            <p>Loading article...</p>
+            <p className="spinner-grow spinner-grow-sm"></p>
           )}
         </div>
       </div>
@@ -63,8 +58,8 @@ export default function Article({ news }) {
   );
 }
 
-export const getStaticProps = async () => {
-  let news = await fetchNews();
+export const getServerSideProps = async ({ query }) => {
+  let news = await fetchAllNews();
   // map news items so we pull correct image assets as well
   news = news
     .map((item) => {
@@ -74,7 +69,10 @@ export const getStaticProps = async () => {
       };
     })
     .filter(Boolean);
+
+  const article = news.filter((item) => item.release.id[0] === query.id)[0];
+
   return {
-    props: { news },
+    props: { article },
   };
 };
