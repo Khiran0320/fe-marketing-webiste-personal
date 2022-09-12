@@ -8,9 +8,15 @@ export default function Press({ content }) {
   const getContent = (type) => content.find((item) => item.type === type);
   const response = getContent("press");
 
+  console.log(response);
+
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
+        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
+          <div className="d-lg-none" style={{ height: "960px" }}></div>
+          <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
+        </div>
         <div className="container position-relative zindex-5 pt-5 px-3">
           <Breadcrumb />
 
@@ -30,16 +36,20 @@ export default function Press({ content }) {
                         <div className="row g-0">
                           <div className="col-sm-12">
                             <div className="card-body">
-                              <div className="d-flex align-items-center mb-3">
-                                <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                                  Company
-                                </a>
-                                <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.fields.date).toDateString()}</span>
-                              </div>
                               <h3 className="h4">{item.fields.heading}</h3>
                               <p>{item.fields.content.content[0].content[0].value}</p>
                               <hr className="my-4"></hr>
-                              <div className="d-flex justify-content-end">
+                              <div className="d-flex press-footer">
+                                <div className="extra-info">
+                                  <span className={`fs-sm text-muted bold prs-3 ${item?.fields?.tags?.length > 0 ? "border-end" : null}`}>{new Date(item.fields.date).toDateString()}</span>
+                                  {item?.fields?.tags?.map((tag) => {
+                                    return (
+                                      <span key={tag} href="#" className="badge ms-3 fs-sm text-nav bg-accent text-decoration-none">
+                                        {tag.replace(/-/g, " ")}
+                                      </span>
+                                    );
+                                  })}
+                                </div>
                                 <a href={item.fields.link} target="_blank" className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
                                   Read More
                                 </a>

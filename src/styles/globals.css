@@ -280,7 +280,7 @@ a:hover,
 }
 
 .card-body.news.has-image {
-  grid-template-columns: 1fr 5fr;
+  grid-template-columns: 1fr 3fr;
   margin-top: 0;
 }
 
@@ -459,4 +459,38 @@ a.read-more-home:hover {
   font-size: 10px;
   padding: 20px;
   text-align: justify;
+}
+
+@media (max-width: 992px) {
+  .footer {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .footer.pb-lg-5 {
+    padding-bottom: 0 !important;
+  }
+}
+
+.footer.dark-mode p {
+  color: #bebebe;
+}
+
+.press-footer {
+  justify-content: space-between;
+}
+
+.extr-info {
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.prs-3 {
+  padding-right: 1rem !important;
+}
+.bg-accent {
+  background: #a3bfc1 !important;
+  color: white !important;
 }
