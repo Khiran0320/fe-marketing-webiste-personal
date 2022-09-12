@@ -1,8 +1,18 @@
+import { useEffect, useState } from "react";
 import { Pagination } from "swiper";
 import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-export default function SocialMedia() {
+export default function SocialMedia({ content }) {
+  const [media, setMedia] = useState(null);
+  useEffect(() => {
+    let content_items = content ? content.data.items : [];
+    content_items = content_items.map((item) => {
+      return item.fields;
+    });
+    setMedia(content_items);
+  }, [content]);
+
   return (
     <section className="container text-center py-5 my-2 my-md-4 my-lg-5">
       <h2 className="h1 mb-4">We Have Social Networks</h2>
@@ -28,7 +38,25 @@ export default function SocialMedia() {
           },
         }}
       >
-        <SwiperSlide>
+        {media &&
+          media
+            .sort((a, b) => a.sortOrder - b.sortOrder)
+            .map((media) => {
+              return (
+                <SwiperSlide key={media.sortOrder}>
+                  <div className="position-relative text-center border-end mx-n1">
+                    <a href={media?.mediaUrl} target="_blank" className="btn btn-icon btn-secondary btn-facebook btn-lg stretched-link" rel="noreferrer">
+                      <i className={`bx bxl-${media?.media.toLowerCase()}`}></i>
+                    </a>
+                    <div className="pt-4">
+                      <h6 className="mb-1">{media?.media}</h6>
+                      <p className="fs-sm text-muted mb-0">{media?.mediaTag}</p>
+                    </div>
+                  </div>
+                </SwiperSlide>
+              );
+            })}
+        {/* <SwiperSlide>
           <div className="position-relative text-center border-end mx-n1">
             <a href="https://www.facebook.com/Fineqia/" target="_blank" className="btn btn-icon btn-secondary btn-facebook btn-lg stretched-link" rel="noreferrer">
               <i className="bx bxl-facebook"></i>
@@ -71,7 +99,7 @@ export default function SocialMedia() {
               <p className="fs-sm text-muted mb-0">fineqia Inc.</p>
             </div>
           </div>
-        </SwiperSlide>
+        </SwiperSlide> */}
       </Swiper>
       <div className="swiper-pagination-social position-relative bottom-0 pt-3 mt-4"></div>
     </section>
