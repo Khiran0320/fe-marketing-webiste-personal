@@ -71,7 +71,7 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
           <section className="mb-lg-5 news-cards">
             <div className="news-wrapper">
               <BrowserView>
-                <div className="myIframe stocks" style={{ minHeight: "700px" }}>
+                <div className="myIframe stocks" style={{ minHeight: "700px", background: "white", borderRadius: "4px" }}>
                   <iframe loading="eager" src={stockUrl} />
                 </div>
               </BrowserView>
