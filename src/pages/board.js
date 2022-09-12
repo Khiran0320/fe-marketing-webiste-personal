@@ -16,6 +16,7 @@ export default function Board({ content }) {
     setSelectedMemeber(text);
   }
 
+  const getContent = (type) => content.find((item) => item.type === type);
   useEffect(() => {
     const getContent = (type) => content.find((item) => item.type === type);
     const response = getContent("aboutBoard");
@@ -63,7 +64,7 @@ export default function Board({ content }) {
             </section>
           </div>
           <ContactCTA />
-          <SocialMedia />
+          <SocialMedia content={getContent("socialMedia")} />
         </div>
       </div>
       <div className="modal fade" id="modalId" tabIndex="-1" role="dialog">
@@ -77,7 +78,7 @@ export default function Board({ content }) {
 
 export const getStaticProps = async () => {
   const content = await fetchContent({
-    components: ["aboutBoard"],
+    components: ["aboutBoard", "socialMedia"],
   });
 
   return {
