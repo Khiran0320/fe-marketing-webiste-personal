@@ -36,9 +36,7 @@ export default function Press({ content }) {
                             <div className="card-header">
                               <span className={`fs-sm border-end text-muted bold prs-3`}>{new Date(item.fields.date).toDateString()}</span>
                               <span className={`fs-sm ms-3 text-muted bold prs-3`}>
-                                <a href="http://example/.com" style={{ color: "#f99172" }} target="_blank" rel="noreferrer">
-                                  {new URL(item.fields.link).hostname.replace("www.", "")}
-                                </a>
+                                <span style={{ color: "#f99172" }}>{new URL(item.fields.link).hostname.replace("www.", "")}</span>
                               </span>
                             </div>
                             <div className="card-body">
