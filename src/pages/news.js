@@ -15,15 +15,20 @@ import { useEffect, useState } from "react";
 
 export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
   const [news, setNews] = useState(null);
+  const [loader, setLoader] = useState(false);
   const [pages, setPages] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
 
   async function loadMore(index) {
+    setLoader(true);
+    setCurrentPage(index);
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}news?page=${index - 1}`);
     const data = await response.json();
     setPages(Array.from({ length: data.news.chunks }, (_, i) => i + 1));
     setNews(data.news.items);
     const section = document.querySelector("#page-title");
     section.scrollIntoView({ behavior: "smooth", block: "start" });
+    setLoader(false);
   }
 
   useEffect(() => {
@@ -116,17 +121,23 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
                     })
                   : "no news data found"}
               </div>
-              <div className="pagination">
+            </div>
+            {loader ? (
+              <div className="news-pagination">
+                <p className="spinner-grow spinner-grow-sm"></p>
+              </div>
+            ) : (
+              <div className="news-pagination">
                 {pages &&
                   pages.map((page) => {
                     return (
-                      <button key={page} onClick={() => loadMore(page)} className="btn btn-outline-info btn-icon rounded-circle" type="button">
+                      <button key={page} onClick={() => loadMore(page)} className={`${page === currentPage ? "is-active" : null}  btn btn-outline-secondary btn-icon rounded-circle`} type="button">
                         {page}
                       </button>
                     );
                   })}
               </div>
-            </div>
+            )}
           </section>
         </div>
       </div>

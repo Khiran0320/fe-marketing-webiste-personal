@@ -346,6 +346,23 @@ a.read-more-home:hover {
   }
 }
 
+.is-active.btn-outline-secondary.btn-icon {
+  background: #a1bfbe !important;
+  border: 1px solid #a1bfbe !important;
+  color: white !important;
+}
+
+.news-pagination {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 30px;
+  margin-bottom: 50px;
+  margin-top: 50px;
+}
+
 .myIframe {
   position: relative;
   padding-bottom: 65.25%;
