@@ -11,21 +11,25 @@ import { BrowserView, MobileView } from "react-device-detect";
 import { fetchNews } from "@lib/cision";
 // contentful
 import { fetchContent } from "@lib/contenful";
+import { useEffect, useState } from "react";
 
-export default function Press({ news, newsUrls, stockUrl, newsAlertUrl }) {
-  // needs to call serverless
-  async function loadMore(newsUrls, index) {
-    // let news = await fetchNews(newsUrls, 1);
-    // // map news items so we pull correct image assets as well
-    // news = news
-    //   .map((item) => {
-    //     return {
-    //       ...item,
-    //       images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
-    //     };
-    //   })
-    //   .filter(Boolean);
+export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
+  const [news, setNews] = useState(null);
+  const [pages, setPages] = useState(null);
+
+  async function loadMore(index) {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}news?page=${index - 1}`);
+    const data = await response.json();
+    setPages(Array.from({ length: data.news.chunks }, (_, i) => i + 1));
+    setNews(data.news.items);
+    const section = document.querySelector("#page-title");
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  useEffect(() => {
+    setPages(Array.from({ length: newsItems.chunks }, (_, i) => i + 1));
+    setNews(newsItems.items);
+  }, [newsItems]);
 
   return (
     <Layout darkModeFooter={true}>
@@ -39,7 +43,9 @@ export default function Press({ news, newsUrls, stockUrl, newsAlertUrl }) {
 
           <div className="row align-items-end gy-3 mb-4 pb-lg-3 pb-1">
             <div className="col-lg-4 col-md-4">
-              <h1 className="mb-2 mb-md-0">News</h1>
+              <h1 id="page-title" className="mb-2 mb-md-0">
+                News
+              </h1>
             </div>
           </div>
 
@@ -109,7 +115,16 @@ export default function Press({ news, newsUrls, stockUrl, newsAlertUrl }) {
                       );
                     })
                   : "no news data found"}
-                <p onClick={loadMore}>load more</p>
+              </div>
+              <div className="pagination">
+                {pages &&
+                  pages.map((page) => {
+                    return (
+                      <button key={page} onClick={() => loadMore(page)} className="btn btn-outline-info btn-icon rounded-circle" type="button">
+                        {page}
+                      </button>
+                    );
+                  })}
               </div>
             </div>
           </section>
@@ -130,19 +145,22 @@ export const getStaticProps = async () => {
   const stockUrl = urls.data.items[0].fields.stockChart;
   const newsAlertUrl = urls.data.items[0].fields.newsAlerts;
 
-  let news = await fetchNews(newsUrls, 0);
+  const response = await fetchNews(newsUrls, 0);
   // map news items so we pull correct image assets as well
-  news = news
-    .map((item) => {
-      return {
-        ...item,
-        images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
-      };
-    })
-    .filter(Boolean);
+  const newsItems = {
+    items: response.data
+      .map((item) => {
+        return {
+          ...item,
+          images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
+        };
+      })
+      .filter(Boolean),
+    chunks: response.chunks,
+  };
 
   return {
-    props: { news, newsUrls, stockUrl, newsAlertUrl },
+    props: { newsItems, newsUrls, stockUrl, newsAlertUrl },
     // revalidate: 10,
   };
 };

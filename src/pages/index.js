@@ -34,7 +34,7 @@ export const getStaticProps = async ({ params, query }) => {
   const getContent = (type) => content.find((item) => item.type === type);
   const urls = getContent("urls");
   const newsUrls = urls.data.items[0].fields.news;
-  let news = await fetchNews(newsUrls);
+  let news = await fetchNews(newsUrls, 0);
   // map news items so we pull correct image assets as well
   news = news
     .map((item) => {

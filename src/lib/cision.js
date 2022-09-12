@@ -28,7 +28,10 @@ const fetchNewsItem = async (newsUrls, id) => {
 const returnChunk = async (newsUrls, index) => {
   const list = await fetchNewsList(newsUrls);
   const chunked = [...chunks(list, 10)];
-  return chunked[index] || [];
+  return {
+    chunks: chunked.length,
+    data: chunked[index] || [],
+  };
 };
 
 export async function fetchNews(newsUrls, index) {
