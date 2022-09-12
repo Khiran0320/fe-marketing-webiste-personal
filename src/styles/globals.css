@@ -298,6 +298,12 @@ a:hover,
   margin-top: 0;
 }
 
+.maps {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
 a.read-more-home {
   padding: 25px;
   position: absolute;

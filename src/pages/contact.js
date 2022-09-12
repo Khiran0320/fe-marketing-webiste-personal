@@ -39,23 +39,34 @@ export default function About() {
                 <div className="card-body d-flex align-items-start">
                   <i className="bx bx-map fs-3 bg-secondary text-primary d-inline-block rounded-circle p-3"></i>
                   <div className="ps-4">
-                    <h3 className="h4 pb-1 mb-2">Our Office</h3>
-                    <p className="pb-1 mb-2">
-                      Lansdowne House (1st Floor) <br /> 57 Berkeley Square <br /> Mayfair <br />
-                      <br /> London United Kingdom <br /> W1J 6ER
-                    </p>
-                    <a href="#" className="btn btn-link stretched-link fs-base px-0">
-                      Get directions
-                      <i className="bx bx-right-arrow-alt fs-4 ms-1"></i>
-                    </a>
+                    <h3 className="h4 pb-1 mb-2">Our Offices</h3>
+                    <div className="office border-bottom pb-2">
+                      <p className="pb-1 mb-2">
+                        <strong>Fineqia Ltd</strong> <br />
+                        <br />
+                        Lansdowne House 1st Floor <br />
+                        57 Berkeley Square London, England, W1J 6ER
+                      </p>
+                    </div>
+                    <div className="office pt-3">
+                      <p className="pb-1 mb-2">
+                        <strong>Fineqia International Inc.</strong> <br />
+                        <br />
+                        Suite 760 - 777 Hornby Street <br />
+                        Vancouver, BC V6Z 1S4 Canada
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="col-md-6 offset-xl-1">
-              <div className="d-flex flex-column h-100 shadow-sm rounded-3 overflow-hidden">
+            <div className="col-md-6 offset-xl-1 maps">
+              <div className="d-flex flex-column h-50 shadow-sm rounded-3 overflow-hidden">
                 <iframe className="d-block h-100" src="https://maps.google.com/maps?q=Lansdowne%20House%201st%20floor%2057%20Berkeley%20Square%20Mayfair,%20London%20United%20Kingdom%20W1J%206ER&t=&z=17&ie=UTF8&iwloc=&output=embed" style={{ border: 0, minHeight: "300px" }} allowFullScreen="" loading="lazy"></iframe>
+              </div>
+              <div className="d-flex flex-column h-50 shadow-sm rounded-3 overflow-hidden">
+                <iframe className="d-block h-100" src="https://maps.google.com/maps?q=Fineqia International Inc 777 Hornby St, Vancouver, BC V6Z 1S4, Canada&t=&z=17&ie=UTF8&iwloc=&output=embed" style={{ border: 0, minHeight: "300px" }} allowFullScreen="" loading="lazy"></iframe>
               </div>
             </div>
           </div>
