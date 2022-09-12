@@ -34,7 +34,7 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                 Sign up for News Alerts
               </button>
               <div className="myIframe" style={{ minHeight: "100%" }}>
-                <iframe src={newsAlertUrl} />
+                <iframe loading="eager" src={newsAlertUrl} />
               </div>
             </div>
           </div>
@@ -43,12 +43,12 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
             <div className="news-wrapper">
               <BrowserView>
                 <div className="myIframe stocks" style={{ minHeight: "700px" }}>
-                  <iframe src={stockUrl} />
+                  <iframe loading="eager" src={stockUrl} />
                 </div>
               </BrowserView>
               <MobileView>
                 <div className="myIframe stocks mobile">
-                  <iframe src={stockUrl} />
+                  <iframe loading="eager" src={stockUrl} />
                 </div>
               </MobileView>
 
