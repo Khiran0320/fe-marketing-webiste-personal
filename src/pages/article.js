@@ -1,13 +1,12 @@
 import Layout from "@components/layout";
+import { fetchAllNews } from "@lib/cision";
 import Link from "next/link";
-import { useRouter } from "next/router";
-// cision news
-import { fetchNews } from "@lib/cision";
 
-export default function Article({ news }) {
-  const router = useRouter();
-  const article = news.filter((item) => item.release.id[0] === router.query.id)[0];
+// social media
+import { SiFacebook, SiLinkedin, SiPinterest, SiTwitter } from "react-icons/si";
+import { FacebookShareButton, LinkedinShareButton, PinterestShareButton, TwitterShareButton } from "react-share";
 
+export default function Article({ article }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
@@ -33,20 +32,29 @@ export default function Article({ news }) {
           </nav>
           {article && article.release ? (
             <>
-              <section className="container mt-4 pt-lg-2 pb-3">
+              <section className=" mt-4 pt-lg-2">
                 <h1 className="pb-3" style={{ maxWidth: "970px" }}>
                   {article.release.headline[0]}
                 </h1>
-                <div className="d-flex flex-md-row flex-column align-items-md-center justify-content-md-between mb-3">
-                  <div className="d-flex align-items-center flex-wrap text-muted mb-md-0 mb-4">
-                    <div className="fs-xs border-end pe-3 me-3 mb-2">
-                      <span className="badge bg-faded-primary text-primary fs-base">{article.release.origin[0].toUpperCase()}</span>
-                    </div>
-                    <div className="fs-sm pe-3 me-3 mb-2">{new Date(article.release.releaseDate[0]).toDateString()}</div>
+                <div className="social-media-share mb-3 mt-3 card-header header-article">
+                  <div style={{ color: "#f99172" }} className="border-end prs-3">
+                    {new Date(article.release.releaseDate[0]).toDateString()}
                   </div>
+                  <LinkedinShareButton url={location.href} title={article.release.headline[0]}>
+                    <SiLinkedin style={{ opacity: "0.5" }} size={18} />
+                  </LinkedinShareButton>
+                  <FacebookShareButton url={location.href} title={article.release.headline[0]}>
+                    <SiFacebook style={{ opacity: "0.5" }} size={18} />
+                  </FacebookShareButton>
+                  <TwitterShareButton url={location.href} title={article.release.headline[0]}>
+                    <SiTwitter style={{ opacity: "0.5" }} size={18} />
+                  </TwitterShareButton>
+                  <PinterestShareButton url={location.href} title={article.release.headline[0]}>
+                    <SiPinterest style={{ opacity: "0.5" }} size={18} />
+                  </PinterestShareButton>
                 </div>
               </section>
-              <section className="container mb-5 pt-4 pb-2 py-mg-4">
+              <section className=" mb-5 pt-2 pb-2 py-mg-4">
                 <div className="row gy-4">
                   <div className="col-lg-9">
                     <div dangerouslySetInnerHTML={{ __html: article.release.body }}></div>
@@ -55,7 +63,7 @@ export default function Article({ news }) {
               </section>
             </>
           ) : (
-            <p>Loading article...</p>
+            <p className="spinner-grow spinner-grow-sm"></p>
           )}
         </div>
       </div>
@@ -63,8 +71,8 @@ export default function Article({ news }) {
   );
 }
 
-export const getStaticProps = async () => {
-  let news = await fetchNews();
+export const getServerSideProps = async ({ query }) => {
+  let news = await fetchAllNews();
   // map news items so we pull correct image assets as well
   news = news
     .map((item) => {
@@ -74,7 +82,10 @@ export const getStaticProps = async () => {
       };
     })
     .filter(Boolean);
+
+  const article = news.filter((item) => item.release.id[0] === query.id)[0];
+
   return {
-    props: { news },
+    props: { article },
   };
 };

@@ -19,7 +19,7 @@ export default function Home({ content, news }) {
       <Testimonials />
       <Awards />
       <div className="bg-secondary mb-5 pt-5">
-        <BlogFragment content={news} />
+        <BlogFragment content={news.items} />
         <ContactCTA />
       </div>
     </Layout>
@@ -34,16 +34,19 @@ export const getStaticProps = async ({ params, query }) => {
   const getContent = (type) => content.find((item) => item.type === type);
   const urls = getContent("urls");
   const newsUrls = urls.data.items[0].fields.news;
-  let news = await fetchNews(newsUrls);
+  const response = await fetchNews(newsUrls, 0);
   // map news items so we pull correct image assets as well
-  news = news
-    .map((item) => {
-      return {
-        ...item,
-        images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
-      };
-    })
-    .filter(Boolean);
+  const news = {
+    items: response.data
+      .map((item) => {
+        return {
+          ...item,
+          images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
+        };
+      })
+      .filter(Boolean),
+    chunks: response.chunks,
+  };
 
   return {
     props: { content, news },

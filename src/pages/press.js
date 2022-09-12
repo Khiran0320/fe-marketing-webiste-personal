@@ -8,8 +8,6 @@ export default function Press({ content }) {
   const getContent = (type) => content.find((item) => item.type === type);
   const response = getContent("press");
 
-  console.log(response);
-
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
@@ -35,16 +33,23 @@ export default function Press({ content }) {
                       <article className="card border-0 shadow-sm overflow-hidden mb-4" key={index.toString()}>
                         <div className="row g-0">
                           <div className="col-sm-12">
+                            <div className="card-header">
+                              <span className={`fs-sm border-end text-muted bold prs-3`}>{new Date(item.fields.date).toDateString()}</span>
+                              <span className={`fs-sm ms-3 text-muted bold prs-3`}>
+                                <a href="http://example/.com" style={{ color: "#f99172" }} target="_blank" rel="noreferrer">
+                                  {new URL(item.fields.link).hostname.replace("www.", "")}
+                                </a>
+                              </span>
+                            </div>
                             <div className="card-body">
                               <h3 className="h4">{item.fields.heading}</h3>
                               <p>{item.fields.content.content[0].content[0].value}</p>
                               <hr className="my-4"></hr>
                               <div className="d-flex press-footer">
                                 <div className="extra-info">
-                                  <span className={`fs-sm text-muted bold prs-3 ${item?.fields?.tags?.length > 0 ? "border-end" : null}`}>{new Date(item.fields.date).toDateString()}</span>
-                                  {item?.fields?.tags?.map((tag) => {
+                                  {item?.fields?.tags?.map((tag, index) => {
                                     return (
-                                      <span key={tag} href="#" className="badge ms-3 fs-sm text-nav bg-accent text-decoration-none">
+                                      <span key={tag} href="#" className={` ${index !== 0 ? "ms-3" : null} badge fs-sm text-nav bg-accent text-decoration-none`}>
                                         {tag.replace(/-/g, " ")}
                                       </span>
                                     );

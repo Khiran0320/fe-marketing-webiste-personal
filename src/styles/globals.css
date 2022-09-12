@@ -25,8 +25,8 @@ body {
 
 .page-link.active {
   color: #fff;
-  background-color: #6366f1;
-  border-color: #6366f1;
+  background-color: #f99172;
+  border-color: #f99172;
 }
 
 .text-gradient-primary {
@@ -50,7 +50,7 @@ body {
 }
 
 .swiper-pagination-bullet-active {
-  background-color: #6366f1 !important;
+  background-color: #f99172 !important;
 }
 
 .btn-primary {
@@ -187,7 +187,7 @@ a:hover,
 }
 
 .navbar-light .nav-item:hover > .nav-link:not(.disabled) {
-  color: #6366f1;
+  color: #f99172;
 }
 
 .arrow-ping {
@@ -212,6 +212,16 @@ a:hover,
 .hero-big-text {
   font-size: 8rem;
   margin-top: 70px;
+}
+
+.social-media-share {
+  display: flex;
+  gap: 15px;
+}
+
+.header-article {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
 }
 
 .btn-xl {
@@ -253,10 +263,15 @@ a:hover,
   }
 }
 
+.dropdown-item:hover,
+.dropdown-item:focus {
+  color: #f99172 !important;
+}
+
 .dark-mode .navbar-light .nav-item > .nav-link:hover,
 .navbar-light .navbar-nav .nav-link:focus,
 .navbar-light .navbar-nav .nav-link:hover {
-  color: #673ab7 !important;
+  color: #f99172 !important;
 }
 .modal-content {
   padding: 50px;
@@ -276,7 +291,6 @@ a:hover,
 
 .card-body.news {
   display: grid;
-  margin-top: -30px;
 }
 
 .card-body.news.has-image {
@@ -344,6 +358,23 @@ a.read-more-home:hover {
   .card-body.news {
     grid-template-columns: 1fr !important;
   }
+}
+
+.is-active.btn-outline-secondary.btn-icon {
+  background: #a1bfbe !important;
+  border: 1px solid #a1bfbe !important;
+  color: white !important;
+}
+
+.news-pagination {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 30px;
+  margin-bottom: 50px;
+  margin-top: 50px;
 }
 
 .myIframe {

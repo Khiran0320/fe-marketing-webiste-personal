@@ -11,8 +11,31 @@ import { BrowserView, MobileView } from "react-device-detect";
 import { fetchNews } from "@lib/cision";
 // contentful
 import { fetchContent } from "@lib/contenful";
+import { useEffect, useState } from "react";
 
-export default function Press({ news, stockUrl, newsAlertUrl }) {
+export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
+  const [news, setNews] = useState(null);
+  const [loader, setLoader] = useState(false);
+  const [pages, setPages] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  async function loadMore(index) {
+    setLoader(true);
+    setCurrentPage(index);
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}news?page=${index - 1}`);
+    const data = await response.json();
+    setPages(Array.from({ length: data.news.chunks }, (_, i) => i + 1));
+    setNews(data.news.items);
+    const section = document.querySelector("#page-title");
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    setLoader(false);
+  }
+
+  useEffect(() => {
+    setPages(Array.from({ length: newsItems.chunks }, (_, i) => i + 1));
+    setNews(newsItems.items);
+  }, [newsItems]);
+
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
@@ -25,7 +48,9 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
 
           <div className="row align-items-end gy-3 mb-4 pb-lg-3 pb-1">
             <div className="col-lg-4 col-md-4">
-              <h1 className="mb-2 mb-md-0">News</h1>
+              <h1 id="page-title" className="mb-2 mb-md-0">
+                News
+              </h1>
             </div>
           </div>
 
@@ -46,7 +71,7 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
           <section className="mb-lg-5 news-cards">
             <div className="news-wrapper">
               <BrowserView>
-                <div className="myIframe stocks" style={{ minHeight: "700px" }}>
+                <div className="myIframe stocks" style={{ minHeight: "700px", background: "white", borderRadius: "4px" }}>
                   <iframe loading="eager" src={stockUrl} />
                 </div>
               </BrowserView>
@@ -63,11 +88,8 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                         <article className="card border-0 shadow-sm overflow-hidden mb-4" key={item.release.id[0]}>
                           <div className="row g-0">
                             <div className="col-sm-12">
-                              <div className="d-flex align-items-center mb-3 card-date">
-                                <a href="#" className="badge fs-sm text-nav bg-secondary text-decoration-none">
-                                  {item.release.origin[0].toUpperCase()}
-                                </a>
-                                <span className="fs-sm text-muted border-start ps-3 ms-3">{new Date(item.release.releaseDate[0]).toDateString()}</span>
+                              <div className="card-header">
+                                <span className="fs-sm text-muted">{new Date(item.release.releaseDate[0]).toDateString()}</span>
                               </div>
                               <div className={`card-body news ${item.images && item.images.length > 0 ? "has-image" : null}`}>
                                 {item.images && item.images.length > 0 ? (
@@ -100,6 +122,22 @@ export default function Press({ news, stockUrl, newsAlertUrl }) {
                   : "no news data found"}
               </div>
             </div>
+            {loader ? (
+              <div className="news-pagination">
+                <p className="spinner-grow spinner-grow-sm"></p>
+              </div>
+            ) : (
+              <div className="news-pagination">
+                {pages &&
+                  pages.map((page) => {
+                    return (
+                      <button key={page} onClick={() => loadMore(page)} className={`${page === currentPage ? "is-active" : null}  btn btn-outline-secondary btn-icon rounded-circle`} type="button">
+                        {page}
+                      </button>
+                    );
+                  })}
+              </div>
+            )}
           </section>
         </div>
       </div>
@@ -118,19 +156,22 @@ export const getStaticProps = async () => {
   const stockUrl = urls.data.items[0].fields.stockChart;
   const newsAlertUrl = urls.data.items[0].fields.newsAlerts;
 
-  let news = await fetchNews(newsUrls);
+  const response = await fetchNews(newsUrls, 0);
   // map news items so we pull correct image assets as well
-  news = news
-    .map((item) => {
-      return {
-        ...item,
-        images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
-      };
-    })
-    .filter(Boolean);
+  const newsItems = {
+    items: response.data
+      .map((item) => {
+        return {
+          ...item,
+          images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
+        };
+      })
+      .filter(Boolean),
+    chunks: response.chunks,
+  };
 
   return {
-    props: { news, stockUrl, newsAlertUrl },
+    props: { newsItems, newsUrls, stockUrl, newsAlertUrl },
     // revalidate: 10,
   };
 };

@@ -1,10 +1,16 @@
 import * as xml2js from "xml2js";
 
+function* chunks(arr, n) {
+  for (let i = 0; i < arr.length; i += n) {
+    yield arr.slice(i, i + n);
+  }
+}
+
 const fetchNewsList = async (newsUrls) => {
   const res = await fetch("https://investors.fineqia.com/api/newsfeed_releases/list.php");
   const data = await res.text();
   const news = await xml2js.parseStringPromise(data);
-  const latest = news.releases.release.slice(0, 10);
+  const latest = news.releases.release;
 
   return await Promise.all(
     latest.map(async (item) => {
@@ -19,6 +25,21 @@ const fetchNewsItem = async (newsUrls, id) => {
   return await xml2js.parseStringPromise(data);
 };
 
-export async function fetchNews(newsUrls) {
+const returnChunk = async (newsUrls, index) => {
+  const list = await fetchNewsList(newsUrls);
+  const chunked = [...chunks(list, 10)];
+  return {
+    chunks: chunked.length,
+    data: chunked[index] || [],
+  };
+};
+
+const fetchNews = async (newsUrls, index) => {
+  return returnChunk(newsUrls, index);
+};
+
+const fetchAllNews = async (newsUrls, index) => {
   return await fetchNewsList(newsUrls);
-}
+};
+
+export { fetchNews, fetchAllNews };
