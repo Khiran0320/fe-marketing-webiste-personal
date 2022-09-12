@@ -3,8 +3,8 @@ import { fetchAllNews } from "@lib/cision";
 import Link from "next/link";
 
 // social media
-import { SiFacebook, SiLinkedin, SiPinterest, SiTwitter } from "react-icons/si";
-import { FacebookShareButton, LinkedinShareButton, PinterestShareButton, TwitterShareButton } from "react-share";
+import { SiFacebook, SiLinkedin, SiTwitter, SiWhatsapp } from "react-icons/si";
+import { FacebookShareButton, LinkedinShareButton, TwitterShareButton, WhatsappShareButton } from "react-share";
 
 export default function Article({ article }) {
   return (
@@ -40,18 +40,18 @@ export default function Article({ article }) {
                   <div style={{ color: "#f99172" }} className="border-end prs-3">
                     {new Date(article.release.releaseDate[0]).toDateString()}
                   </div>
-                  <LinkedinShareButton url={location.href} title={article.release.headline[0]}>
-                    <SiLinkedin style={{ opacity: "0.5" }} size={18} />
-                  </LinkedinShareButton>
+                  <WhatsappShareButton url={location.href} title={article.release.headline[0]}>
+                    <SiWhatsapp style={{ opacity: "0.5" }} size={18} />
+                  </WhatsappShareButton>
                   <FacebookShareButton url={location.href} title={article.release.headline[0]}>
                     <SiFacebook style={{ opacity: "0.5" }} size={18} />
                   </FacebookShareButton>
                   <TwitterShareButton url={location.href} title={article.release.headline[0]}>
                     <SiTwitter style={{ opacity: "0.5" }} size={18} />
                   </TwitterShareButton>
-                  <PinterestShareButton url={location.href} title={article.release.headline[0]}>
-                    <SiPinterest style={{ opacity: "0.5" }} size={18} />
-                  </PinterestShareButton>
+                  <LinkedinShareButton url={location.href} title={article.release.headline[0]}>
+                    <SiLinkedin style={{ opacity: "0.5" }} size={18} />
+                  </LinkedinShareButton>
                 </div>
               </section>
               <section className=" mb-5 pt-2 pb-2 py-mg-4">
