@@ -42,15 +42,10 @@ export default function Article({ news }) {
                     <div className="fs-xs border-end pe-3 me-3 mb-2">
                       <span className="badge bg-faded-primary text-primary fs-base">{article.release.origin[0].toUpperCase()}</span>
                     </div>
-                    <div className="fs-sm pe-3 me-3 mb-2">{new Date(article.release.releaseDate[0]).toLocaleDateString("en-GB")}</div>
+                    <div className="fs-sm pe-3 me-3 mb-2">{new Date(article.release.releaseDate[0]).toDateString()}</div>
                   </div>
                 </div>
               </section>
-              {article.images ? (
-                <div className="jarallax mb-lg-5 mb-4" data-jarallax data-speed="0.4" style={{ height: "36.45vw", minHeight: "300px" }}>
-                  <div className="jarallax-img" style={{ backgroundImage: `url(${article.images[0].image})` }}></div>
-                </div>
-              ) : null}
               <section className="container mb-5 pt-4 pb-2 py-mg-4">
                 <div className="row gy-4">
                   <div className="col-lg-9">
