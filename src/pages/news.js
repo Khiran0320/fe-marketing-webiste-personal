@@ -88,7 +88,7 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
                         <article className="card border-0 shadow-sm overflow-hidden mb-4" key={item.release.id[0]}>
                           <div className="row g-0">
                             <div className="col-sm-12">
-                              <div className="d-flex align-items-center mb-3 card-date">
+                              <div className="card-header">
                                 <span className="fs-sm text-muted">{new Date(item.release.releaseDate[0]).toDateString()}</span>
                               </div>
                               <div className={`card-body news ${item.images && item.images.length > 0 ? "has-image" : null}`}>

@@ -276,7 +276,6 @@ a:hover,
 
 .card-body.news {
   display: grid;
-  margin-top: -30px;
 }
 
 .card-body.news.has-image {
