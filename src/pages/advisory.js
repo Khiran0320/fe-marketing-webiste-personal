@@ -28,7 +28,7 @@ export default function Advisory({ content }) {
         <div className="d-lg-none" style={{ height: "960px" }}></div>
         <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
       </div>
-      <div className="position-relative pt-5 hero-has-alert ">
+      <div className="position-relative pt-5  ">
         <div className="container position-relative zindex-5 pt-5 px-3">
           <Breadcrumb />
           <div style={{ marginTop: "-50px" }}>

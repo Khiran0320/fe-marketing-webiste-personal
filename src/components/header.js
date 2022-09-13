@@ -5,16 +5,27 @@ import Logo from "../fragments/logo";
 
 export default function Header() {
   const [scroll, setScroll] = useState(false);
+  const [showAlert, setShowAlert] = useState(true);
   useEffect(() => {
+    const show = localStorage.getItem("show-alert");
+    console.log(show);
+    show !== "false" ? setShowAlert(true) : setShowAlert(false);
+
     window.addEventListener("scroll", () => {
       setScroll(window.scrollY > 600);
     });
   }, []);
 
+  function dismiss(e) {
+    e.preventDefault();
+    localStorage.setItem("show-alert", "false");
+    setShowAlert(false);
+  }
+
   return (
     <>
-      <Updates />
-      <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky has-alert ${scroll ? "navbar-stuck" : ""} `}>
+      {showAlert ? <Updates show={setShowAlert} func={dismiss} /> : null}
+      <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : null} ${scroll ? "navbar-stuck" : ""} `}>
         <div className="container px-3">
           <Logo />
 

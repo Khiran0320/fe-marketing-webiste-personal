@@ -2,7 +2,7 @@
 export default function Awards({ content }) {
   let items = content ? content.data.items : [];
   items = items.map((item) => item.fields).sort((a, b) => a.sortOrder - b.sortOrder);
-  console.log(items);
+
   return (
     <section className="container mb-5 pb-2 pb-md-4 pb-lg-5">
       <div className="row gy-4 py-xl-2">
