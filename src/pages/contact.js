@@ -7,7 +7,7 @@ import { fetchContent } from "@lib/contenful";
 export default function Contact({ content }) {
   return (
     <Layout darkModeFooter={true}>
-      <div className="position-relative pt-5">
+      <div className="position-relative pt-5 hero-has-alert ">
         <div className="container position-relative zindex-5 pt-5 px-3">
           <Breadcrumb />
           <h1 className="pb-3 pb-lg-4">Contact Us</h1>

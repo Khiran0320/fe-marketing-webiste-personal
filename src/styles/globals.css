@@ -7,6 +7,26 @@ a {
   box-sizing: border-box;
 }
 
+.has-alert {
+  top: 50px !important;
+}
+
+.navbar-stuck.has-alert {
+  top: 0px !important;
+}
+
+.partner-wrapper {
+  display: grid;
+  grid-template-columns: 0.4fr 0.2fr 0.4fr;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.hero-has-alert {
+  margin-top: -15px !important;
+}
+
 body {
   overflow: auto !important;
 }
@@ -283,6 +303,11 @@ a:hover,
   margin: 25px 0 0 25px;
 }
 
+.alert-dark {
+  border-radius: 0;
+  z-index: 99999;
+}
+
 .col-2-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -363,6 +388,14 @@ a.read-more-home:hover {
   }
   .card-body.news {
     grid-template-columns: 1fr !important;
+  }
+
+  .partner-wrapper {
+    display: grid;
+    grid-template-columns: 0.3fr;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
   }
 }
 

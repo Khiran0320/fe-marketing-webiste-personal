@@ -4,7 +4,7 @@ import Breadcrumb from "../fragments/breadcrumb";
 export default function HeroAbout() {
   return (
     <>
-      <section className="position-relative pt-5">
+      <section className="position-relative pt-5 hero-has-alert ">
         {/* Content */}
         <div className="container position-relative zindex-5 pt-5 px-3">
           <div className="row">
