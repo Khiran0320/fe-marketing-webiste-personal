@@ -1,3 +1,4 @@
+import Updates from "@fragments/updates";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "../fragments/logo";
@@ -11,86 +12,89 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${scroll ? "navbar-stuck" : ""} `}>
-      <div className="container px-3">
-        <Logo />
+    <>
+      <Updates />
+      <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky has-alert ${scroll ? "navbar-stuck" : ""} `}>
+        <div className="container px-3">
+          <Logo />
 
-        <div id="navbarNav" className="offcanvas offcanvas-end">
-          <div className="offcanvas-header border-bottom">
-            <h5 className="offcanvas-title">Menu</h5>
-            <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          <div id="navbarNav" className="offcanvas offcanvas-end">
+            <div className="offcanvas-header border-bottom">
+              <h5 className="offcanvas-title">Menu</h5>
+              <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div className="offcanvas-body">
+              <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+                <li className="nav-item dropdown dropdown-hover">
+                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    About
+                  </a>
+                  <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
+                    <li>
+                      <Link href="/board" passHref>
+                        <a className="dropdown-item">Board</a>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/management" passHref>
+                        <a className="dropdown-item">Management</a>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/advisory" passHref>
+                        <a className="dropdown-item">Advisory</a>
+                      </Link>
+                    </li>
+                  </ul>
+                </li>
+                <li className="nav-item">
+                  <Link href="/services" passHref>
+                    <span className="nav-link pointer">Services</span>
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <Link href="/press" passHref>
+                    <span className="nav-link pointer">Press</span>
+                  </Link>
+                </li>
+
+                <li className="nav-item dropdown dropdown-hover">
+                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Investor Relations
+                  </a>
+                  <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2">
+                    <li>
+                      <Link href="/committees" passHref>
+                        <a className="dropdown-item">Committees</a>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/news" passHref>
+                        <a className="dropdown-item">News</a>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/sedar" passHref>
+                        <a className="dropdown-item">SEDAR® FILINGS</a>
+                      </Link>
+                    </li>
+                  </ul>
+                </li>
+
+                <li className="nav-item">
+                  <Link href="/contact" passHref>
+                    <span className="nav-link pointer">Contact</span>
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
-          <div className="offcanvas-body">
-            <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-              <li className="nav-item dropdown dropdown-hover">
-                <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  About
-                </a>
-                <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
-                  <li>
-                    <Link href="/board" passHref>
-                      <a className="dropdown-item">Board</a>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/management" passHref>
-                      <a className="dropdown-item">Management</a>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/advisory" passHref>
-                      <a className="dropdown-item">Advisory</a>
-                    </Link>
-                  </li>
-                </ul>
-              </li>
-              <li className="nav-item">
-                <Link href="/services" passHref>
-                  <span className="nav-link pointer">Services</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link href="/press" passHref>
-                  <span className="nav-link pointer">Press</span>
-                </Link>
-              </li>
-
-              <li className="nav-item dropdown dropdown-hover">
-                <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  Investor Relations
-                </a>
-                <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2">
-                  <li>
-                    <Link href="/committees" passHref>
-                      <a className="dropdown-item">Committees</a>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/news" passHref>
-                      <a className="dropdown-item">News</a>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/sedar" passHref>
-                      <a className="dropdown-item">SEDAR® FILINGS</a>
-                    </Link>
-                  </li>
-                </ul>
-              </li>
-
-              <li className="nav-item">
-                <Link href="/contact" passHref>
-                  <span className="nav-link pointer">Contact</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* <ThemeSwitcher /> */}
+          <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span className="navbar-toggler-icon"></span>
+          </button>
         </div>
-        {/* <ThemeSwitcher /> */}
-        <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span className="navbar-toggler-icon"></span>
-        </button>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
