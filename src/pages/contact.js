@@ -63,20 +63,22 @@ export default function Contact({ content }) {
                   <div className="ps-4">
                     <h3 className="h4 pb-1 mb-2">Our Offices</h3>
                     {content.data &&
-                      content.data.items.map((item, index) => {
-                        return (
-                          <div key={item.fields.contactCountry} className={`office pb-2 ${index === 0 ? "border-bottom" : "pt-3"}`}>
-                            <p className="pb-1 mb-2">
-                              <strong>{item.fields.address.content[0].content[0].value}</strong> <br />
-                              <br />
-                              {item.fields.address.content[1]?.content[0].value} <br />
-                              {item.fields.address.content[2]?.content[0].value} <br />
-                              {item.fields.address.content[3]?.content[0].value} <br />
-                              {item.fields.address.content[4]?.content[0].value || ""}
-                            </p>
-                          </div>
-                        );
-                      })}
+                      content.data.items
+                        .sort((a, b) => a.fields.sortOrder - b.fields.sortOrder)
+                        .map((item, index) => {
+                          return (
+                            <div key={item.fields.contactCountry} className={`office pb-2 ${index === 0 ? "border-bottom" : "pt-3"}`}>
+                              <p className="pb-1 mb-2">
+                                <strong>{item.fields.address.content[0].content[0].value}</strong> <br />
+                                <br />
+                                {item.fields.address.content[1]?.content[0].value} <br />
+                                {item.fields.address.content[2]?.content[0].value} <br />
+                                {item.fields.address.content[3]?.content[0].value} <br />
+                                {item.fields.address.content[4]?.content[0].value || ""}
+                              </p>
+                            </div>
+                          );
+                        })}
                     {/* <div className="office border-bottom pb-2">
                       <p className="pb-1 mb-2">
                         <strong>Fineqia Ltd</strong> <br />
