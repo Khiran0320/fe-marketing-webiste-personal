@@ -6,10 +6,10 @@ import Link from "next/link";
 import { SiFacebook, SiLinkedin, SiTwitter, SiWhatsapp } from "react-icons/si";
 import { FacebookShareButton, LinkedinShareButton, TwitterShareButton, WhatsappShareButton } from "react-share";
 
-export default function Article({ article }) {
+export default function Article({ article, host }) {
   return (
     <Layout darkModeFooter={true}>
-      <div className="position-relative pt-5 hero-has-alert ">
+      <div className="position-relative pt-5  ">
         <div className="container position-relative zindex-5 pt-5 px-3">
           <nav className="pt-md-2 pt-lg-3 pb-4 pb-md-5 mb-xl-4" aria-label="breadcrumb">
             <ol className="breadcrumb mb-0">
@@ -40,18 +40,22 @@ export default function Article({ article }) {
                   <div style={{ color: "#f99172" }} className="border-end prs-3">
                     {new Date(article.release.releaseDate[0]).toDateString()}
                   </div>
-                  <WhatsappShareButton url={location.href} title={article.release.headline[0]}>
-                    <SiWhatsapp style={{ opacity: "0.5" }} size={18} />
-                  </WhatsappShareButton>
-                  <FacebookShareButton url={location.href} title={article.release.headline[0]}>
-                    <SiFacebook style={{ opacity: "0.5" }} size={18} />
-                  </FacebookShareButton>
-                  <TwitterShareButton url={location.href} title={article.release.headline[0]}>
-                    <SiTwitter style={{ opacity: "0.5" }} size={18} />
-                  </TwitterShareButton>
-                  <LinkedinShareButton url={location.href} title={article.release.headline[0]}>
-                    <SiLinkedin style={{ opacity: "0.5" }} size={18} />
-                  </LinkedinShareButton>
+                  {host ? (
+                    <>
+                      <WhatsappShareButton url={host} title={article.release.headline[0]}>
+                        <SiWhatsapp style={{ opacity: "0.5" }} size={18} />
+                      </WhatsappShareButton>
+                      <FacebookShareButton url={host} title={article.release.headline[0]}>
+                        <SiFacebook style={{ opacity: "0.5" }} size={18} />
+                      </FacebookShareButton>
+                      <TwitterShareButton url={host} title={article.release.headline[0]}>
+                        <SiTwitter style={{ opacity: "0.5" }} size={18} />
+                      </TwitterShareButton>
+                      <LinkedinShareButton url={host} title={article.release.headline[0]}>
+                        <SiLinkedin style={{ opacity: "0.5" }} size={18} />
+                      </LinkedinShareButton>
+                    </>
+                  ) : null}
                 </div>
               </section>
               <section className=" mb-5 pt-2 pb-2 py-mg-4">
@@ -71,7 +75,7 @@ export default function Article({ article }) {
   );
 }
 
-export const getServerSideProps = async ({ query }) => {
+export const getServerSideProps = async ({ req, query }) => {
   let news = await fetchAllNews();
   // map news items so we pull correct image assets as well
   news = news
@@ -84,8 +88,9 @@ export const getServerSideProps = async ({ query }) => {
     .filter(Boolean);
 
   const article = news.filter((item) => item.release.id[0] === query.id)[0];
+  const host = req.headers.referer || "https://website.fineqia.com";
 
   return {
-    props: { article },
+    props: { article, host },
   };
 };
