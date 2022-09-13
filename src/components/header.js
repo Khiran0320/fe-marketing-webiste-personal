@@ -8,7 +8,6 @@ export default function Header() {
   const [showAlert, setShowAlert] = useState(true);
   useEffect(() => {
     const show = localStorage.getItem("show-alert");
-    console.log(show);
     show !== "false" ? setShowAlert(true) : setShowAlert(false);
 
     window.addEventListener("scroll", () => {

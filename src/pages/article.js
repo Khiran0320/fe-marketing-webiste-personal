@@ -1,12 +1,17 @@
 import Layout from "@components/layout";
 import { fetchAllNews } from "@lib/cision";
 import Link from "next/link";
+import { useRouter } from "next/router";
 
 // social media
 import { SiFacebook, SiLinkedin, SiTwitter, SiWhatsapp } from "react-icons/si";
 import { FacebookShareButton, LinkedinShareButton, TwitterShareButton, WhatsappShareButton } from "react-share";
 
 export default function Article({ article, host }) {
+  const router = useRouter();
+  const loc = `${host}${router.asPath}`;
+  console.log(loc);
+
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
@@ -40,18 +45,18 @@ export default function Article({ article, host }) {
                   <div style={{ color: "#f99172" }} className="border-end prs-3">
                     {new Date(article.release.releaseDate[0]).toDateString()}
                   </div>
-                  {host ? (
+                  {loc ? (
                     <>
-                      <WhatsappShareButton url={host} title={article.release.headline[0]}>
+                      <WhatsappShareButton url={loc} title={article.release.headline[0]}>
                         <SiWhatsapp style={{ opacity: "0.5" }} size={18} />
                       </WhatsappShareButton>
-                      <FacebookShareButton url={host} title={article.release.headline[0]}>
+                      <FacebookShareButton url={loc} title={article.release.headline[0]}>
                         <SiFacebook style={{ opacity: "0.5" }} size={18} />
                       </FacebookShareButton>
-                      <TwitterShareButton url={host} title={article.release.headline[0]}>
+                      <TwitterShareButton url={loc} title={article.release.headline[0]}>
                         <SiTwitter style={{ opacity: "0.5" }} size={18} />
                       </TwitterShareButton>
-                      <LinkedinShareButton url={host} title={article.release.headline[0]}>
+                      <LinkedinShareButton url={loc} title={article.release.headline[0]}>
                         <SiLinkedin style={{ opacity: "0.5" }} size={18} />
                       </LinkedinShareButton>
                     </>
@@ -88,7 +93,7 @@ export const getServerSideProps = async ({ req, query }) => {
     .filter(Boolean);
 
   const article = news.filter((item) => item.release.id[0] === query.id)[0];
-  const host = req.headers.referer || "https://website.fineqia.com";
+  const host = req.headers.host;
 
   return {
     props: { article, host },
