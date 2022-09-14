@@ -2,7 +2,7 @@ import Head from "next/head";
 import Footer from "./footer";
 import Header from "./header";
 
-export default function Layout({ children, title = "Fineqia", darkModeFooter = false }) {
+export default function Layout({ children, title = "Fineqia", darkModeFooter = false, page }) {
   return (
     <>
       <Head>
@@ -12,7 +12,7 @@ export default function Layout({ children, title = "Fineqia", darkModeFooter = f
       </Head>
       <Header />
       {children}
-      <Footer darkMode={darkModeFooter} />
+      <Footer page={page} darkMode={darkModeFooter} />
     </>
   );
 }

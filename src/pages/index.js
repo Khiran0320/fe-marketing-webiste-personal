@@ -9,13 +9,13 @@ import BlogFragment from "@fragments/blog";
 import { fetchNews } from "@lib/cision";
 import { fetchContent } from "@lib/contenful";
 
-export default function Home({ content, news }) {
+export default function Home({ content, news, page }) {
   const getContent = (type) => content.find((item) => item.type === type);
   return (
-    <Layout darkModeFooter={true}>
+    <Layout darkModeFooter={true} page={page}>
       <Hero content={getContent("homeHero")} />
       <Benefits content={getContent("homeBenefits")} />
-      <Services />
+      <Services content={getContent("homePortfolio")} />
       <Testimonials />
       <Awards content={getContent("homePartners")} />
       <div className="bg-secondary mb-5 pt-5">
@@ -28,11 +28,12 @@ export default function Home({ content, news }) {
 
 export const getStaticProps = async ({ params, query }) => {
   const content = await fetchContent({
-    components: ["homeHero", "homeBenefits", "homePartners", "urls"],
+    components: ["homeHero", "homeBenefits", "homePartners", "homePortfolio", "urls", "cookies"],
   });
 
   const getContent = (type) => content.find((item) => item.type === type);
   const urls = getContent("urls");
+  const page = getContent("cookies");
   const newsUrls = urls.data.items[0].fields.news;
   const response = await fetchNews(newsUrls, 0);
   // map news items so we pull correct image assets as well
@@ -49,6 +50,6 @@ export const getStaticProps = async ({ params, query }) => {
   };
 
   return {
-    props: { content, news },
+    props: { content, news, page },
   };
 };
