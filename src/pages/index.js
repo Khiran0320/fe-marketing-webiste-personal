@@ -18,7 +18,7 @@ export default function Home({ content, page }) {
       <Testimonials content={getContent("homeServices")} />
       <Awards content={getContent("homePartners")} />
       <div className="bg-secondary mb-5 pt-5">
-        <BlogFragment content={getContent("homeBlogType")} />
+        <BlogFragment content={getContent("homeBlogType")} images={getContent("homeBlogImages")} />
         <ContactCTA />
       </div>
     </Layout>
@@ -27,7 +27,7 @@ export default function Home({ content, page }) {
 
 export const getStaticProps = async () => {
   const content = await fetchContent({
-    components: ["homeHero", "homeBenefits", "homePartners", "homePortfolio", "homeServices", "homeBlogType", "cookies"],
+    components: ["homeHero", "homeBenefits", "homePartners", "homePortfolio", "homeServices", "homeBlogType", "homeBlogImages", "cookies"],
   });
 
   const getContent = (type) => content.find((item) => item.type === type);

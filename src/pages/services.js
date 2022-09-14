@@ -67,7 +67,6 @@ export default function Services({ content }) {
             </div>
             <div className="col-md-6 ordr-md-1">
               <h2 className="h3 mb-sm-4">Products</h2>
-              <p>Fineqia provides a UK platform and associated services to support security issuances and manage administration of debt securities such as bonds. It acts as a broker bringing an issuing company&apos;s bonds to market, distributing and marketing such bonds, as well as transparently highlighting the risks and objectively outlining opportunities involved.</p>
               <div className="prose prose:slate">
                 <ul>
                   {products &&
