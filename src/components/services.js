@@ -5,7 +5,6 @@ import Link from "next/link";
 export default function Services({ content }) {
   let items = content ? content.data.items : [];
   items = items.sort((a, b) => a.fields.sortOrder - b.fields.sortOrder).map((item) => item.fields);
-  console.log(items);
 
   return (
     <section className="container mb-5 pb-2 pb-md-4 pb-lg-5">

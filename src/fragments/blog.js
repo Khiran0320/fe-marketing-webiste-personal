@@ -1,72 +1,95 @@
 /* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
+import { useEffect, useState } from "react";
+
+const truncate = (str, len) => str.slice?.(0, len) + "...";
 
 export default function BlogFragment({ content }) {
-  content = content
-    .map((c) => c.release)
-    .sort((a, b) => b.modified[0] - a.modified[0])
-    .slice(0, 3);
+  const [items, setItems] = useState(null);
+
+  useEffect(() => {
+    const type = content.data.items[0].fields.type;
+
+    const loadContent = async (type) => {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=${type}`);
+      const content = await response.json();
+      const first = content.data
+        .map((i) => i.fields)
+        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .slice(0, 3);
+      setItems(first);
+    };
+
+    loadContent(type).catch((e) => console.log(e));
+  }, [content.data.items]);
 
   return (
     <section className="container mb-5 py-lg-5">
       <h2 className="h1 mb-4 pb-3 text-center">Latest News</h2>
-      <div className="row">
-        <div className="col-lg-5 col-12 mb-lg-0 mb-4">
-          {/* Article */}
-          <article className="card h-100 border-0 shadow-sm">
-            <div className="position-relative">
-              <Image src="https://img.freepik.com/free-photo/wooden-table-product-background_53876-89448.jpg?w=1380&t=st=1657101961~exp=1657102561~hmac=290012ad534d2c0b571784f51ac60538d31ac97d8bd7a86d6ab815caf38b0dd8" layout="responsive" width="450" height="250" className="card-img-top" alt="Image" />
-            </div>
-            <div className="card-body pb-4">
-              <div className="d-flex align-items-center justify-content-between mb-3">
-                <span className="fs-sm text-muted">{new Date(content[0].releaseDate[0]).toDateString()}</span>
+      {items ? (
+        <div className="row">
+          <div className="col-lg-5 col-12 mb-lg-0 mb-4">
+            <article className="card h-100 border-0 shadow-sm">
+              <div className="position-relative">
+                <Image src="https://img.freepik.com/free-photo/wooden-table-product-background_53876-89448.jpg?w=1380&t=st=1657101961~exp=1657102561~hmac=290012ad534d2c0b571784f51ac60538d31ac97d8bd7a86d6ab815caf38b0dd8" layout="responsive" width="450" height="250" className="card-img-top" alt="Image" />
               </div>
-              <h3 className="h5 mb-0">{content[0].headline[0]}</h3>
-              <div className="mt-2" dangerouslySetInnerHTML={{ __html: content[0].summary[0] }}></div>
-              <a href={content[0].url[0]} target="_blank" className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
-                Read More
-              </a>
-            </div>
-          </article>
-        </div>
-        <div className="col">
-          {/* Article */}
-          <article className="card border-0 shadow-sm overflow-hidden mb-4">
-            <div className="row g-1">
-              <div className="col-sm-12">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <span className="fs-sm text-muted">{new Date(content[1].releaseDate[0]).toDateString()}</span>
-                  </div>
-                  <h3 className="h5">{content[1].headline[0]}</h3>
-                  <div className="mt-2" dangerouslySetInnerHTML={{ __html: content[0].summary[0] }}></div>
+              <div className="card-body pb-4">
+                <div className="d-flex align-items-center justify-content-left mb-3">
+                  <span className="fs-sm text-muted border-end pe-2">{new Date(items[0].date).toDateString()}</span>
+                  <span className="ps-2 fs-sm" style={{ color: "#f99172" }}>
+                    {new URL(items[0].link).hostname.replace("www.", "")}
+                  </span>
                 </div>
+                <h3 className="h5 mb-0">{items[0].heading}</h3>
+                <div className="mt-2 pb-5" dangerouslySetInnerHTML={{ __html: truncate(items[0].content.content[0].content[0].value, 200) }}></div>
+                <a href={items[0].link} target="_blank" className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
+                  Read More
+                </a>
               </div>
-              <a href={content[1].url[0]} target="_blank" className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
-                Read More
-              </a>
-            </div>
-          </article>
-
-          {/* Article */}
-          <article className="card border-0 shadow-sm overflow-hidden">
-            <div className="row g-1">
-              <div className="col-sm-12">
-                <div className="card-body">
-                  <div className="d-flex align-items-center mb-3">
-                    <span className="fs-sm text-muted">{new Date(content[2].releaseDate[0]).toDateString()}</span>
+            </article>
+          </div>
+          <div className="col">
+            <article className="card border-0 shadow-sm overflow-hidden mb-4">
+              <div className="row g-1">
+                <div className="col-sm-12">
+                  <div className="card-body">
+                    <div className="d-flex align-items-center justify-content-left mb-3">
+                      <span className="fs-sm text-muted border-end pe-2">{new Date(items[1].date).toDateString()}</span>
+                      <span className="ps-2 fs-sm" style={{ color: "#f99172" }}>
+                        {new URL(items[1].link).hostname.replace("www.", "")}
+                      </span>
+                    </div>
+                    <h3 className="h5">{items[1].heading}</h3>
+                    <div className="mt-2 pb-5" dangerouslySetInnerHTML={{ __html: truncate(items[1].content.content[0].content[0].value, 200) }}></div>
                   </div>
-                  <h3 className="h5">{content[2].headline[0]}</h3>
-                  <div className="mt-2" dangerouslySetInnerHTML={{ __html: content[2].summary[0] }}></div>
                 </div>
+                <a href={items[1].link} target="_blank" className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
+                  Read More
+                </a>
               </div>
-              <a href={content[2].url[0]} target="_blank" className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
-                Read More
-              </a>
-            </div>
-          </article>
+            </article>
+            <article className="card border-0 shadow-sm overflow-hidden">
+              <div className="row g-1">
+                <div className="col-sm-12">
+                  <div className="card-body">
+                    <div className="d-flex align-items-center justify-content-left mb-3">
+                      <span className="fs-sm text-muted border-end pe-2">{new Date(items[2].date).toDateString()}</span>
+                      <span className="ps-2 fs-sm" style={{ color: "#f99172" }}>
+                        {new URL(items[2].link).hostname.replace("www.", "")}
+                      </span>
+                    </div>
+                    <h3 className="h5">{items[2].heading}</h3>
+                    <div className="mt-2 pb-5" dangerouslySetInnerHTML={{ __html: truncate(items[2].content.content[0].content[0].value, 200) }}></div>
+                  </div>
+                </div>
+                <a href={items[2].link} target="_blank" className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
+                  Read More
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
+      ) : null}
     </section>
   );
 }
