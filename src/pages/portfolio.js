@@ -10,7 +10,6 @@ export default function Portfolio({ content }) {
     const response = getContent("homePortfolio");
     const data = response.data.items.map((i) => i.fields);
     setItems(data);
-    console.log(data);
   }, [content]);
   return (
     <Layout darkModeFooter={true}>
