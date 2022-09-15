@@ -12,7 +12,6 @@ export default function Services({ content }) {
         <div className="card-body mx-auto" style={{ maxWidth: "860px" }}>
           <h2 className="h1 mb-4 text-center">Our Portfolio</h2>
 
-          {/* Accordion: Alternative style */}
           <div className="accordion" id="accordion-services">
             {/* Item */}
             {items &&

@@ -5,12 +5,14 @@ import { useEffect, useState } from "react";
 
 export default function Portfolio({ content }) {
   const [items, setItems] = useState(null);
+
   useEffect(() => {
     const getContent = (type) => content.find((item) => item.type === type);
     const response = getContent("homePortfolio");
     const data = response.data.items.map((i) => i.fields);
     setItems(data);
   }, [content]);
+
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
@@ -30,7 +32,7 @@ export default function Portfolio({ content }) {
                         <div className="ps-md-4 ms-md-2">
                           <h2 className="h3">{item.companyName}</h2>
 
-                          <p className="d-md-none d-lg-block pb-3 mb-2 mb-md-3">Malesuada eu cursus natoque purus ipsum nunc, velit cras tellus. Maecenas viverra pellentesque at ultrices purus vitae quis erat volutpat. Turpis auctor neque bibendum id pellentesque ut egestas. Donec ut faucibus nisl nec at purus. Cursus vel gravida gravida purus varius feugiat.Semper mauris id adipiscing est. Nam leo rutrum gravida curabitur at vel risus.</p>
+                          <p className="d-md-none d-lg-block pb-3 mb-2 mb-md-3">{item.description.content[0].content[0].value}</p>
                           {item.linkUrl ? (
                             <a href={`${item.linkUrl}`} target="_blank" className="btn btn-outline-primary" rel="noreferrer">
                               Find out more
