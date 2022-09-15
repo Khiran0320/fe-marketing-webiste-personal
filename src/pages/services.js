@@ -3,7 +3,9 @@ import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-const md = require("markdown-it")();
+const md = require("markdown-it")({
+  html: true,
+});
 
 export default function Services({ content }) {
   const [items, setItems] = useState("");
@@ -13,25 +15,22 @@ export default function Services({ content }) {
     const data = getContent("pageServices");
     const parsed = data.data.items.map((i) => i.fields).sort((a, b) => a.sortOrder - b.sortOrder);
     setItems(parsed);
+    console.log(parsed);
   }, [content]);
 
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
-        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
-          <div className="d-lg-none" style={{ height: "960px" }}></div>
-          <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
-        </div>
-
         <div className="container position-relative zindex-5 pt-5 px-3">
           <Breadcrumb />
         </div>
         <h1 className="container pb-4 mt-n1 mt-lg-0">Services</h1>
+        <div className="zindex-1 position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}></div>
 
         {items &&
           items.map((item, index) => {
             return (
-              <section key={index} className="container pt-2 pt-lg-3 pb-5">
+              <section key={index} className="container pt-2 pt-lg-3 pb-5 zindex-5 position-relative">
                 <div className="row">
                   <div className={`${index % 2 ? "order-md-2" : ""} col-md-6 pb-2 pb-md-0 mb-4 mb-md-0`}>
                     <div className="pe-lg-5">
