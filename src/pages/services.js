@@ -52,62 +52,6 @@ export default function Services({ content }) {
               </section>
             );
           })}
-
-        {/* <section className="container pt-2 pt-lg-3 pb-5">
-          <div className="row">
-            <div className="col-md-6 pb-2 pb-md-0 mb-4 mb-md-0">
-              <div className="pe-lg-5">
-                <Image src="/assets/img/services/service01.jpg" width="510" height="462" className="rounded-3" alt="Image" />
-              </div>
-            </div>
-            <div className="col-md-6">
-              {lines &&
-                lines
-                  .sort((a, b) => a.sortOrder - b.sortOrder)
-                  .map((line, index) => {
-                    return (
-                      <div key={index} className="col-md-12">
-                        <h2 className="h3 mb-sm-4">{line.businessLine}</h2>
-
-                        <div className="row row-cols-1 row-cols-sm-1 g-0">
-                          <div className="col d-flex align-items-center">
-                            <p>{line.description.content[0].content[0].value}</p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-            </div>
-          </div>
-        </section> */}
-
-        {/* <section className="container pt-2 pt-lg-3 pb-5">
-          <div className="row">
-            <div className="col-md-6 order-md-2 pb-2 pb-md-0 mb-4 mb-md-0">
-              <div className="ps-lg-5">
-                <Image src="/assets/img/services/service02.jpg" width="510" height="462" className="rounded-3" alt="Image" />
-              </div>
-            </div>
-            <div className="col-md-6 ordr-md-1">
-              <h2 className="h3 mb-sm-4">Products</h2>
-              <div className="prose prose:slate">
-                <ul>
-                  {products &&
-                    products
-                      .sort((a, b) => a.sortOrder - b.sortOrder)
-                      .map((product, index) => {
-                        return (
-                          <li key={index} className="col-md-12">
-                            <span className="mb-sm-4 fw-bold">{product.productName}</span>
-                            <p>{product.description.content[0].content[0].value}</p>
-                          </li>
-                        );
-                      })}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>  */}
       </div>
     </Layout>
   );
