@@ -4,7 +4,6 @@ import SocialMedia from "@components/social";
 import Image from "next/image";
 import Breadcrumb from "../fragments/breadcrumb";
 
-// contentful
 import { fetchContent } from "@lib/contenful";
 import { useEffect, useState } from "react";
 

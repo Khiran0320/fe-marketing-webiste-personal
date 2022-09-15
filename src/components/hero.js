@@ -16,7 +16,7 @@ export default function Hero({ content }) {
               </h1>
               <div className="d-md-flex align-items-md-start flex-sm-column gap-4">
                 {/* <p className="d-lg-block d-none mb-0 col-8">Tap into unique opportunities in a growing worldwide crypto economy.</p> */}
-                <Link href="/services">
+                <Link href="/services" passHref>
                   <a className="btn btn-xl btn-primary flex-shrink-0 me-md-4 mb-md-0 mb-sm-4 mb-3">Find out more</a>
                 </Link>
               </div>

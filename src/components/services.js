@@ -12,7 +12,6 @@ export default function Services({ content }) {
         <div className="card-body mx-auto" style={{ maxWidth: "860px" }}>
           <h2 className="h1 mb-4 text-center">Our Portfolio</h2>
 
-          {/* Accordion: Alternative style */}
           <div className="accordion" id="accordion-services">
             {/* Item */}
             {items &&
@@ -33,11 +32,13 @@ export default function Services({ content }) {
                           </div>
                         </div>
                         <div className="d-flex flex-md-row align-items-md-end justify-content-md-end w-100">
-                          <Link href={item.linkUrl}>
-                            <a target="_blank" className="btn btn-sx flex-shrink-0 me-md-4 mb-md-3 mt-md-3 mb-sm-4 mb-5 p-0" style={{ color: "purple" }}>
-                              Find out more
-                            </a>
-                          </Link>
+                          {item.linkUrl ? (
+                            <Link href={item.linkUrl} passHref>
+                              <a target="_blank" className="btn btn-sx flex-shrink-0 me-md-4 mb-md-3 mt-md-3 mb-sm-4 mb-5 p-0" style={{ color: "purple" }}>
+                                Find out more
+                              </a>
+                            </Link>
+                          ) : null}
                         </div>
                       </div>
                     </div>

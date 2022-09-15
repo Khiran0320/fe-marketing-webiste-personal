@@ -3,6 +3,10 @@ a {
   text-decoration: none;
 }
 
+section a {
+  color: #f16f47;
+}
+
 * {
   box-sizing: border-box;
 }

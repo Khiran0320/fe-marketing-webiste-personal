@@ -172,6 +172,6 @@ export const getStaticProps = async () => {
 
   return {
     props: { newsItems, newsUrls, stockUrl, newsAlertUrl },
-    // revalidate: 10,
+    revalidate: 300,
   };
 };

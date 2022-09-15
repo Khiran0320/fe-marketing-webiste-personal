@@ -55,6 +55,11 @@ export default function Header() {
                         <a className="dropdown-item">Advisory</a>
                       </Link>
                     </li>
+                    <li>
+                      <Link href="/portfolio" passHref>
+                        <a className="dropdown-item">Portfolio</a>
+                      </Link>
+                    </li>
                   </ul>
                 </li>
                 <li className="nav-item">
