@@ -34,5 +34,6 @@ export const getStaticProps = async () => {
   const page = getContent("cookies");
   return {
     props: { content, page },
+    revalidate: 300,
   };
 };
