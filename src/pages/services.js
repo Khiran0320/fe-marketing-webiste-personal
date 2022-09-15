@@ -3,7 +3,7 @@ import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-var md = require("markdown-it")();
+const md = require("markdown-it")();
 
 export default function Services({ content }) {
   const [items, setItems] = useState("");
@@ -12,7 +12,6 @@ export default function Services({ content }) {
     const getContent = (type) => content.find((item) => item.type === type);
     const data = getContent("pageServices");
     const parsed = data.data.items.map((i) => i.fields).sort((a, b) => a.sortOrder - b.sortOrder);
-    console.log(parsed);
     setItems(parsed);
   }, [content]);
 
