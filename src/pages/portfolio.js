@@ -16,9 +16,12 @@ export default function Portfolio({ content }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
+        <div className="zindex-1 position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}></div>
+
         <div className="container position-relative zindex-5 pt-5 px-3">
           <Breadcrumb />
           <h1 className="pb-3 pb-lg-4">Our Portfolio</h1>
+
           <div className="row pb-5 mb-md-2 mb-lg-4 mb-xl-5">
             <section className="container pb-2 pb-lg-3">
               {items &&
