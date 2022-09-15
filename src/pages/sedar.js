@@ -45,6 +45,6 @@ export const getStaticProps = async () => {
 
   return {
     props: { frame },
-    // revalidate: 10,
+    revalidate: 300,
   };
 };
