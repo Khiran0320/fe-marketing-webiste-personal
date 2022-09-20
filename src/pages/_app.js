@@ -14,6 +14,17 @@ function MyApp({ Component, pageProps }) {
         <link rel="shortcut icon" href="assets/favicon/fineqia_blue.png" />
       </Head>
 
+      <Script src="https://www.googletagmanager.com/gtag/js?id=G-MRZFG68Z58" strategy="afterInteractive" />
+      <Script id="google-analytics" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-MRZFG68Z58');
+        `}
+      </Script>
+
       <Component {...pageProps} />
 
       {/* Vendor Scripts */}
