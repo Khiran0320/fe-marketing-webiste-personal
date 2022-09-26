@@ -10,7 +10,6 @@ import { FacebookShareButton, LinkedinShareButton, TwitterShareButton, WhatsappS
 export default function Article({ article, host }) {
   const router = useRouter();
   const loc = `${host}${router.asPath}`;
-  console.log(loc);
 
   return (
     <Layout darkModeFooter={true}>

@@ -1,0 +1,81 @@
+/* eslint-disable @next/next/no-css-tags */
+import { useEffect, useState } from "react";
+
+export default function Conesnt({ visible }) {
+  const [show, setShow] = useState(false);
+  const [content, setContent] = useState(null);
+  useEffect(() => {
+    const loadContent = async () => {
+      const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
+      const content = await contentItems.json();
+      console.log(content.data[0].fields);
+      setContent(content.data[0].fields);
+    };
+
+    loadContent().catch((e) => console.log(e));
+
+    setShow(visible), [visible];
+  }, [visible]);
+
+  function close(e) {
+    e.preventDefault();
+    setShow(false);
+    document.body.classList.remove("has-modal-open");
+  }
+
+  function submit(e) {
+    e.preventDefault();
+    const region = document.querySelector("#region").value;
+    const investor = document.querySelector("#investor_type").value;
+    localStorage.setItem("region", region);
+    localStorage.setItem("investor", investor);
+    setShow(false);
+  }
+
+  return (
+    <div className={`modal fade ${show ? "show-me" : null}`} id="modalId" tabIndex="-1" role="dialog">
+      <div className="modal-dialog modal-dialog-centered" role="document">
+        <div className="modal-content">
+          <div className="modal-header">
+            <div>
+              <h3>Consent Preferences</h3>
+              <p>Global company. Please select your region and investor type to help us show you suitable content.</p>
+            </div>
+            <button className="btn-close" type="button" data-bs-dismiss="modal" onClick={close} aria-label="Close"></button>
+          </div>
+
+          <div className="modal-body tab-content py-4">
+            <form className="tab-pane fade show active" autoComplete="off" id="signin" onSubmit={submit}>
+              <div className="mb-3">
+                <label className="form-label">Country or Region</label>
+                <div className="input-group">
+                  <select className="form-select" id="region">
+                    {content && content.countryOrRegion.map((item, index) => <option key={index}>{item}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div className="mb-5">
+                <label className="form-label">Investor Type</label>
+                <div className="input-group">
+                  <select className="form-select" id="investor_type">
+                    {content && content.investorType.map((item, index) => <option key={index}>{item}</option>)}
+                  </select>
+                </div>
+              </div>
+              <button className="btn btn-primary d-block w-100 mb-3" style={{ background: "#a1bfbe", borderColor: "#a1bfbe" }} type="submit">
+                Confirm
+              </button>
+              <small>
+                By clicking confirm, you acknowledge our{" "}
+                <a style={{ color: "#f16f47" }} href="#">
+                  legal notice
+                </a>
+                .
+              </small>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

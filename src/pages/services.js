@@ -15,7 +15,6 @@ export default function Services({ content }) {
     const data = getContent("pageServices");
     const parsed = data.data.items.map((i) => i.fields).sort((a, b) => a.sortOrder - b.sortOrder);
     setItems(parsed);
-    console.log(parsed);
   }, [content]);
 
   return (
