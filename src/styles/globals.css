@@ -315,7 +315,7 @@ a:hover,
 
 .alert-dark {
   border-radius: 0;
-  z-index: 99999;
+  z-index: 2;
 }
 
 .col-2-grid {
@@ -618,4 +618,14 @@ a.read-more-home:hover {
 
 .md-footer.show {
   display: block;
+}
+.bx-globe {
+  position: absolute;
+  top: 2px;
+  right: 35px;
+  font-size: 1.3rem;
+}
+
+.region {
+  position: relative;
 }

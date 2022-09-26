@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "../fragments/logo";
 
+import "/node_modules/flag-icons/css/flag-icons.min.css";
+
 export default function Header() {
   const [scroll, setScroll] = useState(false);
   const [showAlert, setShowAlert] = useState(true);
@@ -27,7 +29,6 @@ export default function Header() {
       <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : null} ${scroll ? "navbar-stuck" : ""} `}>
         <div className="container px-3">
           <Logo />
-
           <div id="navbarNav" className="offcanvas offcanvas-end">
             <div className="offcanvas-header border-bottom">
               <h5 className="offcanvas-title">Menu</h5>
@@ -108,7 +109,14 @@ export default function Header() {
               </ul>
             </div>
           </div>
-          {/* <ThemeSwitcher /> */}
+          {/* show region */}
+          <div className="region border-end border-2" href="#" id="navbarDropdown-5" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i className="bx bx-globe lead"></i> <span className="fw-bold px-2">EN</span>
+          </div>
+          <div className="region mx-2" href="#" id="navbarDropdown-5" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span className="fi fi-eu"></span> <span className="fw-bold px-2">EU</span>
+          </div>
+
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
