@@ -27,6 +27,7 @@ export default function Conesnt({ visible }) {
     const investor = document.querySelector("#investor_type").value;
     localStorage.setItem("region", region);
     localStorage.setItem("investor", investor);
+    document.body.classList.remove("has-modal-open");
     setShow(false);
   }
 
