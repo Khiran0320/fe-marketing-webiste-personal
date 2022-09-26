@@ -582,3 +582,8 @@ a.read-more-home:hover {
   background: #a3bfc1 !important;
   color: white !important;
 }
+
+.collapse,
+.collapse-btn {
+  margin-bottom: 0;
+}

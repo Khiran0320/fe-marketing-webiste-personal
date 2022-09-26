@@ -95,7 +95,11 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-
+                <li className="nav-item">
+                  <Link href="/faq" passHref>
+                    <span className="nav-link pointer">FAQ</span>
+                  </Link>
+                </li>
                 <li className="nav-item">
                   <Link href="/contact" passHref>
                     <span className="nav-link pointer">Contact</span>
