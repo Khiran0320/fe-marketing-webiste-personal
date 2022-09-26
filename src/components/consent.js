@@ -8,12 +8,11 @@ export default function Conesnt({ visible }) {
     const loadContent = async () => {
       const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
       const content = await contentItems.json();
-      console.log(content.data[0].fields);
       setContent(content.data[0].fields);
+      localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
     };
 
     loadContent().catch((e) => console.log(e));
-
     setShow(visible), [visible];
   }, [visible]);
 
@@ -50,6 +49,9 @@ export default function Conesnt({ visible }) {
                 <label className="form-label">Country or Region</label>
                 <div className="input-group">
                   <select className="form-select" id="region">
+                    <option disabled selected hidden>
+                      Select your country/region
+                    </option>
                     {content && content.countryOrRegion.map((item, index) => <option key={index}>{item}</option>)}
                   </select>
                 </div>
@@ -58,6 +60,9 @@ export default function Conesnt({ visible }) {
                 <label className="form-label">Investor Type</label>
                 <div className="input-group">
                   <select className="form-select" id="investor_type">
+                    <option disabled selected hidden>
+                      Select your investor type
+                    </option>
                     {content && content.investorType.map((item, index) => <option key={index}>{item}</option>)}
                   </select>
                 </div>
@@ -67,7 +72,7 @@ export default function Conesnt({ visible }) {
               </button>
               <small>
                 By clicking confirm, you acknowledge our{" "}
-                <a style={{ color: "#f16f47" }} href="#">
+                <a href="/legal" target="_blank" style={{ color: "#f16f47" }}>
                   legal notice
                 </a>
                 .

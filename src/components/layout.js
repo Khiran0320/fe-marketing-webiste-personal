@@ -11,7 +11,7 @@ export default function Layout({ children, title = "Fineqia", darkModeFooter = f
   useEffect(() => {
     const reqion = localStorage.getItem("region");
     const investor = localStorage.getItem("investor");
-    if (!reqion || !investor) {
+    if ((!reqion || !investor) && !location.pathname.includes("legal")) {
       setShow(true);
       document.body.classList.add("has-modal-open");
     }

@@ -607,3 +607,15 @@ a.read-more-home:hover {
 .modal button.btn.btn-primary:hover {
   opacity: 0.7;
 }
+
+.show-legal {
+  cursor: pointer;
+}
+
+.md-footer {
+  display: none;
+}
+
+.md-footer.show {
+  display: block;
+}
