@@ -64,6 +64,11 @@ export default function Header() {
                   </ul>
                 </li>
                 <li className="nav-item">
+                  <Link href="/products" passHref>
+                    <span className="nav-link pointer">Products</span>
+                  </Link>
+                </li>
+                <li className="nav-item">
                   <Link href="/services" passHref>
                     <span className="nav-link pointer">Services</span>
                   </Link>
