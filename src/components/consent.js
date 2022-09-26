@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-css-tags */
 import { useEffect, useState } from "react";
 
 export default function Conesnt({ visible }) {
