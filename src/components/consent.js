@@ -1,7 +1,11 @@
+import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
+import { consentAtom, flagAtom, regionAtom } from "../utils/atom";
 
 export default function Conesnt({ visible }) {
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useAtom(consentAtom);
+  const [flag, setFlag] = useAtom(flagAtom);
+  const [region, setRegion] = useAtom(regionAtom);
   const [content, setContent] = useState(null);
   useEffect(() => {
     const loadContent = async () => {
@@ -13,7 +17,7 @@ export default function Conesnt({ visible }) {
 
     loadContent().catch((e) => console.log(e));
     setShow(visible), [visible];
-  }, [visible]);
+  }, [setShow, visible]);
 
   function close(e) {
     e.preventDefault();
@@ -27,6 +31,11 @@ export default function Conesnt({ visible }) {
     const investor = document.querySelector("#investor_type").value;
     localStorage.setItem("region", region);
     localStorage.setItem("investor", investor);
+    let flag = localStorage.getItem("region").slice(0, 2).toLowerCase();
+    if (flag === "un") flag = "gb";
+    if (flag === "al") flag = "xx";
+    setFlag(flag);
+    setRegion(localStorage.getItem("region"));
     document.body.classList.remove("has-modal-open");
     setShow(false);
   }

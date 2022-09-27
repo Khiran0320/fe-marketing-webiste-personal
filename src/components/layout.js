@@ -4,9 +4,12 @@ import Conesnt from "./consent";
 import Footer from "./footer";
 import Header from "./header";
 
+import { useAtom } from "jotai";
+import { consentAtom } from "../utils/atom";
+
 export default function Layout({ children, title = "Fineqia", darkModeFooter = false, page }) {
   const [data, setData] = useState(null);
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useAtom(consentAtom);
 
   useEffect(() => {
     const reqion = localStorage.getItem("region");
@@ -22,7 +25,7 @@ export default function Layout({ children, title = "Fineqia", darkModeFooter = f
       setData(content.data);
     };
     loadData().catch((e) => console.log(e));
-  }, [show]);
+  }, [setShow, show]);
 
   return (
     <>

@@ -5,12 +5,23 @@ import Logo from "../fragments/logo";
 
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 
+import { useAtom } from "jotai";
+import { consentAtom, flagAtom, regionAtom } from "../utils/atom";
+
 export default function Header() {
   const [scroll, setScroll] = useState(false);
+  const [flag, setFlag] = useAtom(flagAtom);
+  const [region, setRegion] = useAtom(regionAtom);
   const [showAlert, setShowAlert] = useState(true);
+  const [show, setShow] = useAtom(consentAtom);
   useEffect(() => {
     const show = localStorage.getItem("show-alert");
     show !== "false" ? setShowAlert(true) : setShowAlert(false);
+    let flag = localStorage.getItem("region").slice(0, 2).toLowerCase();
+    if (flag === "un") flag = "gb";
+    if (flag === "al") flag = "xx";
+    setFlag(flag);
+    setRegion(localStorage.getItem("region"));
 
     window.addEventListener("scroll", () => {
       setScroll(window.scrollY > 600);
@@ -21,6 +32,12 @@ export default function Header() {
     e.preventDefault();
     localStorage.setItem("show-alert", "false");
     setShowAlert(false);
+  }
+
+  function showConsent(e) {
+    e.preventDefault();
+    setShow(true);
+    document.body.classList.add("has-modal-open");
   }
 
   return (
@@ -114,12 +131,11 @@ export default function Header() {
               </ul>
             </div>
           </div>
-          {/* show region */}
-          <div className="region border-end border-2" href="#" id="navbarDropdown-5" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <div className="region border-end border-2">
             <i className="bx bx-globe lead"></i> <span className="fw-bold px-2">EN</span>
           </div>
-          <div className="region mx-2" href="#" id="navbarDropdown-5" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <span className="fi fi-eu"></span> <span className="fw-bold px-2">EU</span>
+          <div className="region mx-2 pointer" onClick={showConsent}>
+            <span className={`fi fi-${flag}`}></span> <span className="fw-bold px-2">{region}</span>
           </div>
 
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
