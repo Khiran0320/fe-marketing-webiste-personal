@@ -26,7 +26,7 @@ export default function Header() {
     window.addEventListener("scroll", () => {
       setScroll(window.scrollY > 600);
     });
-  }, []);
+  }, [setFlag, setRegion]);
 
   function dismiss(e) {
     e.preventDefault();
