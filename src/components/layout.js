@@ -12,13 +12,6 @@ export default function Layout({ children, title = "Fineqia", darkModeFooter = f
   const [show, setShow] = useAtom(consentAtom);
 
   useEffect(() => {
-    const reqion = localStorage.getItem("region");
-    const investor = localStorage.getItem("investor");
-    if ((!reqion || !investor) && !location.pathname.includes("legal")) {
-      setShow(true);
-      document.body.classList.add("has-modal-open");
-    }
-
     const loadData = async () => {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=cookies`);
       const content = await response.json();

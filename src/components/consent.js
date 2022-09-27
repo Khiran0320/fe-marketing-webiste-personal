@@ -1,4 +1,5 @@
 import { useAtom } from "jotai";
+import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { consentAtom, flagAtom, regionAtom } from "../utils/atom";
 
@@ -7,6 +8,7 @@ export default function Conesnt({ visible }) {
   const [flag, setFlag] = useAtom(flagAtom);
   const [region, setRegion] = useAtom(regionAtom);
   const [content, setContent] = useState(null);
+  const router = useRouter();
   useEffect(() => {
     const loadContent = async () => {
       const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
@@ -23,6 +25,7 @@ export default function Conesnt({ visible }) {
     e.preventDefault();
     setShow(false);
     document.body.classList.remove("has-modal-open");
+    document.body.classList.remove("route:products");
   }
 
   function submit(e) {
@@ -31,12 +34,21 @@ export default function Conesnt({ visible }) {
     const investor = document.querySelector("#investor_type").value;
     localStorage.setItem("region", region);
     localStorage.setItem("investor", investor);
-    let flag = localStorage.getItem("region").slice(0, 2).toLowerCase();
+    let flag = region?.slice(0, 2).toLowerCase() || "eu";
     if (flag === "un") flag = "gb";
     if (flag === "al") flag = "xx";
     setFlag(flag);
-    setRegion(localStorage.getItem("region"));
+    setRegion(region || "European Union");
+
+    // check if route exists, if so proceed
+    const redirectTo = document.body.classList.value.split("route:")[1];
+    console.log("rediect", redirectTo);
+    if (redirectTo) {
+      console.log("pushing", `/${redirectTo}`);
+      router.push(`/${redirectTo}`);
+    }
     document.body.classList.remove("has-modal-open");
+    document.body.classList.remove("route:products");
     setShow(false);
   }
 

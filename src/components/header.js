@@ -14,19 +14,20 @@ export default function Header() {
   const [region, setRegion] = useAtom(regionAtom);
   const [showAlert, setShowAlert] = useState(true);
   const [show, setShow] = useAtom(consentAtom);
+
   useEffect(() => {
     const show = localStorage.getItem("show-alert");
     show !== "false" ? setShowAlert(true) : setShowAlert(false);
-    let flag = localStorage.getItem("region").slice(0, 2).toLowerCase();
+    let flag = region?.slice(0, 2).toLowerCase() || "eu";
     if (flag === "un") flag = "gb";
     if (flag === "al") flag = "xx";
     setFlag(flag);
-    setRegion(localStorage.getItem("region"));
+    setRegion(region);
 
     window.addEventListener("scroll", () => {
       setScroll(window.scrollY > 600);
     });
-  }, [setFlag, setRegion]);
+  }, [region, setFlag, setRegion]);
 
   function dismiss(e) {
     e.preventDefault();
@@ -38,6 +39,13 @@ export default function Header() {
     e.preventDefault();
     setShow(true);
     document.body.classList.add("has-modal-open");
+  }
+
+  function checkConsent(e) {
+    e.preventDefault();
+    setShow(true);
+    document.body.classList.add("has-modal-open");
+    document.body.classList.add("route:products");
   }
 
   return (
@@ -81,9 +89,9 @@ export default function Header() {
                   </ul>
                 </li>
                 <li className="nav-item">
-                  <Link href="/products" passHref>
+                  <span onClick={checkConsent}>
                     <span className="nav-link pointer">Products</span>
-                  </Link>
+                  </span>
                 </li>
                 <li className="nav-item">
                   <Link href="/services" passHref>
