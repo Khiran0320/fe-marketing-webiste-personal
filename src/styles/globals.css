@@ -629,3 +629,67 @@ a.read-more-home:hover {
 .region {
   position: relative;
 }
+
+.animated-bg {
+  filter: grayscale(1);
+  opacity: 0.3;
+  z-index: -99999;
+  transform: scale(6);
+  left: 29rem;
+  top: 13rem;
+}
+
+.footer {
+  z-index: 10;
+  position: relative;
+}
+
+.alert {
+  position: relative;
+  z-index: 10;
+}
+
+.products-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  align-items: center;
+  justify-content: center;
+  max-width: 700px;
+  margin: 0 auto;
+  gap: 25px;
+}
+
+.products-intro .swiper-slide {
+  /* max-width: 300px; */
+}
+
+@media (max-width: 692px) {
+  .products-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.page-wrapper {
+  overflow-x: hidden !important;
+}
+
+.list-no-style {
+  list-style-type: none;
+}
+
+.swiper-slide table {
+  width: 100%;
+  font-size: 14px;
+  table-layout: fixed;
+}
+
+.swiper-slide:hover {
+  cursor: pointer;
+}
+
+.swiper-slide .card-img {
+  filter: grayscale(1);
+}

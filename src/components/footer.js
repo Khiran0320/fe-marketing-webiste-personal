@@ -11,7 +11,7 @@ export default function Footer({ darkMode, page }) {
           <div className="row">
             <div className="col-lg-8 col-md-12">
               <div className="text-dark">
-                <Logo />
+                <Logo link={false} />
               </div>
               <p className="fs-sm pb-lg-3 mb-4">{footerAbout[0]?.fields.content.content[0].content[0].value}</p>
             </div>

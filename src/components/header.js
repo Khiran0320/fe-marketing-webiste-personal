@@ -53,7 +53,7 @@ export default function Header() {
       {showAlert ? <Updates show={setShowAlert} func={dismiss} /> : null}
       <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : null} ${scroll ? "navbar-stuck" : ""} `}>
         <div className="container px-3">
-          <Logo />
+          <Logo link={true} />
           <div id="navbarNav" className="offcanvas offcanvas-end">
             <div className="offcanvas-header border-bottom">
               <h5 className="offcanvas-title">Menu</h5>
