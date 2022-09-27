@@ -135,7 +135,7 @@ export default function Header() {
             <i className="bx bx-globe lead"></i> <span className="fw-bold px-2">EN</span>
           </div>
           <div className="region mx-2 pointer" onClick={showConsent}>
-            <span className={`fi fi-${flag}`}></span> <span className="fw-bold px-2">{region}</span>
+            {flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
           </div>
 
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
