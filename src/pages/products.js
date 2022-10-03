@@ -1,12 +1,12 @@
 import Layout from "@components/layout";
 import { fetchContent } from "@lib/contenful";
+import Image from "next/image";
 const md = require("markdown-it")({
   html: true,
 });
 
 export default function Products({ content }) {
   const data = content.data.items[0].fields;
-  // console.log(data);
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5" style={{ marginTop: "10em" }}>
@@ -25,7 +25,7 @@ export default function Products({ content }) {
               </div>
             </section>
 
-            <section className="container py-5 mt-2 mt-md-4 mt-lg-5 mb-xl-2">
+            <section className="container py-5 mt-2 mt-md-4 mt-lg-5">
               <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">{data.productsHeading}</h2>
               <div className="products-intro">
                 {data &&
@@ -34,7 +34,7 @@ export default function Products({ content }) {
                       <div className="swiper-slide" key={index}>
                         <div className="card card-portfolio">
                           <div className="card-img">
-                            <img src="assets/img/landing/intro/hero/bg.jpg" alt="Image" />
+                            <Image src="/assets/img/landing/intro/hero/bg.jpg" width={338} height={211} layout="responsive" alt="Image" />
                           </div>
                           <div className="card-body">
                             <p className="lead mb-2">{product}</p>
@@ -69,6 +69,19 @@ export default function Products({ content }) {
                             </div>
                           </div>
                         </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </section>
+            <section className="container py-1 mt-2 mt-md-4 mt-lg-5 mb-xl-2">
+              <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">Products Partners</h2>
+              <div className="partners">
+                {data &&
+                  data.productGeneralPartners.map((partner, index) => {
+                    return (
+                      <div className="single-partner" key={index}>
+                        <Image src={`https:${partner.fields.file.url}`} alt={partner.fields.title} width={250} height={280} layout="responsive" />
                       </div>
                     );
                   })}

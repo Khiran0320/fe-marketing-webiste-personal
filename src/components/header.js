@@ -136,13 +136,24 @@ export default function Header() {
                     <span className="nav-link pointer">Contact</span>
                   </Link>
                 </li>
+                <hr style={{ margin: "10px 0" }} />
+                <li className="nav-item">
+                  <div className="region d-block d-xl-none">
+                    <span className="bx bx-globe globe-mobile lead"></span> <span className="fw-bold px-2">EN</span>
+                  </div>
+                  <hr style={{ margin: "10px 0" }} />
+                  <div className="region mx-2 pointer d-block d-xl-none" onClick={showConsent}>
+                    {flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
+                  </div>
+                </li>
+                <hr style={{ margin: "10px 0" }} />
               </ul>
             </div>
           </div>
-          <div className="region border-end border-2">
-            <i className="bx bx-globe lead"></i> <span className="fw-bold px-2">EN</span>
+          <div className="region border-end border-2 d-none d-xl-block">
+            <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
           </div>
-          <div className="region mx-2 pointer" onClick={showConsent}>
+          <div className="region mx-2 pointer d-none d-xl-block" onClick={showConsent}>
             {flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
           </div>
 

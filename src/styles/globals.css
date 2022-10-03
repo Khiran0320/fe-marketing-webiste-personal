@@ -693,3 +693,23 @@ a.read-more-home:hover {
 .swiper-slide .card-img {
   filter: grayscale(1);
 }
+
+.globe-mobile {
+  position: relative;
+  top: 3px;
+  left: 7px;
+  margin-right: 9px;
+}
+
+.partners {
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+}
+
+.single-partner {
+  margin: 0 auto;
+  width: 250px;
+}

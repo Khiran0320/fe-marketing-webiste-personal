@@ -42,11 +42,7 @@ export default function Conesnt({ visible }) {
 
     // check if route exists, if so proceed
     const redirectTo = document.body.classList.value.split("route:")[1];
-    console.log("rediect", redirectTo);
-    if (redirectTo) {
-      console.log("pushing", `/${redirectTo}`);
-      router.push(`/${redirectTo}`);
-    }
+    if (redirectTo) router.push(`/${redirectTo}`);
     document.body.classList.remove("has-modal-open");
     document.body.classList.remove("route:products");
     setShow(false);
@@ -69,8 +65,8 @@ export default function Conesnt({ visible }) {
               <div className="mb-3">
                 <label className="form-label">Country or Region</label>
                 <div className="input-group">
-                  <select className="form-select" id="region">
-                    <option disabled selected hidden>
+                  <select className="form-select" id="region" defaultValue={"default"}>
+                    <option disabled value="default" hidden>
                       Select your country/region
                     </option>
                     {content && content.countryOrRegion.map((item, index) => <option key={index}>{item}</option>)}
@@ -80,8 +76,8 @@ export default function Conesnt({ visible }) {
               <div className="mb-5">
                 <label className="form-label">Investor Type</label>
                 <div className="input-group">
-                  <select className="form-select" id="investor_type">
-                    <option disabled selected hidden>
+                  <select className="form-select" id="investor_type" defaultValue={"default"}>
+                    <option disabled value="default" hidden>
                       Select your investor type
                     </option>
                     {content && content.investorType.map((item, index) => <option key={index}>{item}</option>)}
