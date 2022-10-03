@@ -713,3 +713,90 @@ a.read-more-home:hover {
   margin: 0 auto;
   width: 250px;
 }
+
+.sticky-sidebar {
+  position: fixed !important;
+  top: 0;
+}
+.no-sticky-sidebar {
+  position: relative !important;
+  top: 0;
+}
+
+.product-hero {
+  background: #a1bebf !important;
+}
+
+.product-footer {
+  background: ghostwhite !important;
+  font-size: 0.8rem;
+}
+
+.product-sidebar {
+  min-width: 415px;
+}
+
+.side-table {
+  width: 100%;
+}
+
+.side-table tr {
+  display: table-row;
+}
+
+.side-table tr:nth-child(even) {
+  background-color: ghostwhite;
+}
+
+.side-table tr td {
+  padding: 8px 10px;
+  font-size: 0.8em;
+}
+
+.side-table tr td:nth-child(odd) {
+  text-align: left;
+}
+
+.side-table tr td:nth-child(even) {
+  text-align: right;
+}
+
+.prodcut-subnav {
+  margin-top: -25px;
+}
+
+.navbar-product {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  padding-left: 0;
+  margin-bottom: 0;
+  list-style: none;
+}
+
+.greyscale-partners {
+  display: flex;
+  filter: grayscale(1);
+  grid-gap: 50px;
+  gap: 50px;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  justify-items: stretch;
+}
+
+.greyscale-partners .partner-image {
+  width: 150px;
+}
+
+.trading-info-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 692px) {
+  .sticky-sidebar {
+    position: relative !important;
+    top: 0;
+  }
+}

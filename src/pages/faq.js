@@ -6,7 +6,7 @@ export default function Faq({ content }) {
   return (
     <Layout darkModeFooter={true} className="position-relative">
       <div className="position-relative pt-5">
-        <div className="container position-relative zindex-5 pt-5 px-3">
+        <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
           <h1 className="pb-3 pb-lg-4">FAQ</h1>
           <div className="mb-5">

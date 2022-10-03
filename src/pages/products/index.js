@@ -1,16 +1,18 @@
 import Layout from "@components/layout";
 import { fetchContent } from "@lib/contenful";
 import Image from "next/image";
+import Link from "next/link";
 const md = require("markdown-it")({
   html: true,
 });
 
 export default function Products({ content }) {
   const data = content.data.items[0].fields;
+  // console.log(data);
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5" style={{ marginTop: "10em" }}>
-        <div className="container position-relative zindex-5 pt-5 px-3">
+        <div className="container position-relative  pt-5 px-3">
           <div className="mb-5">
             <section className="container pb-5 mb-md-3 mb-lg-5">
               <div className="row align-items-center justify-content-center">
@@ -32,43 +34,46 @@ export default function Products({ content }) {
                   data.productsList.map((product, index) => {
                     return (
                       <div className="swiper-slide" key={index}>
-                        <div className="card card-portfolio">
-                          <div className="card-img">
-                            <Image src="/assets/img/landing/intro/hero/bg.jpg" width={338} height={211} layout="responsive" alt="Image" />
-                          </div>
-                          <div className="card-body">
-                            <p className="lead mb-2">{product}</p>
-                            {/* <div className="card-portfolio-meta"> */}
-                            <div className="card-meta">
-                              <span className="text-muted">
-                                <table>
-                                  <tbody>
-                                    <tr>
-                                      <td>Fees</td>
-                                      <td>1.49% per annum</td>
-                                    </tr>
-                                    <tr>
-                                      <td>ISIN</td>
-                                      <td>CH0454664001</td>
-                                    </tr>
-                                    <tr>
-                                      <td>WKN</td>
-                                      <td>A2T64E</td>
-                                    </tr>
-                                    <tr>
-                                      <td>Bloomberg</td>
-                                      <td>ABTC SW</td>
-                                    </tr>
-                                    <tr>
-                                      <td>Lending</td>
-                                      <td>No</td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                              </span>
+                        {/* TODO: once content is there make it a correct link */}
+                        <Link href={`/${product.productIdName}`} passHref>
+                          <div className="card card-portfolio">
+                            <div className="card-img">
+                              <Image src="/assets/img/landing/intro/hero/bg.jpg" width={338} height={211} layout="responsive" alt="Image" />
+                            </div>
+                            <div className="card-body">
+                              <p className="lead mb-2">{product}</p>
+                              {/* <div className="card-portfolio-meta"> */}
+                              <div className="card-meta">
+                                <span className="text-muted">
+                                  <table>
+                                    <tbody>
+                                      <tr>
+                                        <td>Fees</td>
+                                        <td>1.49% per annum</td>
+                                      </tr>
+                                      <tr>
+                                        <td>ISIN</td>
+                                        <td>CH0454664001</td>
+                                      </tr>
+                                      <tr>
+                                        <td>WKN</td>
+                                        <td>A2T64E</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Bloomberg</td>
+                                        <td>ABTC SW</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Lending</td>
+                                        <td>No</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </span>
+                              </div>
                             </div>
                           </div>
-                        </div>
+                        </Link>
                       </div>
                     );
                   })}

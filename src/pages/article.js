@@ -14,7 +14,7 @@ export default function Article({ article, host }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
-        <div className="container position-relative zindex-5 pt-5 px-3">
+        <div className="container position-relative  pt-5 px-3">
           <nav className="pt-md-2 pt-lg-3 pb-4 pb-md-5 mb-xl-4" aria-label="breadcrumb">
             <ol className="breadcrumb mb-0">
               <li className="breadcrumb-item">

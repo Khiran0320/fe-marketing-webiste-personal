@@ -25,7 +25,7 @@ export default function Header() {
     setRegion(region);
 
     window.addEventListener("scroll", () => {
-      setScroll(window.scrollY > 600);
+      setScroll(window.scrollY > 450);
     });
   }, [region, setFlag, setRegion]);
 

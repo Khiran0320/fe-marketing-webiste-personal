@@ -20,7 +20,7 @@ export default function Services({ content }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
-        <div className="container position-relative zindex-5 pt-5 px-3">
+        <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
         </div>
         <h1 className="container pb-4 mt-n1 mt-lg-0">Services</h1>
@@ -29,7 +29,7 @@ export default function Services({ content }) {
         {items &&
           items.map((item, index) => {
             return (
-              <section key={index} className="container pt-2 pt-lg-3 pb-5 zindex-5 position-relative">
+              <section key={index} className="container pt-2 pt-lg-3 pb-5 zindex-4 position-relative">
                 <div className="row">
                   <div className={`${index % 2 ? "order-md-2" : ""} col-md-6 pb-2 pb-md-0 mb-4 mb-md-0`}>
                     <div className="pe-lg-5">

@@ -13,10 +13,10 @@ export default function Footer({ darkMode, page }) {
               <div className="text-dark">
                 <Logo link={false} />
               </div>
-              <p className="fs-sm pb-lg-3 mb-4">{footerAbout[0]?.fields.content.content[0].content[0].value}</p>
+              <p className="fs-sm pb-lg-3 mb-4">{footerAbout[0]?.fields?.content}</p>
             </div>
           </div>
-          <p className="fs-xs text-center text-md-start pb-2 pb-lg-0 mb-0">{rights[0]?.fields.content.content[0].content[0].value}</p>
+          <p className="fs-xs text-center text-md-start pb-2 pb-lg-0 mb-0">{rights[0]?.fields?.content}</p>
           <div className="fs-xs text-center text-md-start pb-2 pb-lg-0 mb-2 mt-2">
             <Link href="/cookies" passHref>
               <a style={{ margin: "5px 5px 5px 0" }}>Cookies</a>

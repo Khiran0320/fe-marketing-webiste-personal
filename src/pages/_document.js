@@ -6,9 +6,9 @@ export default function Document() {
     <Html>
       <Head>
         {/* vendor and theme styles */}
-        <link rel="stylesheet" media="screen" href="assets/vendor/boxicons/css/boxicons.min.css" />
-        <link rel="stylesheet" media="screen" href="assets/vendor/swiper/swiper-bundle.min.css" />
-        <link rel="stylesheet" media="screen" href="assets/css/theme.css" />
+        <link rel="stylesheet" media="screen" href="/assets/vendor/boxicons/css/boxicons.min.css" />
+        <link rel="stylesheet" media="screen" href="/assets/vendor/swiper/swiper-bundle.min.css" />
+        <link rel="stylesheet" media="screen" href="/assets/css/theme.css" />
       </Head>
 
       <body>

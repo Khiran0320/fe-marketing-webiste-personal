@@ -16,7 +16,7 @@ export default function Legal() {
   return (
     <Layout darkModeFooter={true} className="position-relative">
       <div className="position-relative pt-5">
-        <div className="container position-relative zindex-5 pt-5 px-3">
+        <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
           <div className="prose prose-slate pb-5" style={{ marginBottom: "-20px" }} dangerouslySetInnerHTML={{ __html: md.render(copy || "") }}></div>
         </div>
