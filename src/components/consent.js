@@ -69,7 +69,10 @@ export default function Conesnt({ visible }) {
                     <option disabled value="default" hidden>
                       Select your country/region
                     </option>
-                    {content && content.countryOrRegion.map((item, index) => <option key={index}>{item}</option>)}
+                    {content &&
+                      content.countryOrRegion.map((item, index) => {
+                        return <option key={index}>{item.fields.regionOrCountryName}</option>;
+                      })}
                   </select>
                 </div>
               </div>
@@ -80,7 +83,7 @@ export default function Conesnt({ visible }) {
                     <option disabled value="default" hidden>
                       Select your investor type
                     </option>
-                    {content && content.investorType.map((item, index) => <option key={index}>{item}</option>)}
+                    {content && content.investorType.map((item, index) => <option key={index}>{item.fields.userType}</option>)}
                   </select>
                 </div>
               </div>
