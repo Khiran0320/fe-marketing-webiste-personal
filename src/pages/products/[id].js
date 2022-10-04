@@ -48,10 +48,8 @@ export default function Product({ product }) {
                         {product &&
                           Object.entries(product.productKeyFacts).map((item, index) => {
                             return (
-                              <>
-                                <h6 key={index} className={index === 0 ? "mt-0 mb-3" : "my-3"}>
-                                  {item[0]}
-                                </h6>
+                              <div key={index}>
+                                <h6 className={index === 0 ? "mt-0 mb-3" : "my-3"}>{item[0]}</h6>
                                 <table className="side-table">
                                   <thead></thead>
                                   <tbody>
@@ -63,10 +61,10 @@ export default function Product({ product }) {
                                             <td>
                                               {entry[1].map((s, j) => {
                                                 return (
-                                                  <>
-                                                    <span key={j}>{s}</span>
+                                                  <div key={j}>
+                                                    <span>{s}</span>
                                                     <br />
-                                                  </>
+                                                  </div>
                                                 );
                                               })}
                                             </td>
@@ -78,7 +76,7 @@ export default function Product({ product }) {
                                     })}
                                   </tbody>
                                 </table>
-                              </>
+                              </div>
                             );
                           })}
                       </div>
@@ -157,14 +155,13 @@ export default function Product({ product }) {
                   {product &&
                     Object.entries(product.productTradingInformation).map((item, index) => {
                       return (
-                        <>
-                          <h6 key={index} className={index === 0 ? "mt-0 mb-3" : "my-3"}>
-                            {item[0]}
-                          </h6>
+                        <div key={index}>
+                          <h6 className={index === 0 ? "mt-0 mb-3" : "my-3"}>{item[0]}</h6>
                           <table className="side-table">
                             <thead></thead>
                             <tbody>
                               {item[1].map((entry, i) => {
+                                <pre key={i}></pre>;
                                 return Object.entries(entry).map((e, j) => {
                                   return (
                                     <tr key={j}>
@@ -173,10 +170,10 @@ export default function Product({ product }) {
                                         <td>
                                           {e[1].map((s, j) => {
                                             return (
-                                              <>
-                                                <span key={j}>{s}</span>
+                                              <div key={j}>
+                                                <span>{s}</span>
                                                 <br />
-                                              </>
+                                              </div>
                                             );
                                           })}
                                         </td>
@@ -189,7 +186,7 @@ export default function Product({ product }) {
                               })}
                             </tbody>
                           </table>
-                        </>
+                        </div>
                       );
                     })}
                 </div>
@@ -197,11 +194,9 @@ export default function Product({ product }) {
                   {product &&
                     Object.entries(product.productTradingInformation).map((item, index) => {
                       return (
-                        <>
-                          <h6 key={index} className={index === 0 ? "mt-0 mb-3" : "my-3"}>
-                            Section
-                          </h6>
-                        </>
+                        <h6 key={index} className={index === 0 ? "mt-0 mb-3" : "my-3"}>
+                          Section
+                        </h6>
                       );
                     })}
                 </div>
