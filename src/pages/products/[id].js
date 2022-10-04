@@ -8,20 +8,22 @@ const md = require("markdown-it")({
   html: true,
 });
 
+// charts
 import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";
 import { Line } from "react-chartjs-2";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
-export const options = {
-  responsive: true,
-  plugins: {
-    legend: {
-      position: "top",
-    },
-  },
-};
 
 export default function Product({ product }) {
+  // console.log(product);
   const [scroll, setScroll] = useState(false);
+  const options = {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: "top",
+      },
+    },
+  };
   const data = {
     labels: ["January", "February", "March", "April", "May", "June", "July"],
     datasets: [
@@ -237,13 +239,58 @@ export default function Product({ product }) {
             <div className="container pt-3">
               <div className="trading-info-wrap">
                 <div className="info border-end" style={{ padding: "0 30px 0 0" }}>
-                  {product &&
+                  <h6>Trading Information</h6>
+                  <table className="side-table info">
+                    <thead>
+                      <tr className="header">
+                        {product.productTradingInformation.headings.map((heading, index) => {
+                          return (
+                            <th className="fs-small" key={index}>
+                              {heading}
+                            </th>
+                          );
+                        })}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {product.productTradingInformation.data.map((d, index) => {
+                        return (
+                          <tr key={index}>
+                            {d.items.map((i, j) => {
+                              return typeof i === "object" ? (
+                                i.length !== 1 ? (
+                                  <td>
+                                    {i.map((x, z) => (
+                                      <span className="d-block" key={z}>
+                                        {x}
+                                        <br />
+                                      </span>
+                                    ))}
+                                  </td>
+                                ) : (
+                                  <td key={j}>{i[0]}</td>
+                                )
+                              ) : (
+                                <td key={j}>{i}</td>
+                              );
+                            })}
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+
+                  {/* {product &&
                     Object.entries(product.productTradingInformation).map((item, index) => {
                       return (
                         <div key={index}>
                           <h6 className={index === 0 ? "mt-0 mb-3" : "my-3"}>{item[0]}</h6>
-                          <table className="side-table">
-                            <thead></thead>
+                          <table className="side-table info">
+                            <thead>
+                              <th>Exchange</th>
+                              <th>Local Ticker</th>
+                              <th>Currency</th>
+                            </thead>
                             <tbody>
                               {item[1].map((entry, i) => {
                                 <pre key={i}></pre>;
@@ -273,17 +320,10 @@ export default function Product({ product }) {
                           </table>
                         </div>
                       );
-                    })}
+                    })} */}
                 </div>
                 <div className="info" style={{ padding: "0 0 0 30px" }}>
-                  {product &&
-                    Object.entries(product.productTradingInformation).map((item, index) => {
-                      return (
-                        <h6 key={index} className={index === 0 ? "mt-0 mb-3" : "my-3"}>
-                          Section
-                        </h6>
-                      );
-                    })}
+                  <h6>Section</h6>
                 </div>
               </div>
             </div>

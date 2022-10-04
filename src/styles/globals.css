@@ -762,12 +762,36 @@ a.read-more-home:hover {
   font-size: 0.8em;
 }
 
+.fs-small {
+  padding: 8px 10px;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
 .side-table tr td:nth-child(odd) {
   text-align: left;
 }
 
 .side-table tr td:nth-child(even) {
   text-align: right;
+}
+
+.side-table.info tr td:nth-child(odd) {
+  text-align: left;
+}
+
+.side-table.info tr td:nth-child(even) {
+  text-align: left;
+}
+
+.side-table.info tr:nth-child(odd) {
+  background-color: ghostwhite;
+}
+.side-table.info tr:nth-child(even) {
+  background-color: white;
+}
+.side-table.info .header {
+  background-color: white !important;
 }
 
 .prodcut-subnav {
