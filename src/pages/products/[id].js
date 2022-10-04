@@ -8,6 +8,86 @@ const md = require("markdown-it")({
   html: true,
 });
 
+import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";
+import { Line } from "react-chartjs-2";
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
+export const options = {
+  responsive: true,
+  plugins: {
+    legend: {
+      position: "top",
+    },
+  },
+};
+
+const data = {
+  labels: ["January", "February", "March", "April", "May", "June", "July"],
+  datasets: [
+    {
+      label: "FFADA",
+      fill: false,
+      lineTension: 0.1,
+      backgroundColor: "rgba(161, 190, 191,0.4)",
+      borderColor: "rgba(161, 190, 191,1)",
+      borderCapStyle: "butt",
+      borderDash: [],
+      borderDashOffset: 0.0,
+      borderJoinStyle: "miter",
+      pointBorderColor: "gba(161, 190, 191,0.4)",
+      pointBackgroundColor: "#fff",
+      pointBorderWidth: 1,
+      pointHoverRadius: 5,
+      pointHoverBackgroundColor: "gba(161, 190, 191,0.4)",
+      pointHoverBorderColor: "rgba(220,220,220,1)",
+      pointHoverBorderWidth: 2,
+      pointRadius: 1,
+      pointHitRadius: 10,
+      data: [65, 59, 80, 81, 56, 55, 40],
+    },
+    {
+      label: "Bitcoin",
+      fill: false,
+      lineTension: 0.1,
+      backgroundColor: "rgba(0,0,0,1)",
+      borderColor: "rgba(0,0,0,1)",
+      borderCapStyle: "butt",
+      borderDash: [],
+      borderDashOffset: 0.0,
+      borderJoinStyle: "miter",
+      pointBorderColor: "rgba(0,0,0,1)",
+      pointBackgroundColor: "#fff",
+      pointBorderWidth: 1,
+      pointHoverRadius: 5,
+      pointHoverBackgroundColor: "rgba(0,0,0,1)",
+      pointHoverBorderColor: "rgba(220,220,220,1)",
+      pointHoverBorderWidth: 2,
+      pointRadius: 1,
+      pointHitRadius: 10,
+      data: [80, 31, 22, 38, 55, 33, 18],
+    },
+    {
+      label: "Euro Stoxx",
+      fill: false,
+      lineTension: 0.1,
+      backgroundColor: "rgba(255, 228, 196,1)",
+      borderColor: "rgba(255, 228, 196,1)",
+      borderCapStyle: "butt",
+      borderDash: [],
+      borderDashOffset: 0.0,
+      borderJoinStyle: "miter",
+      pointBorderColor: "rgba(255, 228, 196,1)",
+      pointBackgroundColor: "#fff",
+      pointBorderWidth: 1,
+      pointHoverRadius: 5,
+      pointHoverBackgroundColor: "rgba(255, 228, 196,1)",
+      pointHoverBorderColor: "rgba(220,220,220,1)",
+      pointHoverBorderWidth: 2,
+      pointRadius: 1,
+      pointHitRadius: 10,
+      data: [69, 51, 72, 40, 59, 44, 28],
+    },
+  ],
+};
 export default function Product({ product }) {
   const [scroll, setScroll] = useState(false);
   useEffect(() => {
@@ -122,10 +202,14 @@ export default function Product({ product }) {
 
               {/* Content */}
               <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5">
-                <h2 className="h1 pb-md-2 pb-lg-3">Description</h2>
+                <h2 className="h3 pb-md-2 pb-lg-3">Description</h2>
                 <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
 
-                <h2 className="h1 pt-md-4 pt-lg-4 pt-xl-4 pb-md-3 pb-lg-4 mb-md-4">Details</h2>
+                {/* Chart */}
+                <h2 className="h3 pt-5 pb-md-2 pb-lg-3">Market Performance</h2>
+                <Line options={options} data={data} />
+
+                <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Details</h2>
                 <div className="steps steps-sm">
                   {product &&
                     product.productBenefits.map((prod, index) => {
