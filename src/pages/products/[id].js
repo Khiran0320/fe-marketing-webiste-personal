@@ -9,7 +9,6 @@ const md = require("markdown-it")({
 });
 
 export default function Product({ product }) {
-  // console.log(product);
   const [scroll, setScroll] = useState(false);
   useEffect(() => {
     window.addEventListener("scroll", () => {
@@ -126,37 +125,26 @@ export default function Product({ product }) {
               {/* Content */}
               <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5">
                 <h2 className="h1 pb-md-2 pb-lg-3">Description</h2>
-                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription.content[0].content[0].value) }}></div>
+                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
 
                 <h2 className="h1 pt-md-4 pt-lg-4 pt-xl-4 pb-md-3 pb-lg-4 mb-md-4">Details</h2>
                 <div className="steps steps-sm">
-                  <div className="step">
-                    <div className="step-number">
-                      <div className="step-number-inner"></div>
-                    </div>
-                    <div className="step-body">
-                      <h4 className="mb-2">Title</h4>
-                      <p className="mb-0">Nulla faucibus mauris pellentesque blandit faucibus non. Sit ut et at suspendisse gravida hendrerit tempus placerat.</p>
-                    </div>
-                  </div>
-                  <div className="step">
-                    <div className="step-number">
-                      <div className="step-number-inner"></div>
-                    </div>
-                    <div className="step-body">
-                      <h4 className="mb-2">Title</h4>
-                      <p className="mb-0">Lobortis diam elit id nibh ultrices sed penatibus donec. Nibh iaculis eu sit cras ultricies. Nam eu eget etiam egestas donec scelerisque ut ac enim. Vitae ac nisl, enim nec accumsan vitae est.</p>
-                    </div>
-                  </div>
-                  <div className="step">
-                    <div className="step-number">
-                      <div className="step-number-inner"></div>
-                    </div>
-                    <div className="step-body">
-                      <h4 className="mb-2">Title</h4>
-                      <p className="mb-0">Duis euismod enim, facilisis risus tellus pharetra lectus diam neque. Nec ultrices mi faucibus est. Magna ullamcorper potenti elementum ultricies auctor.</p>
-                    </div>
-                  </div>
+                  {product &&
+                    product.productBenefits.map((prod, index) => {
+                      return (
+                        <div className="step" key={index}>
+                          <div className="step-number">
+                            <div className="step-number-inner">
+                              <img src={prod.fields.benefitIcon.fields.file.url} alt="image" className="p-2" />
+                            </div>
+                          </div>
+                          <div className="step-body">
+                            <h4 className="mb-2">{prod.fields.benefitName}</h4>
+                            <p className="mb-0">{prod.fields.benefitDescription}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
                 </div>
               </div>
             </div>
@@ -237,10 +225,7 @@ export default function Product({ product }) {
           <div className="pt-5 pb-4">
             <div className="container pt-3">
               <h1>Research</h1>
-              <p>
-                {product.productResearch.content[0].content[0].value} <br />
-                {product.productResearch.content[0]?.content[1]?.value || ""}
-              </p>
+              <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productResearchDescription) }}></div>
             </div>
           </div>
 
@@ -248,7 +233,7 @@ export default function Product({ product }) {
           <footer className="footer pb-4 pt-5 bg-secondary product-footer">
             <div className="container">
               <div className="row">
-                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDisclaimer.content[0].content[0].value) }}></div>
+                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDisclaimer) }}></div>
               </div>
             </div>
           </footer>
