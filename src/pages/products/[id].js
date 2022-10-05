@@ -163,6 +163,7 @@ export default function Product({ product }) {
               <nav className="mb-5 product-subnav">
                 <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
                   {product.productDocumentation
+                    .filter((doc) => doc.fields.displayOnProducts)
                     .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
                     .map((doc, index) => {
                       return doc.fields.documentationFile.length > 1 ? (
