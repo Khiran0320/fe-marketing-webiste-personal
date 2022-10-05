@@ -3,7 +3,6 @@ import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 import Head from "next/head";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 const md = require("markdown-it")({
   html: true,
 });
@@ -14,8 +13,6 @@ import { Line } from "react-chartjs-2";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 export default function Product({ product }) {
-  // console.log(product);
-  const [scroll, setScroll] = useState(false);
   const options = {
     responsive: true,
     plugins: {
@@ -93,16 +90,11 @@ export default function Product({ product }) {
     ],
   };
 
-  useEffect(() => {
-    window.addEventListener("scroll", () => {
-      setScroll(window.scrollY > 450);
-    });
-  }, []);
-
   return (
     <>
       <Head>
         <title>Fineqia - Products - {product.productName}</title>
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
       </Head>
       <Layout darkModeFooter={true}>
         <div className="position-relative pt-5">
@@ -152,7 +144,7 @@ export default function Product({ product }) {
                                               })}
                                             </td>
                                           ) : (
-                                            <td>{entry[1]}</td>
+                                            <td key={i}>{entry[1]}</td>
                                           )}
                                         </tr>
                                       );
@@ -170,36 +162,40 @@ export default function Product({ product }) {
 
               <nav className="mb-5 product-subnav">
                 <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
-                  <li className="nav-item dropdown dropdown-hover">
-                    <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                      Nav Item #1
-                    </a>
-                    <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
-                      <li>
-                        <Link href="/board" passHref>
-                          <a className="dropdown-item">Document #1</a>
-                        </Link>
-                      </li>
-                    </ul>
-                  </li>
-
-                  <li className="nav-item dropdown dropdown-hover">
-                    <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                      Nav Item #2
-                    </a>
-                    <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2">
-                      <li>
-                        <Link href="/committees" passHref>
-                          <a className="dropdown-item">Document #2</a>
-                        </Link>
-                      </li>
-                    </ul>
-                  </li>
-                  <li className="nav-item">
-                    <Link href="/faq" passHref>
-                      <span className="nav-link pointer"> Nav Item #3</span>
-                    </Link>
-                  </li>
+                  {product.productDocumentation
+                    .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
+                    .map((doc, index) => {
+                      return doc.fields.documentationFile.length > 1 ? (
+                        <li className="nav-item dropdown dropdown-hover" key={index}>
+                          <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                            <span>{doc.fields.displayName}</span>
+                          </a>
+                          <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
+                            {doc.fields.documentationFile.map((file, index) => {
+                              return (
+                                <li key={index}>
+                                  <Link href={`https:${file.fields.file.url}`} passHref>
+                                    <a className="dropdown-item pointer" download={true}>
+                                      {file.fields.title}
+                                    </a>
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </li>
+                      ) : (
+                        <li className="nav-item">
+                          <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
+                            <span className="nav-link pointer">
+                              <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                              <span>{doc.fields.displayName}</span>
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
                 </ul>
               </nav>
 
@@ -279,48 +275,6 @@ export default function Product({ product }) {
                       })}
                     </tbody>
                   </table>
-
-                  {/* {product &&
-                    Object.entries(product.productTradingInformation).map((item, index) => {
-                      return (
-                        <div key={index}>
-                          <h6 className={index === 0 ? "mt-0 mb-3" : "my-3"}>{item[0]}</h6>
-                          <table className="side-table info">
-                            <thead>
-                              <th>Exchange</th>
-                              <th>Local Ticker</th>
-                              <th>Currency</th>
-                            </thead>
-                            <tbody>
-                              {item[1].map((entry, i) => {
-                                <pre key={i}></pre>;
-                                return Object.entries(entry).map((e, j) => {
-                                  return (
-                                    <tr key={j}>
-                                      <td>{e[0]}</td>
-                                      {typeof e[1] === "object" ? (
-                                        <td>
-                                          {e[1].map((s, j) => {
-                                            return (
-                                              <div key={j}>
-                                                <span>{s}</span>
-                                                <br />
-                                              </div>
-                                            );
-                                          })}
-                                        </td>
-                                      ) : (
-                                        <td>{e[1]}</td>
-                                      )}
-                                    </tr>
-                                  );
-                                });
-                              })}
-                            </tbody>
-                          </table>
-                        </div>
-                      );
-                    })} */}
                 </div>
                 <div className="info" style={{ padding: "0 0 0 30px" }}>
                   <h6>Section</h6>
