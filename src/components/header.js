@@ -3,17 +3,31 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "../fragments/logo";
 
+import "/node_modules/flag-icons/css/flag-icons.min.css";
+
+import { useAtom } from "jotai";
+import { consentAtom, flagAtom, regionAtom } from "../utils/atom";
+
 export default function Header() {
   const [scroll, setScroll] = useState(false);
+  const [flag, setFlag] = useAtom(flagAtom);
+  const [region, setRegion] = useAtom(regionAtom);
   const [showAlert, setShowAlert] = useState(true);
+  const [show, setShow] = useAtom(consentAtom);
+
   useEffect(() => {
     const show = localStorage.getItem("show-alert");
     show !== "false" ? setShowAlert(true) : setShowAlert(false);
+    let flag = region?.slice(0, 2).toLowerCase() || "eu";
+    if (flag === "un") flag = "gb";
+    if (flag === "al") flag = "xx";
+    setFlag(flag);
+    setRegion(region);
 
     window.addEventListener("scroll", () => {
-      setScroll(window.scrollY > 600);
+      setScroll(window.scrollY > 450);
     });
-  }, []);
+  }, [region, setFlag, setRegion]);
 
   function dismiss(e) {
     e.preventDefault();
@@ -21,13 +35,25 @@ export default function Header() {
     setShowAlert(false);
   }
 
+  function showConsent(e) {
+    e.preventDefault();
+    setShow(true);
+    document.body.classList.add("has-modal-open");
+  }
+
+  function checkConsent(e) {
+    e.preventDefault();
+    setShow(true);
+    document.body.classList.add("has-modal-open");
+    document.body.classList.add("route:products");
+  }
+
   return (
     <>
       {showAlert ? <Updates show={setShowAlert} func={dismiss} /> : null}
       <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : null} ${scroll ? "navbar-stuck" : ""} `}>
         <div className="container px-3">
-          <Logo />
-
+          <Logo link={true} />
           <div id="navbarNav" className="offcanvas offcanvas-end">
             <div className="offcanvas-header border-bottom">
               <h5 className="offcanvas-title">Menu</h5>
@@ -62,6 +88,11 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
+                {/* <li className="nav-item">
+                  <span onClick={checkConsent}>
+                    <span className="nav-link pointer">Products</span>
+                  </span>
+                </li> */}
                 <li className="nav-item">
                   <Link href="/services" passHref>
                     <span className="nav-link pointer">Services</span>
@@ -95,16 +126,37 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-
+                {/* <li className="nav-item">
+                  <Link href="/faq" passHref>
+                    <span className="nav-link pointer">FAQ</span>
+                  </Link>
+                </li> */}
                 <li className="nav-item">
                   <Link href="/contact" passHref>
                     <span className="nav-link pointer">Contact</span>
                   </Link>
                 </li>
+                {/* <hr style={{ margin: "10px 0" }} />
+                <li className="nav-item">
+                  <div className="region d-block d-xl-none">
+                    <span className="bx bx-globe globe-mobile lead"></span> <span className="fw-bold px-2">EN</span>
+                  </div>
+                  <hr style={{ margin: "10px 0" }} />
+                  <div className="region mx-2 pointer d-block d-xl-none" onClick={showConsent}>
+                    {flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
+                  </div>
+                </li>
+                <hr style={{ margin: "10px 0" }} /> */}
               </ul>
             </div>
           </div>
-          {/* <ThemeSwitcher /> */}
+          {/* <div className="region border-end border-2 d-none d-xl-block">
+            <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
+          </div>
+          <div className="region mx-2 pointer d-none d-xl-block" onClick={showConsent}>
+            {flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
+          </div> */}
+
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>

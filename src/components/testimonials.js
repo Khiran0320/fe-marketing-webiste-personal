@@ -89,15 +89,15 @@ export default function Testimonials({ content }) {
 
         <div className="col-md-4 d-none d-md-block">
           <div className="swiper-tabs">
-            <div id="author-1" className={`greyscale card bg-transparent border-0 swiper-tab ${isActiveTab == 0 ? "active" : ""}`}>
-              <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ filter: "brightness(0.9)", backgroundImage: "url(assets/team/group/_DSC0908.jpg)" }}></div>
-              <div className="card-footer d-flex w-100 border-0 pb-0"></div>
-            </div>
-
-            <div id="author-2" className={`greyscale card bg-transparent border-0 swiper-tab ${isActiveTab == 1 ? "active" : ""}`}>
-              <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ filter: "brightness(0.9)", backgroundImage: "url(assets/team/group/_DSC1038.png)" }}></div>
-              <div className="card-footer d-flex w-100 border-0 pb-0"></div>
-            </div>
+            {items &&
+              items.map((item, index) => {
+                return (
+                  <div key={index} id={`author-${index}`} className={`greyscale card bg-transparent border-0 swiper-tab ${isActiveTab == index ? "active" : ""}`}>
+                    <div className="card-body p-0 rounded-3 bg-size-cover bg-repeat-0 bg-position-top-center" style={{ filter: "brightness(0.9)", backgroundImage: `url(${item.servicesImage?.fields.file.url})` }}></div>
+                    <div className="card-footer d-flex w-100 border-0 pb-0"></div>
+                  </div>
+                );
+              })}
           </div>
         </div>
       </div>

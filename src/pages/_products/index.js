@@ -1,0 +1,104 @@
+import Layout from "@components/layout";
+import { fetchContent } from "@lib/contenful";
+import Image from "next/image";
+import Link from "next/link";
+const md = require("markdown-it")({
+  html: true,
+});
+
+export default function Products({ content }) {
+  const data = content.data.items[0].fields;
+  const linked_products = data.productsList.map((p) => p.fields);
+  return (
+    <Layout darkModeFooter={true}>
+      <div className="position-relative pt-5" style={{ marginTop: "3em" }}>
+        <section className="pb-5 hero-prod">
+          <div className="row align-items-center justify-content-center pt-5" style={{ minHeight: "500px" }}>
+            <div className="col-md-6 order-md-1 mx-5 text-center text-md-start mb-3 mb-sm-0">
+              <h1 className="mb-4  white">{data.productsGeneralHeading}</h1>
+              <p className="fs-xl d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data.productsGeneralDescription.content[0].content[0].value}</p>
+              <a href="#" className="btn btn-primary shadow-primary btn-lg">
+                Explore our products
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-5  bg-secondary">
+          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">{data.productsHeading}</h2>
+          <div className="products-intro">
+            {data &&
+              linked_products.map((product, index) => {
+                return (
+                  <div className="swiper-slide" key={index}>
+                    <Link href={`/products/${product.productIdName}`} passHref>
+                      <div className="card card-portfolio">
+                        <div className="card-ig">
+                          <Image src={`https:${product.productLogo.fields.file.url}`} width={338} height={439} layout="responsive" alt="Image" />
+                        </div>
+                        <div className="card-body">
+                          <p className="fw-bold mb-2">{product.productName}</p>
+                          <small className="d-block mb-3">{product.productTagline}</small>
+                          <div className="_card-portfolio-meta card-meta">
+                            <span className="text-muted">
+                              <table>
+                                <tbody>
+                                  {Object.entries(product.productAdvertisementKeyDetails).map((entry, i) => {
+                                    return (
+                                      <tr key={i}>
+                                        <td>{entry[0]}</td>
+                                        <td>{entry[1]}</td>
+                                      </tr>
+                                    );
+                                  })}
+                                </tbody>
+                              </table>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  </div>
+                );
+              })}
+          </div>
+        </section>
+
+        <section className="pb-5 mt-2 mt-md-4 mt-lg-5 mb-xl-2">
+          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">Products Partners</h2>
+          <div className="partners">
+            {data &&
+              data.productGeneralPartners.map((partner, index) => {
+                return (
+                  <div className="single-partner" key={index}>
+                    <img src={`https:${partner.fields.file.url}`} alt={partner.fields.title} />
+                  </div>
+                );
+              })}
+          </div>
+        </section>
+
+        <footer className="footer pb-4 pt-5 bg-secondary">
+          <div className="container">
+            <div className="row">
+              <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(data.productsGeneralDisclaimer || "") }}></div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </Layout>
+  );
+}
+
+export const getStaticProps = async () => {
+  let content = await fetchContent({
+    components: ["productsHome"],
+  });
+  const getContent = (type) => content.find((item) => item.type === type);
+  content = getContent("productsHome");
+
+  return {
+    props: { content },
+    revalidate: 300,
+  };
+};
