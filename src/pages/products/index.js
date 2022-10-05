@@ -39,7 +39,7 @@ export default function Products({ content }) {
                         <div className="card-body">
                           <p className="fw-bold mb-2">{product.productName}</p>
                           <small className="d-block mb-3">{product.productTagline}</small>
-                          <div className="_card-portfolio-meta card-meta">
+                          <div className="card-portfolio-meta card-meta">
                             <span className="text-muted">
                               <table>
                                 <tbody>
