@@ -88,11 +88,11 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-                <li className="nav-item">
+                {/* <li className="nav-item">
                   <span onClick={checkConsent}>
                     <span className="nav-link pointer">Products</span>
                   </span>
-                </li>
+                </li> */}
                 <li className="nav-item">
                   <Link href="/services" passHref>
                     <span className="nav-link pointer">Services</span>
@@ -126,17 +126,17 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-                <li className="nav-item">
+                {/* <li className="nav-item">
                   <Link href="/faq" passHref>
                     <span className="nav-link pointer">FAQ</span>
                   </Link>
-                </li>
+                </li> */}
                 <li className="nav-item">
                   <Link href="/contact" passHref>
                     <span className="nav-link pointer">Contact</span>
                   </Link>
                 </li>
-                <hr style={{ margin: "10px 0" }} />
+                {/* <hr style={{ margin: "10px 0" }} />
                 <li className="nav-item">
                   <div className="region d-block d-xl-none">
                     <span className="bx bx-globe globe-mobile lead"></span> <span className="fw-bold px-2">EN</span>
@@ -146,16 +146,16 @@ export default function Header() {
                     {flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
                   </div>
                 </li>
-                <hr style={{ margin: "10px 0" }} />
+                <hr style={{ margin: "10px 0" }} /> */}
               </ul>
             </div>
           </div>
-          <div className="region border-end border-2 d-none d-xl-block">
+          {/* <div className="region border-end border-2 d-none d-xl-block">
             <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
           </div>
           <div className="region mx-2 pointer d-none d-xl-block" onClick={showConsent}>
             {flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
-          </div>
+          </div> */}
 
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
