@@ -1,41 +1,88 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
+import { fetchContent } from "@lib/contenful";
+import { useState } from "react";
+const md = require("markdown-it")({
+  html: true,
+});
 
-export default function Documents({ content }) {
+export default function Documents({ categories, documents }) {
+  const sorted = {
+    categories: categories.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())),
+  };
+  const [pickedDocuments, setPickedDocuments] = useState(documents.filter((doc) => doc.category === sorted.categories[0]));
+  const [category, setCategory] = useState(sorted.categories[0]);
+
+  const pickDocuments = (filterCategory) => {
+    const picked = documents.filter((doc) => doc.category === filterCategory);
+    setCategory(filterCategory);
+    setPickedDocuments(picked);
+  };
+
   return (
     <Layout darkModeFooter={true} className="position-relative">
       <div className="position-relative pt-5">
-        <div className="container position-relative  pt-5 px-3">
-          <Breadcrumb />
-          <h1 className="pb-3 pb-lg-4">Documents</h1>
-          <div className="my-5 py-5 row">
-            <aside className="col-lg-3 col-md-4 border-end">
+        <div className="position-relative  pt-5">
+          <div className="heading position-relative">
+            <div className="overlay"></div>
+            <div className="container position-relative">
+              <div className="pt-3 dark-mode">
+                <Breadcrumb />
+              </div>
+              <h1 className="pb-3 pb-lg-4">Documents</h1>
+            </div>
+          </div>
+          <div className="container my-5 px-0 row mx-auto">
+            <aside className="py-3 pe-5 col-lg-3 col-md-4 border-end">
               <div className="position-sticky top-0">
                 <ul className="list-unstyled w-auto mb-0 py-3 doc-cat-list">
-                  <li className="py-2 d-flex px-5 doc-cat">
-                    <span>Fact sheets</span> <i className="bx bx-chevron-right"></i>
-                  </li>
-                  <li className="py-2 d-flex px-5 doc-cat">
-                    <span>Documents</span> <i className="bx bx-chevron-right"></i>
-                  </li>
-                  <li className="py-2 d-flex px-5 doc-cat">
-                    <span>Proposals</span> <i className="bx bx-chevron-right"></i>
-                  </li>
-                  <li className="py-2 d-flex px-5 doc-cat">
-                    <span>KID</span> <i className="bx bx-chevron-right"></i>
-                  </li>
+                  {!!categories &&
+                    categories.map((category, index) => {
+                      return (
+                        <li className="py-3 d-flex px-5 doc-cat" key={index} onClick={() => pickDocuments(category)}>
+                          <span>{category}</span> <i className="bx bx-chevron-right"></i>
+                        </li>
+                      );
+                    })}
                 </ul>
               </div>
             </aside>
             <div className="col-md-8 col-lg-9 px-5 doc-contents">
-              <h2 className="h2">Title</h2>
-              <p>Please check back here for updates on our products including new series, support for forks or airdrops and relevant information about investor redemptions.</p>
+              <h2 className="h2">{category}</h2>
               <ul className="list-unstyled w-auto mb-0">
-                <li>1</li>
-                <li>2</li>
-                <li>3</li>
-                <li>4</li>
-                <li>5</li>
+                {pickedDocuments &&
+                  pickedDocuments.map((doc, index) => {
+                    return (
+                      <li key={index} className="my-3">
+                        <div className="card overflow-hidden">
+                          <div className="row g-0">
+                            <div className="col-sm-12">
+                              <div className="card-body row">
+                                <div className="d-flex">
+                                  <h5 className="card-title d-flex align-items-center mb-0">{doc.name}</h5>
+                                  {doc.file && (
+                                    <a className="btn btn-secondary d-flex lead ms-auto" href={`https:${doc.file[0].fields.file.url}`} download={true}>
+                                      Download <i className="bx bx-cloud-download lead ms-2"></i>
+                                    </a>
+                                  )}
+                                  {doc.link && (
+                                    <a className="btn btn-secondary d-flex lead ms-auto" href={doc.link} target="_blank" rel="noreferrer">
+                                      Learn More <i className="bx bx-link lead ms-2"></i>
+                                    </a>
+                                  )}
+                                </div>
+                              </div>
+
+                              <div className="card-footer">
+                                {doc.description && <div className="card-text fs-sm" dangerouslySetInnerHTML={{ __html: md.render(doc.description) }}></div>}
+                                {doc.published && <strong>Published: {doc.published}</strong>}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
               </ul>
             </div>
           </div>
@@ -44,3 +91,32 @@ export default function Documents({ content }) {
     </Layout>
   );
 }
+
+export const getStaticProps = async () => {
+  const response = await fetchContent({
+    components: ["documentation"],
+  });
+
+  const getContent = (type) => response.find((item) => item.type === type);
+  const content = getContent("documentation");
+
+  const categories = [...new Set(content.data.items.map((doc) => doc.fields.documentationCategory[0]))];
+
+  const documents = content.data.items.map((doc) => {
+    return {
+      category: doc.fields.documentationCategory[0] || null,
+      icon: doc.fields.documentationCategoryIcon,
+      name: doc.fields.documentationName,
+      link: doc.fields.documentationLink || null,
+      file: doc.fields.documentationFile || null,
+      description: doc.fields.documentationDescription || null,
+      language: doc.fields.documentationLanguage[0] || null,
+      published: doc.fields.documentationPublishedDate || null,
+    };
+  });
+
+  return {
+    props: { categories, documents },
+    revalidate: 300,
+  };
+};

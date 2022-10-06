@@ -859,7 +859,7 @@ a.read-more-home:hover {
   justify-content: space-between;
   border-radius: 0.5rem;
   background: ghostwhite;
-  margin: 20px 10px;
+  margin: 15px 0;
   font-weight: bold;
   cursor: pointer;
 }
@@ -870,4 +870,32 @@ a.read-more-home:hover {
 
 .doc-contents {
   min-height: 1000px;
+}
+
+.heading {
+  background: url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3570&q=80");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 300px;
+}
+
+.heading .overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgb(0 0 0 / 70%);
+  z-index: 0;
+}
+
+.heading h1 {
+  margin-top: 60px;
+  color: white;
+}
+
+.dark-mode .breadcrumb-item > a,
+.breadcrumb-item + .breadcrumb-item::before {
+  color: white;
 }

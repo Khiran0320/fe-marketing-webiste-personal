@@ -24,8 +24,7 @@ export default function Conesnt({ visible }) {
   function close(e) {
     e.preventDefault();
     setShow(false);
-    document.body.classList.remove("has-modal-open");
-    document.body.classList.remove("route:products");
+    document.body.classList.value = "";
   }
 
   function submit(e) {
@@ -43,8 +42,7 @@ export default function Conesnt({ visible }) {
     // check if route exists, if so proceed
     const redirectTo = document.body.classList.value.split("route:")[1];
     if (redirectTo) router.push(`/${redirectTo}`);
-    document.body.classList.remove("has-modal-open");
-    document.body.classList.remove("route:products");
+    document.body.classList.value = "";
     setShow(false);
   }
 

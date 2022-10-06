@@ -60,10 +60,13 @@ export default function Header() {
   function checkConsent(path) {
     console.log(path);
     setShow(true);
-    document.body.classList.add("has-modal-open");
+
     if (path === "") {
+      document.body.classList.add("has-modal-open");
       document.body.classList.add("route:products");
     } else {
+      document.body.classList.add("has-modal-open");
+      console.log(`route:products/${path}`);
       document.body.classList.add(`route:products/${path}`);
     }
   }
