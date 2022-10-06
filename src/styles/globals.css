@@ -833,3 +833,41 @@ a.read-more-home:hover {
     top: 0;
   }
 }
+
+.documents-link {
+  background: #f99172;
+  margin-bottom: -9px;
+  margin-left: -1px;
+  border-radius: 0rem 0rem 0.5rem 0.5rem;
+  margin-right: -1px;
+  padding: 1em;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.doc-cat-list {
+  margin-top: -20px;
+  padding-top: 0 !important;
+}
+
+.doc-cat {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-content: center;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0.5rem;
+  background: ghostwhite;
+  margin: 20px 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.doc-cat:hover {
+  background: #ebebf1;
+}
+
+.doc-contents {
+  min-height: 1000px;
+}

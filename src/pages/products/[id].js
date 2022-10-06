@@ -12,7 +12,7 @@ import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, Poin
 import { Line } from "react-chartjs-2";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
-export default function Product({ product }) {
+export default function Product({ product, documentation }) {
   const options = {
     responsive: true,
     plugins: {
@@ -94,7 +94,6 @@ export default function Product({ product }) {
     <>
       <Head>
         <title>Fineqia - Products - {product.productName}</title>
-        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
       </Head>
       <Layout darkModeFooter={true}>
         <div className="position-relative pt-5">
@@ -162,41 +161,42 @@ export default function Product({ product }) {
 
               <nav className="mb-5 product-subnav">
                 <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
-                  {product.productDocumentation
-                    .filter((doc) => doc.fields.displayOnProducts)
-                    .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
-                    .map((doc, index) => {
-                      return doc.fields.documentationFile.length > 1 ? (
-                        <li className="nav-item dropdown dropdown-hover" key={index}>
-                          <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                            <span>{doc.fields.displayName}</span>
-                          </a>
-                          <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
-                            {doc.fields.documentationFile.map((file, index) => {
-                              return (
-                                <li key={index}>
-                                  <Link href={`https:${file.fields.file.url}`} passHref>
-                                    <a className="dropdown-item pointer" download={true}>
-                                      {file.fields.title}
-                                    </a>
-                                  </Link>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </li>
-                      ) : (
-                        <li className="nav-item">
-                          <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
-                            <span className="nav-link pointer">
+                  {documentation &&
+                    documentation
+                      .filter((doc) => doc.fields.displayOnProducts)
+                      .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
+                      .map((doc, index) => {
+                        return doc.fields.documentationFile.length > 1 ? (
+                          <li className="nav-item dropdown dropdown-hover" key={index}>
+                            <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                               <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
                               <span>{doc.fields.displayName}</span>
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
+                            </a>
+                            <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
+                              {doc.fields.documentationFile.map((file, index) => {
+                                return (
+                                  <li key={index} className="py-1">
+                                    <Link href={`https:${file.fields.file.url}`} passHref>
+                                      <a className="dropdown-item pointer" download={true}>
+                                        <span className={`me-2 fi fi-${doc.fields.documentationLanguage[0].toLowerCase() === "en" ? "gb" : "eu"}`}></span> {file.fields.title}
+                                      </a>
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </li>
+                        ) : (
+                          <li className="nav-item">
+                            <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
+                              <span className="nav-link pointer">
+                                <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                <span>{doc.fields.displayName}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
                 </ul>
               </nav>
 
@@ -337,10 +337,19 @@ export async function getStaticProps({ params }) {
   });
   const getContent = (type) => content.find((item) => item.type === type);
   content = getContent("productsEtp");
-  const product = content.data.items.filter((item) => item.fields.productIdName === params.id)[0].fields || {};
+
+  // fix for docs
+  content.data.items = content.data.items.map((item) => {
+    const documentation = item.fields.productDocumentation;
+    delete item.fields.productDocumentation;
+    return { ...item, documentation };
+  });
+
+  const product = content.data.items.filter((item) => item.fields.productIdName === params.id)[0] || {};
   return {
     props: {
-      product,
+      product: product.fields,
+      documentation: product.documentation,
     },
   };
 }

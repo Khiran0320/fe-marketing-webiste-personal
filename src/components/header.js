@@ -9,11 +9,27 @@ import { useAtom } from "jotai";
 import { consentAtom, flagAtom, regionAtom } from "../utils/atom";
 
 export default function Header() {
+  const [products, setProducts] = useState([]);
   const [scroll, setScroll] = useState(false);
   const [flag, setFlag] = useAtom(flagAtom);
   const [region, setRegion] = useAtom(regionAtom);
   const [showAlert, setShowAlert] = useState(true);
   const [show, setShow] = useAtom(consentAtom);
+
+  useEffect(() => {
+    const loadProducts = async () => {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsEtp`);
+      const content = await response.json();
+      const products = content.data.map((product) => {
+        return {
+          id: product.fields.productIdName,
+          name: product.fields.productName,
+        };
+      });
+      setProducts(products);
+    };
+    loadProducts().catch((e) => console.log(e));
+  }, []);
 
   useEffect(() => {
     const show = localStorage.getItem("show-alert");
@@ -41,11 +57,15 @@ export default function Header() {
     document.body.classList.add("has-modal-open");
   }
 
-  function checkConsent(e) {
-    e.preventDefault();
+  function checkConsent(path) {
+    console.log(path);
     setShow(true);
     document.body.classList.add("has-modal-open");
-    document.body.classList.add("route:products");
+    if (path === "") {
+      document.body.classList.add("route:products");
+    } else {
+      document.body.classList.add(`route:products/${path}`);
+    }
   }
 
   return (
@@ -65,7 +85,7 @@ export default function Header() {
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     About
                   </a>
-                  <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
+                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-1">
                     <li>
                       <Link href="/board" passHref>
                         <a className="dropdown-item">Board</a>
@@ -88,10 +108,33 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-                <li className="nav-item">
-                  <span onClick={checkConsent}>
-                    <span className="nav-link pointer">Products</span>
-                  </span>
+                <li className="nav-item dropdown dropdown-hover">
+                  {products && products.length > 0 ? (
+                    <>
+                      <span onClick={() => checkConsent("")} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Products
+                      </span>
+                      <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
+                        {products &&
+                          products.map((product, index) => {
+                            return (
+                              <li key={index} className="pointer" onClick={() => checkConsent(product.id)}>
+                                <span className="dropdown-item">{product.name}</span>
+                              </li>
+                            );
+                          })}
+                        <Link href="/documents" passHref>
+                          <a>
+                            <div className="documents-link mt-3">Documents</div>
+                          </a>
+                        </Link>
+                      </ul>
+                    </>
+                  ) : (
+                    <span className="nav-link" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Products
+                    </span>
+                  )}
                 </li>
                 <li className="nav-item">
                   <Link href="/services" passHref>
@@ -108,7 +151,7 @@ export default function Header() {
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Investor Relations
                   </a>
-                  <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2">
+                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-2">
                     <li>
                       <Link href="/committees" passHref>
                         <a className="dropdown-item">Committees</a>
