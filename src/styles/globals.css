@@ -932,3 +932,16 @@ a.read-more-home:hover {
 .my-masonry-grid_column > div {
   margin-bottom: 30px;
 }
+
+.submenu-logo {
+  width: 20px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.test-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 20px 20px 20px 0;
+}

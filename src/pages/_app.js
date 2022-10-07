@@ -1,7 +1,9 @@
 import Head from "next/head";
 import Script from "next/script";
+import NextNProgress from "nextjs-progressbar";
 import { useEffect, useState } from "react";
 import CookieConsent from "react-cookie-consent";
+
 import "../styles/globals.css";
 
 function MyApp({ Component, pageProps }) {
@@ -38,6 +40,7 @@ function MyApp({ Component, pageProps }) {
         `}
       </Script>
 
+      <NextNProgress color="#000" startPosition={0.3} stopDelayMs={300} height={5} showOnShallow={true} />
       <Component {...pageProps} />
 
       {cookie && (

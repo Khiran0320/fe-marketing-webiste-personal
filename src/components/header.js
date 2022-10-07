@@ -6,6 +6,7 @@ import Logo from "../fragments/logo";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 
 import { useAtom } from "jotai";
+import { useRouter } from "next/router";
 import { consentAtom, flagAtom, regionAtom } from "../utils/atom";
 
 export default function Header() {
@@ -15,7 +16,7 @@ export default function Header() {
   const [region, setRegion] = useAtom(regionAtom);
   const [showAlert, setShowAlert] = useState(true);
   const [show, setShow] = useAtom(consentAtom);
-
+  const router = useRouter();
   useEffect(() => {
     const loadProducts = async () => {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsEtp`);
@@ -23,6 +24,7 @@ export default function Header() {
       const products = content.data.map((product) => {
         return {
           id: product.fields.productIdName,
+          logo: product.fields.productLogo.fields.file.url,
           name: product.fields.productName,
         };
       });
@@ -67,6 +69,10 @@ export default function Header() {
       document.body.classList.add("has-modal-open");
       document.body.classList.add(`route:products/${path}`);
     }
+  }
+
+  function route(path) {
+    router.push(`/${path}`);
   }
 
   return (
@@ -116,14 +122,18 @@ export default function Header() {
                         Products
                       </span>
                       <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
-                        {products &&
-                          products.map((product, index) => {
-                            return (
-                              <li key={index} className="pointer" onClick={() => checkConsent(product.id)}>
-                                <span className="dropdown-item">{product.name}</span>
-                              </li>
-                            );
-                          })}
+                        <div className="test-item">
+                          {products &&
+                            products.map((product, index) => {
+                              return (
+                                <li key={index} className="pointer" onClick={() => checkConsent(product.id)}>
+                                  <span className="dropdown-item">
+                                    <img className="submenu-logo" src={`https:${product.logo}`} alt="" /> {product.name}
+                                  </span>
+                                </li>
+                              );
+                            })}
+                        </div>
                         <Link href="/documents" passHref>
                           <a>
                             <div className="documents-link mt-3">Documents</div>
@@ -137,10 +147,17 @@ export default function Header() {
                     </span>
                   )}
                 </li>
-                <li className="nav-item">
-                  <Link href="/services" passHref>
-                    <span className="nav-link pointer">Services</span>
-                  </Link>
+                <li className="nav-item dropdown dropdown-hover">
+                  <span className="nav-link dropdown-toggle" onClick={() => route("services")} id="navbarDropdown-22" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Services
+                  </span>
+                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-22">
+                    <li>
+                      <Link href="/research" passHref>
+                        <a className="dropdown-item">Research</a>
+                      </Link>
+                    </li>
+                  </ul>
                 </li>
                 <li className="nav-item">
                   <Link href="/press" passHref>

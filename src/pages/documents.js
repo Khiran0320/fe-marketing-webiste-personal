@@ -15,7 +15,6 @@ export default function Documents({ categories, documents }) {
 
   const pickDocuments = (filterCategory) => {
     const picked = documents.filter((doc) => doc.category === filterCategory);
-    console.log(picked);
     setCategory(filterCategory);
     setPickedDocuments(picked);
   };
