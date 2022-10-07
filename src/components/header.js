@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "../fragments/logo";
 
+// import ThemeSwitcher from "../fragments/theme-switcher";
+
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 
 import { useAtom } from "jotai";
@@ -202,6 +204,9 @@ export default function Header() {
                     <span className="nav-link pointer">Contact</span>
                   </Link>
                 </li>
+                {/* <li>
+                  <ThemeSwitcher />
+                </li> */}
                 <hr style={{ margin: "10px 0" }} />
                 <li className="nav-item">
                   <div className="region d-block d-xl-none">
