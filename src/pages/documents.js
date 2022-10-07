@@ -15,6 +15,7 @@ export default function Documents({ categories, documents }) {
 
   const pickDocuments = (filterCategory) => {
     const picked = documents.filter((doc) => doc.category === filterCategory);
+    console.log(picked);
     setCategory(filterCategory);
     setPickedDocuments(picked);
   };
@@ -52,7 +53,43 @@ export default function Documents({ categories, documents }) {
               <ul className="list-unstyled w-auto mb-0">
                 {pickedDocuments &&
                   pickedDocuments.map((doc, index) => {
-                    return (
+                    return doc.file ? (
+                      doc.file.map((f, i) => {
+                        return (
+                          <li key={i} className="my-3">
+                            <div className="card overflow-hidden">
+                              <div className="row g-0">
+                                <div className="col-sm-12">
+                                  <div className="card-body row">
+                                    <div className="d-flex">
+                                      <div>
+                                        <h5 className="card-title d-flex align-items-center mb-0">{doc.name}</h5>
+                                        <small className="fs-sm d-block pt-2">{f.fields.title}</small>
+                                      </div>
+                                      <div className="d-flex row ms-auto g-2 col-2">
+                                        <a className="btn btn-secondary d-flex lead ms-auto" href={`https:${f.fields.file.url}`} download={true}>
+                                          Download <i className="bx bx-cloud-download lead ms-2"></i>
+                                        </a>
+                                      </div>
+                                      {doc.link && (
+                                        <a className="btn btn-secondary d-flex lead ms-auto" href={doc.link} target="_blank" rel="noreferrer">
+                                          Learn More <i className="bx bx-link lead ms-2"></i>
+                                        </a>
+                                      )}
+                                    </div>
+                                  </div>
+
+                                  <div className="card-footer">
+                                    {doc.description && <div className="card-text fs-sm" dangerouslySetInnerHTML={{ __html: md.render(doc.description) }}></div>}
+                                    {doc.published && <strong>Published: {doc.published}</strong>}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </li>
+                        );
+                      })
+                    ) : (
                       <li key={index} className="my-3">
                         <div className="card overflow-hidden">
                           <div className="row g-0">
@@ -60,11 +97,7 @@ export default function Documents({ categories, documents }) {
                               <div className="card-body row">
                                 <div className="d-flex">
                                   <h5 className="card-title d-flex align-items-center mb-0">{doc.name}</h5>
-                                  {doc.file && (
-                                    <a className="btn btn-secondary d-flex lead ms-auto" href={`https:${doc.file[0].fields.file.url}`} download={true}>
-                                      Download <i className="bx bx-cloud-download lead ms-2"></i>
-                                    </a>
-                                  )}
+                                  <div className="d-flex row ms-auto g-2 col-2"></div>
                                   {doc.link && (
                                     <a className="btn btn-secondary d-flex lead ms-auto" href={doc.link} target="_blank" rel="noreferrer">
                                       Learn More <i className="bx bx-link lead ms-2"></i>

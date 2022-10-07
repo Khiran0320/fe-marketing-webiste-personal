@@ -178,7 +178,7 @@ export default function Product({ product, documentation }) {
                                   <li key={index} className="py-1">
                                     <Link href={`https:${file.fields.file.url}`} passHref>
                                       <a className="dropdown-item pointer" download={true}>
-                                        <span className={`me-2 fi fi-${doc.fields.documentationLanguage[0].toLowerCase() === "en" ? "gb" : "eu"}`}></span> {file.fields.title}
+                                        <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
                                       </a>
                                     </Link>
                                   </li>
@@ -298,7 +298,7 @@ export default function Product({ product, documentation }) {
           </div>
 
           <div className="pt-5 pb-4">
-            <div className="container pt-3">
+            <div className="container pt-3" style={{ maxWidth: "800px" }}>
               <h1>Research</h1>
               <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productResearchDescription) }}></div>
               <div className="research-cards">
@@ -307,10 +307,15 @@ export default function Product({ product, documentation }) {
                     return (
                       <>
                         <Link href="/research" passHref>
-                          <a>
+                          <a className="mt-2 d-block">
                             <div className="card overflow-hidden" key={index}>
                               <div className="row g-0">
-                                <div className="col-sm-4 bg-repeat-0 bg-size-cover" style={{ backgroundPosition: "center", backgroundImage: `url(https:${research.fields.researchImage.fields.file.url})`, minHeight: `12rem` }}></div>
+                                {research.fields.researchImage && <div className="col-sm-4 bg-repeat-0 bg-size-cover " style={{ backgroundPosition: "center", backgroundImage: `url(https:${research.fields.researchImage.fields.file.url || ""})`, minHeight: `12rem` }}></div>}
+                                {!research.fields.researchImage && (
+                                  <div className="col-sm-4 d-flex align-items-center">
+                                    <i className="display-10 bx bxs-file-find mx-auto"></i>
+                                  </div>
+                                )}
                                 <div className="col-sm-8">
                                   <div className="card-body">
                                     <h5 className="card-title">{research.fields.researchName}</h5>
@@ -318,7 +323,7 @@ export default function Product({ product, documentation }) {
                                   </div>
                                   <div className="card-footer d-flex">
                                     <p className="badge bg-primary rounded-pill">{research.fields.reportDate}</p>
-                                    <p className="badge bg-success ms-2 rounded-pill">{research.fields.researchCategory[0]}</p>
+                                    <p className="badge bg-secondary ms-2 rounded-pill">{research.fields.researchCategory[0]}</p>
                                   </div>
                                 </div>
                               </div>

@@ -1,8 +1,21 @@
 import Head from "next/head";
 import Script from "next/script";
+import { useEffect, useState } from "react";
+import CookieConsent from "react-cookie-consent";
 import "../styles/globals.css";
 
 function MyApp({ Component, pageProps }) {
+  const [cookie, setCookie] = useState(null);
+
+  useEffect(() => {
+    const cookies = async () => {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=websiteCookies`);
+      const content = await response.json();
+      setCookie(content.data[0].fields);
+    };
+    cookies();
+  }, []);
+
   return (
     <>
       <Head>
@@ -26,6 +39,12 @@ function MyApp({ Component, pageProps }) {
       </Script>
 
       <Component {...pageProps} />
+
+      {cookie && (
+        <CookieConsent buttonText={cookie.cookieButton} style={{ background: "black" }} buttonStyle={{ fontWeight: "bold", color: "white", background: "#f99172" }}>
+          {cookie.cookieText}
+        </CookieConsent>
+      )}
 
       {/* Vendor Scripts */}
       <Script src="/assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js" />
