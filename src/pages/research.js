@@ -17,12 +17,25 @@ const breakpointColumnsObj = {
 };
 
 export default function Research({ itemsHome, items, categories }) {
-  console.log(categories);
   const [picked, setPicked] = useState(items);
+  const [searchInput, setSearchInput] = useState("");
 
   const pick = (filterCategory) => {
     const picks = !filterCategory ? items : items.filter((doc) => doc.researchCategory[0] === filterCategory);
     setPicked(picks);
+  };
+
+  const searchItems = (e) => {
+    const searchValue = e.target.value;
+    if (searchValue === "") {
+      setPicked(items);
+    } else {
+      setSearchInput(searchValue);
+      const filteredResearch = items.filter((item) => {
+        return Object.values(item).join("").toLowerCase().includes(searchInput.toLowerCase());
+      });
+      setPicked(filteredResearch);
+    }
   };
 
   return (
@@ -137,7 +150,7 @@ export default function Research({ itemsHome, items, categories }) {
 
                     <div className="offcanvas-body">
                       <form className="input-group mb-4">
-                        <input type="text" placeholder="Search" className="form-control rounded pe-5" />
+                        <input type="text" placeholder="Search" onChange={searchItems} className="form-control rounded pe-5" />
                         <i className="bx bx-search position-absolute top-50 end-0 translate-middle-y me-3 fs-lg zindex-5"></i>
                       </form>
 
