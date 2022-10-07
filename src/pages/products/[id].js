@@ -301,6 +301,34 @@ export default function Product({ product, documentation }) {
             <div className="container pt-3">
               <h1>Research</h1>
               <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productResearchDescription) }}></div>
+              <div className="research-cards">
+                {product &&
+                  product.productResearchSpecifics.map((research, index) => {
+                    return (
+                      <>
+                        <Link href="/research" passHref>
+                          <a>
+                            <div className="card overflow-hidden" key={index}>
+                              <div className="row g-0">
+                                <div className="col-sm-4 bg-repeat-0 bg-size-cover" style={{ backgroundPosition: "center", backgroundImage: `url(https:${research.fields.researchImage.fields.file.url})`, minHeight: `12rem` }}></div>
+                                <div className="col-sm-8">
+                                  <div className="card-body">
+                                    <h5 className="card-title">{research.fields.researchName}</h5>
+                                    <p className="card-text fs-sm">{research.fields.researchDescription}</p>
+                                  </div>
+                                  <div className="card-footer d-flex">
+                                    <p className="badge bg-primary rounded-pill">{research.fields.reportDate}</p>
+                                    <p className="badge bg-success ms-2 rounded-pill">{research.fields.researchCategory[0]}</p>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                        </Link>
+                      </>
+                    );
+                  })}
+              </div>
             </div>
           </div>
 

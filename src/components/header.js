@@ -58,7 +58,6 @@ export default function Header() {
   }
 
   function checkConsent(path) {
-    console.log(path);
     setShow(true);
 
     if (path === "") {
@@ -66,7 +65,6 @@ export default function Header() {
       document.body.classList.add("route:products");
     } else {
       document.body.classList.add("has-modal-open");
-      console.log(`route:products/${path}`);
       document.body.classList.add(`route:products/${path}`);
     }
   }
@@ -172,6 +170,11 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
+                {/* <li className="nav-item">
+                  <Link href="/research" passHref>
+                    <span className="nav-link pointer">Research</span>
+                  </Link>
+                </li> */}
                 <li className="nav-item">
                   <Link href="/faq" passHref>
                     <span className="nav-link pointer">FAQ</span>
