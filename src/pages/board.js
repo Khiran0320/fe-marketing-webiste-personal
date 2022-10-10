@@ -30,7 +30,7 @@ export default function Board({ content }) {
         <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
       </div>
       <div className="position-relative pt-5  ">
-        <div className="container position-relative zindex-5 pt-5 px-3">
+        <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
           <div style={{ marginTop: "-50px" }}>
             <section className="container py-5 my-md-3 my-lg-5">

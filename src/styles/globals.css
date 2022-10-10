@@ -36,10 +36,10 @@ section a {
   justify-content: center;
   gap: 30px;
 }
-
+/* 
 body {
   overflow: auto !important;
-}
+} */
 
 .pointer {
   cursor: pointer;
@@ -315,7 +315,7 @@ a:hover,
 
 .alert-dark {
   border-radius: 0;
-  z-index: 99999;
+  z-index: 2;
 }
 
 .col-2-grid {
@@ -581,4 +581,255 @@ a.read-more-home:hover {
 .bg-accent {
   background: #a3bfc1 !important;
   color: white !important;
+}
+
+.collapse,
+.collapse-btn {
+  margin-bottom: 0;
+}
+
+.modal .btn-close {
+  position: absolute;
+  top: 40px;
+  right: 50px;
+}
+
+.show-me {
+  display: block !important;
+  opacity: 1 !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.has-modal-open {
+  overflow: hidden;
+}
+
+.modal button.btn.btn-primary:hover {
+  opacity: 0.7;
+}
+
+.show-legal {
+  cursor: pointer;
+}
+
+.md-footer {
+  display: none;
+}
+
+.md-footer.show {
+  display: block;
+}
+.bx-globe {
+  position: absolute;
+  top: 2px;
+  right: 35px;
+  font-size: 1.3rem;
+}
+
+.region {
+  position: relative;
+}
+
+.hero-prod::before {
+  content: "";
+  position: absolute;
+  top: 50px;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 550px;
+  background-image: url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80);
+  filter: grayscale(1) opacity(0.5);
+}
+
+.animated-bg {
+  filter: grayscale(1);
+  opacity: 0.3;
+  z-index: -99999;
+}
+
+.footer {
+  z-index: 10;
+  position: relative;
+}
+
+.alert {
+  position: relative;
+  z-index: 10;
+}
+
+.products-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  align-items: center;
+  justify-content: center;
+  max-width: 600px;
+  margin: 0 auto;
+  gap: 70px;
+}
+
+.products-intro .swiper-slide {
+  /* max-width: 300px; */
+}
+
+@media (max-width: 692px) {
+  .products-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.page-wrapper {
+  overflow-x: hidden !important;
+}
+
+.list-no-style {
+  list-style-type: none;
+}
+
+.swiper-slide table {
+  width: 100%;
+  font-size: 14px;
+  table-layout: fixed;
+}
+
+.swiper-slide:hover {
+  cursor: pointer;
+}
+
+.swiper-slide .card-img {
+  filter: grayscale(1);
+}
+
+.globe-mobile {
+  position: relative;
+  top: 3px;
+  left: 7px;
+  margin-right: 9px;
+}
+
+.partners {
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  gap: 100px;
+}
+
+.single-partner {
+  width: 250px;
+}
+
+.sticky-sidebar {
+  position: fixed !important;
+  top: 0;
+}
+.no-sticky-sidebar {
+  position: relative !important;
+  top: 0;
+}
+
+.product-hero {
+  background: #a1bebf !important;
+}
+
+.product-footer {
+  background: ghostwhite !important;
+  font-size: 0.8rem;
+}
+
+.product-sidebar {
+  min-width: 415px;
+}
+
+.side-table {
+  width: 100%;
+}
+
+.side-table tr {
+  display: table-row;
+}
+
+.side-table tr:nth-child(even) {
+  background-color: ghostwhite;
+}
+
+.side-table tr td {
+  padding: 8px 10px;
+  font-size: 0.8em;
+}
+
+.fs-small {
+  padding: 8px 10px;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.side-table tr td:nth-child(odd) {
+  text-align: left;
+}
+
+.side-table tr td:nth-child(even) {
+  text-align: right;
+}
+
+.side-table.info tr td:nth-child(odd) {
+  text-align: left;
+}
+
+.side-table.info tr td:nth-child(even) {
+  text-align: left;
+}
+
+.side-table.info tr:nth-child(odd) {
+  background-color: ghostwhite;
+}
+.side-table.info tr:nth-child(even) {
+  background-color: white;
+}
+.side-table.info .header {
+  background-color: white !important;
+}
+
+.prodcut-subnav {
+  margin-top: -25px;
+}
+
+.navbar-product {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  padding-left: 0;
+  margin-bottom: 0;
+  list-style: none;
+}
+
+.greyscale-partners {
+  display: flex;
+  filter: grayscale(1);
+  grid-gap: 50px;
+  gap: 50px;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  justify-items: stretch;
+}
+
+.greyscale-partners .partner-image {
+  width: 150px;
+}
+
+.trading-info-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 692px) {
+  .sticky-sidebar {
+    position: relative !important;
+    top: 0;
+  }
 }

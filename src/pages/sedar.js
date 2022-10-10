@@ -12,7 +12,7 @@ export default function Press({ frame }) {
           <div className="d-lg-none" style={{ height: "960px" }}></div>
           <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
         </div>
-        <div className="container position-relative zindex-5 pt-5 px-3">
+        <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
 
           <div className="row align-items-end gy-3 mb-4 pb-lg-3 pb-1">

@@ -13,7 +13,7 @@ export default function Updates({ show, func }) {
 
   return data && data.link ? (
     <div className="w-100">
-      <div className="alert d-flex alert-dark" style={{ justifyContent: "center", marginBottom: "0" }} role="alert">
+      <div className="alert d-flex alert-dark" style={{ justifyContent: "center", marginBottom: "0", minHeight: "60px" }} role="alert">
         <a href={data?.link} target="_blank" rel="noreferrer" className="d-block d-flex text-center justify-content-center">
           <i className="bx bx-bell lead me-3"></i>
           <div>{data?.text}</div>

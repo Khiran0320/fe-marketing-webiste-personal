@@ -8,7 +8,7 @@ export default function Committees({ content }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
-        <div className="container position-relative zindex-5 pt-5 px-3">
+        <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
           <section className="mb-lg-5">
             {content.data &&

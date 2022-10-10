@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 export default function ThemeSwitcher() {
   useEffect(function mount() {
