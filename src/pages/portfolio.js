@@ -16,7 +16,7 @@ export default function Portfolio({ content }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
-        <div className="zindex-1 position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}></div>
+        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}></div>
 
         <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
