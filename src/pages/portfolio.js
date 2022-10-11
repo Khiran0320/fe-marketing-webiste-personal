@@ -9,7 +9,7 @@ export default function Portfolio({ content }) {
   useEffect(() => {
     const getContent = (type) => content.find((item) => item.type === type);
     const response = getContent("homePortfolio");
-    const data = response.data.items.map((i) => i.fields);
+    const data = response.data.items.map((i) => i.fields).sort((a, b) => a.sortOrder - b.sortOrder);
     setItems(data);
   }, [content]);
 
