@@ -29,7 +29,6 @@ export default function BlogFragment({ content, images, news }) {
         setItems(first);
       } else {
         const items = news.items.map((item) => item.release);
-        console.log("news yo", items);
         setItems(items);
       }
     };
