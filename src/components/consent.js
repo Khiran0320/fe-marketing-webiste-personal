@@ -1,14 +1,18 @@
 import { useAtom } from "jotai";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { consentAtom, flagAtom, regionAtom } from "../utils/atom";
+import { consentAtom, flagAtom, investorAtom, regionAtom } from "../utils/atom";
 
 export default function Conesnt({ visible }) {
   const [show, setShow] = useAtom(consentAtom);
   const [flag, setFlag] = useAtom(flagAtom);
   const [region, setRegion] = useAtom(regionAtom);
+  const [investor, setInvestor] = useAtom(investorAtom);
   const [content, setContent] = useState(null);
   const router = useRouter();
+
+  const [selectedRegion, setSelectedRegion] = useState(null);
+
   useEffect(() => {
     const loadContent = async () => {
       const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
@@ -16,10 +20,9 @@ export default function Conesnt({ visible }) {
       setContent(content.data[0].fields);
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
     };
-
     loadContent().catch((e) => console.log(e));
     setShow(visible), [visible];
-  }, [setShow, visible]);
+  }, [investor, region, setShow, visible]);
 
   function close(e) {
     e.preventDefault();
@@ -31,13 +34,13 @@ export default function Conesnt({ visible }) {
     e.preventDefault();
     const region = document.querySelector("#region").value;
     const investor = document.querySelector("#investor_type").value;
-    localStorage.setItem("region", region);
-    localStorage.setItem("investor", investor);
+    localStorage.setItem("consentValues", JSON.stringify({ investor, region }));
     let flag = region?.slice(0, 2).toLowerCase() || "eu";
     if (flag === "un") flag = "gb";
     if (flag === "al") flag = "xx";
     setFlag(flag);
     setRegion(region || "European Union");
+    setInvestor(investor);
 
     // check if route exists, if so proceed
     const redirectTo = document.body.classList.value.split("route:")[1];
@@ -55,18 +58,24 @@ export default function Conesnt({ visible }) {
               <h3>Consent Preferences</h3>
               <p>Global company. Please select your region and investor type to help us show you suitable content.</p>
             </div>
-            <button className="btn-close" type="button" data-bs-dismiss="modal" onClick={close} aria-label="Close"></button>
+            {region && investor && <button className="btn-close" type="button" data-bs-dismiss="modal" onClick={close} aria-label="Close"></button>}
           </div>
 
           <div className="modal-body tab-content py-4">
             <form className="tab-pane fade show active" autoComplete="off" id="signin" onSubmit={submit}>
               <div className="mb-3">
-                <label className="form-label">Country or Region</label>
+                <label className="form-label">Country or Region {region}</label>
                 <div className="input-group">
-                  <select className="form-select" id="region" defaultValue={"default"}>
-                    <option disabled value="default" hidden>
+                  <select className="form-select" id="region">
+                    <option disabled selected>
                       Select your country/region
                     </option>
+                    {region && (
+                      <option selected="selected" hidden>
+                        {region}
+                      </option>
+                    )}
+
                     {content &&
                       content.countryOrRegion.map((item, index) => {
                         return <option key={index}>{item.fields.regionOrCountryName}</option>;
@@ -77,10 +86,15 @@ export default function Conesnt({ visible }) {
               <div className="mb-5">
                 <label className="form-label">Investor Type</label>
                 <div className="input-group">
-                  <select className="form-select" id="investor_type" defaultValue={"default"}>
-                    <option disabled value="default" hidden>
+                  <select className="form-select" id="investor_type">
+                    <option disabled selected>
                       Select your investor type
                     </option>
+                    {investor && (
+                      <option selected="selected" hidden>
+                        {investor}
+                      </option>
+                    )}
                     {content && content.investorType.map((item, index) => <option key={index}>{item.fields.userType}</option>)}
                   </select>
                 </div>

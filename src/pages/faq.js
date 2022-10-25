@@ -2,7 +2,12 @@ import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 
+import { useAtom } from "jotai";
+import { regionAtom } from "../utils/atom";
+
 export default function Faq({ content }) {
+  const [region, setRegion] = useAtom(regionAtom);
+
   return (
     <Layout darkModeFooter={true} className="position-relative">
       <div className="position-relative pt-5">
@@ -12,27 +17,31 @@ export default function Faq({ content }) {
           <div className="mb-5">
             <div className="accordion" id="accordionDefault">
               {content &&
-                Object.entries(content).map((item, index) => {
-                  return (
-                    <div key={index} className="mb-5">
-                      <h4>{item[0]}</h4>
-                      {item[1].map((j, i) => {
-                        return (
-                          <div className="accordion-item" key={i}>
-                            <h3 className="accordion-header" id={`heading${item[0] - i}`}>
-                              <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target={`#collapse${item[0] + i}`} aria-expanded="false" aria-controls={`collapse${item[0] + i}`}>
-                                {j.question}
-                              </button>
-                            </h3>
-                            <div className="accordion-collapse collapse" id={`collapse${item[0] + i}`} aria-labelledby={`heading${item[0] + i}`} data-bs-parent="#accordionDefault">
-                              <div className="accordion-body">{j.answer}</div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  );
-                })}
+                Object.entries(content)
+                  .filter((item) => item[1].filter((j) => j.region.includes(region)).length)
+                  .map((item, index) => {
+                    return (
+                      <div key={index} className="mb-5">
+                        <h4>{item[0]}</h4>
+                        {item[1]
+                          .filter((j) => j.region.includes(region))
+                          .map((j, i) => {
+                            return (
+                              <div className="accordion-item" key={i}>
+                                <h3 className="accordion-header" id={`heading${item[0] - i}`}>
+                                  <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target={`#collapse${item[0] + i}`} aria-expanded="false" aria-controls={`collapse${item[0] + i}`}>
+                                    {j.question}
+                                  </button>
+                                </h3>
+                                <div className="accordion-collapse collapse" id={`collapse${item[0] + i}`} aria-labelledby={`heading${item[0] + i}`} data-bs-parent="#accordionDefault">
+                                  <div className="accordion-body">{j.answer}</div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                      </div>
+                    );
+                  })}
             </div>
           </div>
         </div>
@@ -65,6 +74,7 @@ export const getStaticProps = async () => {
       question: d.faq || "",
       answer: d.faqAnswer.content[0].content[0].value || "",
       sortOrder: d.sortOrder,
+      region: d.faqRegion.map((r) => r.fields.regionOrCountryName),
     }));
   content = groupBy(content, "category");
   content = Object.fromEntries(Object.entries(content).sort());

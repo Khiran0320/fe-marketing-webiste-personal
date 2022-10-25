@@ -1,22 +1,40 @@
 import Layout from "@components/layout";
-import { fetchContent } from "@lib/contenful";
+import { fetchContent, fetchEntry } from "@lib/contenful";
 import Image from "next/image";
 import Link from "next/link";
 const md = require("markdown-it")({
   html: true,
 });
 
-export default function Products({ content }) {
-  const data = content.data.items[0].fields;
-  const linked_products = data.productsList.map((p) => p.fields);
+import { useAtom } from "jotai";
+import { useEffect } from "react";
+import { consentAtom, regionAtom } from "../../utils/atom";
+
+export default function Products({ data }) {
+  const [region, setRegion] = useAtom(regionAtom);
+  const [show, setShow] = useAtom(consentAtom);
+
+  useEffect(() => {
+    const filteredCount = data.productsList.filter((i) => i.fields.region === region);
+    console.log(filteredCount, filteredCount.length);
+
+    if (filteredCount && filteredCount.length > 0) {
+      console.log("yey");
+    } else {
+      console.log("noo");
+      setShow(true);
+      document.body.classList.add("has-modal-open");
+    }
+  }, [data.productsList, region, setShow]);
+
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5" style={{ marginTop: "3em" }}>
         <section className="pb-5 hero-prod">
           <div className="row align-items-center justify-content-center pt-5" style={{ minHeight: "500px" }}>
             <div className="col-md-6 order-md-1 mx-5 text-center text-md-start mb-3 mb-sm-0">
-              <h1 className="mb-4  white">{data.productsGeneralHeading}</h1>
-              <p className="fs-xl d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data.productsGeneralDescription.content[0].content[0].value}</p>
+              <h1 className="mb-4  white">{data?.productsGeneralHeading}</h1>
+              <p className="fs-xl d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data?.productsGeneralDescription.content[0].content[0].value}</p>
               <a href="#" className="btn btn-primary shadow-primary btn-lg">
                 Explore our products
               </a>
@@ -25,42 +43,44 @@ export default function Products({ content }) {
         </section>
 
         <section className="py-5  bg-secondary">
-          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">{data.productsHeading}</h2>
+          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">{data?.productsHeading}</h2>
           <div className="products-intro">
             {data &&
-              linked_products.map((product, index) => {
-                return (
-                  <div className="swiper-slide" key={index}>
-                    <Link href={`/products/${product.productIdName}`} passHref>
-                      <div className="card card-portfolio">
-                        <div className="card-ig">
-                          <Image src={`https:${product.productLogo.fields.file.url}`} width={338} height={439} layout="responsive" alt="Image" />
-                        </div>
-                        <div className="card-body">
-                          <p className="fw-bold mb-2">{product.productName}</p>
-                          <small className="d-block mb-3">{product.productTagline}</small>
-                          <div className="card-portfolio-meta card-meta">
-                            <span className="text-muted">
-                              <table>
-                                <tbody>
-                                  {Object.entries(product.productAdvertisementKeyDetails).map((entry, i) => {
-                                    return (
-                                      <tr key={i}>
-                                        <td>{entry[0]}</td>
-                                        <td>{entry[1]}</td>
-                                      </tr>
-                                    );
-                                  })}
-                                </tbody>
-                              </table>
-                            </span>
+              data.productsList
+                .filter((p) => p.fields.region.includes(region))
+                .map((product, index) => {
+                  return (
+                    <div className="swiper-slide" key={index}>
+                      <Link href={`/products/${product.fields.productIdName}`} passHref>
+                        <div className="card card-portfolio">
+                          <div className="card-ig">
+                            <Image src={`https:${product.fields.productLogo.fields.file.url}`} width={338} height={439} layout="responsive" alt="Image" />
+                          </div>
+                          <div className="card-body">
+                            <p className="fw-bold mb-2">{product.fields.productName}</p>
+                            <small className="d-block mb-3">{product.fields.productTagline}</small>
+                            <div className="card-portfolio-meta card-meta">
+                              <span className="text-muted">
+                                <table>
+                                  <tbody>
+                                    {Object.entries(product.fields.productAdvertisementKeyDetails).map((entry, i) => {
+                                      return (
+                                        <tr key={i}>
+                                          <td>{entry[0]}</td>
+                                          <td>{entry[1]}</td>
+                                        </tr>
+                                      );
+                                    })}
+                                  </tbody>
+                                </table>
+                              </span>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </Link>
-                  </div>
-                );
-              })}
+                      </Link>
+                    </div>
+                  );
+                })}
           </div>
         </section>
 
@@ -97,8 +117,17 @@ export const getStaticProps = async () => {
   const getContent = (type) => content.find((item) => item.type === type);
   content = getContent("productsHome");
 
+  const data = content.data.items[0].fields;
+  await Promise.all(
+    data.productsList
+      .map((p) => p.fields)
+      .map(async (element) => {
+        const elementRegion = await fetchEntry(element.productDomicile[0].sys.id);
+        if (elementRegion) element.region = elementRegion.fields.regionOrCountryName;
+      })
+  );
   return {
-    props: { content },
+    props: { data },
     revalidate: 300,
   };
 };

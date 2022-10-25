@@ -1,18 +1,35 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
+import { useAtom } from "jotai";
 import Head from "next/head";
 import Link from "next/link";
 const md = require("markdown-it")({
   html: true,
 });
 
+import { regionAtom } from "../../utils/atom";
+
 // charts
 import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
 import { Line } from "react-chartjs-2";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 export default function Product({ product, documentation }) {
+  const [region, setRegion] = useAtom(regionAtom);
+  const [found, setFound] = useState(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (region !== product.productDomicile[0].fields.regionOrCountryName) {
+      router.back();
+    } else {
+      setFound(true);
+    }
+  }, [product.productDomicile, region, router]);
+
   const options = {
     responsive: true,
     plugins: {
@@ -90,265 +107,267 @@ export default function Product({ product, documentation }) {
     ],
   };
 
-  return (
-    <>
-      <Head>
-        <title>Fineqia - Products - {product.productName}</title>
-      </Head>
-      <Layout darkModeFooter={true}>
-        <div className="position-relative pt-5">
-          <div className="product-hero mt-5 pb-4">
-            <div className="container pt-3">
-              <Breadcrumb />
-              <div className="position-relative zindex-5"></div>
-              <div className="d-flex pb-4">
-                <span className="badge dark-mode bg-dark fs-sm me-2">{product.productTicker}</span>
-                <span className="badge dark-mode bg-dark fs-sm me-2">{product.productCategory[0]}</span>
+  if (found) {
+    return (
+      <>
+        <Head>
+          <title>Fineqia - Products - {product.productName}</title>
+        </Head>
+        <Layout darkModeFooter={true}>
+          <div className="position-relative pt-5">
+            <div className="product-hero mt-5 pb-4">
+              <div className="container pt-3">
+                <Breadcrumb />
+                <div className="position-relative zindex-5"></div>
+                <div className="d-flex pb-4">
+                  <span className="badge dark-mode bg-dark fs-sm me-2">{product.productTicker}</span>
+                  <span className="badge dark-mode bg-dark fs-sm me-2">{product.productCategory[0]}</span>
+                </div>
+                <h1>{product.productName}</h1>
+                <p className="fs-lg text-dark opacity-70">{product.productTagline}</p>
               </div>
-              <h1>{product.productName}</h1>
-              <p className="fs-lg text-dark opacity-70">{product.productTagline}</p>
             </div>
-          </div>
 
-          <section className="container mt-lg-4 mt-xl-5">
-            <div className="row">
-              {/* Sidebar */}
-              <aside className="col-lg-4 col-md-5 offset-xl-1 order-2 mb-5">
-                <div style={{ marginTop: "-360px" }}></div>
-                <div className={`product-sidebar navbar-sticky position-sticky 0 pt-5`}>
-                  <div className="pt-5 mt-md-3">
-                    <div className="card-body">
-                      <div className="card shadow-sm p-sm-3">
-                        {product &&
-                          Object.entries(product.productKeyFacts).map((item, index) => {
-                            return (
-                              <div key={index}>
-                                <h6 className={index === 0 ? "mt-0 mb-3" : "my-3"}>{item[0]}</h6>
-                                <table className="side-table">
-                                  <thead></thead>
-                                  <tbody>
-                                    {Object.entries(item[1]).map((entry, i) => {
-                                      return (
-                                        <tr key={i}>
-                                          <td>{entry[0]}</td>
-                                          {typeof entry[1] === "object" ? (
-                                            <td>
-                                              {entry[1].map((s, j) => {
-                                                return (
-                                                  <div key={j}>
-                                                    <span>{s}</span>
-                                                    <br />
-                                                  </div>
-                                                );
-                                              })}
-                                            </td>
-                                          ) : (
-                                            <td key={i}>{entry[1]}</td>
-                                          )}
-                                        </tr>
-                                      );
-                                    })}
-                                  </tbody>
-                                </table>
-                              </div>
-                            );
-                          })}
+            <section className="container mt-lg-4 mt-xl-5">
+              <div className="row">
+                {/* Sidebar */}
+                <aside className="col-lg-4 col-md-5 offset-xl-1 order-2 mb-5">
+                  <div style={{ marginTop: "-360px" }}></div>
+                  <div className={`product-sidebar navbar-sticky position-sticky 0 pt-5`}>
+                    <div className="pt-5 mt-md-3">
+                      <div className="card-body">
+                        <div className="card shadow-sm p-sm-3">
+                          {product &&
+                            Object.entries(product.productKeyFacts).map((item, index) => {
+                              return (
+                                <div key={index}>
+                                  <h6 className={index === 0 ? "mt-0 mb-3" : "my-3"}>{item[0]}</h6>
+                                  <table className="side-table">
+                                    <thead></thead>
+                                    <tbody>
+                                      {Object.entries(item[1]).map((entry, i) => {
+                                        return (
+                                          <tr key={i}>
+                                            <td>{entry[0]}</td>
+                                            {typeof entry[1] === "object" ? (
+                                              <td>
+                                                {entry[1].map((s, j) => {
+                                                  return (
+                                                    <div key={j}>
+                                                      <span>{s}</span>
+                                                      <br />
+                                                    </div>
+                                                  );
+                                                })}
+                                              </td>
+                                            ) : (
+                                              <td key={i}>{entry[1]}</td>
+                                            )}
+                                          </tr>
+                                        );
+                                      })}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              );
+                            })}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </aside>
+                </aside>
 
-              <nav className="mb-5 product-subnav">
-                <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
-                  {documentation &&
-                    documentation
-                      .filter((doc) => doc.fields.displayOnProducts)
-                      .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
-                      .map((doc, index) => {
-                        return doc.fields.documentationFile.length > 1 ? (
-                          <li className="nav-item dropdown dropdown-hover" key={index}>
-                            <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                              <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                              <span>{doc.fields.displayName}</span>
-                            </a>
-                            <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
-                              {doc.fields.documentationFile.map((file, index) => {
-                                return (
-                                  <li key={index} className="py-1">
-                                    <Link href={`https:${file.fields.file.url}`} passHref>
-                                      <a className="dropdown-item pointer" download={true}>
-                                        <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
-                                      </a>
-                                    </Link>
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          </li>
-                        ) : (
-                          <li className="nav-item">
-                            <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
-                              <span className="nav-link pointer">
+                <nav className="mb-5 product-subnav">
+                  <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
+                    {documentation &&
+                      documentation
+                        .filter((doc) => doc.fields.displayOnProducts)
+                        .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
+                        .map((doc, index) => {
+                          return doc.fields.documentationFile.length > 1 ? (
+                            <li className="nav-item dropdown dropdown-hover" key={index}>
+                              <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
                                 <span>{doc.fields.displayName}</span>
-                              </span>
-                            </Link>
-                          </li>
-                        );
-                      })}
-                </ul>
-              </nav>
+                              </a>
+                              <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
+                                {doc.fields.documentationFile.map((file, index) => {
+                                  return (
+                                    <li key={index} className="py-1">
+                                      <Link href={`https:${file.fields.file.url}`} passHref>
+                                        <a className="dropdown-item pointer" download={true}>
+                                          <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
+                                        </a>
+                                      </Link>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </li>
+                          ) : (
+                            <li className="nav-item">
+                              <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
+                                <span className="nav-link pointer">
+                                  <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                  <span>{doc.fields.displayName}</span>
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                  </ul>
+                </nav>
 
-              {/* Content */}
-              <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5">
-                <h2 className="h3 pb-md-2 pb-lg-3">Description</h2>
-                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
+                {/* Content */}
+                <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5">
+                  <h2 className="h3 pb-md-2 pb-lg-3">Description</h2>
+                  <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
 
-                {/* Chart */}
-                <h2 className="h3 pt-5 pb-md-2 pb-lg-3">Market Performance</h2>
-                <Line options={options} data={data} />
+                  {/* Chart */}
+                  <h2 className="h3 pt-5 pb-md-2 pb-lg-3">Market Performance</h2>
+                  <Line options={options} data={data} />
 
-                <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Details</h2>
-                <div className="steps steps-sm">
-                  {product &&
-                    product.productBenefits.map((prod, index) => {
-                      return (
-                        <div className="step" key={index}>
-                          <div className="step-number">
-                            <div className="step-number-inner">
-                              <img src={prod.fields.benefitIcon.fields.file.url} alt="image" className="p-2" />
+                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Details</h2>
+                  <div className="steps steps-sm">
+                    {product &&
+                      product.productBenefits.map((prod, index) => {
+                        return (
+                          <div className="step" key={index}>
+                            <div className="step-number">
+                              <div className="step-number-inner">
+                                <img src={prod.fields.benefitIcon.fields.file.url} alt="image" className="p-2" />
+                              </div>
+                            </div>
+                            <div className="step-body">
+                              <h4 className="mb-2">{prod.fields.benefitName}</h4>
+                              <p className="mb-0">{prod.fields.benefitDescription}</p>
                             </div>
                           </div>
-                          <div className="step-body">
-                            <h4 className="mb-2">{prod.fields.benefitName}</h4>
-                            <p className="mb-0">{prod.fields.benefitDescription}</p>
-                          </div>
-                        </div>
+                        );
+                      })}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div className="pt-5 pb-4 border-top">
+              <div className="container pt-3">
+                <div className="trading-info-wrap">
+                  <div className="info border-end" style={{ padding: "0 30px 0 0" }}>
+                    <h6>Trading Information</h6>
+                    <table className="side-table info">
+                      <thead>
+                        <tr className="header">
+                          {product.productTradingInformation.headings.map((heading, index) => {
+                            return (
+                              <th className="fs-small" key={index}>
+                                {heading}
+                              </th>
+                            );
+                          })}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {product.productTradingInformation.data.map((d, index) => {
+                          return (
+                            <tr key={index}>
+                              {d.items.map((i, j) => {
+                                return typeof i === "object" ? (
+                                  i.length !== 1 ? (
+                                    <td>
+                                      {i.map((x, z) => (
+                                        <span className="d-block" key={z}>
+                                          {x}
+                                          <br />
+                                        </span>
+                                      ))}
+                                    </td>
+                                  ) : (
+                                    <td key={j}>{i[0]}</td>
+                                  )
+                                ) : (
+                                  <td key={j}>{i}</td>
+                                );
+                              })}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="info" style={{ padding: "0 0 0 30px" }}>
+                    <h6>Section</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="py-4" style={{ background: "#ddd" }}>
+              <div className="container pt-3 greyscale-partners">
+                {product &&
+                  product.productPartners.map((item, index) => {
+                    return (
+                      <div key={index} className="partner-image">
+                        <img src={`https://${item.fields.file.url}`} alt="partner" />
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+
+            <div className="pt-5 pb-4">
+              <div className="container pt-3" style={{ maxWidth: "800px" }}>
+                <h1>Research</h1>
+                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productResearchDescription) }}></div>
+                <div className="research-cards">
+                  {product &&
+                    product.productResearchSpecifics.map((research, index) => {
+                      return (
+                        <>
+                          <Link href="/research" passHref>
+                            <a className="mt-2 d-block">
+                              <div className="card overflow-hidden" key={index}>
+                                <div className="row g-0">
+                                  {research.fields.researchImage && <div className="col-sm-4 bg-repeat-0 bg-size-cover " style={{ backgroundPosition: "center", backgroundImage: `url(https:${research.fields.researchImage.fields.file.url || ""})`, minHeight: `12rem` }}></div>}
+                                  {!research.fields.researchImage && (
+                                    <div className="col-sm-4 d-flex align-items-center">
+                                      <i className="display-10 bx bxs-file-find mx-auto"></i>
+                                    </div>
+                                  )}
+                                  <div className="col-sm-8">
+                                    <div className="card-body">
+                                      <h5 className="card-title">{research.fields.researchName}</h5>
+                                      <p className="card-text fs-sm">{research.fields.researchDescription}</p>
+                                    </div>
+                                    <div className="card-footer d-flex">
+                                      <p className="badge bg-primary rounded-pill">{research.fields.reportDate}</p>
+                                      <p className="badge bg-secondary ms-2 rounded-pill">{research.fields.researchCategory[0]}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </a>
+                          </Link>
+                        </>
                       );
                     })}
                 </div>
               </div>
             </div>
-          </section>
 
-          <div className="pt-5 pb-4 border-top">
-            <div className="container pt-3">
-              <div className="trading-info-wrap">
-                <div className="info border-end" style={{ padding: "0 30px 0 0" }}>
-                  <h6>Trading Information</h6>
-                  <table className="side-table info">
-                    <thead>
-                      <tr className="header">
-                        {product.productTradingInformation.headings.map((heading, index) => {
-                          return (
-                            <th className="fs-small" key={index}>
-                              {heading}
-                            </th>
-                          );
-                        })}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {product.productTradingInformation.data.map((d, index) => {
-                        return (
-                          <tr key={index}>
-                            {d.items.map((i, j) => {
-                              return typeof i === "object" ? (
-                                i.length !== 1 ? (
-                                  <td>
-                                    {i.map((x, z) => (
-                                      <span className="d-block" key={z}>
-                                        {x}
-                                        <br />
-                                      </span>
-                                    ))}
-                                  </td>
-                                ) : (
-                                  <td key={j}>{i[0]}</td>
-                                )
-                              ) : (
-                                <td key={j}>{i}</td>
-                              );
-                            })}
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-                <div className="info" style={{ padding: "0 0 0 30px" }}>
-                  <h6>Section</h6>
+            {/* Custom footer */}
+            <footer className="footer pb-4 pt-5 bg-secondary product-footer">
+              <div className="container">
+                <div className="row">
+                  <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDisclaimer) }}></div>
                 </div>
               </div>
-            </div>
+            </footer>
           </div>
-
-          <div className="py-4" style={{ background: "#ddd" }}>
-            <div className="container pt-3 greyscale-partners">
-              {product &&
-                product.productPartners.map((item, index) => {
-                  return (
-                    <div key={index} className="partner-image">
-                      <img src={`https://${item.fields.file.url}`} alt="partner" />
-                    </div>
-                  );
-                })}
-            </div>
-          </div>
-
-          <div className="pt-5 pb-4">
-            <div className="container pt-3" style={{ maxWidth: "800px" }}>
-              <h1>Research</h1>
-              <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productResearchDescription) }}></div>
-              <div className="research-cards">
-                {product &&
-                  product.productResearchSpecifics.map((research, index) => {
-                    return (
-                      <>
-                        <Link href="/research" passHref>
-                          <a className="mt-2 d-block">
-                            <div className="card overflow-hidden" key={index}>
-                              <div className="row g-0">
-                                {research.fields.researchImage && <div className="col-sm-4 bg-repeat-0 bg-size-cover " style={{ backgroundPosition: "center", backgroundImage: `url(https:${research.fields.researchImage.fields.file.url || ""})`, minHeight: `12rem` }}></div>}
-                                {!research.fields.researchImage && (
-                                  <div className="col-sm-4 d-flex align-items-center">
-                                    <i className="display-10 bx bxs-file-find mx-auto"></i>
-                                  </div>
-                                )}
-                                <div className="col-sm-8">
-                                  <div className="card-body">
-                                    <h5 className="card-title">{research.fields.researchName}</h5>
-                                    <p className="card-text fs-sm">{research.fields.researchDescription}</p>
-                                  </div>
-                                  <div className="card-footer d-flex">
-                                    <p className="badge bg-primary rounded-pill">{research.fields.reportDate}</p>
-                                    <p className="badge bg-secondary ms-2 rounded-pill">{research.fields.researchCategory[0]}</p>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </a>
-                        </Link>
-                      </>
-                    );
-                  })}
-              </div>
-            </div>
-          </div>
-
-          {/* Custom footer */}
-          <footer className="footer pb-4 pt-5 bg-secondary product-footer">
-            <div className="container">
-              <div className="row">
-                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDisclaimer) }}></div>
-              </div>
-            </div>
-          </footer>
-        </div>
-      </Layout>
-    </>
-  );
+        </Layout>
+      </>
+    );
+  }
 }
 
 export async function getStaticPaths() {

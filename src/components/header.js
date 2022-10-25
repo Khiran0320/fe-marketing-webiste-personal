@@ -9,13 +9,15 @@ import "/node_modules/flag-icons/css/flag-icons.min.css";
 
 import { useAtom } from "jotai";
 import { useRouter } from "next/router";
-import { consentAtom, flagAtom, regionAtom } from "../utils/atom";
+import { consentAtom, flagAtom, investorAtom, regionAtom } from "../utils/atom";
 
 export default function Header() {
   const [products, setProducts] = useState([]);
   const [scroll, setScroll] = useState(false);
   const [flag, setFlag] = useAtom(flagAtom);
   const [region, setRegion] = useAtom(regionAtom);
+  const [investor, setInvestor] = useAtom(investorAtom);
+
   const [showAlert, setShowAlert] = useState(true);
   const [show, setShow] = useAtom(consentAtom);
   const router = useRouter();
@@ -23,17 +25,21 @@ export default function Header() {
     const loadProducts = async () => {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsEtp`);
       const content = await response.json();
-      const products = content.data.map((product) => {
+
+      let products = content.data.map((product) => {
         return {
           id: product.fields.productIdName,
           logo: product.fields.productLogo.fields.file.url,
           name: product.fields.productName,
+          region: product.fields.productDomicile.map((i) => i.fields.regionOrCountryName),
         };
       });
+      products = products.filter((product) => product.region.includes(region));
+
       setProducts(products);
     };
     loadProducts().catch((e) => console.log(e));
-  }, []);
+  }, [region]);
 
   useEffect(() => {
     const show = localStorage.getItem("show-alert");
@@ -62,14 +68,22 @@ export default function Header() {
   }
 
   function checkConsent(path) {
-    setShow(true);
+    if (!region || !investor) {
+      setShow(true);
 
-    if (path === "") {
-      document.body.classList.add("has-modal-open");
-      document.body.classList.add("route:products");
+      if (path === "") {
+        document.body.classList.add("has-modal-open");
+        document.body.classList.add("route:products");
+      } else {
+        document.body.classList.add("has-modal-open");
+        document.body.classList.add(`route:products/${path}`);
+      }
     } else {
-      document.body.classList.add("has-modal-open");
-      document.body.classList.add(`route:products/${path}`);
+      if (path === "") {
+        router.push(`/products`);
+      } else {
+        router.push(`/products/${path}`);
+      }
     }
   }
 
@@ -143,11 +157,7 @@ export default function Header() {
                         </Link>
                       </ul>
                     </>
-                  ) : (
-                    <span className="nav-link" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                      Products
-                    </span>
-                  )}
+                  ) : null}
                 </li>
                 <li className="nav-item dropdown dropdown-hover">
                   <span className="nav-link dropdown-toggle" onClick={() => route("services")} id="navbarDropdown-22" role="button" data-bs-toggle="dropdown" aria-expanded="false">

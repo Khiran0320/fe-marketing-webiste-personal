@@ -1,13 +1,19 @@
+import { useAtom } from "jotai";
 import Head from "next/head";
 import Script from "next/script";
 import NextNProgress from "nextjs-progressbar";
 import { useEffect, useState } from "react";
 import CookieConsent from "react-cookie-consent";
+import { consentAtom, flagAtom, investorAtom, regionAtom } from "../utils/atom";
 
 import "../styles/globals.css";
 
 function MyApp({ Component, pageProps }) {
   const [cookie, setCookie] = useState(null);
+  const [flag, setFlag] = useAtom(flagAtom);
+  const [region, setRegion] = useAtom(regionAtom);
+  const [investor, setInvestor] = useAtom(investorAtom);
+  const [show, setShow] = useAtom(consentAtom);
 
   useEffect(() => {
     const cookies = async () => {
@@ -15,8 +21,22 @@ function MyApp({ Component, pageProps }) {
       const content = await response.json();
       setCookie(content.data[0].fields);
     };
+
+    const consentValueFromMemory = JSON.parse(localStorage.getItem("consentValues"));
+    if (consentValueFromMemory) {
+      let flag = consentValueFromMemory.region?.slice(0, 2).toLowerCase() || "eu";
+      if (flag === "un") flag = "gb";
+      if (flag === "al") flag = "xx";
+      setFlag(flag);
+      setRegion(consentValueFromMemory.region || "European Union");
+      setInvestor(consentValueFromMemory.investor);
+    } else {
+      setShow(true);
+      document.body.classList.add("has-modal-open");
+    }
+
     cookies();
-  }, []);
+  }, [region, setFlag, setInvestor, setRegion, setShow]);
 
   return (
     <>

@@ -1,5 +1,6 @@
 import { atom } from "jotai";
 const consentAtom = atom(false);
-const flagAtom = atom("eu");
-const regionAtom = atom("European Union");
-export { consentAtom, flagAtom, regionAtom };
+const flagAtom = atom(null);
+const regionAtom = atom(null);
+const investorAtom = atom(null);
+export { consentAtom, flagAtom, regionAtom, investorAtom };
