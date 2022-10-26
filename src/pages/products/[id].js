@@ -24,7 +24,7 @@ export default function Product({ product, documentation }) {
 
   useEffect(() => {
     if (region !== product.productDomicile[0].fields.regionOrCountryName) {
-      router.back();
+      router.push("/");
     } else {
       setFound(true);
     }
