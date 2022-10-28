@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "../fragments/logo";
 
-// import ThemeSwitcher from "../fragments/theme-switcher";
+import ThemeSwitcher from "../fragments/theme-switcher";
 
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 
@@ -214,9 +214,7 @@ export default function Header() {
                     <span className="nav-link pointer">Contact</span>
                   </Link>
                 </li>
-                {/* <li>
-                  <ThemeSwitcher />
-                </li> */}
+
                 <hr style={{ margin: "10px 0" }} />
                 <li className="nav-item">
                   <div className="region d-block d-xl-none">
@@ -231,6 +229,7 @@ export default function Header() {
               </ul>
             </div>
           </div>
+
           <div className="region border-end border-2 d-none d-xl-block">
             <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
           </div>
@@ -242,6 +241,8 @@ export default function Header() {
             <span className="navbar-toggler-icon"></span>
           </button>
         </div>
+
+        <ThemeSwitcher />
       </header>
     </>
   );

@@ -17423,9 +17423,9 @@ img-comparison-slider:focus {
 .dark-mode .navbar-light .navbar-toggler-icon::after {
   background-color: rgba(255, 255, 255, 0.85);
 }
-.dark-mode .navbar-light .nav-item > .nav-link {
+/* .dark-mode .navbar-light .nav-item > .nav-link {
   color: rgba(255, 255, 255, 0.85);
-}
+} */
 .dark-mode .navbar-light .nav-item > .nav-link:hover {
   color: #6366f1;
 }
