@@ -33,7 +33,7 @@ export default function BlogFragment({ content, images, news }) {
       }
     };
 
-    loadContent(type).catch((e) => console.log(e));
+    loadContent(type);
   }, [content.data.items, images, news]);
 
   return (

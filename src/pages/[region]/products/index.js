@@ -16,12 +16,9 @@ export default function Products({ data }) {
 
   useEffect(() => {
     const filteredCount = data.productsList.filter((i) => i.fields.region === region);
-    console.log(filteredCount, filteredCount.length);
 
     if (filteredCount && filteredCount.length > 0) {
-      console.log("yey");
     } else {
-      console.log("noo");
       setShow(true);
       document.body.classList.add("has-modal-open");
     }
@@ -108,6 +105,17 @@ export default function Products({ data }) {
       </div>
     </Layout>
   );
+}
+
+export async function getStaticPaths() {
+  const regions = ["ca", "eu", "uk"];
+
+  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
+  const paths = pathsWithRegions;
+  return {
+    paths,
+    fallback: false,
+  };
 }
 
 export const getStaticProps = async () => {

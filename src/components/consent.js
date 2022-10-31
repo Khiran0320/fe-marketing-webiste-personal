@@ -20,7 +20,7 @@ export default function Conesnt({ visible }) {
       setContent(content.data[0].fields);
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
     };
-    loadContent().catch((e) => console.log(e));
+    loadContent();
     setShow(visible), [visible];
   }, [investor, region, setShow, visible]);
 

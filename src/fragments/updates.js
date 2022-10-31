@@ -8,7 +8,7 @@ export default function Updates({ show, func }) {
       const content = await response.json();
       setData(content.data[0]?.fields);
     };
-    loadData().catch((e) => console.log(e));
+    loadData();
   }, [show]);
 
   return data && data.link ? (

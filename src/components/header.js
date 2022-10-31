@@ -38,7 +38,7 @@ export default function Header() {
 
       setProducts(products);
     };
-    loadProducts().catch((e) => console.log(e));
+    loadProducts();
   }, [region]);
 
   useEffect(() => {

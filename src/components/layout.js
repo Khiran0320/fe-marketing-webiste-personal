@@ -17,7 +17,7 @@ export default function Layout({ children, title = "Fineqia", darkModeFooter = f
       const content = await response.json();
       setData(content.data);
     };
-    loadData().catch((e) => console.log(e));
+    loadData();
   }, [setShow, show]);
 
   return (
