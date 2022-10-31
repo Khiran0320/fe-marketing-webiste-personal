@@ -1,10 +1,10 @@
+import { consentAtom, flagAtom, investorAtom, regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
 import Head from "next/head";
 import Script from "next/script";
 import NextNProgress from "nextjs-progressbar";
 import { useEffect, useState } from "react";
 import CookieConsent from "react-cookie-consent";
-import { consentAtom, flagAtom, investorAtom, regionAtom } from "../utils/atom";
 
 import "../styles/globals.css";
 

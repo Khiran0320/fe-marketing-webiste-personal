@@ -8,7 +8,7 @@ const md = require("markdown-it")({
   html: true,
 });
 
-import { consentAtom, consentExtraAtom, excludeRegion, regionAtom } from "../../../utils/atom";
+import { consentAtom, consentExtraAtom, excludeRegion, regionAtom } from "@utils/atom";
 
 // charts
 import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";

@@ -7,9 +7,9 @@ import ThemeSwitcher from "../fragments/theme-switcher";
 
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 
+import { consentAtom, flagAtom, investorAtom, regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
 import { useRouter } from "next/router";
-import { consentAtom, flagAtom, investorAtom, regionAtom } from "../utils/atom";
 
 export default function Header() {
   const [products, setProducts] = useState([]);
@@ -154,7 +154,7 @@ export default function Header() {
                               );
                             })}
                         </div>
-                        <Link href="/documents" passHref>
+                        <Link href={`/${uri}/documents`} passHref>
                           <a>
                             <div className="documents-link mt-3">Documents</div>
                           </a>

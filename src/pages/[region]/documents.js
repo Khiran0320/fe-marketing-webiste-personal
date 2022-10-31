@@ -6,8 +6,8 @@ const md = require("markdown-it")({
   html: true,
 });
 
+import { consentAtom, consentExtraAtom, excludeRegion, regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
-import { consentAtom, consentExtraAtom, excludeRegion, regionAtom } from "../utils/atom";
 
 export default function Documents({ categories, documents }) {
   const [region, setRegion] = useAtom(regionAtom);
@@ -179,3 +179,14 @@ export const getStaticProps = async () => {
     revalidate: 300,
   };
 };
+
+export async function getStaticPaths() {
+  const regions = ["ca", "eu", "uk"];
+
+  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
+  const paths = pathsWithRegions;
+  return {
+    paths,
+    fallback: false,
+  };
+}

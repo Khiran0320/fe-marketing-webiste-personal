@@ -2,8 +2,8 @@ import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 
+import { regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
-import { regionAtom } from "../utils/atom";
 
 export default function Faq({ content }) {
   const [region, setRegion] = useAtom(regionAtom);

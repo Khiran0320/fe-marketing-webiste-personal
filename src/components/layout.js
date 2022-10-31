@@ -4,8 +4,8 @@ import Conesnt from "./consent";
 import Footer from "./footer";
 import Header from "./header";
 
+import { consentAtom } from "@utils/atom";
 import { useAtom } from "jotai";
-import { consentAtom } from "../utils/atom";
 
 export default function Layout({ children, title = "Fineqia", darkModeFooter = false, page }) {
   const [data, setData] = useState(null);

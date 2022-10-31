@@ -6,9 +6,9 @@ const md = require("markdown-it")({
   html: true,
 });
 
+import { consentAtom, regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
-import { consentAtom, regionAtom } from "../../../utils/atom";
 
 export default function Products({ data }) {
   const [region, setRegion] = useAtom(regionAtom);

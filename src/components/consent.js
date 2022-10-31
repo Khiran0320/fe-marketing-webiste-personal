@@ -1,7 +1,7 @@
+import { consentAtom, consentExtraAtom, excludeRegion, flagAtom, investorAtom, regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { consentAtom, consentExtraAtom, excludeRegion, flagAtom, investorAtom, regionAtom } from "../utils/atom";
 
 export default function Conesnt({ visible }) {
   const [show, setShow] = useAtom(consentAtom);
