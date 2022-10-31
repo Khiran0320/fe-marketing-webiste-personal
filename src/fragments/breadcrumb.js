@@ -8,7 +8,7 @@ export default function Breadcrumb() {
   return (
     <nav className="pt-md-2 pt-lg-3 pb-4 mb-xl-4" aria-label="breadcrumb">
       <ol className="breadcrumb mb-0">
-        {route === "products/[id]" ? (
+        {route === "products/[id]" || route === "[region]/products/[id]" ? (
           <>
             <li className="breadcrumb-item">
               <Link href="/" passHref>
@@ -23,7 +23,7 @@ export default function Breadcrumb() {
               </Link>
             </li>
             <li className="breadcrumb-item active capitalize" aria-current="page">
-              Product
+              {router.query.id || "Product"}
             </li>
           </>
         ) : (
