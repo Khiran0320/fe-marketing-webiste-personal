@@ -7,14 +7,19 @@ const md = require("markdown-it")({
 });
 
 import { useAtom } from "jotai";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { consentAtom, regionAtom } from "../../../utils/atom";
 
 export default function Products({ data }) {
   const [region, setRegion] = useAtom(regionAtom);
   const [show, setShow] = useAtom(consentAtom);
+  const [uri, setUri] = useState(null);
 
   useEffect(() => {
+    if (region === "Canada") setUri("ca");
+    if (region === "European Union") setUri("eu");
+    if (region === "United Kingdom") setUri("uk");
+
     const filteredCount = data.productsList.filter((i) => i.fields.region === region);
 
     if (filteredCount && filteredCount.length > 0) {
@@ -48,7 +53,7 @@ export default function Products({ data }) {
                 .map((product, index) => {
                   return (
                     <div className="swiper-slide" key={index}>
-                      <Link href={`/products/${product.fields.productIdName}`} passHref>
+                      <Link href={`/${uri}/products/${product.fields.productIdName}`} passHref>
                         <div className="card card-portfolio">
                           <div className="card-ig">
                             <Image src={`https:${product.fields.productLogo.fields.file.url}`} width={338} height={439} layout="responsive" alt="Image" />
