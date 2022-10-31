@@ -998,3 +998,7 @@ a.read-more-home:hover {
 .dark-mode .form-switch.price-switch .form-check-input {
   box-shadow: none !important;
 }
+
+.dark-mode #jarallax-container-0 * {
+  background-image: none !important;
+}
