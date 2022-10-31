@@ -1,9 +1,21 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+
+import { regionAtom } from "@utils/atom";
+import { useAtom } from "jotai";
 
 export default function Breadcrumb() {
   const router = useRouter();
   const route = router.route.replace("/", "");
+  const [region, setRegion] = useAtom(regionAtom);
+  const [uri, setUri] = useState(null);
+
+  useEffect(() => {
+    if (region === "Canada") setUri("ca");
+    if (region === "European Union") setUri("eu");
+    if (region === "United Kingdom") setUri("uk");
+  }, [region]);
 
   return (
     <nav className="pt-md-2 pt-lg-3 pb-4 mb-xl-4" aria-label="breadcrumb">
@@ -18,7 +30,7 @@ export default function Breadcrumb() {
               </Link>
             </li>
             <li className="breadcrumb-item active capitalize" aria-current="page">
-              <Link href="/products" passHref>
+              <Link href={`/${uri}/products`} passHref>
                 <a>Products</a>
               </Link>
             </li>
