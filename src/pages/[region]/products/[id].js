@@ -8,27 +8,34 @@ const md = require("markdown-it")({
   html: true,
 });
 
-import { regionAtom } from "../../utils/atom";
+import { consentAtom, consentExtraAtom, excludeRegion, regionAtom } from "../../../utils/atom";
 
 // charts
 import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Line } from "react-chartjs-2";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 export default function Product({ product, documentation }) {
   const [region, setRegion] = useAtom(regionAtom);
-  const [found, setFound] = useState(null);
+  const [show, setShow] = useAtom(consentAtom);
+  const [extra, setExtra] = useAtom(consentExtraAtom);
+  const [excluded, setExcluded] = useAtom(excludeRegion);
   const router = useRouter();
 
   useEffect(() => {
-    if (region !== product.productDomicile[0].fields.regionOrCountryName) {
-      router.push("/");
+    if (region !== null && region !== product.productDomicile[0].fields.regionOrCountryName) {
+      // blur page and add overflow hidden
+      setShow(true);
+      setExcluded(region);
+      setExtra(`This product is not available in region: ${region}.`);
+
+      document.body.classList.add("has-modal-open");
     } else {
-      setFound(true);
+      setExcluded(null);
     }
-  }, [product.productDomicile, region, router]);
+  }, [product.productDomicile, region, router, setExcluded, setExtra, setRegion, setShow]);
 
   const options = {
     responsive: true,
@@ -107,14 +114,14 @@ export default function Product({ product, documentation }) {
     ],
   };
 
-  if (found) {
+  if (region) {
     return (
       <>
         <Head>
           <title>Fineqia - Products - {product.productName}</title>
         </Head>
         <Layout darkModeFooter={true}>
-          <div className="position-relative pt-5">
+          <div className={`position-relative pt-5 ${excluded ? "has-blur" : null}`}>
             <div className="product-hero mt-5 pb-4">
               <div className="container pt-3">
                 <Breadcrumb />
@@ -376,7 +383,17 @@ export async function getStaticPaths() {
   });
   const getContent = (type) => content.find((item) => item.type === type);
   content = getContent("productsEtp");
-  const paths = content.data.items.map((item) => ({ params: { id: item.fields.productIdName } }));
+
+  const regions = ["ca", "eu", "uk"];
+
+  let pathsWithRegions = regions
+    .map((region) => {
+      return content.data.items.map((item) => ({ params: { region: region, id: item.fields.productIdName } }));
+    })
+    .flat();
+
+  // const paths = content.data.items.map((item) => ({ params: { id: item.fields.productIdName, region: "eu" } }));
+  const paths = pathsWithRegions;
   return {
     paths,
     fallback: false,

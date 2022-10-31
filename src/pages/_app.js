@@ -12,10 +12,32 @@ function MyApp({ Component, pageProps }) {
   const [cookie, setCookie] = useState(null);
   const [flag, setFlag] = useAtom(flagAtom);
   const [region, setRegion] = useAtom(regionAtom);
+  const [theme, setTheme] = useState(false);
   const [investor, setInvestor] = useAtom(investorAtom);
   const [show, setShow] = useAtom(consentAtom);
 
   useEffect(() => {
+    let mode = window.localStorage.getItem("mode"),
+      root = document.getElementsByTagName("html")[0];
+    if (mode !== undefined && mode === "dark") {
+      root.classList.add("dark-mode");
+      setTheme(true);
+    } else {
+      root.classList.remove("dark-mode");
+      setTheme(true);
+    }
+
+    const locate = location.pathname.split("/")[1];
+    if (locate === "ca") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Canada" }));
+    }
+    if (locate === "eu") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "European Union" }));
+    }
+    if (locate === "uk") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United Kingdom" }));
+    }
+
     const cookies = async () => {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=websiteCookies`);
       const content = await response.json();
@@ -61,7 +83,7 @@ function MyApp({ Component, pageProps }) {
       </Script>
 
       <NextNProgress color="#000" startPosition={0.3} stopDelayMs={300} height={5} showOnShallow={true} />
-      <Component {...pageProps} />
+      {theme && <Component {...pageProps} />}
 
       {cookie && (
         <CookieConsent buttonText={cookie.cookieButton} style={{ background: "black" }} buttonStyle={{ fontWeight: "bold", color: "white", background: "#f99172" }}>

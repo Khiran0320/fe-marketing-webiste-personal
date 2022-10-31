@@ -3,4 +3,6 @@ const consentAtom = atom(false);
 const flagAtom = atom(null);
 const regionAtom = atom(null);
 const investorAtom = atom(null);
-export { consentAtom, flagAtom, regionAtom, investorAtom };
+const consentExtraAtom = atom(null);
+const excludeRegion = atom(null);
+export { consentAtom, flagAtom, regionAtom, investorAtom, consentExtraAtom, excludeRegion };

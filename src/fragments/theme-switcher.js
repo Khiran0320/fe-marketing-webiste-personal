@@ -6,14 +6,20 @@ export default function ThemeSwitcher() {
     if (modeSwitch === null) return;
     let checkbox = modeSwitch.querySelector(".form-check-input");
 
-    if (root) {
-      if (mode === "dark") {
-        root.classList.add("dark-mode");
-        checkbox.checked = true;
-      } else {
-        root.classList.remove("dark-mode");
-        checkbox.checked = false;
-      }
+    let mode = window.localStorage.getItem("mode"),
+      root = document.getElementsByTagName("html")[0];
+    if (mode !== undefined && mode === "dark") {
+      root.classList.add("dark-mode");
+    } else {
+      root.classList.remove("dark-mode");
+    }
+
+    if (mode === "dark") {
+      root.classList.add("dark-mode");
+      checkbox.checked = true;
+    } else {
+      root.classList.remove("dark-mode");
+      checkbox.checked = false;
     }
 
     modeSwitch.addEventListener("click", (e) => {
@@ -27,14 +33,6 @@ export default function ThemeSwitcher() {
         }
       }
     });
-
-    let mode = window.localStorage.getItem("mode"),
-      root = document.getElementsByTagName("html")[0];
-    if (mode !== undefined && mode === "dark") {
-      root.classList.add("dark-mode");
-    } else {
-      root.classList.remove("dark-mode");
-    }
   });
 
   return (

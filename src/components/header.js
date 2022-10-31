@@ -17,7 +17,7 @@ export default function Header() {
   const [flag, setFlag] = useAtom(flagAtom);
   const [region, setRegion] = useAtom(regionAtom);
   const [investor, setInvestor] = useAtom(investorAtom);
-
+  const [uri, setUri] = useState(null);
   const [showAlert, setShowAlert] = useState(true);
   const [show, setShow] = useAtom(consentAtom);
   const router = useRouter();
@@ -50,6 +50,10 @@ export default function Header() {
     setFlag(flag);
     setRegion(region);
 
+    if (region === "Canada") setUri("ca");
+    if (region === "European Union") setUri("eu");
+    if (region === "United Kingdom") setUri("uk");
+
     window.addEventListener("scroll", () => {
       setScroll(window.scrollY > 450);
     });
@@ -80,9 +84,9 @@ export default function Header() {
       }
     } else {
       if (path === "") {
-        router.push(`/products`);
+        router.push(`/${uri}/products`);
       } else {
-        router.push(`/products/${path}`);
+        router.push(`/${uri}/products/${path}`);
       }
     }
   }
@@ -199,11 +203,7 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-                {/* <li className="nav-item">
-                  <Link href="/research" passHref>
-                    <span className="nav-link pointer">Research</span>
-                  </Link>
-                </li> */}
+
                 <li className="nav-item">
                   <Link href="/faq" passHref>
                     <span className="nav-link pointer">FAQ</span>

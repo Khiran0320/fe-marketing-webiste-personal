@@ -1,17 +1,17 @@
 import { useAtom } from "jotai";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { consentAtom, flagAtom, investorAtom, regionAtom } from "../utils/atom";
+import { consentAtom, consentExtraAtom, excludeRegion, flagAtom, investorAtom, regionAtom } from "../utils/atom";
 
 export default function Conesnt({ visible }) {
   const [show, setShow] = useAtom(consentAtom);
+  const [extra, setExtra] = useAtom(consentExtraAtom);
+  const [excluded, setExcluded] = useAtom(excludeRegion);
   const [flag, setFlag] = useAtom(flagAtom);
   const [region, setRegion] = useAtom(regionAtom);
   const [investor, setInvestor] = useAtom(investorAtom);
   const [content, setContent] = useState(null);
   const router = useRouter();
-
-  const [selectedRegion, setSelectedRegion] = useState(null);
 
   useEffect(() => {
     const loadContent = async () => {
@@ -44,7 +44,11 @@ export default function Conesnt({ visible }) {
 
     // check if route exists, if so proceed
     const redirectTo = document.body.classList.value.split("route:")[1];
-    if (redirectTo) router.push(`/${redirectTo}`);
+    if (redirectTo) {
+      router.push(`/${redirectTo}`);
+    } else {
+      router.push("/");
+    }
     document.body.classList.value = "";
     setShow(false);
   }
@@ -57,20 +61,20 @@ export default function Conesnt({ visible }) {
             <div>
               <h3>Consent Preferences</h3>
               <p>Global company. Please select your region and investor type to help us show you suitable content.</p>
+              {extra && <small style={{ color: "#f16f47" }}>{extra}</small>}
             </div>
-            {region && investor && <button className="btn-close" type="button" data-bs-dismiss="modal" onClick={close} aria-label="Close"></button>}
           </div>
 
           <div className="modal-body tab-content py-4">
             <form className="tab-pane fade show active" autoComplete="off" id="signin" onSubmit={submit}>
               <div className="mb-3">
-                <label className="form-label">Country or Region {region}</label>
+                <label className="form-label">Country or Region</label>
                 <div className="input-group">
                   <select className="form-select" id="region">
                     <option disabled selected>
                       Select your country/region
                     </option>
-                    {region && (
+                    {region && !excluded && (
                       <option selected="selected" hidden>
                         {region}
                       </option>
@@ -78,7 +82,7 @@ export default function Conesnt({ visible }) {
 
                     {content &&
                       content.countryOrRegion.map((item, index) => {
-                        return <option key={index}>{item.fields.regionOrCountryName}</option>;
+                        if (item.fields.regionOrCountryName !== excluded) return <option key={index}>{item.fields.regionOrCountryName}</option>;
                       })}
                   </select>
                 </div>

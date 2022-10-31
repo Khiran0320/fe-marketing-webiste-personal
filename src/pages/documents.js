@@ -1,21 +1,22 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
-import { useRouter } from "next/router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 const md = require("markdown-it")({
   html: true,
 });
 
 import { useAtom } from "jotai";
-import { regionAtom } from "../utils/atom";
+import { consentAtom, consentExtraAtom, excludeRegion, regionAtom } from "../utils/atom";
 
 export default function Documents({ categories, documents }) {
   const [region, setRegion] = useAtom(regionAtom);
-  const router = useRouter();
-  categories = categories.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  const [show, setShow] = useAtom(consentAtom);
+  const [extra, setExtra] = useAtom(consentExtraAtom);
+  const [excluded, setExcluded] = useAtom(excludeRegion);
   const [pickedDocuments, setPickedDocuments] = useState(documents.filter((doc) => doc.category === categories[0]));
   const [category, setCategory] = useState(categories[0]);
+  categories = categories.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
 
   const pickDocuments = (filterCategory) => {
     const picked = documents.filter((doc) => doc.category === filterCategory);
@@ -33,115 +34,120 @@ export default function Documents({ categories, documents }) {
 
   const filteredCategories = [...new Set(categoryHasDocumentsInRegion(categories, documents).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())))];
 
-  if (filteredCategories.length !== 0) {
-    return (
-      <Layout darkModeFooter={true} className="position-relative">
-        <div className="position-relative pt-5">
-          <div className="position-relative  pt-5">
-            <div className="heading position-relative">
-              <div className="overlay"></div>
-              <div className="container position-relative">
-                <div className="pt-3 dark-mode">
-                  <Breadcrumb />
-                </div>
-                <h1 className="pb-3 pb-lg-4">Documents</h1>
+  useEffect(() => {
+    if (filteredCategories.length === 0) {
+      setShow(true);
+      setExcluded(region);
+      setExtra(`This page is not available in region: ${region}.`);
+      document.body.classList.add("has-modal-open");
+    }
+  }, [categories, documents]);
+
+  return (
+    <Layout darkModeFooter={true} className="position-relative">
+      <div className={`position-relative pt-5 ${excluded ? "has-blur" : null}`}>
+        <div className="position-relative  pt-5">
+          <div className="heading position-relative">
+            <div className="overlay"></div>
+            <div className="container position-relative">
+              <div className="pt-3 dark-mode">
+                <Breadcrumb />
               </div>
+              <h1 className="pb-3 pb-lg-4">Documents</h1>
             </div>
-            <div className="container my-5 px-0 row mx-auto">
-              <aside className="py-3 pe-5 col-lg-3 col-md-4 border-end">
-                <div className="position-sticky top-0">
-                  <ul className="list-unstyled w-auto mb-0 py-3 doc-cat-list">
-                    {!!filteredCategories &&
-                      filteredCategories.map((category, index) => {
-                        return (
-                          <li className="py-3 d-flex px-5 doc-cat" key={index} onClick={() => pickDocuments(category)}>
-                            <span>{category}</span> <i className="bx bx-chevron-right"></i>
-                          </li>
-                        );
-                      })}
-                  </ul>
-                </div>
-              </aside>
-              <div className="col-md-8 col-lg-9 px-5 doc-contents">
-                <h2 className="h2">{category}</h2>
-                <ul className="list-unstyled w-auto mb-0">
-                  {pickedDocuments &&
-                    pickedDocuments
-                      .filter((j) => j.region.includes(region))
-                      .map((doc, index) => {
-                        return doc.file ? (
-                          doc.file.map((f, i) => {
-                            return (
-                              <li key={i} className="my-3">
-                                <div className="card overflow-hidden">
-                                  <div className="row g-0">
-                                    <div className="col-sm-12">
-                                      <div className="card-body row">
-                                        <div className="d-flex">
-                                          <div>
-                                            <h5 className="card-title d-flex align-items-center mb-0">{doc.name}</h5>
-                                            <small className="fs-sm d-block pt-2">{f.fields.title}</small>
-                                          </div>
-                                          <div className="d-flex row ms-auto g-2 col-2">
-                                            <a className="btn btn-secondary d-flex lead ms-auto" href={`https:${f.fields.file.url}`} download={true}>
-                                              Download <i className="bx bx-cloud-download lead ms-2"></i>
-                                            </a>
-                                          </div>
-                                          {doc.link && (
-                                            <a className="btn btn-secondary d-flex lead ms-auto" href={doc.link} target="_blank" rel="noreferrer">
-                                              Learn More <i className="bx bx-link lead ms-2"></i>
-                                            </a>
-                                          )}
+          </div>
+          <div className="container my-5 px-0 row mx-auto">
+            <aside className="py-3 pe-5 col-lg-3 col-md-4 border-end">
+              <div className="position-sticky top-0">
+                <ul className="list-unstyled w-auto mb-0 py-3 doc-cat-list">
+                  {!!filteredCategories &&
+                    filteredCategories.map((category, index) => {
+                      return (
+                        <li className="py-3 d-flex px-5 doc-cat" key={index} onClick={() => pickDocuments(category)}>
+                          <span>{category}</span> <i className="bx bx-chevron-right"></i>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </div>
+            </aside>
+            <div className="col-md-8 col-lg-9 px-5 doc-contents">
+              <h2 className="h2">{category}</h2>
+              <ul className="list-unstyled w-auto mb-0">
+                {pickedDocuments &&
+                  pickedDocuments
+                    .filter((j) => j.region.includes(region))
+                    .map((doc, index) => {
+                      return doc.file ? (
+                        doc.file.map((f, i) => {
+                          return (
+                            <li key={i} className="my-3">
+                              <div className="card overflow-hidden">
+                                <div className="row g-0">
+                                  <div className="col-sm-12">
+                                    <div className="card-body row">
+                                      <div className="d-flex">
+                                        <div>
+                                          <h5 className="card-title d-flex align-items-center mb-0">{doc.name}</h5>
+                                          <small className="fs-sm d-block pt-2">{f.fields.title}</small>
                                         </div>
-                                      </div>
-
-                                      <div className="card-footer">
-                                        {doc.description && <div className="card-text fs-sm" dangerouslySetInnerHTML={{ __html: md.render(doc.description) }}></div>}
-                                        {doc.published && <strong>Published: {doc.published}</strong>}
+                                        <div className="d-flex row ms-auto g-2 col-2">
+                                          <a className="btn btn-secondary d-flex lead ms-auto" href={`https:${f.fields.file.url}`} download={true}>
+                                            Download <i className="bx bx-cloud-download lead ms-2"></i>
+                                          </a>
+                                        </div>
+                                        {doc.link && (
+                                          <a className="btn btn-secondary d-flex lead ms-auto" href={doc.link} target="_blank" rel="noreferrer">
+                                            Learn More <i className="bx bx-link lead ms-2"></i>
+                                          </a>
+                                        )}
                                       </div>
                                     </div>
-                                  </div>
-                                </div>
-                              </li>
-                            );
-                          })
-                        ) : (
-                          <li key={index} className="my-3">
-                            <div className="card overflow-hidden">
-                              <div className="row g-0">
-                                <div className="col-sm-12">
-                                  <div className="card-body row">
-                                    <div className="d-flex">
-                                      <h5 className="card-title d-flex align-items-center mb-0">{doc.name}</h5>
-                                      <div className="d-flex row ms-auto g-2 col-2"></div>
-                                      {doc.link && (
-                                        <a className="btn btn-secondary d-flex lead ms-auto" href={doc.link} target="_blank" rel="noreferrer">
-                                          Learn More <i className="bx bx-link lead ms-2"></i>
-                                        </a>
-                                      )}
-                                    </div>
-                                  </div>
 
-                                  <div className="card-footer">
-                                    {doc.description && <div className="card-text fs-sm" dangerouslySetInnerHTML={{ __html: md.render(doc.description) }}></div>}
-                                    {doc.published && <strong>Published: {doc.published}</strong>}
+                                    <div className="card-footer">
+                                      {doc.description && <div className="card-text fs-sm" dangerouslySetInnerHTML={{ __html: md.render(doc.description) }}></div>}
+                                      {doc.published && <strong>Published: {doc.published}</strong>}
+                                    </div>
                                   </div>
                                 </div>
                               </div>
+                            </li>
+                          );
+                        })
+                      ) : (
+                        <li key={index} className="my-3">
+                          <div className="card overflow-hidden">
+                            <div className="row g-0">
+                              <div className="col-sm-12">
+                                <div className="card-body row">
+                                  <div className="d-flex">
+                                    <h5 className="card-title d-flex align-items-center mb-0">{doc.name}</h5>
+                                    <div className="d-flex row ms-auto g-2 col-2"></div>
+                                    {doc.link && (
+                                      <a className="btn btn-secondary d-flex lead ms-auto" href={doc.link} target="_blank" rel="noreferrer">
+                                        Learn More <i className="bx bx-link lead ms-2"></i>
+                                      </a>
+                                    )}
+                                  </div>
+                                </div>
+
+                                <div className="card-footer">
+                                  {doc.description && <div className="card-text fs-sm" dangerouslySetInnerHTML={{ __html: md.render(doc.description) }}></div>}
+                                  {doc.published && <strong>Published: {doc.published}</strong>}
+                                </div>
+                              </div>
                             </div>
-                          </li>
-                        );
-                      })}
-                </ul>
-              </div>
+                          </div>
+                        </li>
+                      );
+                    })}
+              </ul>
             </div>
           </div>
         </div>
-      </Layout>
-    );
-  } else {
-    router.push("/");
-  }
+      </div>
+    </Layout>
+  );
 }
 
 export const getStaticProps = async () => {

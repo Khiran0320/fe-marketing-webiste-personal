@@ -194,6 +194,29 @@ a:hover,
   color: black;
 }
 
+.dark-mode .doc-cat {
+  background: #201c2d;
+  color: white;
+}
+
+.dark-mode .doc-cat:hover {
+  background: #1b1826;
+}
+
+.dark-mode .side-table tr:nth-child(even),
+.dark-mode .side-table.info tr:nth-child(even),
+.dark-mode .side-table.info .header {
+  background: #1b1826;
+}
+
+.dark-mode .side-table.info tr:nth-child(odd) {
+  background: #131022;
+}
+
+.dark-mode .product-hero {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
 .dark-mode .navbar-light .nav-item > .nav-link:hover {
   color: #a3bfc1;
 }
@@ -203,8 +226,24 @@ a:hover,
   color: #a3bfc1;
 }
 
-.navbar-light .navbar-nav .nav-link {
-  color: black;
+.dark-mode .navbar-light .navbar-nav .nav-link {
+  color: white;
+}
+
+.dark-mode .bg-size-cover {
+  background-image: none !important;
+}
+
+.dark-mode .accordion-item:not(.bg-white) .accordion-button:not(.collapsed)::after {
+  box-shadow: none !important;
+}
+
+.dark-mode .navbar-expand-lg .dropdown:hover > .dropdown-menu {
+  box-shadow: none !important;
+}
+
+.dark-mode .region {
+  color: white;
 }
 
 .navbar-light .nav-item:hover > .nav-link:not(.disabled) {
@@ -795,7 +834,7 @@ a.read-more-home:hover {
   background-color: white;
 }
 .side-table.info .header {
-  background-color: white !important;
+  background-color: white;
 }
 
 .prodcut-subnav {
@@ -944,4 +983,18 @@ a.read-more-home:hover {
   grid-template-columns: 1fr;
   gap: 10px;
   margin: 20px 20px 20px 0;
+}
+
+.has-blur {
+  filter: blur(10px);
+}
+
+.dark-mode .bg-light:not(.badge),
+.dark-mode .card.card-hover.bg-light {
+  background-image: none !important;
+}
+
+.dark-mode .form-switch.mode-switch .form-check-input,
+.dark-mode .form-switch.price-switch .form-check-input {
+  box-shadow: none !important;
 }
