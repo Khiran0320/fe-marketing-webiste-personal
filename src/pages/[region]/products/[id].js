@@ -304,6 +304,45 @@ export default function Product({ product, documentation }) {
                   </div>
                   <div className="info" style={{ padding: "0 0 0 30px" }}>
                     <h6>Section</h6>
+                    <table className="side-table info">
+                      <thead>
+                        <tr className="header">
+                          {product.productTradingInformation.headings.map((heading, index) => {
+                            return (
+                              <th className="fs-small" key={index}>
+                                {heading}
+                              </th>
+                            );
+                          })}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {product.productTradingInformation.data.map((d, index) => {
+                          return (
+                            <tr key={index}>
+                              {d.items.map((i, j) => {
+                                return typeof i === "object" ? (
+                                  i.length !== 1 ? (
+                                    <td>
+                                      {i.map((x, z) => (
+                                        <span className="d-block" key={z}>
+                                          {x}
+                                          <br />
+                                        </span>
+                                      ))}
+                                    </td>
+                                  ) : (
+                                    <td key={j}>{i[0]}</td>
+                                  )
+                                ) : (
+                                  <td key={j}>{i}</td>
+                                );
+                              })}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               </div>

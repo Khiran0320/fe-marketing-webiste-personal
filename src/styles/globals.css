@@ -1002,3 +1002,73 @@ a.read-more-home:hover {
 .dark-mode #jarallax-container-0 * {
   background-image: none !important;
 }
+
+.dark-mode .card.card-portfolio {
+  background-color: transparent !important;
+}
+
+.products-intro .swiper-slide {
+  background: white;
+  padding: 20px 10px;
+  text-align: center;
+  height: 300px;
+  position: relative;
+}
+
+.products-intro .swiper-slide:hover .card-portfolio {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.products-intro .swiper-slide:hover .card-meta {
+  opacity: 1;
+  visibility: visible;
+}
+
+.products-intro .swiper-slide {
+  transition: all 0.5s ease-in-out;
+  box-shadow: 0 0 3px 1px #ededed;
+}
+
+.swiper-slide a {
+  color: black !important;
+}
+
+.my-masonry-grid .card a {
+  color: #585c7b !important;
+}
+
+.dark-mode .my-masonry-grid .card a {
+  color: white !important;
+}
+
+.dark-mode .products-intro .swiper-slide {
+  transition: all 0.5s ease-in-out;
+  box-shadow: 0 0 3px 1px #181522;
+}
+
+.dark-mode .products-intro .swiper-slide {
+  background: transparent;
+}
+
+.dark-mode .products-intro .swiper-slide * {
+  color: white;
+}
+
+.card-meta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  font-weight: bold;
+}
+
+.card-meta .text-muted {
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  height: 100%;
+  align-items: center;
+}

@@ -1,6 +1,5 @@
 import Layout from "@components/layout";
 import { fetchContent, fetchEntry } from "@lib/contenful";
-import Image from "next/image";
 import Link from "next/link";
 const md = require("markdown-it")({
   html: true,
@@ -54,31 +53,33 @@ export default function Products({ data }) {
                   return (
                     <div className="swiper-slide" key={index}>
                       <Link href={`/${uri}/products/${product.fields.productIdName}`} passHref>
-                        <div className="card card-portfolio">
-                          <div className="card-ig">
-                            <Image src={`https:${product.fields.productLogo.fields.file.url}`} width={338} height={439} layout="responsive" alt="Image" />
+                        <a>
+                          <div className="card-meta">
+                            <span className="text-muted">
+                              <table>
+                                <tbody>
+                                  {Object.entries(product.fields.productAdvertisementKeyDetails).map((entry, i) => {
+                                    return (
+                                      <tr key={i}>
+                                        <td>{entry[0]}</td>
+                                        <td>{entry[1]}</td>
+                                      </tr>
+                                    );
+                                  })}
+                                </tbody>
+                              </table>
+                            </span>
                           </div>
-                          <div className="card-body">
-                            <p className="fw-bold mb-2">{product.fields.productName}</p>
-                            <small className="d-block mb-3">{product.fields.productTagline}</small>
-                            <div className="card-portfolio-meta card-meta">
-                              <span className="text-muted">
-                                <table>
-                                  <tbody>
-                                    {Object.entries(product.fields.productAdvertisementKeyDetails).map((entry, i) => {
-                                      return (
-                                        <tr key={i}>
-                                          <td>{entry[0]}</td>
-                                          <td>{entry[1]}</td>
-                                        </tr>
-                                      );
-                                    })}
-                                  </tbody>
-                                </table>
-                              </span>
+                          <div className="card card-portfolio">
+                            <div className="card-ig" style={{ margin: "0 auto" }}>
+                              <img src={`https:${product.fields.productLogo.fields.file.url}`} width="80" height="80" alt="Image" />
+                            </div>
+                            <div className="card-body">
+                              <p className="fw-bold mb-2">{product.fields.productName}</p>
+                              <small className="d-block mb-3">{product.fields.productTagline}</small>
                             </div>
                           </div>
-                        </div>
+                        </a>
                       </Link>
                     </div>
                   );

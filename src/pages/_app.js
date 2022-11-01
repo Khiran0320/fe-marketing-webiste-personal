@@ -50,11 +50,11 @@ function MyApp({ Component, pageProps }) {
       if (flag === "un") flag = "gb";
       if (flag === "al") flag = "xx";
       setFlag(flag);
-      setRegion(consentValueFromMemory.region || "European Union");
+      setRegion(consentValueFromMemory.region || "Canada");
       setInvestor(consentValueFromMemory.investor);
     } else {
-      setShow(true);
-      document.body.classList.add("has-modal-open");
+      setFlag("ca");
+      setRegion("Canada");
     }
 
     cookies();

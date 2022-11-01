@@ -71,10 +71,7 @@ export default function Research({ itemsHome, items, categories }) {
                                 <div className="masonry-grid-item col pb-2 pb-lg-3">
                                   <article className="card border-0 bg-transparent">
                                     <div className="position-relative overflow-hidden rounded-3">
-                                      <a href="blog-single.html" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
-                                      {/* <a href="#" className="btn btn-icon btn-light bg-white border-white btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
-                                        <i className="bx bx-bookmark"></i>
-                                      </a> */}
+                                      <a href={`https:${item.researchReport.fields.file.url}`} download={true} className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
                                       <img src={`https:${item.researchImage.fields.file.url}`} alt="Image" />
                                     </div>
                                     <div className="card-body pb-1 px-0">
@@ -85,18 +82,6 @@ export default function Research({ itemsHome, items, categories }) {
                                       <div className="mb-4 prose" dangerouslySetInnerHTML={{ __html: md.render(item.researchDescription) }}></div>
                                       <div className="d-flex align-items-center text-muted">
                                         <div className="fs-sm pe-3 me-3">{item.reportDate}</div>
-                                        {/* <div className="d-flex align-items-center me-3">
-                                          <i className="bx bx-like fs-lg me-1"></i>
-                                          <span className="fs-sm">5</span>
-                                        </div>
-                                        <div className="d-flex align-items-center me-3">
-                                          <i className="bx bx-comment fs-lg me-1"></i>
-                                          <span className="fs-sm">0</span>
-                                        </div>
-                                        <div className="d-flex align-items-center">
-                                          <i className="bx bx-share-alt fs-lg me-1"></i>
-                                          <span className="fs-sm">2</span>
-                                        </div> */}
                                       </div>
                                     </div>
                                   </article>
@@ -106,33 +91,20 @@ export default function Research({ itemsHome, items, categories }) {
                               return (
                                 <div className="masonry-grid-item col pb-2 pb-lg-3">
                                   <article className="card">
-                                    <div className="card-body">
-                                      <div className="d-flex justify-content-between mb-3">
-                                        <a href="#" className="badge fs-sm text-black bg-secondary shadow-secondary text-decoration-none">
-                                          {item.researchCategory[0]}
-                                        </a>
-                                        {/* <a href="#" className="btn btn-icon btn-secondary btn-sm rounded-circle position-absolute top-0 end-0 zindex-5 me-3 mt-3" data-bs-toggle="tooltip" data-bs-placement="left" title="Read later">
-                                          <i className="bx bx-bookmark"></i>
-                                        </a> */}
-                                      </div>
-                                      <h3 className="h4">{item.researchName}</h3>
-                                      {item.researchDescription && <div className="mb-4 prose" dangerouslySetInnerHTML={{ __html: md.render(item.researchDescription) }}></div>}
-                                      <div className="d-flex align-items-center text-muted">
-                                        <div className="fs-sm pe-3 me-3">{item.reportDate}</div>
-                                        {/* <div className="d-flex align-items-center me-3">
-                                          <i className="bx bx-like fs-lg me-1"></i>
-                                          <span className="fs-sm">8</span>
+                                    <a href={`https:${item.researchReport.fields.file.url}`} download={true}>
+                                      <div className="card-body">
+                                        <div className="d-flex justify-content-between mb-3">
+                                          <a href="#" className="badge fs-sm text-black bg-secondary shadow-secondary text-decoration-none">
+                                            {item.researchCategory[0]}
+                                          </a>
                                         </div>
-                                        <div className="d-flex align-items-center me-3">
-                                          <i className="bx bx-comment fs-lg me-1"></i>
-                                          <span className="fs-sm">7</span>
+                                        <h3 className="h4">{item.researchName}</h3>
+                                        {item.researchDescription && <div className="mb-4 prose" dangerouslySetInnerHTML={{ __html: md.render(item.researchDescription) }}></div>}
+                                        <div className="d-flex align-items-center text-muted">
+                                          <div className="fs-sm pe-3 me-3">{item.reportDate}</div>
                                         </div>
-                                        <div className="d-flex align-items-center">
-                                          <i className="bx bx-share-alt fs-lg me-1"></i>
-                                          <span className="fs-sm">4</span>
-                                        </div> */}
                                       </div>
-                                    </div>
+                                    </a>
                                   </article>
                                 </div>
                               );
