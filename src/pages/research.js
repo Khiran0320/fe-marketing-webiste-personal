@@ -71,7 +71,7 @@ export default function Research({ itemsHome, items, categories }) {
                                 <div className="masonry-grid-item col pb-2 pb-lg-3">
                                   <article className="card border-0 bg-transparent">
                                     <div className="position-relative overflow-hidden rounded-3">
-                                      <a href={`https:${item.researchReport.fields.file.url}`} download={true} className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more"></a>
+                                      <a href={`https:${item.researchReport.fields.file.url}`} download={true} target="_blank" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more" rel="noreferrer"></a>
                                       <img src={`https:${item.researchImage.fields.file.url}`} alt="Image" />
                                     </div>
                                     <div className="card-body pb-1 px-0">
@@ -91,7 +91,7 @@ export default function Research({ itemsHome, items, categories }) {
                               return (
                                 <div className="masonry-grid-item col pb-2 pb-lg-3">
                                   <article className="card">
-                                    <a href={`https:${item.researchReport.fields.file.url}`} download={true}>
+                                    <a href={`https:${item.researchReport.fields.file.url}`} download={true} target="_blank" rel="noreferrer">
                                       <div className="card-body">
                                         <div className="d-flex justify-content-between mb-3">
                                           <a href="#" className="badge fs-sm text-black bg-secondary shadow-secondary text-decoration-none">

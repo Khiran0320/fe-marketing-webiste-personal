@@ -325,7 +325,7 @@ export default function Product({ product, documentation }) {
                     </table>
                   </div>
                   <div className="info" style={{ padding: "0 0 0 30px" }}>
-                    <h6>Section</h6>
+                    <h6>Underlying Assets</h6>
                     <table className="side-table info">
                       <thead>
                         <tr className="header">
