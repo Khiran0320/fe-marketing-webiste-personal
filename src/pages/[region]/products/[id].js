@@ -144,11 +144,33 @@ export default function Product({ product, documentation }) {
                     <div className="pt-5 mt-md-3">
                       <div className="card-body">
                         <div className="card shadow-sm p-sm-3">
+                          <h6 className="mt-0 mb-3">Product Stats</h6>
+                          <table className="side-table">
+                            <thead></thead>
+                            <tbody>
+                              <tr>
+                                <td>AUM</td>
+                                <td>$90,714,720.81</td>
+                              </tr>
+                              <tr>
+                                <td>Securities Outstanding</td>
+                                <td>14,345,000</td>
+                              </tr>
+                              <tr>
+                                <td>NAV per Unit</td>
+                                <td>$6.32</td>
+                              </tr>
+                              <tr>
+                                <td>Daily Change</td>
+                                <td style={{ color: "green", fontWeight: "bold" }}>+1.10% &#8599;</td>
+                              </tr>
+                            </tbody>
+                          </table>
                           {product &&
                             Object.entries(product.productKeyFacts).map((item, index) => {
                               return (
                                 <div key={index}>
-                                  <h6 className={index === 0 ? "mt-0 mb-3" : "my-3"}>{item[0]}</h6>
+                                  <h6 className="my-3">{item[0]}</h6>
                                   <table className="side-table">
                                     <thead></thead>
                                     <tbody>
@@ -307,40 +329,43 @@ export default function Product({ product, documentation }) {
                     <table className="side-table info">
                       <thead>
                         <tr className="header">
-                          {product.productTradingInformation.headings.map((heading, index) => {
-                            return (
-                              <th className="fs-small" key={index}>
-                                {heading}
-                              </th>
-                            );
-                          })}
+                          <th className="fs-small">Cryptocurrency</th>
+                          <th className="fs-small">Weighting</th>
+                          <th className="fs-small">Quantity per ETP</th>
+                          <th className="fs-small">Reference Price</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {product.productTradingInformation.data.map((d, index) => {
-                          return (
-                            <tr key={index}>
-                              {d.items.map((i, j) => {
-                                return typeof i === "object" ? (
-                                  i.length !== 1 ? (
-                                    <td>
-                                      {i.map((x, z) => (
-                                        <span className="d-block" key={z}>
-                                          {x}
-                                          <br />
-                                        </span>
-                                      ))}
-                                    </td>
-                                  ) : (
-                                    <td key={j}>{i[0]}</td>
-                                  )
-                                ) : (
-                                  <td key={j}>{i}</td>
-                                );
-                              })}
-                            </tr>
-                          );
-                        })}
+                        <tr>
+                          <td>Bitcoin</td>
+                          <td>48.24%</td>
+                          <td>0.00014951 ($3.05)</td>
+                          <td>$20399.68.68</td>
+                        </tr>
+                        <tr>
+                          <td>Ethereum</td>
+                          <td>27.92%</td>
+                          <td>0.00112469 ($1.77)</td>
+                          <td>$1569.76</td>
+                        </tr>
+                        <tr>
+                          <td>Polkadot</td>
+                          <td>15.13%</td>
+                          <td>0.14388989 ($0.96)</td>
+                          <td>$6.65</td>
+                        </tr>
+                        <tr>
+                          <td>Solana</td>
+                          <td>4.32%</td>
+                          <td>0.00829020 ($0.27)</td>
+                          <td>$32.99</td>
+                        </tr>
+                        <tr>
+                          <td>Binance Coin</td>
+                          <td>4.38%</td>
+                          <td>0.00085532 ($0.28) </td>
+                          <td>$323.95</td>
+                        </tr>
                       </tbody>
                     </table>
                   </div>
