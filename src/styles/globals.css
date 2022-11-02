@@ -230,9 +230,9 @@ a:hover,
   color: white;
 }
 
-.dark-mode .bg-size-cover {
+/* .dark-mode .bg-size-cover {
   background-image: none !important;
-}
+} */
 
 .dark-mode .accordion-item:not(.bg-white) .accordion-button:not(.collapsed)::after {
   box-shadow: none !important;

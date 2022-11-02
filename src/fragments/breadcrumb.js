@@ -17,10 +17,25 @@ export default function Breadcrumb() {
     if (region === "United Kingdom") setUri("uk");
   }, [region]);
 
+  console.log(route);
+
   return (
     <nav className="pt-md-2 pt-lg-3 pb-4 mb-xl-4" aria-label="breadcrumb">
       <ol className="breadcrumb mb-0">
-        {route === "products/[id]" || route === "[region]/products/[id]" ? (
+        {route === "[region]/documents" ? (
+          <>
+            <li className="breadcrumb-item">
+              <Link href="/" passHref>
+                <a>
+                  <i className="bx bx-home-alt fs-lg me-1"></i>Home
+                </a>
+              </Link>
+            </li>
+            <li className="breadcrumb-item active capitalize" aria-current="page">
+              Documents
+            </li>
+          </>
+        ) : route === "products/[id]" || route === "[region]/products/[id]" ? (
           <>
             <li className="breadcrumb-item">
               <Link href="/" passHref>
