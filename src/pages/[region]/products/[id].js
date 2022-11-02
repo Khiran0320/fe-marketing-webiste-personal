@@ -224,7 +224,7 @@ export default function Product({ product, documentation }) {
                                   return (
                                     <li key={index} className="py-1">
                                       <Link href={`https:${file.fields.file.url}`} passHref>
-                                        <a className="dropdown-item pointer" download={true}>
+                                        <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
                                           <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
                                         </a>
                                       </Link>

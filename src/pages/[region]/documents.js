@@ -92,7 +92,7 @@ export default function Documents({ categories, documents }) {
                                           <small className="fs-sm d-block pt-2">{f.fields.title}</small>
                                         </div>
                                         <div className="d-flex row ms-auto g-2 col-2">
-                                          <a className="btn btn-secondary d-flex lead ms-auto" href={`https:${f.fields.file.url}`} download={true}>
+                                          <a className="btn btn-secondary d-flex lead ms-auto" href={`https:${f.fields.file.url}`} download={true} target="_blank" rel="noreferrer">
                                             Download <i className="bx bx-cloud-download lead ms-2"></i>
                                           </a>
                                         </div>
