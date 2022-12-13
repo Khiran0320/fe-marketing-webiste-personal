@@ -485,5 +485,6 @@ export async function getStaticProps({ params }) {
       product: product.fields,
       documentation: product.documentation,
     },
+    revalidate: 300,
   };
 }
