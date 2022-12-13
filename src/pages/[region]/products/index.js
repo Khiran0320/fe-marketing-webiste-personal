@@ -19,7 +19,7 @@ export default function Products({ data }) {
     if (region === "European Union") setUri("eu");
     if (region === "United Kingdom") setUri("uk");
 
-    const filteredCount = data.productsList.filter((i) => i.fields.region === region);
+    const filteredCount = data.productsList.filter((i) => i.fields && i.fields.region === region);
 
     if (filteredCount && filteredCount.length > 0) {
     } else {
@@ -48,7 +48,7 @@ export default function Products({ data }) {
           <div className="products-intro">
             {data &&
               data.productsList
-                .filter((p) => p.fields.region.includes(region))
+                .filter((p) => p.fields && p.fields.region.includes(region))
                 .map((product, index) => {
                   return (
                     <div className="swiper-slide" key={index}>
@@ -136,8 +136,10 @@ export const getStaticProps = async () => {
     data.productsList
       .map((p) => p.fields)
       .map(async (element) => {
-        const elementRegion = await fetchEntry(element.productDomicile[0].sys.id);
-        if (elementRegion) element.region = elementRegion.fields.regionOrCountryName;
+        if (element) {
+          const elementRegion = await fetchEntry(element.productDomicile[0].sys.id);
+          if (elementRegion) element.region = elementRegion.fields.regionOrCountryName;
+        }
       })
   );
   return {
