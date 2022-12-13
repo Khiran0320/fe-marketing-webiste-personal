@@ -1,14 +1,13 @@
 import ContactCTA from "@components/contact-cta";
 import Layout from "@components/layout";
 import SocialMedia from "@components/social";
+import Breadcrumb from "@fragments/breadcrumb";
 import Image from "next/image";
-import Breadcrumb from "../fragments/breadcrumb";
 
-// contentful
 import { fetchContent } from "@lib/contenful";
 import { useEffect, useState } from "react";
 
-export default function Management({ content }) {
+export default function Advisory({ content }) {
   const [users, setUsers] = useState(null);
   const [selectedMember, setSelectedMemeber] = useState(null);
 
@@ -18,13 +17,13 @@ export default function Management({ content }) {
 
   useEffect(() => {
     const getContent = (type) => content.find((item) => item.type === type);
-    const response = getContent("aboutManagement");
+    const response = getContent("aboutAdvisory");
     setUsers(response.data);
   }, [content]);
 
   return (
     <Layout darkModeFooter={true} className="position-relative">
-      <div className="position-absolute top-0 bottom-0 end-0 vw-100 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_3.png)" }}>
+      <div className="position-absolute top-0 bottom-0 end-0 vw-100 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ filter: "grayscale(1)" }}>
         <div className="d-lg-none" style={{ height: "960px" }}></div>
         <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
       </div>
@@ -43,6 +42,7 @@ export default function Management({ content }) {
                             <div className="card card-hover border-0 bg-transparent">
                               <div className="position-relative">
                                 <Image alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
+
                                 <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                                   <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
                                 </div>
@@ -77,7 +77,7 @@ export default function Management({ content }) {
 
 export const getStaticProps = async () => {
   const content = await fetchContent({
-    components: ["aboutManagement"],
+    components: ["aboutAdvisory"],
   });
 
   return {
@@ -85,3 +85,14 @@ export const getStaticProps = async () => {
     revalidate: 300,
   };
 };
+
+export async function getStaticPaths() {
+  const regions = ["ca", "eu", "uk", "li"];
+
+  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
+  const paths = pathsWithRegions;
+  return {
+    paths,
+    fallback: false,
+  };
+}

@@ -2,6 +2,8 @@
 /* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
+import { regionAtom } from "@utils/atom";
+import { useAtom } from "jotai";
 import Link from "next/link";
 
 // device detect
@@ -17,6 +19,7 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
   const [news, setNews] = useState(null);
   const [loader, setLoader] = useState(false);
   const [pages, setPages] = useState(null);
+  const [region, setRegion] = useAtom(regionAtom);
   const [currentPage, setCurrentPage] = useState(1);
 
   async function loadMore(index) {
@@ -104,7 +107,7 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
                                   <div className="d-flex justify-content-end">
                                     <Link
                                       href={{
-                                        pathname: "/article",
+                                        pathname: `/article`,
                                         query: `id=${item.release.id[0]}`,
                                       }}
                                       passHref
@@ -175,3 +178,14 @@ export const getStaticProps = async () => {
     revalidate: 300,
   };
 };
+
+export async function getStaticPaths() {
+  const regions = ["ca", "eu", "uk", "li"];
+
+  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
+  const paths = pathsWithRegions;
+  return {
+    paths,
+    fallback: false,
+  };
+}

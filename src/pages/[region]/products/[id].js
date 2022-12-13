@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
@@ -12,7 +13,6 @@ import { consentAtom, consentExtraAtom, excludeRegion, regionAtom } from "@utils
 
 // charts
 import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";
-import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { Line } from "react-chartjs-2";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
@@ -22,10 +22,10 @@ export default function Product({ product, documentation }) {
   const [show, setShow] = useAtom(consentAtom);
   const [extra, setExtra] = useAtom(consentExtraAtom);
   const [excluded, setExcluded] = useAtom(excludeRegion);
-  const router = useRouter();
 
   useEffect(() => {
-    if (region !== null && region !== product.productDomicile[0].fields.regionOrCountryName) {
+    const hasRegion = product.productDomicile.find((p) => p.fields.regionOrCountryName === region);
+    if (region !== null && !hasRegion) {
       // blur page and add overflow hidden
       setShow(true);
       setExcluded(region);
@@ -34,8 +34,9 @@ export default function Product({ product, documentation }) {
       document.body.classList.add("has-modal-open");
     } else {
       setExcluded(null);
+      setExtra(null);
     }
-  }, [product.productDomicile, region, router, setExcluded, setExtra, setRegion, setShow]);
+  }, [product.productDomicile, region, setExcluded, setExtra, setRegion, setShow]);
 
   const options = {
     responsive: true,
@@ -449,7 +450,7 @@ export async function getStaticPaths() {
   const getContent = (type) => content.find((item) => item.type === type);
   content = getContent("productsEtp");
 
-  const regions = ["ca", "eu", "uk"];
+  const regions = ["ca", "eu", "uk", "li"];
 
   let pathsWithRegions = regions
     .map((region) => {

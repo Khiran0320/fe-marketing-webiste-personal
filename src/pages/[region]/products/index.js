@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import { fetchContent, fetchEntry } from "@lib/contenful";
 import Link from "next/link";
@@ -6,18 +7,17 @@ const md = require("markdown-it")({
 });
 
 import { consentAtom, regionAtom } from "@utils/atom";
+import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export default function Products({ data }) {
   const [region, setRegion] = useAtom(regionAtom);
   const [show, setShow] = useAtom(consentAtom);
-  const [uri, setUri] = useState(null);
+  const [uri, setUri] = useAtom(uriAtion);
 
   useEffect(() => {
-    if (region === "Canada") setUri("ca");
-    if (region === "European Union") setUri("eu");
-    if (region === "United Kingdom") setUri("uk");
+    setUri(regionToURI(region));
 
     const filteredCount = data.productsList.filter((i) => i.fields && i.fields.region === region);
 
@@ -26,7 +26,7 @@ export default function Products({ data }) {
       setShow(true);
       document.body.classList.add("has-modal-open");
     }
-  }, [data.productsList, region, setShow]);
+  }, [data.productsList, region, setShow, setUri]);
 
   return (
     <Layout darkModeFooter={true}>
@@ -114,7 +114,7 @@ export default function Products({ data }) {
 }
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk"];
+  const regions = ["ca", "eu", "uk", "li"];
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;

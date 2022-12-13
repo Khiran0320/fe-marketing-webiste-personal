@@ -1,5 +1,8 @@
 import Layout from "@components/layout";
 import { fetchAllNews } from "@lib/cision";
+import { regionAtom } from "@utils/atom";
+import { regionToURI } from "@utils/regionToURI";
+import { useAtom } from "jotai";
 import Link from "next/link";
 import { useRouter } from "next/router";
 
@@ -9,6 +12,8 @@ import { FacebookShareButton, LinkedinShareButton, TwitterShareButton, WhatsappS
 
 export default function Article({ article, host }) {
   const router = useRouter();
+  const [region, setRegion] = useAtom(regionAtom);
+
   const loc = `${host}${router.asPath}`;
 
   return (
@@ -18,14 +23,14 @@ export default function Article({ article, host }) {
           <nav className="pt-md-2 pt-lg-3 pb-4 pb-md-5 mb-xl-4" aria-label="breadcrumb">
             <ol className="breadcrumb mb-0">
               <li className="breadcrumb-item">
-                <Link href="/" passHref>
+                <Link href={`/${regionToURI(region)}`} passHref>
                   <a>
                     <i className="bx bx-home-alt fs-lg me-1"></i>Home
                   </a>
                 </Link>
               </li>
               <li className="breadcrumb-item active capitalize" aria-current="page">
-                <Link href="/news" passHref>
+                <Link href={`/${regionToURI(region)}/news`} passHref>
                   <a>News</a>
                 </Link>
               </li>
@@ -91,7 +96,7 @@ export const getServerSideProps = async ({ req, query }) => {
     })
     .filter(Boolean);
 
-  const article = news.filter((item) => item.release.id[0] === query.id)[0];
+  const article = news.filter((item) => item.release.id[0] === "122621")[0];
   const host = req.headers.host;
 
   return {

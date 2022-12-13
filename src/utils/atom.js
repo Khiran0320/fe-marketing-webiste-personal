@@ -5,4 +5,5 @@ const regionAtom = atom("Canada");
 const investorAtom = atom(null);
 const consentExtraAtom = atom(null);
 const excludeRegion = atom(null);
-export { consentAtom, flagAtom, regionAtom, investorAtom, consentExtraAtom, excludeRegion };
+const uriAtion = atom(null);
+export { consentAtom, flagAtom, regionAtom, investorAtom, consentExtraAtom, excludeRegion, uriAtion };

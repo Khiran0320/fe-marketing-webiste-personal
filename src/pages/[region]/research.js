@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import Masonry from "react-masonry-css";
@@ -209,3 +210,14 @@ export const getStaticProps = async () => {
     revalidate: 300,
   };
 };
+
+export async function getStaticPaths() {
+  const regions = ["ca", "eu", "uk", "li"];
+
+  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
+  const paths = pathsWithRegions;
+  return {
+    paths,
+    fallback: false,
+  };
+}

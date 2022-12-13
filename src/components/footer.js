@@ -1,5 +1,5 @@
+import Logo from "@fragments/logo";
 import Link from "next/link";
-import Logo from "../fragments/logo";
 
 export default function Footer({ darkMode, page }) {
   const rights = page?.filter((item) => item.fields.id === "Rights-Reserved");

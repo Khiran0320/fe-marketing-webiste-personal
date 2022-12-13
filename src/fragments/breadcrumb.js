@@ -1,21 +1,19 @@
+import { regionAtom, uriAtion } from "@utils/atom";
+import { regionToURI } from "@utils/regionToURI";
+import { useAtom } from "jotai";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
-
-import { regionAtom } from "@utils/atom";
-import { useAtom } from "jotai";
+import { useEffect } from "react";
 
 export default function Breadcrumb() {
   const router = useRouter();
   const route = router.route.replace("/", "");
   const [region, setRegion] = useAtom(regionAtom);
-  const [uri, setUri] = useState(null);
+  const [uri, setUri] = useAtom(uriAtion);
 
   useEffect(() => {
-    if (region === "Canada") setUri("ca");
-    if (region === "European Union") setUri("eu");
-    if (region === "United Kingdom") setUri("uk");
-  }, [region]);
+    setUri(regionToURI(region));
+  }, [region, setUri]);
 
   return (
     <nav className="pt-md-2 pt-lg-3 pb-4 mb-xl-4" aria-label="breadcrumb">
@@ -23,7 +21,7 @@ export default function Breadcrumb() {
         {route === "[region]/documents" ? (
           <>
             <li className="breadcrumb-item">
-              <Link href="/" passHref>
+              <Link href={`/${regionToURI(region)}`} passHref>
                 <a>
                   <i className="bx bx-home-alt fs-lg me-1"></i>Home
                 </a>
@@ -36,7 +34,7 @@ export default function Breadcrumb() {
         ) : route === "products/[id]" || route === "[region]/products/[id]" ? (
           <>
             <li className="breadcrumb-item">
-              <Link href="/" passHref>
+              <Link href={`/${regionToURI(region)}`} passHref>
                 <a>
                   <i className="bx bx-home-alt fs-lg me-1"></i>Home
                 </a>
@@ -54,14 +52,14 @@ export default function Breadcrumb() {
         ) : (
           <>
             <li className="breadcrumb-item">
-              <Link href="/" passHref>
+              <Link href={`/${regionToURI(region)}`} passHref>
                 <a>
                   <i className="bx bx-home-alt fs-lg me-1"></i>Home
                 </a>
               </Link>
             </li>
             <li className="breadcrumb-item active capitalize" aria-current="page">
-              {route}
+              {route.split("[region]/").pop()}
             </li>
           </>
         )}

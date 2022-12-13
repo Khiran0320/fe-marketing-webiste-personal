@@ -41,7 +41,7 @@ export default function Documents({ categories, documents }) {
       setExtra(`This page is not available in region: ${region}.`);
       document.body.classList.add("has-modal-open");
     }
-  }, [categories, documents]);
+  }, [categories, documents, filteredCategories.length, region, setExcluded, setExtra, setShow]);
 
   return (
     <Layout darkModeFooter={true} className="position-relative">
@@ -181,7 +181,7 @@ export const getStaticProps = async () => {
 };
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk"];
+  const regions = ["ca", "eu", "uk", "li"];
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;

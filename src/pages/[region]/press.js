@@ -81,3 +81,14 @@ export const getStaticProps = async ({ params, query }) => {
     revalidate: 300,
   };
 };
+
+export async function getStaticPaths() {
+  const regions = ["ca", "eu", "uk", "li"];
+
+  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
+  const paths = pathsWithRegions;
+  return {
+    paths,
+    fallback: false,
+  };
+}

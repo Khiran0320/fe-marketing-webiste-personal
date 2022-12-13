@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import Breadcrumb from "../fragments/breadcrumb";
+import Breadcrumb from "@fragments/breadcrumb";
 
 export default function HeroAbout() {
   return (

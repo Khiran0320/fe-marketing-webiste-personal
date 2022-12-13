@@ -38,6 +38,10 @@ function MyApp({ Component, pageProps }) {
       localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United Kingdom" }));
     }
 
+    if (locate === "li") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Liechtenstein" }));
+    }
+
     const cookies = async () => {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=websiteCookies`);
       const content = await response.json();

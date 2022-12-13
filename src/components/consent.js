@@ -1,5 +1,7 @@
-import { consentAtom, consentExtraAtom, excludeRegion, flagAtom, investorAtom, regionAtom } from "@utils/atom";
+import { consentAtom, consentExtraAtom, excludeRegion, flagAtom, investorAtom, regionAtom, uriAtion } from "@utils/atom";
+import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
@@ -11,6 +13,7 @@ export default function Conesnt({ visible }) {
   const [region, setRegion] = useAtom(regionAtom);
   const [investor, setInvestor] = useAtom(investorAtom);
   const [content, setContent] = useState(null);
+  const [uri, setUri] = useAtom(uriAtion);
   const router = useRouter();
 
   useEffect(() => {
@@ -42,12 +45,15 @@ export default function Conesnt({ visible }) {
     setRegion(region || "European Union");
     setInvestor(investor);
 
+    setUri(regionToURI(region));
+
     // check if route exists, if so proceed
     const redirectTo = document.body.classList.value.split("route:")[1];
     if (redirectTo) {
       router.push(`/${redirectTo}`);
     } else {
-      router.push("/");
+      console.log(region, uri);
+      router.push(`/${regionToURI(region)}`);
     }
     document.body.classList.value = "";
     setShow(false);
@@ -108,9 +114,11 @@ export default function Conesnt({ visible }) {
               </button>
               <small>
                 By clicking confirm, you acknowledge our{" "}
-                <a href="/legal" target="_blank" style={{ color: "#f16f47" }}>
-                  legal notice
-                </a>
+                <Link href={`/${uri}/legal`} passHref>
+                  <a target="_blank" style={{ color: "#f16f47" }}>
+                    legal notice
+                  </a>
+                </Link>
                 .
               </small>
             </form>
