@@ -392,6 +392,7 @@ export default function Product({ product, documentation }) {
                 <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productResearchDescription) }}></div>
                 <div className="research-cards">
                   {product &&
+                    product.productResearchSpecifics &&
                     product.productResearchSpecifics.map((research, index) => {
                       return (
                         <>
