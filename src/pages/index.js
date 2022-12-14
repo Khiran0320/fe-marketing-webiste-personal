@@ -12,8 +12,9 @@ export default function Home({ content, page, news }) {
     if (query === "ca") setRegion("Canada");
     if (query === "eu") setRegion("European Union");
     if (query === "uk") setRegion("United Kingdom");
+    if (query === "us") setRegion("United States");
     if (query === "li") setRegion("Liechtenstein");
-
+    if (query === "un") setRegion("Rest of the World");
     // redirect
     if (query === null || query === "") {
       setRegion("Canada");

@@ -44,8 +44,6 @@ export default function Header() {
     const show = localStorage.getItem("show-alert");
     show !== "false" ? setShowAlert(true) : setShowAlert(false);
     let flag = region?.slice(0, 2).toLowerCase() || "eu";
-    if (flag === "un") flag = "gb";
-    if (flag === "al") flag = "xx";
     setFlag(flag);
     setRegion(region);
     setUri(regionToURI(region));
@@ -230,7 +228,10 @@ export default function Header() {
             <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
           </div>
           <div className="region mx-2 pointer d-none d-xl-block" onClick={showConsent}>
-            {flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
+            {flag === "un" && region.toLowerCase() === "united states" ? <span className={`fi fi-us`}></span> : null}
+            {flag === "un" && region.toLowerCase() === "united kingdom" ? <span className={`fi fi-gb`}></span> : null}
+            {flag === "re" && region.toLowerCase() === "rest of the world" ? <span className={`fi fi-un`}></span> : null}
+            {flag !== "un" && flag !== "re" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
           </div>
 
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">

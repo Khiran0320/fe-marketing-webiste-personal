@@ -37,9 +37,14 @@ function MyApp({ Component, pageProps }) {
     if (locate === "uk") {
       localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United Kingdom" }));
     }
-
+    if (locate === "us") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United States" }));
+    }
     if (locate === "li") {
       localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Liechtenstein" }));
+    }
+    if (locate === "un") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Rest of the World" }));
     }
 
     const cookies = async () => {
@@ -51,8 +56,6 @@ function MyApp({ Component, pageProps }) {
     const consentValueFromMemory = JSON.parse(localStorage.getItem("consentValues"));
     if (consentValueFromMemory) {
       let flag = consentValueFromMemory.region?.slice(0, 2).toLowerCase() || "eu";
-      if (flag === "un") flag = "gb";
-      if (flag === "al") flag = "xx";
       setFlag(flag);
       setRegion(consentValueFromMemory.region || "Canada");
       setInvestor(consentValueFromMemory.investor);
