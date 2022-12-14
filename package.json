@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "deploy:dev": "git add . && git commit -m 'updates' && git push origin development"
   },
   "dependencies": {
     "bootstrap": "^5.1.3",
