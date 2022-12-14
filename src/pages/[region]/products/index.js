@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import { fetchContent, fetchEntry } from "@lib/contenful";
+import { getRegions } from "@utils/regions";
 import Link from "next/link";
 const md = require("markdown-it")({
   html: true,
@@ -114,7 +115,7 @@ export default function Products({ data }) {
 }
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk", "li"];
+  const regions = getRegions();
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;

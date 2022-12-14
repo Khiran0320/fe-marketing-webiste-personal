@@ -2,9 +2,9 @@ import ContactCTA from "@components/contact-cta";
 import Layout from "@components/layout";
 import SocialMedia from "@components/social";
 import Breadcrumb from "@fragments/breadcrumb";
-import Image from "next/image";
-
 import { fetchContent } from "@lib/contenful";
+import { getRegions } from "@utils/regions";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function Advisory({ content }) {
@@ -87,7 +87,7 @@ export const getStaticProps = async () => {
 };
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk", "li"];
+  const regions = getRegions();
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;

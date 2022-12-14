@@ -2,8 +2,8 @@ import ContactCTA from "@components/contact-cta";
 import Layout from "@components/layout";
 import SocialMedia from "@components/social";
 import Breadcrumb from "@fragments/breadcrumb";
+import { getRegions } from "@utils/regions";
 import Image from "next/image";
-
 // contentful
 import { fetchContent } from "@lib/contenful";
 import { useEffect, useState } from "react";
@@ -87,7 +87,7 @@ export const getStaticProps = async () => {
 };
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk", "li"];
+  const regions = getRegions();
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;

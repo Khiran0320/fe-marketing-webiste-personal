@@ -28,6 +28,7 @@
     "react-masonry-css": "^1.0.16",
     "react-share": "^4.4.0",
     "react-tradingview-embed": "^3.0.6",
+    "sharp": "^0.31.2",
     "swiper": "^8.1.4",
     "xml2js": "^0.4.23"
   },

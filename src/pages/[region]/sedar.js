@@ -1,5 +1,6 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
+import { getRegions } from "@utils/regions";
 
 // contentful
 import { fetchContent } from "@lib/contenful";
@@ -50,7 +51,7 @@ export const getStaticProps = async () => {
 };
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk", "li"];
+  const regions = getRegions();
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;

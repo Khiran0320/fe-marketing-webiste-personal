@@ -2,6 +2,7 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
+import { getRegions } from "@utils/regions";
 import { useAtom } from "jotai";
 import Head from "next/head";
 import Link from "next/link";
@@ -450,7 +451,7 @@ export async function getStaticPaths() {
   const getContent = (type) => content.find((item) => item.type === type);
   content = getContent("productsEtp");
 
-  const regions = ["ca", "eu", "uk", "li"];
+  const regions = getRegions();
 
   let pathsWithRegions = regions
     .map((region) => {

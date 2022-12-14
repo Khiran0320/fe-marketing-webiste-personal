@@ -1,7 +1,7 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
+import { getRegions } from "@utils/regions";
 import { useEffect, useState } from "react";
-
 /* eslint-disable @next/next/no-css-tags */
 const md = require("markdown-it")({
   html: true,
@@ -33,7 +33,7 @@ export const getStaticProps = async () => {
 };
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk", "li"];
+  const regions = getRegions();
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;

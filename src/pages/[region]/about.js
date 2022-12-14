@@ -6,7 +6,7 @@ import Layout from "@components/layout";
 import SocialMedia from "@components/social";
 import Team from "@components/team";
 import Testimonials from "@components/testimonials";
-
+import { getRegions } from "@utils/regions";
 export default function About() {
   return (
     <Layout darkModeFooter={true} className="position-relative">
@@ -33,7 +33,7 @@ export const getStaticProps = async () => {
 };
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk", "li"];
+  const regions = getRegions();
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;

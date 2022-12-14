@@ -1,6 +1,7 @@
 import Layout from "@components/layout";
 import ResourcesCTA from "@components/resources-cta";
 import Breadcrumb from "@fragments/breadcrumb";
+import { getRegions } from "@utils/regions";
 
 export default function Resources() {
   return (
@@ -119,7 +120,7 @@ export const getStaticProps = async () => {
 };
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk", "li"];
+  const regions = getRegions();
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;

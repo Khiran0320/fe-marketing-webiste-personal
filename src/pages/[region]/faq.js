@@ -1,8 +1,8 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
-
 import { regionAtom } from "@utils/atom";
+import { getRegions } from "@utils/regions";
 import { useAtom } from "jotai";
 
 export default function Faq({ content }) {
@@ -89,7 +89,7 @@ export const getStaticProps = async () => {
 };
 
 export async function getStaticPaths() {
-  const regions = ["ca", "eu", "uk", "li"];
+  const regions = getRegions();
 
   let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
   const paths = pathsWithRegions;
