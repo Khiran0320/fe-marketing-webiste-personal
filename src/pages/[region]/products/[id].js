@@ -6,11 +6,12 @@ import { getRegions } from "@utils/regions";
 import { useAtom } from "jotai";
 import Head from "next/head";
 import Link from "next/link";
+import useSWR from "swr";
 const md = require("markdown-it")({
   html: true,
 });
 
-import { consentAtom, consentExtraAtom, excludeRegion, regionAtom } from "@utils/atom";
+import { consentAtom, consentExtraAtom, excludeRegion, regionAtom, uriAtion } from "@utils/atom";
 
 // charts
 import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";
@@ -23,6 +24,10 @@ export default function Product({ product, documentation }) {
   const [show, setShow] = useAtom(consentAtom);
   const [extra, setExtra] = useAtom(consentExtraAtom);
   const [excluded, setExcluded] = useAtom(excludeRegion);
+  const [uri, setUri] = useAtom(uriAtion);
+
+  // dynamodb data fetcher
+  const fetcher = (url) => fetch(url).then((res) => res.json());
 
   useEffect(() => {
     const hasRegion = product.productDomicile.find((p) => p.fields.regionOrCountryName === region);
@@ -47,7 +52,7 @@ export default function Product({ product, documentation }) {
       },
     },
   };
-  const data = {
+  const graph = {
     labels: ["January", "February", "March", "April", "May", "June", "July"],
     datasets: [
       {
@@ -116,7 +121,22 @@ export default function Product({ product, documentation }) {
     ],
   };
 
-  if (region) {
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
+
+  function nth(n) {
+    return ["st", "nd", "rd"][((((n + 90) % 100) - 10) % 10) - 1] || "th";
+  }
+
+  const { data, error } = useSWR("/api/db", fetcher);
+  // sort and get two latest entires
+  const entries = data && data.filter((a) => a["etp-id-name"] === product.productIdName.toLowerCase()).sort((a, b) => b["record-datetime"] - a["record-datetime"]);
+  if (error) return "An error has occurred.";
+  if (region && entries) {
+    const entryDate = new Date(entries[0]["record-datetime"] * 1000);
+    console.log(entries[0]["record-datetime"], entryDate);
     return (
       <>
         <Head>
@@ -143,7 +163,18 @@ export default function Product({ product, documentation }) {
                 <aside className="col-lg-4 col-md-5 offset-xl-1 order-2 mb-5">
                   <div style={{ marginTop: "-360px" }}></div>
                   <div className={`product-sidebar navbar-sticky position-sticky 0 pt-5`}>
-                    <div className="pt-5 mt-md-3">
+                    <div>
+                      <div className="card-header data-date">
+                        Data as of {new Date(entryDate).getDate()}
+                        {nth(new Date(entryDate).getDate())} {new Date(entryDate).toLocaleString("en-us", { month: "long" })} {new Date(entryDate).getFullYear()}
+                      </div>
+                      <div className="card-body">
+                        <Link href={`/${uri}/products/how-to-invest`} passHref>
+                          <a>
+                            <div className="card shadow-sm p-sm-3 invest-cta">How to Invest &#62;</div>
+                          </a>
+                        </Link>
+                      </div>
                       <div className="card-body">
                         <div className="card shadow-sm p-sm-3">
                           <h6 className="mt-0 mb-3">Product Stats</h6>
@@ -152,19 +183,21 @@ export default function Product({ product, documentation }) {
                             <tbody>
                               <tr>
                                 <td>AUM</td>
-                                <td>$90,714,720.81</td>
+                                <td>{formatter.format(entries[0]["aum"])}</td>
                               </tr>
                               <tr>
                                 <td>Securities Outstanding</td>
-                                <td>14,345,000</td>
+                                <td>{entries[0]["securities-outstanding"]}</td>
                               </tr>
                               <tr>
                                 <td>NAV per Unit</td>
-                                <td>$6.32</td>
+                                <td>{formatter.format(entries[0]["nav-per-unit"])}</td>
                               </tr>
                               <tr>
                                 <td>Daily Change</td>
-                                <td style={{ color: "green", fontWeight: "bold" }}>+1.10% &#8599;</td>
+                                <td style={{ color: entries[0]["daily-change"] > 0 ? "green" : "red", fontWeight: "bold" }}>
+                                  {entries[0]["daily-change"] > 0 ? "+" : ""} {entries[0]["daily-change"]} {entries[0]["daily-change"] > 0 ? "↗" : "↘"}
+                                </td>
                               </tr>
                             </tbody>
                           </table>
@@ -256,7 +289,7 @@ export default function Product({ product, documentation }) {
 
                   {/* Chart */}
                   <h2 className="h3 pt-5 pb-md-2 pb-lg-3">Market Performance</h2>
-                  <Line options={options} data={data} />
+                  <Line options={options} data={graph} />
 
                   <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Details</h2>
                   <div className="steps steps-sm">
@@ -338,36 +371,17 @@ export default function Product({ product, documentation }) {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td>Bitcoin</td>
-                          <td>48.24%</td>
-                          <td>0.00014951 ($3.05)</td>
-                          <td>$20399.68.68</td>
-                        </tr>
-                        <tr>
-                          <td>Ethereum</td>
-                          <td>27.92%</td>
-                          <td>0.00112469 ($1.77)</td>
-                          <td>$1569.76</td>
-                        </tr>
-                        <tr>
-                          <td>Polkadot</td>
-                          <td>15.13%</td>
-                          <td>0.14388989 ($0.96)</td>
-                          <td>$6.65</td>
-                        </tr>
-                        <tr>
-                          <td>Solana</td>
-                          <td>4.32%</td>
-                          <td>0.00829020 ($0.27)</td>
-                          <td>$32.99</td>
-                        </tr>
-                        <tr>
-                          <td>Binance Coin</td>
-                          <td>4.38%</td>
-                          <td>0.00085532 ($0.28) </td>
-                          <td>$323.95</td>
-                        </tr>
+                        {entries[0] &&
+                          entries[0].assets.map((asset) => {
+                            return (
+                              <tr key={asset.cryptocurrency}>
+                                <td>{asset.cryptocurrency}</td>
+                                <td>{asset.weighting}</td>
+                                <td>{asset["quantity-per-etp"]}</td>
+                                <td>{formatter.format(asset["reference-price"])}</td>
+                              </tr>
+                            );
+                          })}
                       </tbody>
                     </table>
                   </div>

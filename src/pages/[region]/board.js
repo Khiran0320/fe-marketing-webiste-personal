@@ -19,10 +19,9 @@ export default function Board({ content }) {
 
   const getContent = (type) => content.find((item) => item.type === type);
   useEffect(() => {
-    const getContent = (type) => content.find((item) => item.type === type);
     const response = getContent("aboutBoard");
     setUsers(response.data);
-  }, [content]);
+  }, []);
 
   return (
     <Layout darkModeFooter={true} className="position-relative">

@@ -915,6 +915,18 @@ a.read-more-home:hover {
   min-height: 1000px;
 }
 
+.card-body {
+  padding: 1.1rem 1.5rem;
+}
+
+.data-date {
+  color: #27213e;
+  text-align: center;
+  font-weight: bold;
+  border-bottom: 3px dotted #27213e;
+  font-size: 1.3em;
+}
+
 .heading {
   background: url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3570&q=80");
   background-repeat: no-repeat;
@@ -930,6 +942,14 @@ a.read-more-home:hover {
   min-height: 300px;
 }
 
+.heading.invest {
+  background: url("https://images.unsplash.com/photo-1640340434855-6084b1f4901c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2400&q=80");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 300px;
+}
+
 .heading .overlay {
   position: absolute;
   left: 0;
@@ -938,6 +958,20 @@ a.read-more-home:hover {
   bottom: 0;
   background: rgb(0 0 0 / 70%);
   z-index: 0;
+}
+
+.invest-cta {
+  background: #141022;
+  color: white;
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: bold;
+  box-shadow: none !important;
+  border: 1px solid #7a9091;
+}
+
+.invest-cta:hover {
+  opacity: 0.5;
 }
 
 .heading h1 {
