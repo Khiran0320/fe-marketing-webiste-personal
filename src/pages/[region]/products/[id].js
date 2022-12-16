@@ -26,6 +26,8 @@ export default function Product({ product, documentation }) {
   const [excluded, setExcluded] = useAtom(excludeRegion);
   const [uri, setUri] = useAtom(uriAtion);
 
+  console.log(product);
+
   // dynamodb data fetcher
   const fetcher = (url) => fetch(url).then((res) => res.json());
 
@@ -136,7 +138,7 @@ export default function Product({ product, documentation }) {
   if (error) return "An error has occurred.";
   if (region && entries) {
     const entryDate = new Date(entries[0]["record-datetime"] * 1000);
-    console.log(entries[0]["record-datetime"], entryDate);
+
     return (
       <>
         <Head>
@@ -145,6 +147,9 @@ export default function Product({ product, documentation }) {
         <Layout darkModeFooter={true}>
           <div className={`position-relative pt-5 ${excluded ? "has-blur" : null}`}>
             <div className="product-hero mt-5 pb-4">
+              <div className="p-2" style={{ background: "#141022", color: "white", fontSize: "0.8em" }}>
+                <div className="container">{product.productsWarning}</div>
+              </div>
               <div className="container pt-3">
                 <Breadcrumb />
                 <div className="position-relative zindex-5"></div>
@@ -310,6 +315,8 @@ export default function Product({ product, documentation }) {
                         );
                       })}
                   </div>
+                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Further Details</h2>
+                  <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productFurtherDetails) }}></div>
                 </div>
               </div>
             </section>
@@ -445,6 +452,9 @@ export default function Product({ product, documentation }) {
 
             {/* Custom footer */}
             <footer className="footer pb-4 pt-5 bg-secondary product-footer">
+              <div className="container mb-4">
+                <b>{product.productNotice}</b>
+              </div>
               <div className="container">
                 <div className="row">
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDisclaimer) }}></div>
