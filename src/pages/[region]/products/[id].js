@@ -26,8 +26,6 @@ export default function Product({ product, documentation }) {
   const [excluded, setExcluded] = useAtom(excludeRegion);
   const [uri, setUri] = useAtom(uriAtion);
 
-  console.log(product);
-
   // dynamodb data fetcher
   const fetcher = (url) => fetch(url).then((res) => res.json());
 
