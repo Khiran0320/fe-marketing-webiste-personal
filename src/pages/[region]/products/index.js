@@ -1,0 +1,150 @@
+/* eslint-disable @next/next/no-img-element */
+import Layout from "@components/layout";
+import { fetchContent, fetchEntry } from "@lib/contenful";
+import { getRegions } from "@utils/regions";
+import Link from "next/link";
+const md = require("markdown-it")({
+  html: true,
+});
+
+import { consentAtom, regionAtom, uriAtion } from "@utils/atom";
+import { regionToURI } from "@utils/regionToURI";
+import { useAtom } from "jotai";
+import { useEffect } from "react";
+
+export default function Products({ data }) {
+  const [region, setRegion] = useAtom(regionAtom);
+  const [show, setShow] = useAtom(consentAtom);
+  const [uri, setUri] = useAtom(uriAtion);
+
+  useEffect(() => {
+    setUri(regionToURI(region));
+
+    const filteredCount = data.productsList.filter((i) => i.fields && i.fields.region === region);
+
+    if (filteredCount && filteredCount.length > 0) {
+    } else {
+      setShow(true);
+      document.body.classList.add("has-modal-open");
+    }
+  }, [data.productsList, region, setShow, setUri]);
+
+  return (
+    <Layout darkModeFooter={true}>
+      <div className="position-relative pt-5" style={{ marginTop: "3em" }}>
+        <section className="pb-5 hero-prod">
+          <div className="row align-items-center justify-content-center pt-5" style={{ minHeight: "500px" }}>
+            <div className="col-md-6 order-md-1 mx-5 text-center text-md-start mb-3 mb-sm-0">
+              <h1 className="mb-4  white">{data?.productsGeneralHeading}</h1>
+              <p className="fs-xl d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data?.productsGeneralDescription.content[0].content[0].value}</p>
+              <a href="#" className="btn btn-primary shadow-primary btn-lg">
+                Explore our products
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-5  bg-secondary">
+          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">{data?.productsHeading}</h2>
+          <div className="products-intro">
+            {data &&
+              data.productsList
+                .filter((p) => p.fields && p.fields.region.includes(region))
+                .map((product, index) => {
+                  return (
+                    <div className="swiper-slide" key={index}>
+                      <Link href={`/${uri}/products/${product.fields.productIdName}`} passHref>
+                        <a>
+                          <div className="card-meta">
+                            <span className="text-muted">
+                              <table>
+                                <tbody>
+                                  {Object.entries(product.fields.productAdvertisementKeyDetails).map((entry, i) => {
+                                    return (
+                                      <tr key={i}>
+                                        <td>{entry[0]}</td>
+                                        <td>{entry[1]}</td>
+                                      </tr>
+                                    );
+                                  })}
+                                </tbody>
+                              </table>
+                            </span>
+                          </div>
+                          <div className="card card-portfolio">
+                            <div className="card-ig" style={{ margin: "0 auto" }}>
+                              <img src={`https:${product.fields.productLogo.fields.file.url}`} width="80" height="80" alt="Image" />
+                            </div>
+                            <div className="card-body">
+                              <p className="fw-bold mb-2">{product.fields.productName}</p>
+                              <small className="d-block mb-3">{product.fields.productTagline}</small>
+                            </div>
+                          </div>
+                        </a>
+                      </Link>
+                    </div>
+                  );
+                })}
+          </div>
+        </section>
+
+        <section className="pb-5 mt-2 mt-md-4 mt-lg-5 mb-xl-2">
+          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">Products Partners</h2>
+          <div className="partners">
+            {data &&
+              data.productGeneralPartners.map((partner, index) => {
+                return (
+                  <div className="single-partner" key={index}>
+                    <img src={`https:${partner.fields.file.url}`} alt={partner.fields.title} />
+                  </div>
+                );
+              })}
+          </div>
+        </section>
+
+        <footer className="footer pb-4 pt-5 bg-secondary">
+          <div className="container">
+            <div className="row">
+              <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(data.productsGeneralDisclaimer || "") }}></div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </Layout>
+  );
+}
+
+export async function getStaticPaths() {
+  const regions = getRegions();
+
+  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
+  const paths = pathsWithRegions;
+  return {
+    paths,
+    fallback: false,
+  };
+}
+
+export const getStaticProps = async () => {
+  let content = await fetchContent({
+    components: ["productsHome"],
+  });
+  const getContent = (type) => content.find((item) => item.type === type);
+  content = getContent("productsHome");
+
+  const data = content.data.items[0].fields;
+  await Promise.all(
+    data.productsList
+      .map((p) => p.fields)
+      .map(async (element) => {
+        if (element) {
+          const elementRegion = await fetchEntry(element.productDomicile[0].sys.id);
+          if (elementRegion) element.region = elementRegion.fields.regionOrCountryName;
+        }
+      })
+  );
+  return {
+    props: { data },
+    revalidate: 300,
+  };
+};

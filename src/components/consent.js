@@ -1,14 +1,21 @@
+import { consentAtom, consentExtraAtom, excludeRegion, flagAtom, investorAtom, regionAtom, uriAtion } from "@utils/atom";
+import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { consentAtom, flagAtom, regionAtom } from "../utils/atom";
 
 export default function Conesnt({ visible }) {
   const [show, setShow] = useAtom(consentAtom);
+  const [extra, setExtra] = useAtom(consentExtraAtom);
+  const [excluded, setExcluded] = useAtom(excludeRegion);
   const [flag, setFlag] = useAtom(flagAtom);
   const [region, setRegion] = useAtom(regionAtom);
+  const [investor, setInvestor] = useAtom(investorAtom);
   const [content, setContent] = useState(null);
+  const [uri, setUri] = useAtom(uriAtion);
   const router = useRouter();
+
   useEffect(() => {
     const loadContent = async () => {
       const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
@@ -16,35 +23,37 @@ export default function Conesnt({ visible }) {
       setContent(content.data[0].fields);
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
     };
-
-    loadContent().catch((e) => console.log(e));
+    loadContent();
     setShow(visible), [visible];
-  }, [setShow, visible]);
+  }, [investor, region, setShow, visible]);
 
   function close(e) {
     e.preventDefault();
     setShow(false);
-    document.body.classList.remove("has-modal-open");
-    document.body.classList.remove("route:products");
+    document.body.classList.value = "";
   }
 
   function submit(e) {
     e.preventDefault();
     const region = document.querySelector("#region").value;
     const investor = document.querySelector("#investor_type").value;
-    localStorage.setItem("region", region);
-    localStorage.setItem("investor", investor);
+    localStorage.setItem("consentValues", JSON.stringify({ investor, region }));
     let flag = region?.slice(0, 2).toLowerCase() || "eu";
-    if (flag === "un") flag = "gb";
-    if (flag === "al") flag = "xx";
     setFlag(flag);
     setRegion(region || "European Union");
+    setInvestor(investor);
+
+    setUri(regionToURI(region));
 
     // check if route exists, if so proceed
     const redirectTo = document.body.classList.value.split("route:")[1];
-    if (redirectTo) router.push(`/${redirectTo}`);
-    document.body.classList.remove("has-modal-open");
-    document.body.classList.remove("route:products");
+    if (redirectTo) {
+      router.push(`/${redirectTo}`);
+    } else {
+      console.log(region, uri);
+      router.push(`/${regionToURI(region)}`);
+    }
+    document.body.classList.value = "";
     setShow(false);
   }
 
@@ -56,8 +65,8 @@ export default function Conesnt({ visible }) {
             <div>
               <h3>Consent Preferences</h3>
               <p>Global company. Please select your region and investor type to help us show you suitable content.</p>
+              {extra && <small style={{ color: "#f16f47" }}>{extra}</small>}
             </div>
-            <button className="btn-close" type="button" data-bs-dismiss="modal" onClick={close} aria-label="Close"></button>
           </div>
 
           <div className="modal-body tab-content py-4">
@@ -65,13 +74,13 @@ export default function Conesnt({ visible }) {
               <div className="mb-3">
                 <label className="form-label">Country or Region</label>
                 <div className="input-group">
-                  <select className="form-select" id="region" defaultValue={"default"}>
-                    <option disabled value="default" hidden>
-                      Select your country/region
-                    </option>
+                  <select className="form-select" id="region" defaultValue={region}>
+                    <option disabled>Select your country/region</option>
+                    {region && !excluded && <option hidden>{region}</option>}
+
                     {content &&
                       content.countryOrRegion.map((item, index) => {
-                        return <option key={index}>{item.fields.regionOrCountryName}</option>;
+                        if (item.fields.regionOrCountryName !== excluded) return <option key={index}>{item.fields.regionOrCountryName}</option>;
                       })}
                   </select>
                 </div>
@@ -79,10 +88,9 @@ export default function Conesnt({ visible }) {
               <div className="mb-5">
                 <label className="form-label">Investor Type</label>
                 <div className="input-group">
-                  <select className="form-select" id="investor_type" defaultValue={"default"}>
-                    <option disabled value="default" hidden>
-                      Select your investor type
-                    </option>
+                  <select className="form-select" id="investor_type" defaultValue={investor}>
+                    <option disabled>Select your investor type</option>
+                    {investor && <option hidden>{investor}</option>}
                     {content && content.investorType.map((item, index) => <option key={index}>{item.fields.userType}</option>)}
                   </select>
                 </div>
@@ -92,9 +100,11 @@ export default function Conesnt({ visible }) {
               </button>
               <small>
                 By clicking confirm, you acknowledge our{" "}
-                <a href="/legal" target="_blank" style={{ color: "#f16f47" }}>
-                  legal notice
-                </a>
+                <Link href={`/${uri}/legal`} passHref>
+                  <a target="_blank" style={{ color: "#f16f47" }}>
+                    legal notice
+                  </a>
+                </Link>
                 .
               </small>
             </form>

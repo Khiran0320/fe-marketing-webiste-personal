@@ -179,6 +179,10 @@ body {
   color: white;
 }
 
+.fc-black {
+  color: black;
+}
+
 a:hover,
 .breadcrumb-item.active {
   color: black;
@@ -190,6 +194,29 @@ a:hover,
   color: black;
 }
 
+.dark-mode .doc-cat {
+  background: #201c2d;
+  color: white;
+}
+
+.dark-mode .doc-cat:hover {
+  background: #1b1826;
+}
+
+.dark-mode .side-table tr:nth-child(even),
+.dark-mode .side-table.info tr:nth-child(even),
+.dark-mode .side-table.info .header {
+  background: #1b1826;
+}
+
+.dark-mode .side-table.info tr:nth-child(odd) {
+  background: #131022;
+}
+
+.dark-mode .product-hero {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
 .dark-mode .navbar-light .nav-item > .nav-link:hover {
   color: #a3bfc1;
 }
@@ -199,8 +226,24 @@ a:hover,
   color: #a3bfc1;
 }
 
-.navbar-light .navbar-nav .nav-link {
-  color: black;
+.dark-mode .navbar-light .navbar-nav .nav-link {
+  color: white;
+}
+
+/* .dark-mode .bg-size-cover {
+  background-image: none !important;
+} */
+
+.dark-mode .accordion-item:not(.bg-white) .accordion-button:not(.collapsed)::after {
+  box-shadow: none !important;
+}
+
+.dark-mode .navbar-expand-lg .dropdown:hover > .dropdown-menu {
+  box-shadow: none !important;
+}
+
+.dark-mode .region {
+  color: white;
 }
 
 .navbar-light .nav-item:hover > .nav-link:not(.disabled) {
@@ -757,6 +800,15 @@ a.read-more-home:hover {
   background-color: ghostwhite;
 }
 
+.side-table.info.right tr td:nth-child(2n),
+.side-table.info.right tr td:nth-child(3n) {
+  text-align: right;
+}
+
+.side-table.info.right tr.header :nth-child(n + 2) {
+  text-align: right;
+}
+
 .side-table tr td {
   padding: 8px 10px;
   font-size: 0.8em;
@@ -791,7 +843,7 @@ a.read-more-home:hover {
   background-color: white;
 }
 .side-table.info .header {
-  background-color: white !important;
+  background-color: white;
 }
 
 .prodcut-subnav {
@@ -832,4 +884,234 @@ a.read-more-home:hover {
     position: relative !important;
     top: 0;
   }
+}
+
+.documents-link {
+  background: #f99172;
+  margin-bottom: -9px;
+  margin-left: -1px;
+  border-radius: 0rem 0rem 0.5rem 0.5rem;
+  margin-right: -1px;
+  padding: 1em;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.doc-cat-list {
+  margin-top: -20px;
+  padding-top: 0 !important;
+}
+
+.doc-cat {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-content: center;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0.5rem;
+  background: ghostwhite;
+  margin: 15px 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.doc-cat:hover {
+  background: #ebebf1;
+}
+
+.doc-contents {
+  min-height: 1000px;
+}
+
+.card-body {
+  padding: 1.1rem 1.5rem;
+}
+
+.data-date {
+  color: #27213e;
+  text-align: center;
+  font-weight: bold;
+  border-bottom: 3px dotted #27213e;
+  font-size: 1em;
+}
+
+.heading {
+  background: url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=3570&q=80");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 300px;
+}
+.heading.research {
+  background: url("https://images.unsplash.com/photo-1552664688-cf412ec27db2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2400&q=80");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 300px;
+}
+
+.heading.invest {
+  background: url("https://images.unsplash.com/photo-1640340434855-6084b1f4901c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2400&q=80");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 300px;
+}
+
+.heading .overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgb(0 0 0 / 70%);
+  z-index: 0;
+}
+
+.invest-cta {
+  background: #141022;
+  color: white;
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: bold;
+  box-shadow: none !important;
+  border: 1px solid #7a9091;
+}
+
+.invest-cta:hover {
+  opacity: 0.5;
+}
+
+.heading h1 {
+  margin-top: 60px;
+  color: white;
+}
+
+.breadcrumb-item > a,
+.breadcrumb-item + .breadcrumb-item::before {
+  color: black;
+}
+
+.dark-mode .breadcrumb-item > a,
+.dark-mode .breadcrumb-item + .breadcrumb-item::before {
+  color: white;
+}
+
+.my-masonry-grid {
+  display: -webkit-box; /* Not needed if autoprefixing */
+  display: -ms-flexbox; /* Not needed if autoprefixing */
+  display: flex;
+  margin-left: -30px; /* gutter size offset */
+  width: auto;
+}
+.my-masonry-grid_column {
+  padding-left: 30px; /* gutter size */
+  background-clip: padding-box;
+}
+
+/* Style your items */
+.my-masonry-grid_column > div {
+  margin-bottom: 30px;
+}
+
+.submenu-logo {
+  width: 20px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.test-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 20px 20px 20px 0;
+}
+
+.has-blur {
+  filter: blur(10px);
+}
+
+.dark-mode .bg-light:not(.badge),
+.dark-mode .card.card-hover.bg-light {
+  background-image: none !important;
+}
+
+.dark-mode .form-switch.mode-switch .form-check-input,
+.dark-mode .form-switch.price-switch .form-check-input {
+  box-shadow: none !important;
+}
+
+.dark-mode #jarallax-container-0 * {
+  background-image: none !important;
+}
+
+.dark-mode .card.card-portfolio {
+  background-color: transparent !important;
+}
+
+.products-intro .swiper-slide {
+  background: white;
+  padding: 20px 10px;
+  text-align: center;
+  height: 300px;
+  position: relative;
+}
+
+.products-intro .swiper-slide:hover .card-portfolio {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.products-intro .swiper-slide:hover .card-meta {
+  opacity: 1;
+  visibility: visible;
+}
+
+.products-intro .swiper-slide {
+  transition: all 0.5s ease-in-out;
+  box-shadow: 0 0 3px 1px #ededed;
+}
+
+.swiper-slide a {
+  color: black !important;
+}
+
+.my-masonry-grid .card a {
+  color: #585c7b !important;
+}
+
+.dark-mode .my-masonry-grid .card a {
+  color: white !important;
+}
+
+.dark-mode .products-intro .swiper-slide {
+  transition: all 0.5s ease-in-out;
+  box-shadow: 0 0 3px 1px #181522;
+}
+
+.dark-mode .products-intro .swiper-slide {
+  background: transparent;
+}
+
+.dark-mode .products-intro .swiper-slide * {
+  color: white;
+}
+
+.card-meta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  font-weight: bold;
+}
+
+.card-meta .text-muted {
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  height: 100%;
+  align-items: center;
 }

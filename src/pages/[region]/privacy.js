@@ -1,13 +1,14 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
+import { getRegions } from "@utils/regions";
 const md = require("markdown-it")({
   html: true,
 });
 // contentful
 import { fetchContent } from "@lib/contenful";
 
-export default function Cookies({ content }) {
-  const data = content.data.items.find((item) => item.fields.id === "Cookies").fields;
+export default function Privacy({ content }) {
+  const data = content.data.items.find((item) => item.fields.id === "Privacy Policy").fields;
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
@@ -37,3 +38,14 @@ export const getStaticProps = async () => {
     revalidate: 300,
   };
 };
+
+export async function getStaticPaths() {
+  const regions = getRegions();
+
+  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
+  const paths = pathsWithRegions;
+  return {
+    paths,
+    fallback: false,
+  };
+}

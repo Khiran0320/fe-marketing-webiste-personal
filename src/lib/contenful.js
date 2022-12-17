@@ -25,3 +25,7 @@ export async function fetchContent(params) {
 
   return content || null;
 }
+
+export async function fetchEntry(params) {
+  return await getClient().getEntry(params, { locale: "en-US" });
+}

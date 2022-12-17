@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/alt-text */
+/* eslint-disable @next/next/no-img-element */
 export default function Team() {
   return (
     <section className="container py-5 my-md-3 my-lg-5">

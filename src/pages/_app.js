@@ -1,8 +1,72 @@
+import { consentAtom, flagAtom, investorAtom, regionAtom } from "@utils/atom";
+import { useAtom } from "jotai";
 import Head from "next/head";
 import Script from "next/script";
+import NextNProgress from "nextjs-progressbar";
+import { useEffect, useState } from "react";
+import CookieConsent from "react-cookie-consent";
+
 import "../styles/globals.css";
 
 function MyApp({ Component, pageProps }) {
+  const [cookie, setCookie] = useState(null);
+  const [flag, setFlag] = useAtom(flagAtom);
+  const [region, setRegion] = useAtom(regionAtom);
+  const [theme, setTheme] = useState(false);
+  const [investor, setInvestor] = useAtom(investorAtom);
+  const [show, setShow] = useAtom(consentAtom);
+
+  useEffect(() => {
+    let mode = window.localStorage.getItem("mode"),
+      root = document.getElementsByTagName("html")[0];
+    if (mode !== undefined && mode === "dark") {
+      root.classList.add("dark-mode");
+      setTheme(true);
+    } else {
+      root.classList.remove("dark-mode");
+      setTheme(true);
+    }
+
+    const locate = location.pathname.split("/")[1];
+    if (locate === "ca") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Canada" }));
+    }
+    if (locate === "eu") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "European Union" }));
+    }
+    if (locate === "uk") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United Kingdom" }));
+    }
+    if (locate === "us") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United States" }));
+    }
+    if (locate === "li") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Liechtenstein" }));
+    }
+    if (locate === "un") {
+      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Rest of the World" }));
+    }
+
+    const cookies = async () => {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=websiteCookies`);
+      const content = await response.json();
+      setCookie(content.data[0].fields);
+    };
+
+    const consentValueFromMemory = JSON.parse(localStorage.getItem("consentValues"));
+    if (consentValueFromMemory) {
+      let flag = consentValueFromMemory.region?.slice(0, 2).toLowerCase() || "eu";
+      setFlag(flag);
+      setRegion(consentValueFromMemory.region || "Canada");
+      setInvestor(consentValueFromMemory.investor);
+    } else {
+      setFlag("ca");
+      setRegion("Canada");
+    }
+
+    cookies();
+  }, [region, setFlag, setInvestor, setRegion, setShow]);
+
   return (
     <>
       <Head>
@@ -25,7 +89,14 @@ function MyApp({ Component, pageProps }) {
         `}
       </Script>
 
-      <Component {...pageProps} />
+      <NextNProgress color="#000" startPosition={0.3} stopDelayMs={300} height={5} showOnShallow={true} />
+      {theme && <Component {...pageProps} />}
+
+      {cookie && (
+        <CookieConsent buttonText={cookie.cookieButton} style={{ background: "black" }} buttonStyle={{ fontWeight: "bold", color: "white", background: "#f99172" }}>
+          {cookie.cookieText}
+        </CookieConsent>
+      )}
 
       {/* Vendor Scripts */}
       <Script src="/assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js" />

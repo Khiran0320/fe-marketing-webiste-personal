@@ -1,26 +1,35 @@
+/* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
+import { getRegions } from "@utils/regions";
 import { useEffect, useState } from "react";
 
 export default function Portfolio({ content }) {
   const [items, setItems] = useState(null);
+  const [slogan, setSlogan] = useState(null);
 
   useEffect(() => {
     const getContent = (type) => content.find((item) => item.type === type);
     const response = getContent("homePortfolio");
-    const data = response.data.items.map((i) => i.fields);
+    const pageResponse = getContent("cookies");
+    const pageSlogan = pageResponse.data.items.find((i) => i.fields.id === "Portfolio").fields.content;
+    const data = response.data.items.map((i) => i.fields).sort((a, b) => a.sortOrder - b.sortOrder);
     setItems(data);
+    setSlogan(pageSlogan);
   }, [content]);
 
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5">
-        <div className="zindex-1 position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}></div>
+        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}></div>
 
         <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
-          <h1 className="pb-3 pb-lg-4">Our Portfolio</h1>
+          <h1 className="pb-3 pb-lg-4 text-center">Our Portfolio</h1>
+          <h5 className="pb-4 mb-1 mb-md-2 mb-lg-3 text-center" style={{ maxWidth: "640px", margin: "0 auto" }}>
+            {slogan}
+          </h5>
 
           <div className="row pb-5 mb-md-2 mb-lg-4 mb-xl-5">
             <section className="container pb-2 pb-lg-3">
@@ -56,10 +65,22 @@ export default function Portfolio({ content }) {
 
 export const getStaticProps = async () => {
   const content = await fetchContent({
-    components: ["homePortfolio"],
+    components: ["homePortfolio", "cookies"],
   });
 
   return {
     props: { content },
+    revalidate: 300,
   };
 };
+
+export async function getStaticPaths() {
+  const regions = getRegions();
+
+  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
+  const paths = pathsWithRegions;
+  return {
+    paths,
+    fallback: false,
+  };
+}

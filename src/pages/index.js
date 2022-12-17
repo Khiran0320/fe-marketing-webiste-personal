@@ -1,39 +1,26 @@
-import Awards from "@components/awards";
-import Benefits from "@components/benefits";
-import ContactCTA from "@components/contact-cta";
-import Hero from "@components/hero";
-import Layout from "@components/layout";
-import Services from "@components/services";
-import Testimonials from "@components/testimonials";
-import BlogFragment from "@fragments/blog";
-import { fetchContent } from "@lib/contenful";
+import { regionAtom } from "@utils/atom";
+import { useAtom } from "jotai";
+import { useRouter } from "next/router";
+import { useEffect } from "react";
 
-export default function Home({ content, page }) {
-  const getContent = (type) => content.find((item) => item.type === type);
-  return (
-    <Layout darkModeFooter={true} page={page}>
-      <Hero content={getContent("homeHero")} />
-      <Benefits content={getContent("homeBenefits")} />
-      <Services content={getContent("homePortfolio")} />
-      <Testimonials content={getContent("homeServices")} />
-      <Awards content={getContent("homePartners")} />
-      <div className="bg-secondary mb-5 pt-5">
-        <BlogFragment content={getContent("homeBlogType")} images={getContent("homeBlogImages")} />
-        <ContactCTA />
-      </div>
-    </Layout>
-  );
+export default function Home({ content, page, news }) {
+  const router = useRouter();
+  const [region, setRegion] = useAtom(regionAtom);
+  const query = router.query?.region || null;
+  useEffect(() => {
+    // check
+    if (query === "ca") setRegion("Canada");
+    if (query === "eu") setRegion("European Union");
+    if (query === "uk") setRegion("United Kingdom");
+    if (query === "us") setRegion("United States");
+    if (query === "li") setRegion("Liechtenstein");
+    if (query === "un") setRegion("Rest of the World");
+    // redirect
+    if (query === null || query === "") {
+      setRegion("Canada");
+      router.push(`/ca`);
+    } else {
+      router.push(`/${query}`);
+    }
+  }, [query, router, setRegion]);
 }
-
-export const getStaticProps = async () => {
-  const content = await fetchContent({
-    components: ["homeHero", "homeBenefits", "homePartners", "homePortfolio", "homeServices", "homeBlogType", "homeBlogImages", "cookies"],
-  });
-
-  const getContent = (type) => content.find((item) => item.type === type);
-  const page = getContent("cookies");
-  return {
-    props: { content, page },
-    revalidate: 300,
-  };
-};
