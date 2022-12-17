@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "deploy:dev": "git add . && git commit -m 'updates' && git push origin development"
+    "deploy:dev": "git add . && git commit -m 'updates' && git push origin development",
+    "deploy:staging": "git add . && git commit -m 'updates' && git push origin staging"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.231.0",
