@@ -147,8 +147,8 @@ export default function Product({ product, documentation }) {
         <Layout darkModeFooter={true}>
           <div className={`position-relative pt-5 ${excluded ? "has-blur" : null}`}>
             <div className="product-hero mt-5 pb-4">
-              <div className="p-2" style={{ background: "#141022", color: "white", fontSize: "0.8em" }}>
-                <div className="container">{product.productsWarning}</div>
+              <div className="p-2" style={{ background: "#f99172", color: "black", fontSize: "0.8em", fontWeight: "bold" }}>
+                <div className="container text-justify">{product.productsWarning}</div>
               </div>
               <div className="container pt-3">
                 <Breadcrumb />
@@ -192,7 +192,7 @@ export default function Product({ product, documentation }) {
                               </tr>
                               <tr>
                                 <td>Securities Outstanding</td>
-                                <td>{entries[0]["securities-outstanding"]}</td>
+                                <td>{formatter.format(entries[0]["securities-outstanding"]).split("$")[1]}</td>
                               </tr>
                               <tr>
                                 <td>NAV per Unit</td>
@@ -321,6 +321,12 @@ export default function Product({ product, documentation }) {
               </div>
             </section>
 
+            <div className="pt-2 pb-4" style={{ background: "#f99172" }}>
+              <div className="container pt-3 fw-bold text-justify" style={{ color: "black", fontSize: "0.8em", fontWeight: "bold" }}>
+                {product.productNotice}
+              </div>
+            </div>
+
             <div className="pt-5 pb-4 border-top">
               <div className="container pt-3">
                 <div className="trading-info-wrap">
@@ -368,7 +374,7 @@ export default function Product({ product, documentation }) {
                   </div>
                   <div className="info" style={{ padding: "0 0 0 30px" }}>
                     <h6>Underlying Assets</h6>
-                    <table className="side-table info">
+                    <table className="side-table info right">
                       <thead>
                         <tr className="header">
                           <th className="fs-small">Cryptocurrency</th>
@@ -383,8 +389,8 @@ export default function Product({ product, documentation }) {
                             return (
                               <tr key={asset.cryptocurrency}>
                                 <td>{asset.cryptocurrency}</td>
-                                <td>{asset.weighting}</td>
-                                <td>{asset["quantity-per-etp"]}</td>
+                                <td>{asset.weighting}%</td>
+                                <td>{formatter.format(asset["quantity-per-etp"]).split("$")[1]}</td>
                                 <td>{formatter.format(asset["reference-price"])}</td>
                               </tr>
                             );
@@ -452,9 +458,6 @@ export default function Product({ product, documentation }) {
 
             {/* Custom footer */}
             <footer className="footer pb-4 pt-5 bg-secondary product-footer">
-              <div className="container mb-4">
-                <b>{product.productNotice}</b>
-              </div>
               <div className="container">
                 <div className="row">
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDisclaimer) }}></div>

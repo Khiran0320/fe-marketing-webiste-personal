@@ -38,7 +38,7 @@ export default function Conesnt({ visible }) {
     const region = document.querySelector("#region").value;
     const investor = document.querySelector("#investor_type").value;
     localStorage.setItem("consentValues", JSON.stringify({ investor, region }));
-    let flag = region?.slice(0, 3).toLowerCase() || "eu";
+    let flag = region?.slice(0, 2).toLowerCase() || "eu";
     setFlag(flag);
     setRegion(region || "European Union");
     setInvestor(investor);
@@ -74,15 +74,9 @@ export default function Conesnt({ visible }) {
               <div className="mb-3">
                 <label className="form-label">Country or Region</label>
                 <div className="input-group">
-                  <select className="form-select" id="region">
-                    <option disabled selected>
-                      Select your country/region
-                    </option>
-                    {region && !excluded && (
-                      <option selected="selected" hidden>
-                        {region}
-                      </option>
-                    )}
+                  <select className="form-select" id="region" defaultValue={region}>
+                    <option disabled>Select your country/region</option>
+                    {region && !excluded && <option hidden>{region}</option>}
 
                     {content &&
                       content.countryOrRegion.map((item, index) => {
@@ -94,15 +88,9 @@ export default function Conesnt({ visible }) {
               <div className="mb-5">
                 <label className="form-label">Investor Type</label>
                 <div className="input-group">
-                  <select className="form-select" id="investor_type">
-                    <option disabled selected>
-                      Select your investor type
-                    </option>
-                    {investor && (
-                      <option selected="selected" hidden>
-                        {investor}
-                      </option>
-                    )}
+                  <select className="form-select" id="investor_type" defaultValue={investor}>
+                    <option disabled>Select your investor type</option>
+                    {investor && <option hidden>{investor}</option>}
                     {content && content.investorType.map((item, index) => <option key={index}>{item.fields.userType}</option>)}
                   </select>
                 </div>

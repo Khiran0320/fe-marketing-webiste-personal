@@ -800,6 +800,15 @@ a.read-more-home:hover {
   background-color: ghostwhite;
 }
 
+.side-table.info.right tr td:nth-child(2n),
+.side-table.info.right tr td:nth-child(3n) {
+  text-align: right;
+}
+
+.side-table.info.right tr.header :nth-child(n + 2) {
+  text-align: right;
+}
+
 .side-table tr td {
   padding: 8px 10px;
   font-size: 0.8em;
@@ -924,7 +933,7 @@ a.read-more-home:hover {
   text-align: center;
   font-weight: bold;
   border-bottom: 3px dotted #27213e;
-  font-size: 1.3em;
+  font-size: 1em;
 }
 
 .heading {
