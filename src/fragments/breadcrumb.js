@@ -1,4 +1,4 @@
-import { regionAtom, uriAtion } from "@utils/atom";
+import { regionAtom, uriAction } from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
 import Link from "next/link";
@@ -9,7 +9,7 @@ export default function Breadcrumb() {
   const router = useRouter();
   const route = router.route.replace("/", "");
   const [region, setRegion] = useAtom(regionAtom);
-  const [uri, setUri] = useAtom(uriAtion);
+  const [uri, setUri] = useAtom(uriAction);
 
   useEffect(() => {
     setUri(regionToURI(region));

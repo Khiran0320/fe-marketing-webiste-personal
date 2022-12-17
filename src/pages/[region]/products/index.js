@@ -7,7 +7,7 @@ const md = require("markdown-it")({
   html: true,
 });
 
-import { consentAtom, regionAtom, uriAtion } from "@utils/atom";
+import { consentAtom, regionAtom, uriAction } from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
@@ -15,7 +15,7 @@ import { useEffect } from "react";
 export default function Products({ data }) {
   const [region, setRegion] = useAtom(regionAtom);
   const [show, setShow] = useAtom(consentAtom);
-  const [uri, setUri] = useAtom(uriAtion);
+  const [uri, setUri] = useAtom(uriAction);
 
   useEffect(() => {
     setUri(regionToURI(region));

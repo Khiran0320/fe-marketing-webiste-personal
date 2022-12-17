@@ -11,7 +11,7 @@ const md = require("markdown-it")({
   html: true,
 });
 
-import { consentAtom, consentExtraAtom, excludeRegion, regionAtom, uriAtion } from "@utils/atom";
+import { consentAtom, consentExtraAtom, excludeRegion, regionAtom, uriAction } from "@utils/atom";
 
 // charts
 import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";
@@ -24,15 +24,14 @@ export default function Product({ product, documentation }) {
   const [show, setShow] = useAtom(consentAtom);
   const [extra, setExtra] = useAtom(consentExtraAtom);
   const [excluded, setExcluded] = useAtom(excludeRegion);
-  const [uri, setUri] = useAtom(uriAtion);
-
-  console.log(product);
+  const [uri, setUri] = useAtom(uriAction);
 
   // dynamodb data fetcher
   const fetcher = (url) => fetch(url).then((res) => res.json());
 
   useEffect(() => {
     const hasRegion = product.productDomicile.find((p) => p.fields.regionOrCountryName === region);
+    console.log(region);
     if (region !== null && !hasRegion) {
       // blur page and add overflow hidden
       setShow(true);
