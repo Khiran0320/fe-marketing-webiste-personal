@@ -2,7 +2,7 @@
 import Logo from "@fragments/logo";
 import ThemeSwitcher from "@fragments/theme-switcher";
 import Updates from "@fragments/updates";
-import { consentAtom, flagAtom, investorAtom, regionAtom, uriAtion } from "@utils/atom";
+import { consentAtom, flagAtom, investorAtom, regionAtom, uriAction } from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
 import Link from "next/link";
@@ -16,7 +16,7 @@ export default function Header() {
   const [flag, setFlag] = useAtom(flagAtom);
   const [region, setRegion] = useAtom(regionAtom);
   const [investor, setInvestor] = useAtom(investorAtom);
-  const [uri, setUri] = useAtom(uriAtion);
+  const [uri, setUri] = useAtom(uriAction);
   const [showAlert, setShowAlert] = useState(true);
   const [show, setShow] = useAtom(consentAtom);
   const router = useRouter();
@@ -41,8 +41,6 @@ export default function Header() {
   }, [region]);
 
   useEffect(() => {
-    const show = localStorage.getItem("show-alert");
-    show !== "false" ? setShowAlert(true) : setShowAlert(false);
     let flag = region?.slice(0, 2).toLowerCase() || "eu";
     setFlag(flag);
     setRegion(region);
@@ -55,7 +53,6 @@ export default function Header() {
 
   function dismiss(e) {
     e.preventDefault();
-    localStorage.setItem("show-alert", "false");
     setShowAlert(false);
   }
 
@@ -66,22 +63,10 @@ export default function Header() {
   }
 
   function checkConsent(path) {
-    if (!region || !investor) {
-      setShow(true);
-
-      if (path === "") {
-        document.body.classList.add("has-modal-open");
-        document.body.classList.add("route:products");
-      } else {
-        document.body.classList.add("has-modal-open");
-        document.body.classList.add(`route:products/${path}`);
-      }
+    if (path === "") {
+      router.push(`/${uri}/products`);
     } else {
-      if (path === "") {
-        router.push(`/${uri}/products`);
-      } else {
-        router.push(`/${uri}/products/${path}`);
-      }
+      router.push(`/${uri}/products/${path}`);
     }
   }
 

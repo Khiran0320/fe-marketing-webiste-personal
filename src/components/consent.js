@@ -1,4 +1,4 @@
-import { consentAtom, consentExtraAtom, excludeRegion, flagAtom, investorAtom, regionAtom, uriAtion } from "@utils/atom";
+import { consentAtom, consentExtraAtom, excludeRegion, flagAtom, investorAtom, regionAtom, uriAction } from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
 import Link from "next/link";
@@ -13,7 +13,7 @@ export default function Conesnt({ visible }) {
   const [region, setRegion] = useAtom(regionAtom);
   const [investor, setInvestor] = useAtom(investorAtom);
   const [content, setContent] = useState(null);
-  const [uri, setUri] = useAtom(uriAtion);
+  const [uri, setUri] = useAtom(uriAction);
   const router = useRouter();
 
   useEffect(() => {
@@ -27,12 +27,6 @@ export default function Conesnt({ visible }) {
     setShow(visible), [visible];
   }, [investor, region, setShow, visible]);
 
-  function close(e) {
-    e.preventDefault();
-    setShow(false);
-    document.body.classList.value = "";
-  }
-
   function submit(e) {
     e.preventDefault();
     const region = document.querySelector("#region").value;
@@ -45,12 +39,13 @@ export default function Conesnt({ visible }) {
 
     setUri(regionToURI(region));
 
+    sessionStorage.setItem("consentAgreed", "yes");
+
     // check if route exists, if so proceed
     const redirectTo = document.body.classList.value.split("route:")[1];
     if (redirectTo) {
       router.push(`/${redirectTo}`);
     } else {
-      console.log(region, uri);
       router.push(`/${regionToURI(region)}`);
     }
     document.body.classList.value = "";

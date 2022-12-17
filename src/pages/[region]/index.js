@@ -1,4 +1,4 @@
-import { regionAtom, uriAtion } from "@utils/atom";
+import { regionAtom, uriAction } from "@utils/atom";
 import { useAtom } from "jotai";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
@@ -33,7 +33,7 @@ import { fetchNews } from "@lib/cision";
 export default function Region({ content, page, news }) {
   const router = useRouter();
   const [region, setRegion] = useAtom(regionAtom);
-  const [uri, setUri] = useAtom(uriAtion);
+  const [uri, setUri] = useAtom(uriAction);
   const query = router.query?.region || "no-query";
   useEffect(() => {
     if (query === "ca") setRegion("Canada");

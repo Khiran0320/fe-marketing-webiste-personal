@@ -7,7 +7,7 @@ import Image from "next/image";
 
 // contentful
 import { fetchContent } from "@lib/contenful";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export default function Board({ content }) {
   const [users, setUsers] = useState(null);
@@ -17,11 +17,11 @@ export default function Board({ content }) {
     setSelectedMemeber(text);
   }
 
-  const getContent = (type) => content.find((item) => item.type === type);
+  const getContent = useCallback((type) => content.find((item) => item.type === type), [content]);
   useEffect(() => {
     const response = getContent("aboutBoard");
     setUsers(response.data);
-  }, []);
+  }, [getContent]);
 
   return (
     <Layout darkModeFooter={true} className="position-relative">

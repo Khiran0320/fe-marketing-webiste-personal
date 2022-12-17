@@ -17,6 +17,9 @@ function MyApp({ Component, pageProps }) {
   const [show, setShow] = useAtom(consentAtom);
 
   useEffect(() => {
+    // clear consent on app load
+    localStorage.removeItem("consentValues");
+
     let mode = window.localStorage.getItem("mode"),
       root = document.getElementsByTagName("html")[0];
     if (mode !== undefined && mode === "dark") {
@@ -29,22 +32,34 @@ function MyApp({ Component, pageProps }) {
 
     const locate = location.pathname.split("/")[1];
     if (locate === "ca") {
-      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Canada" }));
+      setRegion("Canada");
+      setFlag("ca");
+      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Canada" }));
     }
     if (locate === "eu") {
-      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "European Union" }));
+      setRegion("European Union");
+      setFlag("ca");
+      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "European Union" }));
     }
     if (locate === "uk") {
-      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United Kingdom" }));
+      setRegion("United Kingdom");
+      setFlag("uk");
+      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United Kingdom" }));
     }
     if (locate === "us") {
-      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United States" }));
+      setRegion("United States");
+      setFlag("us");
+      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United States" }));
     }
     if (locate === "li") {
-      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Liechtenstein" }));
+      setRegion("Liechtenstein");
+      setFlag("li");
+      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Liechtenstein" }));
     }
     if (locate === "un") {
-      localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Rest of the World" }));
+      setRegion("Rest of the World");
+      setFlag("un");
+      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Rest of the World" }));
     }
 
     const cookies = async () => {
@@ -53,16 +68,8 @@ function MyApp({ Component, pageProps }) {
       setCookie(content.data[0].fields);
     };
 
-    const consentValueFromMemory = JSON.parse(localStorage.getItem("consentValues"));
-    if (consentValueFromMemory) {
-      let flag = consentValueFromMemory.region?.slice(0, 2).toLowerCase() || "eu";
-      setFlag(flag);
-      setRegion(consentValueFromMemory.region || "Canada");
-      setInvestor(consentValueFromMemory.investor);
-    } else {
-      setFlag("ca");
-      setRegion("Canada");
-    }
+    const consentAgreed = sessionStorage.getItem("consentAgreed");
+    if (consentAgreed !== "yes") setShow(true);
 
     cookies();
   }, [region, setFlag, setInvestor, setRegion, setShow]);
