@@ -47,19 +47,16 @@ export default function Product({ product, documentation }) {
         setShow(true);
         setExcluded(region);
         setExtra(decline);
-
         document.body.classList.add("has-modal-open");
       } else if (investorType !== null && !hasInvestorType) {
         setShow(true);
         setExcluded(investorType);
         setExtra(decline);
-
         document.body.classList.add("has-modal-open");
       } else if (region !== null && !hasRegion && investorType !== null && !hasInvestorType) {
         setShow(true);
         setExcluded(investorType);
         setExtra(decline);
-
         document.body.classList.add("has-modal-open");
       } else {
         setExcluded(null);
