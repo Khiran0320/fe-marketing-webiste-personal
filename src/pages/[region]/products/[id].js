@@ -47,19 +47,16 @@ export default function Product({ product, documentation }) {
         setShow(true);
         setExcluded(region);
         setExtra(decline);
-
         document.body.classList.add("has-modal-open");
       } else if (investorType !== null && !hasInvestorType) {
         setShow(true);
         setExcluded(investorType);
         setExtra(decline);
-
         document.body.classList.add("has-modal-open");
       } else if (region !== null && !hasRegion && investorType !== null && !hasInvestorType) {
         setShow(true);
         setExcluded(investorType);
         setExtra(decline);
-
         document.body.classList.add("has-modal-open");
       } else {
         setExcluded(null);
@@ -318,7 +315,7 @@ export default function Product({ product, documentation }) {
                   <h2 className="h3 pt-5 pb-md-2 pb-lg-3">Market Performance</h2>
                   <Line options={options} data={graph} />
 
-                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Details</h2>
+                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Product Features & Benefits</h2>
                   <div className="steps steps-sm">
                     {product &&
                       product.productBenefits.map((prod, index) => {
@@ -337,17 +334,13 @@ export default function Product({ product, documentation }) {
                         );
                       })}
                   </div>
-                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Further Details</h2>
+                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Product Details</h2>
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productFurtherDetails) }}></div>
+                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Product Notice & Key Risks</h2>
+                  <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productNotice) }}></div>
                 </div>
               </div>
             </section>
-
-            <div className="pt-2 pb-4" style={{ background: "#f99172" }}>
-              <div className="container pt-3 fw-bold text-justify" style={{ color: "black", fontSize: "0.8em", fontWeight: "bold" }}>
-                {product.productNotice}
-              </div>
-            </div>
 
             <div className="pt-5 pb-4 border-top">
               <div className="container pt-3">
