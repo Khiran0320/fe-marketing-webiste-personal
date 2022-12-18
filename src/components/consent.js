@@ -32,7 +32,6 @@ export default function Conesnt({ visible }) {
     e.preventDefault();
     const region = document.querySelector("#region").value;
     const investor = document.querySelector("#investor_type").value;
-    localStorage.setItem("consentValues", JSON.stringify({ investor, region }));
     let flag = region?.slice(0, 2).toLowerCase() || "eu";
     setFlag(flag);
     setRegion(region || "European Union");
