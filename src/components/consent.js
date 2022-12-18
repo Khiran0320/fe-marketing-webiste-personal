@@ -32,10 +32,6 @@ export default function Conesnt({ visible }) {
     e.preventDefault();
     const region = document.querySelector("#region").value;
     const investor = document.querySelector("#investor_type").value;
-    let flag = region?.slice(0, 2).toLowerCase() || "eu";
-    setFlag(flag);
-    setRegion(region || "European Union");
-    setInvestor(investor);
 
     setUri(regionToURI(region));
 
@@ -43,36 +39,38 @@ export default function Conesnt({ visible }) {
     sessionStorage.setItem("consentRegion", region);
     sessionStorage.setItem("consentInvestor", investor);
 
-    // check if route exists, if so proceed
-    const redirectTo = document.body.classList.value.split("route:")[1];
-    if (redirectTo) {
-      router.push(`/${redirectTo}`);
-    } else {
-      router.push(`/${regionToURI(region)}`);
-    }
-    document.body.classList.value = "";
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 3000));
-    setShow(false);
-    setLoading(false);
+
+    if (window.location.pathname.split("/").length > 2) {
+      const path = window.location.pathname.split("/").pop();
+      if (window.location.pathname.includes(`/products/`)) {
+        window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
+      } else {
+        window.location.href = `/${regionToURI(region)}/${path}`;
+      }
+    } else {
+      window.location.href = `/${regionToURI(region)}`;
+    }
   }
 
   return (
     <div className={`modal fade ${show ? "show-me" : null}`} id="modalId" tabIndex="-1" role="dialog">
       <div className="modal-dialog modal-dialog-centered" role="document">
-        <div className="modal-content">
-          <div className="modal-header">
-            <div>
-              <h3>Consent Preferences</h3>
-              <p>{content && content.consentDescription}</p>
-              {extra && <small style={{ color: "#f16f47" }}>{extra}</small>}
-            </div>
+        {loading ? (
+          <div className="modal-content">
+            <span className="consent-loader"></span>
           </div>
+        ) : (
+          <div className="modal-content">
+            <div className="modal-header">
+              <div>
+                <h3>Consent Preferences</h3>
+                <p>{content && content.consentDescription}</p>
+                {extra && <small style={{ color: "#f16f47" }}>{extra}</small>}
+              </div>
+            </div>
 
-          <div className="modal-body tab-content py-4">
-            {loading ? (
-              <span className="consent-loader"></span>
-            ) : (
+            <div className="modal-body tab-content py-4">
               <form className="tab-pane fade show active" autoComplete="off" id="signin" onSubmit={submit}>
                 <div className="mb-3">
                   <label className="form-label">Country or Region</label>
@@ -107,9 +105,9 @@ export default function Conesnt({ visible }) {
                   .
                 </small>
               </form>
-            )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

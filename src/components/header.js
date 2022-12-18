@@ -42,6 +42,7 @@ export default function Header() {
 
   useEffect(() => {
     let flag = region?.slice(0, 2).toLowerCase() || "eu";
+    if (flag === "un") flag = "gb";
     setFlag(flag);
     setRegion(region);
     setUri(regionToURI(region));
@@ -215,7 +216,7 @@ export default function Header() {
           <div className="region mx-2 pointer d-none d-xl-block" onClick={showConsent}>
             {flag === "xx" && region.toLowerCase() === "united states" ? <span className={`fi fi-us`}></span> : null}
             {flag === "xx" && region.toLowerCase() === "united kingdom" ? <span className={`fi fi-gb`}></span> : null}
-            {flag === "xx" && region.toLowerCase() === "rest of the world" ? <span className={`fi fi-un`}></span> : null}
+            {flag === "xx" || (flag === "re" && region.toLowerCase() === "rest of the world") ? <span className={`fi fi-un`}></span> : null}
             {flag !== "xx" && flag !== "re" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
           </div>
 

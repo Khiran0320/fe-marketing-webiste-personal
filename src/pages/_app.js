@@ -77,7 +77,7 @@ function MyApp({ Component, pageProps }) {
     const consentRegion = sessionStorage.getItem("consentRegion");
 
     if (consentAgreed !== "yes" || consentRegion !== tempregion) {
-      setShow(true);
+      if (!window.location.pathname.includes("legal")) setShow(true);
     }
 
     cookies();

@@ -36,12 +36,21 @@ export default function Documents({ categories, documents }) {
   const filteredCategories = [...new Set(categoryHasDocumentsInRegion(categories, documents).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())))];
 
   useEffect(() => {
-    if (filteredCategories.length === 0) {
-      setShow(true);
-      setExcluded(region);
-      setExtra(`This page is not available in region: ${region}.`);
-      document.body.classList.add("has-modal-open");
-    }
+    let decline = "";
+    const loadContent = async () => {
+      const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
+      const content = await contentItems.json();
+      decline = content.data[0].fields.consentProductDecline;
+      localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
+
+      if (filteredCategories.length === 0) {
+        setShow(true);
+        setExcluded(region);
+        setExtra(decline);
+        document.body.classList.add("has-modal-open");
+      }
+    };
+    loadContent();
   }, [categories, documents, filteredCategories.length, region, setExcluded, setExtra, setShow]);
 
   return (
