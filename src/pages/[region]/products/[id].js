@@ -32,28 +32,27 @@ export default function Product({ product, documentation }) {
   useEffect(() => {
     let decline = "";
     const investorType = sessionStorage.getItem("consentInvestor");
-    const hasRegion = product.productDomicile.find((p) => p.fields.regionOrCountryName === region);
-    const hasInvestorType = product.productUsers.find((p) => p.fields.userType === investorType);
+    const correctRegion = product.productDomicile.find((p) => p.fields.regionOrCountryName === region);
+    const correctInvestorType = product.productUsers.find((p) => p.fields.userType === investorType);
 
     const loadContent = async () => {
       const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
       const content = await contentItems.json();
       decline = content.data[0].fields.consentProductDecline;
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
-    };
-    loadContent().then(() => {
-      if (region !== null && !hasRegion) {
+
+      if (region !== null && !correctRegion) {
         // blur page and add overflow hidden
         setShow(true);
         setExcluded(region);
         setExtra(decline);
         document.body.classList.add("has-modal-open");
-      } else if (investorType !== null && !hasInvestorType) {
+      } else if (investorType !== null && !correctInvestorType) {
         setShow(true);
         setExcluded(investorType);
         setExtra(decline);
         document.body.classList.add("has-modal-open");
-      } else if (region !== null && !hasRegion && investorType !== null && !hasInvestorType) {
+      } else if (region !== null && !correctRegion && investorType !== null && !correctInvestorType) {
         setShow(true);
         setExcluded(investorType);
         setExtra(decline);
@@ -62,7 +61,8 @@ export default function Product({ product, documentation }) {
         setExcluded(null);
         setExtra(null);
       }
-    });
+    };
+    loadContent();
   }, [product.productDomicile, product.productUsers, region, setExcluded, setExtra, setRegion, setShow]);
 
   const options = {
@@ -145,6 +145,7 @@ export default function Product({ product, documentation }) {
   const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
+    maximumFractionDigits: 5,
   });
 
   function nth(n) {
