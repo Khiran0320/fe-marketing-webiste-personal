@@ -17,9 +17,6 @@ function MyApp({ Component, pageProps }) {
   const [show, setShow] = useAtom(consentAtom);
 
   useEffect(() => {
-    // clear consent on app load
-    localStorage.removeItem("consentValues");
-
     let mode = window.localStorage.getItem("mode"),
       root = document.getElementsByTagName("html")[0];
     if (mode !== undefined && mode === "dark") {
@@ -38,42 +35,36 @@ function MyApp({ Component, pageProps }) {
       setFlag("ca");
       tempflag = "ca";
       tempregion = "Canada";
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Canada" }));
     }
     if (locate === "eu") {
       setRegion("European Union");
       setFlag("eu");
       tempflag = "eu";
       tempregion = "European Union";
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "European Union" }));
     }
     if (locate === "uk") {
       setRegion("United Kingdom");
       setFlag("gb");
       tempflag = "gb";
       tempregion = "United Kingdom";
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United Kingdom" }));
     }
     if (locate === "us") {
       setRegion("United States");
       setFlag("us");
       tempflag = "us";
       tempregion = "United States";
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United States" }));
     }
     if (locate === "li") {
       setRegion("Liechtenstein");
       setFlag("li");
       tempflag = "li";
       tempregion = "Liechtenstein";
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Liechtenstein" }));
     }
     if (locate === "un") {
       setRegion("Rest of the World");
       setFlag("un");
       tempflag = "un";
       tempregion = "Rest of the World";
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Rest of the World" }));
     }
 
     const cookies = async () => {
