@@ -502,7 +502,6 @@ export async function getStaticPaths() {
     })
     .flat();
 
-  // const paths = content.data.items.map((item) => ({ params: { id: item.fields.productIdName, region: "eu" } }));
   const paths = pathsWithRegions;
   return {
     paths,
