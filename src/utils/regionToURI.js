@@ -4,5 +4,5 @@ export function regionToURI(region) {
   if (region === "United Kingdom") return "uk";
   if (region === "Liechtenstein") return "li";
   if (region === "United States") return "us";
-  if (region === "Rest of the World") return "un";
+  if (region === "Rest of the World") return "xx";
 }
