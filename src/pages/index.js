@@ -14,7 +14,7 @@ export default function Home({ content, page, news }) {
     if (query === "uk") setRegion("United Kingdom");
     if (query === "us") setRegion("United States");
     if (query === "li") setRegion("Liechtenstein");
-    if (query === "un") setRegion("Rest of the World");
+    if (query === "xx") setRegion("Rest of the World");
     // redirect
     if (query === null || query === "") {
       setRegion("Canada");

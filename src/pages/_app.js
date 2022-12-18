@@ -60,10 +60,10 @@ function MyApp({ Component, pageProps }) {
       tempflag = "li";
       tempregion = "Liechtenstein";
     }
-    if (locate === "un") {
+    if (locate === "xx") {
       setRegion("Rest of the World");
-      setFlag("un");
-      tempflag = "un";
+      setFlag("xx");
+      tempflag = "xx";
       tempregion = "Rest of the World";
     }
 
