@@ -17,9 +17,6 @@ function MyApp({ Component, pageProps }) {
   const [show, setShow] = useAtom(consentAtom);
 
   useEffect(() => {
-    // clear consent on app load
-    localStorage.removeItem("consentValues");
-
     let mode = window.localStorage.getItem("mode"),
       root = document.getElementsByTagName("html")[0];
     if (mode !== undefined && mode === "dark") {
@@ -31,35 +28,43 @@ function MyApp({ Component, pageProps }) {
     }
 
     const locate = location.pathname.split("/")[1];
+    let tempregion = null;
+    let tempflag = null;
     if (locate === "ca") {
       setRegion("Canada");
       setFlag("ca");
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Canada" }));
+      tempflag = "ca";
+      tempregion = "Canada";
     }
     if (locate === "eu") {
       setRegion("European Union");
-      setFlag("ca");
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "European Union" }));
+      setFlag("eu");
+      tempflag = "eu";
+      tempregion = "European Union";
     }
     if (locate === "uk") {
       setRegion("United Kingdom");
-      setFlag("uk");
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United Kingdom" }));
+      setFlag("gb");
+      tempflag = "gb";
+      tempregion = "United Kingdom";
     }
     if (locate === "us") {
       setRegion("United States");
       setFlag("us");
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "United States" }));
+      tempflag = "us";
+      tempregion = "United States";
     }
     if (locate === "li") {
       setRegion("Liechtenstein");
       setFlag("li");
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Liechtenstein" }));
+      tempflag = "li";
+      tempregion = "Liechtenstein";
     }
     if (locate === "un") {
       setRegion("Rest of the World");
       setFlag("un");
-      // localStorage.setItem("consentValues", JSON.stringify({ investor: "Individual Investor", region: "Rest of the World" }));
+      tempflag = "un";
+      tempregion = "Rest of the World";
     }
 
     const cookies = async () => {
@@ -69,7 +74,11 @@ function MyApp({ Component, pageProps }) {
     };
 
     const consentAgreed = sessionStorage.getItem("consentAgreed");
-    if (consentAgreed !== "yes") setShow(true);
+    const consentRegion = sessionStorage.getItem("consentRegion");
+
+    if (consentAgreed !== "yes" || consentRegion !== tempregion) {
+      setShow(true);
+    }
 
     cookies();
   }, [region, setFlag, setInvestor, setRegion, setShow]);

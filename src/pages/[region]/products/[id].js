@@ -30,20 +30,43 @@ export default function Product({ product, documentation }) {
   const fetcher = (url) => fetch(url).then((res) => res.json());
 
   useEffect(() => {
+    let decline = "";
+    const investorType = sessionStorage.getItem("consentInvestor");
     const hasRegion = product.productDomicile.find((p) => p.fields.regionOrCountryName === region);
-    console.log(region);
-    if (region !== null && !hasRegion) {
-      // blur page and add overflow hidden
-      setShow(true);
-      setExcluded(region);
-      setExtra(`This product is not available in region: ${region}.`);
+    const hasInvestorType = product.productUsers.find((p) => p.fields.userType === investorType);
 
-      document.body.classList.add("has-modal-open");
-    } else {
-      setExcluded(null);
-      setExtra(null);
-    }
-  }, [product.productDomicile, region, setExcluded, setExtra, setRegion, setShow]);
+    const loadContent = async () => {
+      const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
+      const content = await contentItems.json();
+      decline = content.data[0].fields.consentProductDecline;
+      localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
+    };
+    loadContent().then(() => {
+      if (region !== null && !hasRegion) {
+        // blur page and add overflow hidden
+        setShow(true);
+        setExcluded(region);
+        setExtra(decline);
+
+        document.body.classList.add("has-modal-open");
+      } else if (investorType !== null && !hasInvestorType) {
+        setShow(true);
+        setExcluded(investorType);
+        setExtra(decline);
+
+        document.body.classList.add("has-modal-open");
+      } else if (region !== null && !hasRegion && investorType !== null && !hasInvestorType) {
+        setShow(true);
+        setExcluded(investorType);
+        setExtra(decline);
+
+        document.body.classList.add("has-modal-open");
+      } else {
+        setExcluded(null);
+        setExtra(null);
+      }
+    });
+  }, [product.productDomicile, product.productUsers, region, setExcluded, setExtra, setRegion, setShow]);
 
   const options = {
     responsive: true,
