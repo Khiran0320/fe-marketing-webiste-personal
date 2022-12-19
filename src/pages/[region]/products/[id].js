@@ -74,7 +74,7 @@ export default function Product({ product, documentation }) {
     },
   };
   const graph = {
-    labels: ["January", "February", "March", "April", "May", "June", "July"],
+    labels: ["2022 - January", "2022 - February", "2022 - March", "2022 - April", "2022 - May", "2022 - June", "2022 - July", "2022 - August", "2022 - September", "2022 - October", "2022 - November", "2022 - December"],
     datasets: [
       {
         label: product.productTicker,
@@ -95,10 +95,10 @@ export default function Product({ product, documentation }) {
         pointHoverBorderWidth: 2,
         pointRadius: 1,
         pointHitRadius: 10,
-        data: [65, 59, 80, 81, 56, 55, 40],
+        data: [65, 59, 80, 81, 56, 55, 40, 80, 81, 56, 55, 40],
       },
       {
-        label: "Bitcoin",
+        label: "Cardano",
         fill: false,
         lineTension: 0.1,
         backgroundColor: "rgba(0,0,0,1)",
@@ -116,7 +116,7 @@ export default function Product({ product, documentation }) {
         pointHoverBorderWidth: 2,
         pointRadius: 1,
         pointHitRadius: 10,
-        data: [80, 31, 22, 38, 55, 33, 18],
+        data: [80, 31, 22, 38, 55, 33, 18, 38, 55, 33, 18, 31],
       },
       {
         label: "Euro Stoxx",
@@ -137,7 +137,7 @@ export default function Product({ product, documentation }) {
         pointHoverBorderWidth: 2,
         pointRadius: 1,
         pointHitRadius: 10,
-        data: [69, 51, 72, 40, 59, 44, 28],
+        data: [69, 51, 72, 40, 59, 44, 28, 40, 59, 69, 51, 28],
       },
     ],
   };
@@ -173,10 +173,23 @@ export default function Product({ product, documentation }) {
               <div className="container pt-3">
                 <Breadcrumb />
                 <div className="position-relative zindex-5"></div>
-                <div className="d-flex pb-4">
-                  <span className="badge dark-mode bg-dark fs-sm me-2">{product.productTicker}</span>
-                  <span className="badge dark-mode bg-dark fs-sm me-2">{product.productCategory[0]}</span>
+                <div className="d-flex pb-2">
+                  <span className="badge fc-black fw-bold bg-white fs-xl me-2" style={{ width: "135px" }}>
+                    {product.productTicker}
+                  </span>
                 </div>
+                <div className="empty-divider"></div>
+                <div className="d-flex pb-4">
+                  {product.productCategory &&
+                    product.productCategory.map((category) => {
+                      return (
+                        <span key={category} className="badge  tag-badge  dark-mode bg-dark fs-sm me-2">
+                          {category}
+                        </span>
+                      );
+                    })}
+                </div>
+
                 <h1>{product.productName}</h1>
                 <p className="fs-lg text-dark opacity-70">{product.productTagline}</p>
               </div>
@@ -211,18 +224,18 @@ export default function Product({ product, documentation }) {
                                 <td>{formatter.format(entries[0]["aum"])}</td>
                               </tr>
                               <tr>
-                                <td>Securities Outstanding</td>
-                                <td>{formatter.format(entries[0]["securities-outstanding"]).split("$")[1]}</td>
+                                <td>Daily Change</td>
+                                <td style={{ color: entries[0]["daily-change"] > 0 ? "green" : "red", fontWeight: "bold" }}>
+                                  {entries[0]["daily-change"] > 0 ? "+" : ""} {entries[0]["daily-change"]} {entries[0]["daily-change"] > 0 ? "↗" : "↘"}
+                                </td>
                               </tr>
                               <tr>
                                 <td>NAV per Unit</td>
                                 <td>{formatter.format(entries[0]["nav-per-unit"])}</td>
                               </tr>
                               <tr>
-                                <td>Daily Change</td>
-                                <td style={{ color: entries[0]["daily-change"] > 0 ? "green" : "red", fontWeight: "bold" }}>
-                                  {entries[0]["daily-change"] > 0 ? "+" : ""} {entries[0]["daily-change"]} {entries[0]["daily-change"] > 0 ? "↗" : "↘"}
-                                </td>
+                                <td>Securities Outstanding</td>
+                                <td>{formatter.format(entries[0]["securities-outstanding"]).split("$")[1]}</td>
                               </tr>
                             </tbody>
                           </table>

@@ -74,7 +74,7 @@ export default function Conesnt({ visible }) {
             <div className="modal-body tab-content py-4">
               <form className="tab-pane fade show active" autoComplete="off" id="signin" onSubmit={submit}>
                 <div className="mb-3">
-                  <label className="form-label">Country or Region</label>
+                  <label className="form-label">Domicile or Region</label>
                   <div className="input-group">
                     <select className="form-select" id="region" defaultValue={region}>
                       <option disabled>Select your country/region</option>
@@ -100,7 +100,7 @@ export default function Conesnt({ visible }) {
                   By clicking confirm, you acknowledge our{" "}
                   <Link href={`/${uri}/legal`} passHref>
                     <a target="_blank" style={{ color: "#f16f47" }}>
-                      legal notice
+                      disclaimer and legal notice
                     </a>
                   </Link>
                   .
