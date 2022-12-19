@@ -17,6 +17,7 @@ export default function Products({ data }) {
   const [show, setShow] = useAtom(consentAtom);
   const [uri, setUri] = useAtom(uriAction);
   const [extra, setExtra] = useAtom(consentExtraAtom);
+  const investorType = sessionStorage.getItem("consentInvestor");
 
   useEffect(() => {
     let decline;
@@ -27,7 +28,6 @@ export default function Products({ data }) {
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
 
       setUri(regionToURI(region));
-      const investorType = sessionStorage.getItem("consentInvestor");
       const hasCorrectConsentValues = data.productsList.filter((product) => {
         return product.fields.productDomicile.find((p) => p.fields.regionOrCountryName === region) && product.fields.productUsers.find((p) => p.fields.userType === investorType);
       });
@@ -40,7 +40,7 @@ export default function Products({ data }) {
     };
 
     loadContent();
-  }, [data.productsList, region, setExtra, setShow, setUri]);
+  }, [data.productsList, investorType, region, setExtra, setShow, setUri]);
 
   return (
     <Layout darkModeFooter={true}>
@@ -62,7 +62,7 @@ export default function Products({ data }) {
           <div className="products-intro">
             {data &&
               data.productsList
-                .filter((p) => p.fields && p.fields.region.includes(region))
+                .filter((p) => p.fields && p.fields.productDomicile.find((p) => p.fields.regionOrCountryName === region) && p.fields.productUsers.find((p) => p.fields.userType === investorType))
                 .map((product, index) => {
                   return (
                     <div className="swiper-slide" key={index}>
