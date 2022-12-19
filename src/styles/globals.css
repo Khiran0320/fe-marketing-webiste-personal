@@ -14,6 +14,21 @@
   align-content: center;
 }
 
+.tag-badge {
+  display: flex;
+  align-items: center;
+}
+
+.empty-divider {
+  border-bottom: 2px dotted;
+  margin: 1px 0 8px 0px;
+  width: 135px;
+}
+
+.dark-mode .empty-divider {
+  border-right: 2px solid white;
+}
+
 .logo {
   position: relative;
   z-index: 9999999;

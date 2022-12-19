@@ -173,10 +173,23 @@ export default function Product({ product, documentation }) {
               <div className="container pt-3">
                 <Breadcrumb />
                 <div className="position-relative zindex-5"></div>
-                <div className="d-flex pb-4">
-                  <span className="badge dark-mode bg-dark fs-sm me-2">{product.productTicker}</span>
-                  <span className="badge dark-mode bg-dark fs-sm me-2">{product.productCategory[0]}</span>
+                <div className="d-flex pb-2">
+                  <span className="badge fc-black fw-bold bg-white fs-xl me-2" style={{ width: "135px" }}>
+                    {product.productTicker}
+                  </span>
                 </div>
+                <div className="empty-divider"></div>
+                <div className="d-flex pb-4">
+                  {product.productCategory &&
+                    product.productCategory.map((category) => {
+                      return (
+                        <span key={category} className="badge  tag-badge  dark-mode bg-dark fs-sm me-2">
+                          {category}
+                        </span>
+                      );
+                    })}
+                </div>
+
                 <h1>{product.productName}</h1>
                 <p className="fs-lg text-dark opacity-70">{product.productTagline}</p>
               </div>
