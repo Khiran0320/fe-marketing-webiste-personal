@@ -23,10 +23,11 @@ export default function Conesnt({ visible }) {
       const content = await contentItems.json();
       setContent(content.data[0].fields);
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
+      setInvestor(sessionStorage.getItem("consentInvestor"));
     };
     loadContent();
     setShow(visible), [visible];
-  }, [investor, region, setShow, visible]);
+  }, [investor, region, setInvestor, setShow, visible]);
 
   async function submit(e) {
     e.preventDefault();
