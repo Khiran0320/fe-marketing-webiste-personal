@@ -32,8 +32,6 @@ export default function Products({ data }) {
         return product.fields.productDomicile.find((p) => p.fields.regionOrCountryName === region) && product.fields.productUsers.find((p) => p.fields.userType === investorType);
       });
 
-      console.log(hasCorrectConsentValues);
-
       if (hasCorrectConsentValues.length === 0) {
         setExtra(decline);
         setShow(true);
