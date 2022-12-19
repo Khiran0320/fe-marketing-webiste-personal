@@ -17,6 +17,7 @@
     "boxicons": "^2.1.4",
     "chart.js": "^3.9.1",
     "contentful": "^9.1.29",
+    "cookie-cutter": "^0.2.0",
     "flag-icons": "^6.6.6",
     "jotai": "^1.8.4",
     "markdown-it": "^13.0.1",
