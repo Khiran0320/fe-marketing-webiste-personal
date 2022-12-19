@@ -309,14 +309,14 @@ export default function Product({ product, documentation }) {
 
                 {/* Content */}
                 <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5">
-                  <h2 className="h3 pb-md-2 pb-lg-3">Description</h2>
+                  <h2 className="h3 pb-md-2 pb-lg-3 heading-orange">Description</h2>
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
 
                   {/* Chart */}
-                  <h2 className="h3 pt-5 pb-md-2 pb-lg-3">Market Performance</h2>
+                  <h2 className="h3 pt-5 pb-md-2 pb-lg-3 heading-orange">Market Performance</h2>
                   <Line options={options} data={graph} />
 
-                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Product Features & Benefits</h2>
+                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Features & Benefits</h2>
                   <div className="steps steps-sm">
                     {product &&
                       product.productBenefits.map((prod, index) => {
@@ -335,9 +335,9 @@ export default function Product({ product, documentation }) {
                         );
                       })}
                   </div>
-                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Product Details</h2>
+                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Details</h2>
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productFurtherDetails) }}></div>
-                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4">Product Notice & Key Risks</h2>
+                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productNotice) }}></div>
                 </div>
               </div>
