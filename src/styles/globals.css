@@ -1043,6 +1043,10 @@ a.read-more-home:hover {
   margin-right: 10px;
 }
 
+.heading-orange {
+  color: #f99172;
+}
+
 .test-item {
   display: grid;
   grid-template-columns: 1fr;

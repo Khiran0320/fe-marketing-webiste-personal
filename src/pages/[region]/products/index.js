@@ -7,7 +7,7 @@ const md = require("markdown-it")({
   html: true,
 });
 
-import { consentAtom, regionAtom, uriAction } from "@utils/atom";
+import { consentAtom, consentExtraAtom, regionAtom, uriAction } from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
 import { useEffect } from "react";
@@ -16,18 +16,33 @@ export default function Products({ data }) {
   const [region, setRegion] = useAtom(regionAtom);
   const [show, setShow] = useAtom(consentAtom);
   const [uri, setUri] = useAtom(uriAction);
+  const [extra, setExtra] = useAtom(consentExtraAtom);
 
   useEffect(() => {
-    setUri(regionToURI(region));
+    let decline;
+    const loadContent = async () => {
+      const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
+      const content = await contentItems.json();
+      decline = content.data[0].fields.consentProductDecline;
+      localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
 
-    const filteredCount = data.productsList.filter((i) => i.fields && i.fields.region === region);
+      setUri(regionToURI(region));
+      const investorType = sessionStorage.getItem("consentInvestor");
+      const hasCorrectConsentValues = data.productsList.filter((product) => {
+        return product.fields.productDomicile.find((p) => p.fields.regionOrCountryName === region) && product.fields.productUsers.find((p) => p.fields.userType === investorType);
+      });
 
-    if (filteredCount && filteredCount.length > 0) {
-    } else {
-      setShow(true);
-      document.body.classList.add("has-modal-open");
-    }
-  }, [data.productsList, region, setShow, setUri]);
+      console.log(hasCorrectConsentValues);
+
+      if (hasCorrectConsentValues.length === 0) {
+        setExtra(decline);
+        setShow(true);
+        document.body.classList.add("has-modal-open");
+      }
+    };
+
+    loadContent();
+  }, [data.productsList, region, setExtra, setShow, setUri]);
 
   return (
     <Layout darkModeFooter={true}>

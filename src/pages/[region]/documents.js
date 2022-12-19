@@ -26,11 +26,15 @@ export default function Documents({ categories, documents }) {
   };
 
   function categoryHasDocumentsInRegion(categories, documents) {
-    const documentsWithoutRegion = documents.filter((doc) => doc.region.length !== 0);
-    const categoriesWithRegions = documentsWithoutRegion.filter((doc) => {
-      return categories.includes(doc.category) && doc.region.includes(region);
+    const investorType = sessionStorage.getItem("consentInvestor");
+    const documentsWithoutRegion = documents.filter((doc) => {
+      return doc.region.length !== 0;
     });
-    return categoriesWithRegions.map((cat) => cat.category);
+
+    const categoriesWithRegionsAndInvestor = documentsWithoutRegion.filter((doc) => {
+      return categories.includes(doc.category) && doc.region.includes(region) && doc.investor.includes(investorType);
+    });
+    return categoriesWithRegionsAndInvestor.map((cat) => cat.category);
   }
 
   const filteredCategories = [...new Set(categoryHasDocumentsInRegion(categories, documents).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())))];
@@ -180,6 +184,7 @@ export const getStaticProps = async () => {
       description: doc.fields.documentationDescription || null,
       language: doc.fields.documentationLanguage[0] || null,
       published: doc.fields.documentationPublishedDate || null,
+      investor: doc.fields.documentationUsers ? doc.fields.documentationUsers.map((r) => r.fields.userType) : [],
       region: doc.fields.documentationRegion ? doc.fields.documentationRegion.map((r) => r.fields.regionOrCountryName) : [],
     };
   });
