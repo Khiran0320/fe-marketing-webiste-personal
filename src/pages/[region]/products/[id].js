@@ -178,7 +178,7 @@ export default function Product({ product, documentation }) {
                     {product.productTicker}
                   </span>
                 </div>
-                <div className="empty-divider"></div>
+                {product.productCategory && product.productCategory.length > 0 ? <div className="empty-divider"></div> : null}
                 <div className="d-flex pb-4">
                   {product.productCategory &&
                     product.productCategory.map((category) => {
