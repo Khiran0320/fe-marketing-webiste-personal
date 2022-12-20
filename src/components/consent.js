@@ -85,7 +85,12 @@ export default function Conesnt({ visible }) {
                     <select className="form-select" id="region" defaultValue={region}>
                       <option disabled>Select your country/region</option>
                       {region && <option hidden>{region}</option>}
-                      {content && content.countryOrRegion.map((item, index) => <option key={index}>{item.fields.regionOrCountryName}</option>)}
+                      {content &&
+                        content.countryOrRegion.map((item, index) => (
+                          <option key={index} style={{ display: `${item.fields && item.fields.regionOrCountryName ? "block" : "none"}` }}>
+                            {item.fields ? item.fields.regionOrCountryName : null}
+                          </option>
+                        ))}
                     </select>
                   </div>
                 </div>
