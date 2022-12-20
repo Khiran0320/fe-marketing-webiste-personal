@@ -1,5 +1,4 @@
 import { consentAtom, flagAtom, investorAtom, regionAtom } from "@utils/atom";
-import cookieCutter from "cookie-cutter";
 import { useAtom } from "jotai";
 import Head from "next/head";
 import Script from "next/script";
@@ -15,6 +14,7 @@ function MyApp({ Component, pageProps }) {
   const [region, setRegion] = useAtom(regionAtom);
   const [theme, setTheme] = useState(false);
   const [splash, setSplash] = useState(false);
+  const [splashReady, setSplashReady] = useState(false);
   const [investor, setInvestor] = useAtom(investorAtom);
   const [show, setShow] = useAtom(consentAtom);
 
@@ -37,19 +37,22 @@ function MyApp({ Component, pageProps }) {
         const length = path.getTotalLength();
         path.style["stroke-dashoffset"] = `${length}px`;
         path.style["stroke-dasharray"] = `${length}px`;
-        path.style["stroke-width"] = `${strokeWidth}px`;
+        // path.style["stroke-width"] = `${strokeWidth}px`;
         path.style["stroke"] = `${strokeColor}`;
         path.style["animation"] = `${duration}s svg-text-anim ${mode} ${timingFunction}`;
         path.style["animation-delay"] = `${i * delay}s`;
       }
       await new Promise((r) => setTimeout(r, duration * 1000 + 1500));
       setSplash(false);
-      cookieCutter.set("splashcookie", "yes");
+      await new Promise((r) => setTimeout(r, duration * 1000 + 3000));
+      setSplashReady(false);
+      sessionStorage.setItem("splashcookie", "yes");
     }
 
-    const splashActivated = cookieCutter.get("splashcookie");
+    const splashActivated = sessionStorage.getItem("splashcookie");
     if (splashActivated !== "yes") {
       setSplash(true);
+      setSplashReady(true);
       setTextAnimation(0.1, 2, 2, "linear", "#000000", false);
     }
 
@@ -133,12 +136,12 @@ function MyApp({ Component, pageProps }) {
 
       <NextNProgress color="#000" startPosition={0.3} stopDelayMs={300} height={5} showOnShallow={true} />
       {theme && <Component {...pageProps} />}
-      {splash ? (
-        <div className="splash">
+      {splashReady && (
+        <div className={`splash ${splash ? "fadeIn" : "fadeOut"}`}>
           <svg width="1326.3" className="logo" height="97.5" viewBox="0 0 1326.3 97.5" xmlns="http://www.w3.org/2000/svg">
-            <g id="svgGroup" strokeLinecap="round" fillRule="evenodd" fontSize="9pt" stroke="#000" strokeWidth="0.25mm" fill="none" style={{ stroke: "#000", strokeWidth: "0.25mm", fill: "none" }}>
-              <path d="M 8.9 73.5 L 0 73.5 L 0 1.5 L 42 1.5 L 42 10.4 L 8.9 10.4 L 8.9 33.05 L 36 33.05 L 36 41.95 L 8.9 41.95 L 8.9 73.5 Z" id="0" vectorEffect="non-scaling-stroke" />
-              <path d="M 60.9 73.5 L 52 73.5 L 52 19.5 L 60.9 19.5 L 60.9 73.5 Z M 60.9 9.95 L 52 9.95 L 52 0.75 L 60.9 0.75 L 60.9 9.95 Z" id="1" vectorEffect="non-scaling-stroke" />
+            <g id="svgGroup" fillRule="evenodd" fontSize="9pt" stroke="#000" fill="none">
+              <path d="M 8.9 73.5 L 0 73.5 L 0 1.5 L 42 1.5 L 42 10.4 L 8.9 10.4 L 8.9 33.05 L 36 33.05 L 36 41.95 L 8.9 41.95 L 8.9 73.5 Z" id="0" style={{ strokeWidth: "1.25mm" }} vectorEffect="non-scaling-stroke" />
+              <path d="M 60.9 73.5 L 52 73.5 L 52 19.5 L 60.9 19.5 L 60.9 73.5 Z M 60.9 9.95 L 52 9.95 L 52 0.75 L 60.9 0.75 L 60.9 9.95 Z" id="1" vectorEffect="non-scaling-stroke" style={{ strokeWidth: "1.25mm" }} />
               <path
                 d="M 123.35 73.5 L 114.35 73.5 L 114.35 46.45 A 40.012 40.012 0 0 0 113.833 39.942 A 36.644 36.644 0 0 0 113.675 39.05 A 20.523 20.523 0 0 0 112.317 34.607 A 17.956 17.956 0 0 0 111.325 32.675 Q 109.65 29.85 106.825 28.2 A 11.382 11.382 0 0 0 103.631 26.963 Q 102.24 26.64 100.623 26.57 A 21.19 21.19 0 0 0 99.7 26.55 A 17.264 17.264 0 0 0 96.129 26.906 A 14.266 14.266 0 0 0 93.625 27.675 Q 90.9 28.8 88.95 31.1 A 14.41 14.41 0 0 0 86.988 34.152 A 19.337 19.337 0 0 0 85.925 36.875 A 22.625 22.625 0 0 0 85.153 40.402 Q 84.85 42.553 84.85 45.05 L 79 43.25 A 36.539 36.539 0 0 1 79.522 36.915 Q 80.171 33.229 81.627 30.179 A 22.635 22.635 0 0 1 81.825 29.775 A 21.013 21.013 0 0 1 86.796 23.27 A 20.01 20.01 0 0 1 89.775 21.125 A 21.563 21.563 0 0 1 97.486 18.426 A 28.249 28.249 0 0 1 101.85 18.1 A 27.956 27.956 0 0 1 105.86 18.372 Q 108.603 18.77 110.8 19.75 A 19.105 19.105 0 0 1 114.937 22.232 A 16.588 16.588 0 0 1 116.95 24.125 Q 119.4 26.85 120.8 30.225 Q 122.2 33.6 122.775 37.075 A 43.373 43.373 0 0 1 123.269 41.272 A 35.819 35.819 0 0 1 123.35 43.65 L 123.35 73.5 Z M 84.85 73.5 L 75.85 73.5 L 75.85 19.5 L 83.85 19.5 L 83.85 33.95 L 84.85 33.95 L 84.85 73.5 Z"
                 id="2"
@@ -167,10 +170,11 @@ function MyApp({ Component, pageProps }) {
               />
               <path d="M 398.2 73.5 L 389.3 73.5 L 389.3 0 L 398.2 0 L 398.2 73.5 Z" id="8" vectorEffect="non-scaling-stroke" />
               <path d="M 458.65 60.25 L 451.3 60.25 L 451.3 41.15 L 432.2 41.15 L 432.2 33.8 L 451.3 33.8 L 451.3 14.75 L 458.65 14.75 L 458.65 33.8 L 477.7 33.8 L 477.7 41.15 L 458.65 41.15 L 458.65 60.25 Z" id="10" vectorEffect="non-scaling-stroke" />
-              <path d="M 556.2 73.5 L 510.7 73.5 L 510.7 1.5 L 556.2 1.5 L 556.2 9.95 L 519.6 9.95 L 519.6 32.5 L 550.2 32.5 L 550.2 40.95 L 519.6 40.95 L 519.6 65.05 L 556.2 65.05 L 556.2 73.5 Z" id="12" vectorEffect="non-scaling-stroke" />
+              <path d="M 556.2 73.5 L 510.7 73.5 L 510.7 1.5 L 556.2 1.5 L 556.2 9.95 L 519.6 9.95 L 519.6 32.5 L 550.2 32.5 L 550.2 40.95 L 519.6 40.95 L 519.6 65.05 L 556.2 65.05 L 556.2 73.5 Z" id="12" style={{ strokeWidth: "1.25mm" }} vectorEffect="non-scaling-stroke" />
               <path
                 d="M 614.25 97.5 L 605.3 97.5 L 605.3 59.25 L 606.3 59.25 L 606.3 19.5 L 614.25 19.5 L 614.25 97.5 Z M 589.4 75 Q 581.85 75 576.45 71.225 Q 571.05 67.45 568.125 61 A 32.683 32.683 0 0 1 565.486 51.351 A 40.948 40.948 0 0 1 565.2 46.45 A 38.641 38.641 0 0 1 566.026 38.309 A 31.518 31.518 0 0 1 568.125 31.9 Q 571.05 25.45 576.45 21.725 A 20.96 20.96 0 0 1 585.677 18.24 A 27.292 27.292 0 0 1 589.35 18 A 26.173 26.173 0 0 1 595.369 18.659 A 19.291 19.291 0 0 1 602.2 21.7 A 22.304 22.304 0 0 1 609.177 29.902 A 27.377 27.377 0 0 1 610.075 31.85 A 34.651 34.651 0 0 1 612.374 40.577 A 44.365 44.365 0 0 1 612.75 46.45 A 41.735 41.735 0 0 1 611.95 54.784 A 33.855 33.855 0 0 1 610.075 60.975 Q 607.4 67.45 602.2 71.225 A 19.492 19.492 0 0 1 594.023 74.613 A 26.502 26.502 0 0 1 589.4 75 Z M 590.5 66.85 A 18.559 18.559 0 0 0 594.424 66.457 Q 597.124 65.874 599.179 64.422 A 11.709 11.709 0 0 0 599.45 64.225 A 14.661 14.661 0 0 0 603.805 58.903 A 18.636 18.636 0 0 0 604.625 56.975 A 27.444 27.444 0 0 0 606.002 51.201 A 36.371 36.371 0 0 0 606.3 46.45 A 36.482 36.482 0 0 0 605.932 41.138 A 26.512 26.512 0 0 0 604.625 35.875 Q 602.95 31.3 599.5 28.725 A 12.603 12.603 0 0 0 594.537 26.527 A 18.029 18.029 0 0 0 590.75 26.15 A 18.445 18.445 0 0 0 586.747 26.562 A 12.961 12.961 0 0 0 581.675 28.85 A 15.487 15.487 0 0 0 576.959 34.759 A 19.103 19.103 0 0 0 576.375 36.15 A 26.899 26.899 0 0 0 574.873 42.495 A 34.066 34.066 0 0 0 574.65 46.45 A 32.594 32.594 0 0 0 575.144 52.242 A 25.936 25.936 0 0 0 576.4 56.825 A 17.729 17.729 0 0 0 578.76 61.196 A 15.056 15.056 0 0 0 581.675 64.15 A 12.863 12.863 0 0 0 587.213 66.559 A 17.796 17.796 0 0 0 590.5 66.85 Z"
                 id="13"
+                style={{ strokeWidth: "1.25mm" }}
                 vectorEffect="non-scaling-stroke"
               />
               <path
@@ -214,7 +218,7 @@ function MyApp({ Component, pageProps }) {
             </g>
           </svg>
         </div>
-      ) : null}
+      )}
 
       {cookie && (
         <CookieConsent buttonText={cookie.cookieButton} style={{ background: "black" }} buttonStyle={{ fontWeight: "bold", color: "white", background: "#f99172" }}>
