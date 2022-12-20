@@ -59,6 +59,12 @@ export default function Conesnt({ visible }) {
       <div className="modal-dialog modal-dialog-centered" role="document">
         {loading ? (
           <div className="modal-content">
+            <div className="modal-header">
+              <div>
+                <h3>Please wait...</h3>
+                <p>Loading products, services and content based on your selected domicile/region and investor type.</p>
+              </div>
+            </div>
             <span className="consent-loader"></span>
           </div>
         ) : (
