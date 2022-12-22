@@ -7,7 +7,7 @@ import { getRegions } from "@utils/regions";
 import { useAtom } from "jotai";
 import Link from "next/link";
 // device detect
-import { BrowserView, MobileView } from "react-device-detect";
+// import { BrowserView, MobileView } from "react-device-detect";
 
 // cision news
 import { fetchNews } from "@lib/cision";
@@ -65,15 +65,15 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
               <button className="btn offcanvas-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight">
                 Sign up for News Alerts
               </button>
-              <div className="myIframe" style={{ minHeight: "100%" }}>
+              {/* <div className="myIframe" style={{ minHeight: "100%" }}>
                 <iframe loading="eager" src={newsAlertUrl} />
-              </div>
+              </div> */}
             </div>
           </div>
 
           <section className="mb-lg-5 news-cards">
             <div className="news-wrapper">
-              <BrowserView>
+              {/* <BrowserView>
                 <div className="myIframe stocks" style={{ minHeight: "700px", background: "white", borderRadius: "4px" }}>
                   <iframe loading="eager" src={stockUrl} />
                 </div>
@@ -82,7 +82,7 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
                 <div className="myIframe stocks mobile">
                   <iframe loading="eager" src={stockUrl} />
                 </div>
-              </MobileView>
+              </MobileView> */}
 
               <div>
                 {news?.length > 0
