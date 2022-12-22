@@ -23,7 +23,7 @@ export default function Region({ content, page, news }) {
   const query = router.query?.region || "no-query";
   useEffect(() => {
     if (query === "ca") setRegion("Canada");
-    if (query === "eu") setRegion("uropean Union");
+    if (query === "eu") setRegion("European Union");
     if (query === "uk") setRegion("United Kingdom");
     if (query === "us") setRegion("United States");
     if (query === "li") setRegion("Liechtenstein");
