@@ -10,7 +10,7 @@ export default function Home({ content, page, news }) {
   useEffect(() => {
     // check
     if (query === "ca") setRegion("Canada");
-    if (query === "eu") setRegion("uropean Union");
+    if (query === "eu") setRegion("European Union");
     if (query === "uk") setRegion("United Kingdom");
     if (query === "us") setRegion("United States");
     if (query === "li") setRegion("Liechtenstein");
