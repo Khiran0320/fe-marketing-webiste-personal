@@ -1147,6 +1147,10 @@ a.read-more-home:hover {
   filter: blur(10px);
 }
 
+.no-blur {
+  filter: blur(0px) !important;
+}
+
 .dark-mode .bg-light:not(.badge),
 .dark-mode .card.card-hover.bg-light {
   background-image: none !important;

@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
-import { fetchContent, fetchEntry } from "@lib/contenful";
+import { fetchContent } from "@lib/contenful";
 import { getRegions } from "@utils/regions";
 import Link from "next/link";
 const md = require("markdown-it")({
@@ -28,15 +28,15 @@ export default function Products({ data }) {
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
 
       setUri(regionToURI(region));
-      const hasCorrectConsentValues = data.productsList.filter((product) => {
-        return product.fields.productDomicile.find((p) => p.fields.regionOrCountryName === region) && product.fields.productUsers.find((p) => p.fields.userType === investorType);
-      });
+      // const hasCorrectConsentValues = data.productsList.filter((product) => {
+      //   return product.fields.productDomicile.filter((r) => p.fields).find((p) => p.fields.regionOrCountryName === region) && product.fields.productUsers.find((p) => p.fields.userType === investorType);
+      // });
 
-      if (hasCorrectConsentValues.length === 0) {
-        setExtra(decline);
-        setShow(true);
-        document.body.classList.add("has-modal-open");
-      }
+      // if (hasCorrectConsentValues.length === 0) {
+      //   setExtra(decline);
+      //   setShow(true);
+      //   document.body.classList.add("has-modal-open");
+      // }
     };
 
     loadContent();
@@ -62,7 +62,7 @@ export default function Products({ data }) {
           <div className="products-intro">
             {data &&
               data.productsList
-                .filter((p) => p.fields && p.fields.productDomicile.find((p) => p.fields.regionOrCountryName === region) && p.fields.productUsers.find((p) => p.fields.userType === investorType))
+                // .filter((p) => p.fields && p.fields.productDomicile.filter((r) => p.fields).find((p) => p.fields.regionOrCountryName === region) && p.fields.productUsers.find((p) => p.fields.userType === investorType))
                 .map((product, index) => {
                   return (
                     <div className="swiper-slide" key={index}>
@@ -147,14 +147,13 @@ export const getStaticProps = async () => {
 
   const data = content.data.items[0].fields;
   await Promise.all(
-    data.productsList
-      .map((p) => p.fields)
-      .map(async (element) => {
-        if (element) {
-          const elementRegion = await fetchEntry(element.productDomicile[0].sys.id);
-          if (elementRegion) element.region = elementRegion.fields.regionOrCountryName;
-        }
-      })
+    data.productsList.map((p) => p.fields)
+    // .map(async (element) => {
+    //   if (element) {
+    //     const elementRegion = await fetchEntry(element.productDomicile[0].sys.id);
+    //     if (elementRegion) element.region = elementRegion.fields ? elementRegion.fields.regionOrCountryName : null;
+    //   }
+    // })
   );
   return {
     props: { data },

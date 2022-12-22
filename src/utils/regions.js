@@ -1,3 +1,3 @@
 export function getRegions() {
-  return ["ca", "eu", "uk", "li", "us", "xx"];
+  return ["ca", "eu", "uk", "li", "xx", "se", "es", "sl", "sk", "pt", "pl", "no", "nl", "mt", "lu", "it", "ir", "gr", "de", "fr", "fi", "ee", "dk", "cy", "be", "at"];
 }
