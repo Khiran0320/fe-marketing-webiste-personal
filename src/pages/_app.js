@@ -57,43 +57,113 @@ function MyApp({ Component, pageProps }) {
     }
 
     const locate = location.pathname.split("/")[1];
-    let tempregion = null;
-    let tempflag = null;
     if (locate === "ca") {
       setRegion("Canada");
       setFlag("ca");
-      tempflag = "ca";
-      tempregion = "Canada";
     }
     if (locate === "eu") {
       setRegion("European Union");
       setFlag("eu");
-      tempflag = "eu";
-      tempregion = "European Union";
     }
     if (locate === "uk") {
       setRegion("United Kingdom");
-      setFlag("gb");
-      tempflag = "gb";
-      tempregion = "United Kingdom";
+      setFlag("uk");
     }
     if (locate === "us") {
       setRegion("United States");
       setFlag("us");
-      tempflag = "us";
-      tempregion = "United States";
     }
     if (locate === "li") {
       setRegion("Liechtenstein");
       setFlag("li");
-      tempflag = "li";
-      tempregion = "Liechtenstein";
     }
     if (locate === "xx") {
-      setRegion("Rest of the World");
+      setRegion("Other Country");
       setFlag("xx");
-      tempflag = "xx";
-      tempregion = "Rest of the World";
+    }
+    if (locate === "se") {
+      setRegion("Sweden");
+      setFlag("se");
+    }
+    if (locate === "es") {
+      setRegion("Spain");
+      setFlag("es");
+    }
+    if (locate === "sl") {
+      setRegion("Slovenia");
+      setFlag("sl");
+    }
+    if (locate === "sk") {
+      setRegion("Slovakia");
+      setFlag("sk");
+    }
+    if (locate === "pt") {
+      setRegion("Portugal");
+      setFlag("pt");
+    }
+    if (locate === "pl") {
+      setRegion("Poland");
+      setFlag("pl");
+    }
+    if (locate === "no") {
+      setRegion("Norway");
+      setFlag("no");
+    }
+    if (locate === "nl") {
+      setRegion("Netherlands");
+      setFlag("nl");
+    }
+    if (locate === "mt") {
+      setRegion("Malta");
+      setFlag("mt");
+    }
+    if (locate === "lu") {
+      setRegion("Luxembourg");
+      setFlag("lu");
+    }
+    if (locate === "it") {
+      setRegion("Italy");
+      setFlag("it");
+    }
+    if (locate === "ir") {
+      setRegion("Ireland");
+      setFlag("ir");
+    }
+    if (locate === "gr") {
+      setRegion("Greece");
+      setFlag("gr");
+    }
+    if (locate === "de") {
+      setRegion("Germany");
+      setFlag("de");
+    }
+    if (locate === "fr") {
+      setRegion("France");
+      setFlag("fr");
+    }
+    if (locate === "fi") {
+      setRegion("Finland");
+      setFlag("fi");
+    }
+    if (locate === "ee") {
+      setRegion("Estland");
+      setFlag("ee");
+    }
+    if (locate === "dk") {
+      setRegion("Denmark");
+      setFlag("dk");
+    }
+    if (locate === "cy") {
+      setRegion("Cyprus");
+      setFlag("cy");
+    }
+    if (locate === "be") {
+      setRegion("Belgium");
+      setFlag("be");
+    }
+    if (locate === "at") {
+      setRegion("Austria");
+      setFlag("at");
     }
 
     const cookies = async () => {
@@ -102,12 +172,13 @@ function MyApp({ Component, pageProps }) {
       setCookie(content.data[0].fields);
     };
 
-    const consentAgreed = sessionStorage.getItem("consentAgreed");
-    const consentRegion = sessionStorage.getItem("consentRegion");
+    // display consent on app start
+    // const consentAgreed = sessionStorage.getItem("consentAgreed");
+    // const consentRegion = sessionStorage.getItem("consentRegion");
 
-    if (consentAgreed !== "yes" || consentRegion !== tempregion) {
-      if (!window.location.pathname.includes("legal")) setShow(true);
-    }
+    // if (consentAgreed !== "yes" || consentRegion !== tempregion) {
+    //   if (!window.location.pathname.includes("legal")) setShow(true);
+    // }
 
     cookies();
   }, [region, setFlag, setInvestor, setRegion, setShow]);

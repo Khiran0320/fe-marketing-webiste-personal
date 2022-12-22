@@ -11,7 +11,6 @@ export default function HowToInvest({ content }) {
   const getContent = (type) => content.find((item) => item.type === type);
   const response = getContent("productsHowToInvest");
   const pageContent = response.data.items.map((item) => item.fields).sort((a, b) => a.sortOrder - b.sortOrder);
-  console.log(pageContent);
 
   return (
     <>

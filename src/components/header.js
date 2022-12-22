@@ -30,10 +30,12 @@ export default function Header() {
           id: product.fields.productIdName,
           logo: product.fields.productLogo.fields.file.url,
           name: product.fields.productName,
-          region: product.fields.productDomicile.map((i) => i.fields.regionOrCountryName),
+          region: product.fields.productDomicile.filter((i) => i.fields).map((i) => i.fields.regionOrCountryName),
         };
       });
-      products = products.filter((product) => product.region.includes(region));
+
+      // hides products menu if region doesnt exists
+      // products = products.filter((product) => product.region.includes(region));
 
       setProducts(products);
     };
@@ -41,9 +43,6 @@ export default function Header() {
   }, [region]);
 
   useEffect(() => {
-    let flag = region?.slice(0, 2).toLowerCase() || "eu";
-    if (flag === "un") flag = "gb";
-    setFlag(flag);
     setRegion(region);
     setUri(regionToURI(region));
 
@@ -116,32 +115,30 @@ export default function Header() {
                   </ul>
                 </li>
                 <li className="nav-item dropdown dropdown-hover">
-                  {products && products.length > 0 ? (
-                    <>
-                      <span onClick={() => checkConsent("")} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Products
-                      </span>
-                      <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
-                        <div className="test-item">
-                          {products &&
-                            products.map((product, index) => {
-                              return (
-                                <li key={index} className="pointer" onClick={() => checkConsent(product.id)}>
-                                  <span className="dropdown-item">
-                                    <img className="submenu-logo" src={`https:${product.logo}`} alt="" /> {product.name}
-                                  </span>
-                                </li>
-                              );
-                            })}
-                        </div>
-                        <Link href={`/${uri}/documents`} passHref>
-                          <a>
-                            <div className="documents-link mt-3">Documents</div>
-                          </a>
-                        </Link>
-                      </ul>
-                    </>
-                  ) : null}
+                  <>
+                    <span onClick={() => checkConsent("")} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Products
+                    </span>
+                    <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
+                      <div className="test-item">
+                        {products &&
+                          products.map((product, index) => {
+                            return (
+                              <li key={index} className="pointer" onClick={() => checkConsent(product.id)}>
+                                <span className="dropdown-item">
+                                  <img className="submenu-logo" src={`https:${product.logo}`} alt="" /> {product.name}
+                                </span>
+                              </li>
+                            );
+                          })}
+                      </div>
+                      <Link href={`/${uri}/documents`} passHref>
+                        <a>
+                          <div className="documents-link mt-3">Documents</div>
+                        </a>
+                      </Link>
+                    </ul>
+                  </>
                 </li>
                 <li className="nav-item dropdown dropdown-hover">
                   <span className="nav-link dropdown-toggle" onClick={() => route(`/${uri}/services`)} id="navbarDropdown-22" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -214,10 +211,10 @@ export default function Header() {
             <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
           </div>
           <div className="region mx-2 pointer d-none d-xl-block" onClick={showConsent}>
-            {flag === "xx" && region.toLowerCase() === "united states" ? <span className={`fi fi-us`}></span> : null}
-            {flag === "xx" && region.toLowerCase() === "united kingdom" ? <span className={`fi fi-gb`}></span> : null}
-            {flag === "xx" || (flag === "re" && region.toLowerCase() === "rest of the world") ? <span className={`fi fi-un`}></span> : null}
-            {flag !== "xx" && flag !== "re" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
+            {region.toLowerCase() === "united states" ? <span className={`fi fi-us`}></span> : null}
+            {region.toLowerCase() === "united kingdom" ? <span className={`fi fi-gb`}></span> : null}
+            {region.toLowerCase() === "Other Country" ? <span className={`fi fi-un`}></span> : null}
+            {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
           </div>
 
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">

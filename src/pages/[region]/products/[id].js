@@ -5,6 +5,7 @@ import { fetchContent } from "@lib/contenful";
 import { getRegions } from "@utils/regions";
 import { useAtom } from "jotai";
 import Head from "next/head";
+import Image from "next/image";
 import Link from "next/link";
 import useSWR from "swr";
 const md = require("markdown-it")({
@@ -15,6 +16,7 @@ import { consentAtom, consentExtraAtom, excludeRegion, regionAtom, uriAction } f
 
 // charts
 import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Title, Tooltip } from "chart.js";
+import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { Line } from "react-chartjs-2";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
@@ -25,14 +27,19 @@ export default function Product({ product, documentation }) {
   const [extra, setExtra] = useAtom(consentExtraAtom);
   const [excluded, setExcluded] = useAtom(excludeRegion);
   const [uri, setUri] = useAtom(uriAction);
+  const router = useRouter();
 
   // dynamodb data fetcher
   const fetcher = (url) => fetch(url).then((res) => res.json());
 
   useEffect(() => {
+    const exitingFunction = () => setShow(false);
+    router.events.on("routeChangeComplete", exitingFunction);
+
     let decline = "";
+    const consentAgreed = sessionStorage.getItem("consentAgreed");
     const investorType = sessionStorage.getItem("consentInvestor");
-    const correctRegion = product.productDomicile.find((p) => p.fields.regionOrCountryName === region);
+    const correctRegion = product.productDomicile.filter((p) => p.fields).find((p) => p.fields.regionOrCountryName === region);
     const correctInvestorType = product.productUsers.find((p) => p.fields.userType === investorType);
 
     const loadContent = async () => {
@@ -41,29 +48,34 @@ export default function Product({ product, documentation }) {
       decline = content.data[0].fields.consentProductDecline;
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
 
-      if (region !== null && !correctRegion) {
-        // blur page and add overflow hidden
+      if (consentAgreed === null && region !== null && correctRegion) {
         setShow(true);
-        setExcluded(region);
-        setExtra(decline);
-        document.body.classList.add("has-modal-open");
-      } else if (investorType !== null && !correctInvestorType) {
-        setShow(true);
-        setExcluded(investorType);
-        setExtra(decline);
-        document.body.classList.add("has-modal-open");
-      } else if (region !== null && !correctRegion && investorType !== null && !correctInvestorType) {
-        setShow(true);
-        setExcluded(investorType);
-        setExtra(decline);
         document.body.classList.add("has-modal-open");
       } else {
-        setExcluded(null);
-        setExtra(null);
+        if (consentAgreed === null && region !== null && !correctRegion) {
+          // blur page and add overflow hidden
+          setShow(true);
+          setExcluded(region);
+          setExtra(decline);
+          document.body.classList.add("has-modal-open");
+        } else if (consentAgreed === null && investorType !== null && !correctInvestorType) {
+          setShow(true);
+          setExcluded(investorType);
+          setExtra(decline);
+          document.body.classList.add("has-modal-open");
+        } else if (consentAgreed === null && region !== null && !correctRegion && investorType !== null && !correctInvestorType) {
+          setShow(true);
+          setExcluded(investorType);
+          setExtra(decline);
+          document.body.classList.add("has-modal-open");
+        } else {
+          setExcluded(null);
+          setExtra(null);
+        }
       }
     };
     loadContent();
-  }, [product.productDomicile, product.productUsers, region, setExcluded, setExtra, setRegion, setShow]);
+  }, [product.productDomicile, product.productUsers, region, router.events, setExcluded, setExtra, setRegion, setShow]);
 
   const options = {
     responsive: true,
@@ -165,7 +177,7 @@ export default function Product({ product, documentation }) {
           <title>Fineqia - Products - {product.productName}</title>
         </Head>
         <Layout darkModeFooter={true}>
-          <div className={`position-relative pt-5 ${excluded ? "has-blur" : null}`}>
+          <div className={`position-relative pt-5 has-blur ${show ? "has-blur" : "no-blur"}`}>
             <div className="product-hero mt-5 pb-4">
               <div className="p-2" style={{ background: "#f99172", color: "black", fontSize: "0.8em", fontWeight: "bold" }}>
                 <div className="container text-justify">{product.productsWarning}</div>
@@ -174,7 +186,8 @@ export default function Product({ product, documentation }) {
                 <Breadcrumb />
                 <div className="position-relative zindex-5"></div>
                 <div className="d-flex pb-2">
-                  <span className="badge fc-black fw-bold bg-white fs-xl me-2" style={{ width: "135px" }}>
+                  <Image src={`https:${product.productLogo.fields.file.url}`} width={30} height={30} alt={product.productTicker} />
+                  <span className="badge fc-black fw-bold bg-white fs-xl me-2 ms-2" style={{ width: "97px" }}>
                     {product.productTicker}
                   </span>
                 </div>
@@ -234,7 +247,7 @@ export default function Product({ product, documentation }) {
                                 <td>{formatter.format(entries[0]["nav-per-unit"])}</td>
                               </tr>
                               <tr>
-                                <td>Securities Outstanding</td>
+                                <td>Notes Outstanding</td>
                                 <td>{formatter.format(entries[0]["securities-outstanding"]).split("$")[1]}</td>
                               </tr>
                             </tbody>
@@ -307,7 +320,7 @@ export default function Product({ product, documentation }) {
                               </ul>
                             </li>
                           ) : (
-                            <li className="nav-item">
+                            <li key={index} className="nav-item">
                               <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
                                 <span className="nav-link pointer">
                                   <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>

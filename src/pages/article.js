@@ -86,7 +86,6 @@ export default function Article({ article, host }) {
 
 export const getServerSideProps = async ({ req, query }) => {
   let news = await fetchAllNews();
-  console.log(query.id);
   // map news items so we pull correct image assets as well
   news = news
     .map((item) => {

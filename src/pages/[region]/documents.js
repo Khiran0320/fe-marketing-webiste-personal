@@ -9,6 +9,7 @@ const md = require("markdown-it")({
 
 import { consentAtom, consentExtraAtom, excludeRegion, regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
+import { useRouter } from "next/router";
 
 export default function Documents({ categories, documents }) {
   const [region, setRegion] = useAtom(regionAtom);
@@ -17,6 +18,7 @@ export default function Documents({ categories, documents }) {
   const [excluded, setExcluded] = useAtom(excludeRegion);
   const [pickedDocuments, setPickedDocuments] = useState(documents.filter((doc) => doc.category === categories[0]));
   const [category, setCategory] = useState(categories[0]);
+  const router = useRouter();
   categories = categories.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
 
   const pickDocuments = (filterCategory) => {
@@ -40,26 +42,40 @@ export default function Documents({ categories, documents }) {
   const filteredCategories = [...new Set(categoryHasDocumentsInRegion(categories, documents).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())))];
 
   useEffect(() => {
+    const exitingFunction = () => setShow(false);
+    router.events.on("routeChangeComplete", exitingFunction);
+
     let decline = "";
+    const consentAgreed = sessionStorage.getItem("consentAgreed");
+    const investorType = sessionStorage.getItem("consentInvestor");
+
     const loadContent = async () => {
       const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
       const content = await contentItems.json();
       decline = content.data[0].fields.consentProductDecline;
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
 
-      if (filteredCategories.length === 0) {
+      if (consentAgreed === null && filteredCategories.length != 0) {
         setShow(true);
-        setExcluded(region);
-        setExtra(decline);
         document.body.classList.add("has-modal-open");
+      } else {
+        if (consentAgreed === null && filteredCategories.length === 0) {
+          setShow(true);
+          setExcluded(region);
+          setExtra(decline);
+          document.body.classList.add("has-modal-open");
+        } else {
+          setExcluded(null);
+          setExtra(null);
+        }
       }
     };
     loadContent();
-  }, [categories, documents, filteredCategories.length, region, setExcluded, setExtra, setShow]);
+  }, [categories, documents, filteredCategories.length, region, router.events, setExcluded, setExtra, setShow]);
 
   return (
     <Layout darkModeFooter={true} className="position-relative">
-      <div className={`position-relative pt-5 ${excluded ? "has-blur" : null}`}>
+      <div className={`position-relative pt-5 has-blur ${show ? "has-blur" : "no-blur"}`}>
         <div className="position-relative  pt-5">
           <div className="heading position-relative">
             <div className="overlay"></div>
@@ -185,7 +201,7 @@ export const getStaticProps = async () => {
       language: doc.fields.documentationLanguage[0] || null,
       published: doc.fields.documentationPublishedDate || null,
       investor: doc.fields.documentationUsers ? doc.fields.documentationUsers.map((r) => r.fields.userType) : [],
-      region: doc.fields.documentationRegion ? doc.fields.documentationRegion.map((r) => r.fields.regionOrCountryName) : [],
+      region: doc.fields.documentationRegion ? doc.fields.documentationRegion.filter((r) => r.fields).map((r) => r.fields.regionOrCountryName) : [],
     };
   });
 

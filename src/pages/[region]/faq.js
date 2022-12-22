@@ -74,7 +74,7 @@ export const getStaticProps = async () => {
       question: d.faq || "",
       answer: d.faqAnswer.content[0].content[0].value || "",
       sortOrder: d.sortOrder,
-      region: d.faqRegion.map((r) => r.fields.regionOrCountryName),
+      region: d.faqRegion.filter((r) => r.fields).map((r) => r.fields.regionOrCountryName),
     }));
   content = groupBy(content, "category");
   content = Object.fromEntries(Object.entries(content).sort());

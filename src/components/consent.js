@@ -72,8 +72,8 @@ export default function Conesnt({ visible }) {
             <div className="modal-header">
               <div>
                 <h3>Consent Preferences</h3>
-                <p>{content && content.consentDescription}</p>
-                {extra && <small style={{ color: "#f16f47" }}>{extra}</small>}
+                <p style={{ marginBottom: "0" }}>{content && content.consentDescription}</p>
+                {extra && <small style={{ color: "#f16f47", marginTop: "15px", display: "block" }}>{extra}</small>}
               </div>
             </div>
 
@@ -92,6 +92,9 @@ export default function Conesnt({ visible }) {
                           </option>
                         ))}
                     </select>
+                    <small className="form-text text-muted" style={{ padding: "0 5px" }}>
+                      Note: Please select the option &quot;Other Country&quot; if your country is not listed
+                    </small>
                   </div>
                 </div>
                 <div className="mb-5">
