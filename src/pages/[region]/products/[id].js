@@ -51,27 +51,30 @@ export default function Product({ product, documentation }) {
       if (consentAgreed === null && region !== null && correctRegion) {
         setShow(true);
         document.body.classList.add("has-modal-open");
+      } else if (consentAgreed !== null && region !== null && !correctRegion) {
+        console.log("agreed region not valid", region, decline);
+        setShow(true);
+        setExcluded(region);
+        setExtra(decline);
+        document.body.classList.add("has-modal-open");
+      } else if (consentAgreed === null && region !== null && !correctRegion) {
+        setShow(true);
+        setExcluded(region);
+        setExtra(decline);
+        document.body.classList.add("has-modal-open");
+      } else if (consentAgreed === null && investorType !== null && !correctInvestorType) {
+        setShow(true);
+        setExcluded(investorType);
+        setExtra(decline);
+        document.body.classList.add("has-modal-open");
+      } else if (consentAgreed === null && region !== null && !correctRegion && investorType !== null && !correctInvestorType) {
+        setShow(true);
+        setExcluded(investorType);
+        setExtra(decline);
+        document.body.classList.add("has-modal-open");
       } else {
-        if (consentAgreed === null && region !== null && !correctRegion) {
-          // blur page and add overflow hidden
-          setShow(true);
-          setExcluded(region);
-          setExtra(decline);
-          document.body.classList.add("has-modal-open");
-        } else if (consentAgreed === null && investorType !== null && !correctInvestorType) {
-          setShow(true);
-          setExcluded(investorType);
-          setExtra(decline);
-          document.body.classList.add("has-modal-open");
-        } else if (consentAgreed === null && region !== null && !correctRegion && investorType !== null && !correctInvestorType) {
-          setShow(true);
-          setExcluded(investorType);
-          setExtra(decline);
-          document.body.classList.add("has-modal-open");
-        } else {
-          setExcluded(null);
-          setExtra(null);
-        }
+        setExcluded(null);
+        setExtra(null);
       }
     };
     loadContent();

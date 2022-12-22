@@ -57,7 +57,8 @@ function MyApp({ Component, pageProps }) {
     }
 
     const locate = location.pathname.split("/")[1];
-    if (locate === "ca") {
+
+    if (locate === "ca" || !locate) {
       setRegion("Canada");
       setFlag("ca");
     }
