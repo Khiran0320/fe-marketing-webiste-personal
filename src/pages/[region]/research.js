@@ -114,63 +114,69 @@ export default function Research({ itemsHome, items, categories }) {
                     </Masonry>
                   </div>
                 </div>
-                <aside className="col-xl-3 col-lg-4">
-                  <div className="offcanvas offcanvas-end offcanvas-expand-lg" id="blog-sidebar" tabIndex="-1">
-                    <div className="offcanvas-header border-bottom">
-                      <h3 className="offcanvas-title fs-lg">Sidebar</h3>
-                      <button type="button" className="btn-close" data-bs-dismiss="offcanvas"></button>
-                    </div>
-
-                    <div className="offcanvas-body">
-                      <form className="input-group mb-4">
-                        <input type="text" placeholder="Search" onChange={searchItems} className="form-control rounded pe-5" />
-                        <i className="bx bx-search position-absolute top-50 end-0 translate-middle-y me-3 fs-lg zindex-5"></i>
-                      </form>
-
-                      <div className="card card-body mb-4">
-                        <h3 className="h5">Categories</h3>
-                        <ul className="nav flex-column fs-sm">
-                          {/* category item */}
-                          <li className="nav-item mb-1 pointer" onClick={() => pick(null)}>
-                            <span className="nav-link py-1 px-0">
-                              All <span className="fw-normal opacity-60 ms-1">(3)</span>
-                            </span>
-                          </li>
-                          {categories &&
-                            categories.ids
-                              .sort((a, b) => categories.counts[b] - categories.counts[a])
-                              .map((category, index) => {
-                                return (
-                                  <li key={index} className="nav-item mb-1 pointer" onClick={() => pick(category)}>
-                                    <span className="nav-link py-1 px-0">
-                                      {category} <span className="fw-normal opacity-60 ms-1">({categories.counts[category]})</span>
-                                    </span>
-                                  </li>
-                                );
-                              })}
-                        </ul>
+                {items[0] && items[0].researchName ? (
+                  <aside className="col-xl-3 col-lg-4">
+                    <div className="offcanvas offcanvas-end offcanvas-expand-lg" id="blog-sidebar" tabIndex="-1">
+                      <div className="offcanvas-header border-bottom">
+                        <h3 className="offcanvas-title fs-lg">Sidebar</h3>
+                        <button type="button" className="btn-close" data-bs-dismiss="offcanvas"></button>
                       </div>
 
-                      <div className="card card-body border-0 position-relative mb-4">
-                        <span className="position-absolute top-0 start-0 w-100 h-100 bg-gradient-primary opacity-10 rounded-3"></span>
-                        <div className="position-relative zindex-2">
-                          <h3 className="h5">Popular</h3>
-                          <ul className="list-unstyled mb-0">
-                            {/* popular item */}
-                            <li className="dpb-3 mb-3">
-                              <h4 className="h6 mb-2">
-                                <a href="#">{items[0].researchName}</a>
-                              </h4>
-                              <div className="d-flex align-items-center text-muted pt-1">
-                                <div className="fs-xs pe-3 me-3">{items[0].reportDate}</div>
-                              </div>
+                      <div className="offcanvas-body">
+                        <form className="input-group mb-4">
+                          <input type="text" placeholder="Search" onChange={searchItems} className="form-control rounded pe-5" />
+                          <i className="bx bx-search position-absolute top-50 end-0 translate-middle-y me-3 fs-lg zindex-5"></i>
+                        </form>
+
+                        <div className="card card-body mb-4">
+                          <h3 className="h5">Categories</h3>
+                          <ul className="nav flex-column fs-sm">
+                            {/* category item */}
+                            <li className="nav-item mb-1 pointer" onClick={() => pick(null)}>
+                              <span className="nav-link py-1 px-0">
+                                All <span className="fw-normal opacity-60 ms-1">(3)</span>
+                              </span>
                             </li>
+                            {categories &&
+                              categories.ids
+                                .sort((a, b) => categories.counts[b] - categories.counts[a])
+                                .map((category, index) => {
+                                  return (
+                                    <li key={index} className="nav-item mb-1 pointer" onClick={() => pick(category)}>
+                                      <span className="nav-link py-1 px-0">
+                                        {category} <span className="fw-normal opacity-60 ms-1">({categories.counts[category]})</span>
+                                      </span>
+                                    </li>
+                                  );
+                                })}
                           </ul>
+                        </div>
+
+                        <div className="card card-body border-0 position-relative mb-4">
+                          <span className="position-absolute top-0 start-0 w-100 h-100 bg-gradient-primary opacity-10 rounded-3"></span>
+                          <div className="position-relative zindex-2">
+                            <h3 className="h5">Popular</h3>
+                            <ul className="list-unstyled mb-0">
+                              {/* popular item */}
+                              <li className="dpb-3 mb-3">
+                                <h4 className="h6 mb-2">
+                                  <a href="#">{items[0] && items[0].researchName}</a>
+                                </h4>
+                                <div className="d-flex align-items-center text-muted pt-1">
+                                  <div className="fs-xs pe-3 me-3">{items[0] && items[0].reportDate}</div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
                         </div>
                       </div>
                     </div>
+                  </aside>
+                ) : (
+                  <div className="d-flex justify-content-center" style={{ maxWidth: "640px", marginBottom: "-50px" }}>
+                    <h6>{itemsHome[0].noResearchItemsMessage}</h6>
                   </div>
-                </aside>
+                )}
               </div>
             </section>
           </div>

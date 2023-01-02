@@ -36,13 +36,13 @@ export default function ThemeSwitcher() {
   });
 
   return (
-    <div className="form-check form-switch mode-switch pe-lg-1 ms-auto me-4" data-bs-toggle="mode">
+    <div className="form-check form-switch mode-switch pe-lg-1 ms-auto me-4" data-bs-toggle="mode" style={{ marginTop: "3px" }}>
       <input type="checkbox" className="form-check-input pointer" id="theme-mode" />
       <label className="form-check-label d-none d-sm-block" htmlFor="theme-mode">
-        Light
+        <i className="bx bx-sun fs-xl"></i>
       </label>
       <label className="form-check-label d-none d-sm-block" htmlFor="theme-mode">
-        Dark
+        <i className="bx bx-moon fs-xl"></i>
       </label>
     </div>
   );

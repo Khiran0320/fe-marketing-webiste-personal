@@ -16,7 +16,7 @@ export default function Breadcrumb() {
   }, [region, setUri]);
 
   return (
-    <nav className="pt-md-2 pt-lg-3 pb-4 mb-xl-4" aria-label="breadcrumb">
+    <nav className="pt-md-2 pt-lg-3 pb-4" aria-label="breadcrumb">
       <ol className="breadcrumb mb-0">
         {route === "[region]/documents" ? (
           <>

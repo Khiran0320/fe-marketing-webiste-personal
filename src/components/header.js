@@ -77,8 +77,8 @@ export default function Header() {
   return (
     <>
       {showAlert ? <Updates show={setShowAlert} func={dismiss} /> : null}
-      <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : null} ${scroll ? "navbar-stuck" : ""} `}>
-        <div className="container px-3">
+      <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : ""} ${scroll ? "navbar-stuck" : ""}`}>
+        <div className="container">
           <Logo link={true} region={region} />
           <div id="navbarNav" className="offcanvas offcanvas-end">
             <div className="offcanvas-header border-bottom">
@@ -207,22 +207,24 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="region border-end border-2 d-none d-xl-block">
-            <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
-          </div>
-          <div className="region mx-2 pointer d-none d-xl-block" onClick={showConsent}>
-            {region.toLowerCase() === "united states" ? <span className={`fi fi-us`}></span> : null}
-            {region.toLowerCase() === "united kingdom" ? <span className={`fi fi-gb`}></span> : null}
-            {region.toLowerCase() === "Other Country" ? <span className={`fi fi-un`}></span> : null}
-            {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
+          <div className="d-flex flex-row me-3">
+            <div className="region border-end border-2 d-none d-xl-block">
+              <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
+            </div>
+            <div className="region mx-2 pointer d-none d-xl-block" onClick={showConsent}>
+              {region.toLowerCase() === "united states" ? <span className={`fi fi-us`}></span> : null}
+              {region.toLowerCase() === "united kingdom" ? <span className={`fi fi-gb`}></span> : null}
+              {region.toLowerCase() === "Other Country" ? <span className={`fi fi-un`}></span> : null}
+              {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
+            </div>
           </div>
 
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
-        </div>
 
-        <ThemeSwitcher />
+          <ThemeSwitcher />
+        </div>
       </header>
     </>
   );

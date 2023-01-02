@@ -29,6 +29,8 @@ export default function Product({ product, documentation }) {
   const [uri, setUri] = useAtom(uriAction);
   const router = useRouter();
 
+  console.log(documentation);
+
   // dynamodb data fetcher
   const fetcher = (url) => fetch(url).then((res) => res.json());
 
@@ -188,22 +190,24 @@ export default function Product({ product, documentation }) {
               <div className="container pt-3">
                 <Breadcrumb />
                 <div className="position-relative zindex-5"></div>
-                <div className="d-flex pb-2">
-                  <Image src={`https:${product.productLogo.fields.file.url}`} width={30} height={30} alt={product.productTicker} />
-                  <span className="badge fc-black fw-bold bg-white fs-xl me-2 ms-2" style={{ width: "97px" }}>
-                    {product.productTicker}
-                  </span>
-                </div>
-                {product.productCategory && product.productCategory.length > 0 ? <div className="empty-divider"></div> : null}
-                <div className="d-flex pb-4">
-                  {product.productCategory &&
-                    product.productCategory.map((category) => {
-                      return (
-                        <span key={category} className="badge  tag-badge  dark-mode bg-dark fs-sm me-2">
-                          {category}
-                        </span>
-                      );
-                    })}
+                <div className="d-flex mb-1 flex-row">
+                  <Image src={`https:${product.productLogo.fields.file.url}`} width={80} height={80} alt={product.productTicker} />
+                  <div className="d-flex flex-column ms-3 mt-4">
+                    <h2 className="badge dark-mode fc-black fw-bold bg-white fs-xl mb-2" style={{ width: "135px" }}>
+                      {product.productTicker}
+                    </h2>
+                    {product.productCategory && product.productCategory.length > 0 ? <div className="empty-divider"></div> : null}
+                    <div className="d-flex pb-4">
+                      {product.productCategory &&
+                        product.productCategory.map((category) => {
+                          return (
+                            <span key={category} className="badge tag-badge dark-mode bg-dark fs-sm me-2">
+                              {category}
+                            </span>
+                          );
+                        })}
+                    </div>
+                  </div>
                 </div>
 
                 <h1>{product.productName}</h1>
@@ -297,42 +301,95 @@ export default function Product({ product, documentation }) {
 
                 <nav className="mb-5 product-subnav">
                   <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
-                    {documentation &&
-                      documentation
-                        .filter((doc) => doc.fields.displayOnProducts)
-                        .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
-                        .map((doc, index) => {
-                          return doc.fields.documentationFile.length > 1 ? (
-                            <li className="nav-item dropdown dropdown-hover" key={index}>
-                              <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                <span>{doc.fields.displayName}</span>
-                              </a>
-                              <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
-                                {doc.fields.documentationFile.map((file, index) => {
-                                  return (
-                                    <li key={index} className="py-1">
-                                      <Link href={`https:${file.fields.file.url}`} passHref>
-                                        <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
-                                          <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
-                                        </a>
-                                      </Link>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            </li>
-                          ) : (
-                            <li key={index} className="nav-item">
-                              <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
-                                <span className="nav-link pointer">
-                                  <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                  <span>{doc.fields.displayName}</span>
-                                </span>
-                              </Link>
-                            </li>
-                          );
-                        })}
+                    {/* coreProductDocumentation = true */}
+                    <li className="nav-item dropdown dropdown-hover">
+                      <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Core Documents
+                      </a>
+                      <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
+                        {documentation &&
+                          documentation
+                            .filter((doc) => doc.fields.displayOnProducts && doc.fields.coreProductDocumentation)
+                            .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
+                            .map((doc, index) => {
+                              return doc.fields.documentationFile.length > 1 ? (
+                                <li className="nav-item dropdown dropdown-hover" key={index}>
+                                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                    <span>{doc.fields.displayName}</span>
+                                  </a>
+                                  <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1-1">
+                                    {doc.fields.documentationFile.map((file, index) => {
+                                      return (
+                                        <li key={index} className="py-1">
+                                          <Link href={`https:${file.fields.file.url}`} passHref>
+                                            <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
+                                              <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
+                                            </a>
+                                          </Link>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </li>
+                              ) : (
+                                <li key={index} className="nav-item px-3">
+                                  <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
+                                    <span className="nav-link pointer">
+                                      <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                      <span>{doc.fields.displayName}</span>
+                                    </span>
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                      </ul>
+                    </li>
+
+                    {/* coreProductDocumentation = false */}
+                    <li className="nav-item dropdown dropdown-hover">
+                      <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Other Documents
+                      </a>
+                      <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2">
+                        {documentation &&
+                          documentation
+                            .filter((doc) => doc.fields.displayOnProducts && !doc.fields.coreProductDocumentation)
+                            .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
+                            .map((doc, index) => {
+                              return doc.fields.documentationFile.length > 1 ? (
+                                <li className="nav-item dropdown dropdown-hover" key={index}>
+                                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                    <span>{doc.fields.displayName}</span>
+                                  </a>
+                                  <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2-2">
+                                    {doc.fields.documentationFile.map((file, index) => {
+                                      return (
+                                        <li key={index} className="py-1">
+                                          <Link href={`https:${file.fields.file.url}`} passHref>
+                                            <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
+                                              <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
+                                            </a>
+                                          </Link>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </li>
+                              ) : (
+                                <li key={index} className="nav-item px-3">
+                                  <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
+                                    <span className="nav-link pointer">
+                                      <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                      <span>{doc.fields.displayName}</span>
+                                    </span>
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                      </ul>
+                    </li>
                   </ul>
                 </nav>
 
@@ -342,8 +399,13 @@ export default function Product({ product, documentation }) {
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
 
                   {/* Chart */}
-                  <h2 className="h3 pt-5 pb-md-2 pb-lg-3 heading-orange">Market Performance</h2>
-                  <Line options={options} data={graph} />
+                  {product.productMarketPerformanceVisibility && (
+                    <>
+                      <h2 className="h3 pt-5 pb-md-2 pb-lg-3 heading-orange">Market Performance</h2>
+                      <Line options={options} data={graph} />
+                      <small className="prose prose-slate mt-3 d-block fs-xs" dangerouslySetInnerHTML={{ __html: md.render(product.productMarketPerformanceSourceAndMessage) }}></small>
+                    </>
+                  )}
 
                   <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Features & Benefits</h2>
                   <div className="steps steps-sm">
