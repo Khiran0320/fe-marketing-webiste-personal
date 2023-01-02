@@ -47,6 +47,10 @@
   border-right: 2px solid white;
 }
 
+.dark-mode .fc-black {
+  color: black !important;
+}
+
 .logo {
   position: relative;
   z-index: 9999999;
@@ -81,7 +85,7 @@ section a {
 }
 
 .has-alert {
-  top: 50px !important;
+  top: 60px !important;
 }
 
 .navbar-stuck.has-alert {
@@ -1043,7 +1047,7 @@ a.read-more-home:hover {
   color: #27213e;
   text-align: center;
   font-weight: bold;
-  border-bottom: 3px dotted #27213e;
+  border-bottom: 2px dotted #27213e;
   font-size: 1em;
 }
 
