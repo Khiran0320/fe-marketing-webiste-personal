@@ -921,6 +921,15 @@ a.read-more-home:hover {
   text-align: right;
 }
 
+.product-subnav {
+  background-color: #dddddd;
+  border-radius: 0.5rem;
+}
+
+.dark-mode .product-subnav {
+  background-color: #2b2738;
+}
+
 .side-table.info tr td:nth-child(odd) {
   text-align: left;
 }
@@ -947,9 +956,30 @@ a.read-more-home:hover {
   display: flex;
   flex-direction: row;
   gap: 30px;
-  padding-left: 0;
   margin-bottom: 0;
   list-style: none;
+}
+
+.dark-mode .navbar-product .nav-item.dropdown:hover {
+  background-color: #f99172;
+  cursor: pointer;
+}
+.navbar-product .nav-item.dropdown:hover {
+  background-color: #141022;
+  cursor: pointer;
+}
+
+.navbar-product .nav-item.dropdown:hover a {
+  color: white;
+}
+
+.dark-mode .navbar-product .nav-item.dropdown:hover a {
+  color: black;
+}
+
+.navbar-product .nav-item {
+  padding: 10px 20px;
+  border-radius: 0.5rem;
 }
 
 .greyscale-partners {

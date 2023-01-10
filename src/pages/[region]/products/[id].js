@@ -29,8 +29,6 @@ export default function Product({ product, documentation }) {
   const [uri, setUri] = useAtom(uriAction);
   const router = useRouter();
 
-  console.log(documentation);
-
   // dynamodb data fetcher
   const fetcher = (url) => fetch(url).then((res) => res.json());
 
@@ -299,102 +297,102 @@ export default function Product({ product, documentation }) {
                   </div>
                 </aside>
 
-                <nav className="mb-5 product-subnav">
-                  <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
-                    {/* coreProductDocumentation = true */}
-                    <li className="nav-item dropdown dropdown-hover">
-                      <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Core Documents
-                      </a>
-                      <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
-                        {documentation &&
-                          documentation
-                            .filter((doc) => doc.fields.displayOnProducts && doc.fields.coreProductDocumentation)
-                            .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
-                            .map((doc, index) => {
-                              return doc.fields.documentationFile.length > 1 ? (
-                                <li className="nav-item dropdown dropdown-hover" key={index}>
-                                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                    <span>{doc.fields.displayName}</span>
-                                  </a>
-                                  <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1-1">
-                                    {doc.fields.documentationFile.map((file, index) => {
-                                      return (
-                                        <li key={index} className="py-1">
-                                          <Link href={`https:${file.fields.file.url}`} passHref>
-                                            <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
-                                              <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
-                                            </a>
-                                          </Link>
-                                        </li>
-                                      );
-                                    })}
-                                  </ul>
-                                </li>
-                              ) : (
-                                <li key={index} className="nav-item px-3">
-                                  <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
-                                    <span className="nav-link pointer">
-                                      <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                      <span>{doc.fields.displayName}</span>
-                                    </span>
-                                  </Link>
-                                </li>
-                              );
-                            })}
-                      </ul>
-                    </li>
-
-                    {/* coreProductDocumentation = false */}
-                    <li className="nav-item dropdown dropdown-hover">
-                      <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Other Documents
-                      </a>
-                      <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2">
-                        {documentation &&
-                          documentation
-                            .filter((doc) => doc.fields.displayOnProducts && !doc.fields.coreProductDocumentation)
-                            .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
-                            .map((doc, index) => {
-                              return doc.fields.documentationFile.length > 1 ? (
-                                <li className="nav-item dropdown dropdown-hover" key={index}>
-                                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                    <span>{doc.fields.displayName}</span>
-                                  </a>
-                                  <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2-2">
-                                    {doc.fields.documentationFile.map((file, index) => {
-                                      return (
-                                        <li key={index} className="py-1">
-                                          <Link href={`https:${file.fields.file.url}`} passHref>
-                                            <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
-                                              <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
-                                            </a>
-                                          </Link>
-                                        </li>
-                                      );
-                                    })}
-                                  </ul>
-                                </li>
-                              ) : (
-                                <li key={index} className="nav-item px-3">
-                                  <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
-                                    <span className="nav-link pointer">
-                                      <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                      <span>{doc.fields.displayName}</span>
-                                    </span>
-                                  </Link>
-                                </li>
-                              );
-                            })}
-                      </ul>
-                    </li>
-                  </ul>
-                </nav>
-
                 {/* Content */}
                 <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5">
+                  <nav className="mb-5 product-subnav">
+                    <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
+                      {/* coreProductDocumentation = true */}
+                      <li className="nav-item dropdown dropdown-hover">
+                        <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                          Core Documents
+                        </a>
+                        <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
+                          {documentation &&
+                            documentation
+                              .filter((doc) => doc.fields.displayOnProducts && doc.fields.coreProductDocumentation)
+                              .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
+                              .map((doc, index) => {
+                                return doc.fields.documentationFile.length > 1 ? (
+                                  <li className="nav-item dropdown dropdown-hover" key={index}>
+                                    <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                      <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                      <span>{doc.fields.displayName}</span>
+                                    </a>
+                                    <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1-1">
+                                      {doc.fields.documentationFile.map((file, index) => {
+                                        return (
+                                          <li key={index} className="py-1">
+                                            <Link href={`https:${file.fields.file.url}`} passHref>
+                                              <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
+                                                <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
+                                              </a>
+                                            </Link>
+                                          </li>
+                                        );
+                                      })}
+                                    </ul>
+                                  </li>
+                                ) : (
+                                  <li key={index} className="nav-item px-3">
+                                    <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
+                                      <span className="nav-link pointer">
+                                        <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                        <span>{doc.fields.displayName}</span>
+                                      </span>
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                        </ul>
+                      </li>
+
+                      {/* coreProductDocumentation = false */}
+                      <li className="nav-item dropdown dropdown-hover">
+                        <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                          Other Documents
+                        </a>
+                        <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2">
+                          {documentation &&
+                            documentation
+                              .filter((doc) => doc.fields.displayOnProducts && !doc.fields.coreProductDocumentation)
+                              .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
+                              .map((doc, index) => {
+                                return doc.fields.documentationFile.length > 1 ? (
+                                  <li className="nav-item dropdown dropdown-hover" key={index}>
+                                    <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                      <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                      <span>{doc.fields.displayName}</span>
+                                    </a>
+                                    <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2-2">
+                                      {doc.fields.documentationFile.map((file, index) => {
+                                        return (
+                                          <li key={index} className="py-1">
+                                            <Link href={`https:${file.fields.file.url}`} passHref>
+                                              <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
+                                                <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
+                                              </a>
+                                            </Link>
+                                          </li>
+                                        );
+                                      })}
+                                    </ul>
+                                  </li>
+                                ) : (
+                                  <li key={index} className="nav-item px-3">
+                                    <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
+                                      <span className="nav-link pointer">
+                                        <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
+                                        <span>{doc.fields.displayName}</span>
+                                      </span>
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                        </ul>
+                      </li>
+                    </ul>
+                  </nav>
+
                   <h2 className="h3 pb-md-2 pb-lg-3 heading-orange">Description</h2>
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
 
