@@ -833,3 +833,45 @@ a.read-more-home:hover {
     top: 0;
   }
 }
+
+.fadeOut {
+  opacity: 0;
+
+  transition: opacity 0.5s;
+}
+.fadeIn {
+  opacity: 1;
+
+  transition: opacity 0.5s 0.5s;
+}
+
+.splash {
+  background: #a1bebf;
+  text-align: center;
+  z-index: 99999;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+}
+
+@keyframes svg-text-anim {
+  40% {
+    stroke-dashoffset: 0;
+    fill: transparent;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    fill: #a1bebf;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill: #a1bebf;
+  }
+}
