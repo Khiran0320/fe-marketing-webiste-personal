@@ -86,7 +86,7 @@ export default function Documents({ categories, documents }) {
               <h1 className="pb-3 pb-lg-4">Documents</h1>
             </div>
           </div>
-          <div className="container my-5 px-0 row mx-auto">
+          <div className="container my-5 px-0 row mx-auto docs-wrapper">
             <aside className="py-3 pe-5 col-lg-3 col-md-4 border-end">
               <div className="position-sticky top-0">
                 <ul className="list-unstyled w-auto mb-0 py-3 doc-cat-list">
