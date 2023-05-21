@@ -41,7 +41,7 @@ export default function Press({ content }) {
                             </div>
                             <div className="card-body">
                               <h3 className="h4">{item.fields.heading}</h3>
-                              <p>{item.fields.content.content[0].content[0].value}</p>
+                              <p>{item.fields.content?.content[0].content[0].value}</p>
                               <hr className="my-4"></hr>
                               <div className="d-flex press-footer">
                                 <div className="extra-info">

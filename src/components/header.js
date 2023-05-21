@@ -152,10 +152,22 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-                <li className="nav-item">
-                  <Link href={`/${uri}/press`} passHref>
-                    <span className="nav-link pointer">Press</span>
-                  </Link>
+                <li className="nav-item dropdown dropdown-hover">
+                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-21" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Press
+                  </a>
+                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-21">
+                    <li>
+                      <Link href={`/${uri}/press`} passHref>
+                        <a className="dropdown-item">Articles</a>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={`/${uri}/videos`} passHref>
+                        <a className="dropdown-item">Videos</a>
+                      </Link>
+                    </li>
+                  </ul>
                 </li>
 
                 <li className="nav-item dropdown dropdown-hover">
@@ -193,7 +205,7 @@ export default function Header() {
                 </li>
 
                 <hr style={{ margin: "10px 0" }} />
-                <li className="nav-item">
+                {/* <li className="nav-item">
                   <div className="region d-block d-xl-none">
                     <span className="bx bx-globe globe-mobile lead"></span> <span className="fw-bold px-2">EN</span>
                   </div>
@@ -202,16 +214,16 @@ export default function Header() {
                     {flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
                   </div>
                 </li>
-                <hr style={{ margin: "10px 0" }} />
+                <hr style={{ margin: "10px 0" }} /> */}
               </ul>
             </div>
           </div>
 
-          <div className="d-flex flex-row me-3">
-            <div className="region border-end border-2 d-none d-xl-block">
+          <div className="d-flex flex-row me-3 country-picker">
+            <div className="region border-end border-2 d-xl-block">
               <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
             </div>
-            <div className="region mx-2 pointer d-none d-xl-block" onClick={showConsent}>
+            <div className="region mx-2 pointer d-xl-block" onClick={showConsent}>
               {region.toLowerCase() === "united states" ? <span className={`fi fi-us`}></span> : null}
               {region.toLowerCase() === "united kingdom" ? <span className={`fi fi-gb`}></span> : null}
               {region.toLowerCase() === "Other Country" ? <span className={`fi fi-un`}></span> : null}

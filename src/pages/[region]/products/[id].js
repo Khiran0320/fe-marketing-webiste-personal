@@ -214,10 +214,10 @@ export default function Product({ product, documentation }) {
             </div>
 
             <section className="container mt-lg-4 mt-xl-5">
-              <div className="row">
+              <div className="row product-mega-wrapper">
                 {/* Sidebar */}
-                <aside className="col-lg-4 col-md-5 offset-xl-1 order-2 mb-5">
-                  <div style={{ marginTop: "-360px" }}></div>
+                <aside className="col-lg-4 col-md-5 offset-xl-1 order-2 mb-5 content-mega-wrapper">
+                  <div className="hide-mobile" style={{ marginTop: "-360px" }}></div>
                   <div className={`product-sidebar navbar-sticky position-sticky 0 pt-5`}>
                     <div>
                       <div className="card-header data-date">
@@ -298,7 +298,7 @@ export default function Product({ product, documentation }) {
                 </aside>
 
                 {/* Content */}
-                <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5">
+                <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5 content-mega-wrapper">
                   <nav className="mb-5 product-subnav">
                     <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
                       {/* coreProductDocumentation = true */}
