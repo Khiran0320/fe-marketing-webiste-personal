@@ -3,15 +3,19 @@ import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 import { getRegions } from "@utils/regions";
+import Image from "next/image";
+import { useState } from "react";
 
 export default function Videos({ content }) {
   const getContent = (type) => content.find((item) => item.type === type);
   const response = getContent("videos");
+  const [selectedVideo, setSelectedVideo] = useState(null);
+  const [hoverIndex, setHoverIndex] = useState(null);
 
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
-        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
+        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(/assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
           <div className="d-lg-none" style={{ height: "960px" }}></div>
           <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
         </div>
@@ -24,40 +28,35 @@ export default function Videos({ content }) {
             </div>
           </div>
 
-          <section className="mb-lg-5">
+          <section className="pb-lg-5">
             <div className="grid-container">
               {response.data.items.length > 0
-                ? response.data.items.map((videoItem, index) => {
-                    return (
-                      <div className="grid-item" key={index}>
-                        <img src={videoItem.fields.videoHomePicture.fields.file.url} alt="" />
-                        <div className="grid-item-content">
-                          <span>{videoItem.fields.videoTitle}</span>
+                ? response.data.items
+                    .sort((a, b) => new Date(b.fields.videoDateTime).getTime() - new Date(a.fields.videoDateTime).getTime())
+                    .map((videoItem, index) => {
+                      return (
+                        <div key={index} data-bs-toggle="modal" data-bs-target="#modalId" style={{ cursor: "pointer" }} onClick={() => setSelectedVideo(videoItem.fields.videoLink)} onMouseEnter={() => setHoverIndex(index)} onMouseLeave={() => setHoverIndex(index)}>
+                          <div className="grid-item">
+                            <div className="grid-item-inner">{hoverIndex === index ? videoItem.fields.videoLink.includes("youtube") ? <iframe src={`https://www.youtube.com/embed/${videoItem.fields.videoLink.match(/([a-z0-9_-]{11})/gim)[0]}?controls=0&autoplay=1&mute=1`} width={200} height={124}></iframe> : <iframe src={`https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${videoItem.fields.videoLink.split("/").pop()}`} width={200} height={124}></iframe> : <Image src={`https://${videoItem.fields.videoHomePicture.fields.file.url}`} alt="" width={200} height={113} layout="responsive" />}</div>
+                            <div className="grid-item-content">
+                              <span>{videoItem.fields.videoDescription}</span>
+                              <small>
+                                <img src="https://cdn-icons-png.flaticon.com/512/900/900782.png" style={{ marginRight: "5px", marginTop: "-0.8px" }} width={12} height={12} alt="" />
+                                {videoItem.fields.videoSource}
+                              </small>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })
+                      );
+                    })
                 : "No assets of type video found."}
-              <div className="grid-item">
-                <img src="http://images.ctfassets.net/f7s89bi4a9se/6UjWBHTfk0lOevVVBrwRO/a901304de4ad3d84f0fa88b5b9f5bb21/video_player_placeholder.gif" alt="" />
-                <div className="grid-item-content">
-                  <span>Title</span>
-                </div>
-              </div>
-              <div className="grid-item">
-                <img src="http://images.ctfassets.net/f7s89bi4a9se/6UjWBHTfk0lOevVVBrwRO/a901304de4ad3d84f0fa88b5b9f5bb21/video_player_placeholder.gif" alt="" />
-                <div className="grid-item-content">
-                  <span>Title</span>
-                </div>
-              </div>
-              <div className="grid-item">
-                <img src="http://images.ctfassets.net/f7s89bi4a9se/6UjWBHTfk0lOevVVBrwRO/a901304de4ad3d84f0fa88b5b9f5bb21/video_player_placeholder.gif" alt="" />
-                <div className="grid-item-content">
-                  <span>Title</span>
-                </div>
-              </div>
             </div>
           </section>
+        </div>
+      </div>
+      <div className="modal fade" id="modalId" tabIndex="-1" role="dialog">
+        <div className="modal-dialog modal-video-dialog modal-dialog-centered" role="document">
+          <div className="modal-content">{selectedVideo && <div className="video-modal-container">{selectedVideo.includes("youtube.com") ? <iframe src={`https://www.youtube.com/embed/${selectedVideo.match(/([a-z0-9_-]{11})/gim)[0]}?controls=1`} className="video"></iframe> : <iframe src={`https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${selectedVideo.split("/").pop()}`} className="video" allow="encrypted-media;"></iframe>}</div>}</div>
         </div>
       </div>
     </Layout>
