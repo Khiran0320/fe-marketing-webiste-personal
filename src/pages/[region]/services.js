@@ -25,7 +25,7 @@ export default function Services({ content }) {
           <Breadcrumb />
         </div>
         <h1 className="container pb-4 mt-n1 mt-lg-0">Services</h1>
-        <div className="zindex-1 position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}></div>
+        <div className="zindex-1 position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(/assets/img/Fineqia_Abstract_Widescreen_33.png)" }}></div>
 
         {items &&
           items.map((item, index) => {

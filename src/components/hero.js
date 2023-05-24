@@ -4,7 +4,7 @@ export default function Hero({ content }) {
   const content_items = content.data.items[0].fields;
 
   return (
-    <section style={{ backgroundImage: "url(assets/img/Fineqia_Abstract.png)", backgroundSize: "cover", backgroundPosition: "bottom" }} className="jarallax position-relative d-flex align-items-center bg-light mb-5 py-lg-5 pt-5 " data-jarallax data-img-position="0% 100%" data-speed="0.5">
+    <section style={{ backgroundImage: "url(/assets/img/Fineqia_Abstract.png)", backgroundSize: "cover", backgroundPosition: "bottom" }} className="jarallax position-relative d-flex align-items-center bg-light mb-5 py-lg-5 pt-5 " data-jarallax data-img-position="0% 100%" data-speed="0.5">
       <div className="container position-relative zindex-4 py-5">
         <div className="row justify-content-md-start justify-content-center">
           <div className="col-md-12 col-sm-8 order-md-1 order-2 d-flex flex-column justify-content-between mt-4 pt-2 text-md-start text-center">

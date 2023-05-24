@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import Logo from "@fragments/logo";
-import ThemeSwitcher from "@fragments/theme-switcher";
 import Updates from "@fragments/updates";
 import { consentAtom, flagAtom, investorAtom, regionAtom, uriAction } from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
@@ -17,7 +16,7 @@ export default function Header() {
   const [region, setRegion] = useAtom(regionAtom);
   const [investor, setInvestor] = useAtom(investorAtom);
   const [uri, setUri] = useAtom(uriAction);
-  const [showAlert, setShowAlert] = useState(true);
+  const [showAlert, setShowAlert] = useState(false);
   const [show, setShow] = useAtom(consentAtom);
   const router = useRouter();
   useEffect(() => {
@@ -115,32 +114,6 @@ export default function Header() {
                   </ul>
                 </li>
                 <li className="nav-item dropdown dropdown-hover">
-                  <>
-                    <span onClick={() => checkConsent("")} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                      Products
-                    </span>
-                    <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
-                      <div className="test-item">
-                        {products &&
-                          products.map((product, index) => {
-                            return (
-                              <li key={index} className="pointer" onClick={() => checkConsent(product.id)}>
-                                <span className="dropdown-item">
-                                  <img className="submenu-logo" src={`https:${product.logo}`} alt="" /> {product.name}
-                                </span>
-                              </li>
-                            );
-                          })}
-                      </div>
-                      <Link href={`/${uri}/documents`} passHref>
-                        <a>
-                          <div className="documents-link mt-3">Documents</div>
-                        </a>
-                      </Link>
-                    </ul>
-                  </>
-                </li>
-                <li className="nav-item dropdown dropdown-hover">
                   <span className="nav-link dropdown-toggle" onClick={() => route(`/${uri}/services`)} id="navbarDropdown-22" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Services
                   </span>
@@ -219,23 +192,9 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="d-flex flex-row me-3 country-picker">
-            <div className="region border-end border-2 d-xl-block">
-              <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
-            </div>
-            <div className="region mx-2 pointer d-xl-block" onClick={showConsent}>
-              {region.toLowerCase() === "united states" ? <span className={`fi fi-us`}></span> : null}
-              {region.toLowerCase() === "united kingdom" ? <span className={`fi fi-gb`}></span> : null}
-              {region.toLowerCase() === "Other Country" ? <span className={`fi fi-un`}></span> : null}
-              {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
-            </div>
-          </div>
-
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
-
-          <ThemeSwitcher />
         </div>
       </header>
     </>

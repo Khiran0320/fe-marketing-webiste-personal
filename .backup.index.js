@@ -42,7 +42,7 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
-        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
+        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(/assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
           <div className="d-lg-none" style={{ height: "960px" }}></div>
           <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
         </div>
@@ -71,7 +71,7 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
             </div>
           </div>
 
-          <section className="mb-lg-5 news-cards">
+          <section className="pb-lg-5 news-cards">
             <div className="news-wrapper">
               <BrowserView>
                 <div className="myIframe stocks" style={{ minHeight: "700px", background: "white", borderRadius: "4px" }}>
