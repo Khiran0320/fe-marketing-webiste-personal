@@ -33,9 +33,6 @@ export default function Header() {
         };
       });
 
-      // hides products menu if region doesnt exists
-      // products = products.filter((product) => product.region.includes(region));
-
       setProducts(products);
     };
     loadProducts();
