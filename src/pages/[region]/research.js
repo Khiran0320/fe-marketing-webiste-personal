@@ -72,7 +72,7 @@ export default function Research({ itemsHome, items, categories }) {
                                 <div className="masonry-grid-item col pb-2 pb-lg-3">
                                   <article className="card border-0 bg-transparent">
                                     <div className="position-relative overflow-hidden rounded-3">
-                                      <a href={`https:${item.researchReport.fields.file.url}`} download={true} target="_blank" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more" rel="noreferrer"></a>
+                                      <a href={item.researchLink} download={true} target="_blank" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more" rel="noreferrer"></a>
                                       <img src={`https:${item.researchImage.fields.file.url}`} alt="Image" />
                                     </div>
                                     <div className="card-body pb-1 px-0">
@@ -80,7 +80,7 @@ export default function Research({ itemsHome, items, categories }) {
                                         {item.researchCategory[0]}
                                       </a>
                                       <h3 className="h4">{item.researchName}</h3>
-                                      <div className="mb-4 prose" dangerouslySetInnerHTML={{ __html: md.render(item.researchDescription) }}></div>
+                                      <div className="mb-4 prose" dangerouslySetInnerHTML={{ __html: md.render(`${item.researchDescription.substring(0, 300)} ${item.researchDescription.length >= 300 && "..."}`) }}></div>
                                       <div className="d-flex align-items-center text-muted">
                                         <div className="fs-sm pe-3 me-3">{item.reportDate}</div>
                                       </div>
@@ -92,7 +92,7 @@ export default function Research({ itemsHome, items, categories }) {
                               return (
                                 <div className="masonry-grid-item col pb-2 pb-lg-3">
                                   <article className="card">
-                                    <a href={`https:${item.researchReport.fields.file.url}`} download={true} target="_blank" rel="noreferrer">
+                                    <a href={item.researchLink} download={true} target="_blank" rel="noreferrer">
                                       <div className="card-body">
                                         <div className="d-flex justify-content-between mb-3">
                                           <a href="#" className="badge fs-sm text-black bg-secondary shadow-secondary text-decoration-none">
