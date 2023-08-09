@@ -35,8 +35,8 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
   }
 
   useEffect(() => {
-    setPages(Array.from({ length: newsItems.chunks }, (_, i) => i + 1));
-    setNews(newsItems.items);
+    setPages(Array.from({ length: newsItems?.chunks }, (_, i) => i + 1));
+    setNews(newsItems?.items);
   }, [newsItems]);
 
   return (
