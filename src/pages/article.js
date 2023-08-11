@@ -16,6 +16,8 @@ export default function Article({ article, host }) {
 
   const loc = `${host}${router.asPath}`;
 
+  console.log(article);
+
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
@@ -88,7 +90,7 @@ export const getServerSideProps = async ({ req, query }) => {
   let news = await fetchAllNews();
   // map news items so we pull correct image assets as well
   const filteredNews = news.filter((item) => Object.keys(item).length !== 0);
-  const article = filteredNews.filter((item) => item.release.id[0] === query.id)[0];
+  const article = filteredNews.filter((item) => item && item.release.id[0] === query.id)[0] || {};
   const host = req.headers.host;
 
   return {
