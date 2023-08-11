@@ -122,7 +122,7 @@ export default function Press({ newsItems, newsUrls, stockUrl, newsAlertUrl }) {
                         </article>
                       );
                     })
-                  : "no news data found"}
+                  : "Sorry, there was an error loading the news. Please try again later."}
               </div>
             </div>
             {loader ? (
@@ -162,8 +162,9 @@ export const getStaticProps = async () => {
 
     const response = await fetchNews(newsUrls, 0);
     // map news items so we pull correct image assets as well
+    const filteredNews = response.data.filter((item) => Object.keys(item).length !== 0);
     const newsItems = {
-      items: response.data
+      items: filteredNews
         .map((item) => {
           return {
             ...item,

@@ -87,17 +87,8 @@ export default function Article({ article, host }) {
 export const getServerSideProps = async ({ req, query }) => {
   let news = await fetchAllNews();
   // map news items so we pull correct image assets as well
-  news = news.filter((item) => Object.keys(item).length !== 0);
-  news = news
-    .map((item) => {
-      return {
-        ...item,
-        images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
-      };
-    })
-    .filter(Boolean);
-
-  const article = news.filter((item) => item.release.id[0] === query.id)[0];
+  const filteredNews = news.filter((item) => Object.keys(item).length !== 0);
+  const article = filteredNews.filter((item) => item.release.id[0] === query.id)[0];
   const host = req.headers.host;
 
   return {

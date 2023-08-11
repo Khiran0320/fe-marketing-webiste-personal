@@ -87,8 +87,9 @@ export const getServerSideProps = async () => {
     const newsUrls = urls.data.items[0].fields.news;
     const response = await fetchNews(newsUrls, 0);
     // map news items so we pull correct image assets as well
+    const filteredNews = response.data.filter((item) => Object.keys(item).length !== 0);
     news = {
-      items: response.data
+      items: filteredNews
         .map((item) => {
           return {
             ...item,
