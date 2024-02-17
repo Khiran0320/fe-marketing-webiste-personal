@@ -27,9 +27,12 @@ export default function Services({ content }) {
                       <div className="accordion-body pt-0">
                         <div className="d-flex flex-md-row  flex-column align-items-md-center">
                           <img src={item.companyLogo.fields.file.url} width="200" height="200" alt="Digital Marketing" className="me-md-4 mb-md-0 mb-3" />
+                          
                           <div className="ps-md-3">
-                            <p className="mb-0">{item.description.content[0].content[0].value}</p>
-                          </div>
+  {item.description && item.description.content && item.description.content[0] && item.description.content[0].content &&
+    <p className="mb-0">{item.description.content[0].content[0].value}</p>
+  }
+</div>
                         </div>
                         <div className="d-flex flex-md-row align-items-md-end justify-content-md-end w-100">
                           {item.linkUrl ? (
