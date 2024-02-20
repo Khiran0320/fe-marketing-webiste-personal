@@ -3,7 +3,6 @@ import Benefits from "@components/benefits";
 import ContactCTA from "@components/contact-cta";
 import HeroAbout from "@components/hero-about";
 import Layout from "@components/layout";
-import SocialMedia from "@components/social";
 import Team from "@components/team";
 import Testimonials from "@components/testimonials";
 import { getRegions } from "@utils/regions";
@@ -20,7 +19,6 @@ export default function About() {
       <Awards />
       <Team />
       <ContactCTA />
-      <SocialMedia />
     </Layout>
   );
 }

@@ -6,8 +6,9 @@ import Header from "./header";
 
 import { consentAtom } from "@utils/atom";
 import { useAtom } from "jotai";
+import SocialMedia from "./social";
 
-export default function Layout({ children, title = "Fineqia", darkModeFooter = false, page }) {
+export default function Layout({ children, title = "Fineqia", darkModeFooter = false, page, socials, social = true }) {
   const [data, setData] = useState(null);
   const [show, setShow] = useAtom(consentAtom);
 
@@ -28,6 +29,7 @@ export default function Layout({ children, title = "Fineqia", darkModeFooter = f
       </Head>
       <Header />
       {children}
+      {social && <SocialMedia content={socials} />}
       <Footer page={data} darkMode={darkModeFooter} />
       <Conesnt visible={show} />
     </>

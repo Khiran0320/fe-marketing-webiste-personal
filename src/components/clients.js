@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 export default function Clients() {
   return (
     <section className="container pt-2 pt-lg-0 pb-5 mb-md-4 mb-lg-5">
@@ -58,7 +56,7 @@ export default function Clients() {
               <p>Vestibulum nunc lectus auctor quis. Natoque lectus tortor lacus, eu. Nunc feugiat nisl maecenas nulla hac morbi. Vitae, donec facilisis sed nunc netus. Venenatis posuere faucibus enim est. Vel dignissim morbi blandit morbi tellus. Arcu ullamcorper quis enim.</p>
             </div>
             <div className="col-lg-6 col-md-7 mt-2 mb-3 mt-md-3">
-              <Image src="/assets/img/services/industries/education.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
+              <img src="/assets/img/services/industries/education.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
             </div>
           </div>
         </div>
@@ -70,7 +68,7 @@ export default function Clients() {
               <p>Curabitur auctor quam ut iaculis suscipit. Morbi ullamcorper tellus eu purus dictum convallis. Duis posuere dui sit amet pellentesque malesuada. Morbi ultrices tortor ut diam molestie, vel pharetra lectus lacinia. Lorem ipsum dolor sit amet.</p>
             </div>
             <div className="col-lg-6 col-md-7 mt-2 mb-3 mt-md-3">
-              <Image src="/assets/img/services/industries/ecommerce.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
+              <img src="/assets/img/services/industries/ecommerce.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
             </div>
           </div>
         </div>
@@ -82,7 +80,7 @@ export default function Clients() {
               <p>Etiam vehicula commodo nunc, ut tincidunt risus aliquam sit amet. Vivamus ut velit ut odio malesuada tincidunt ut non eros. Curabitur vel quam varius, ullamcorper mi quis, ultrices eros. Nam eget mi ut diam elementum facilisis vehicula eget augue.</p>
             </div>
             <div className="col-lg-6 col-md-7 mt-2 mb-3 mt-md-3">
-              <Image src="/assets/img/services/industries/sports.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
+              <img src="/assets/img/services/industries/sports.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
             </div>
           </div>
         </div>
@@ -94,7 +92,7 @@ export default function Clients() {
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec luctus, nunc in iaculis vestibulum, nunc ex convallis est, ut viverra velit sapien ac erat. Vivamus aliquet mi tellus, vel viverra ex blandit sed. Sed blandit lobortis risus. Aliquam blandit cursus ex sed iaculis.</p>
             </div>
             <div className="col-lg-6 col-md-7 mt-2 mb-3 mt-md-3">
-              <Image src="/assets/img/services/industries/construction.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
+              <img src="/assets/img/services/industries/construction.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
             </div>
           </div>
         </div>
@@ -106,7 +104,7 @@ export default function Clients() {
               <p>In vel nulla ac enim pellentesque tristique vel non dui. Integer vulputate ex leo, in accumsan purus consectetur quis. Cras scelerisque orci vel dapibus volutpat. In et consectetur enim. Maecenas lobortis viverra tortor, quis fermentum sem volutpat sit amet.</p>
             </div>
             <div className="col-lg-6 col-md-7 mt-2 mb-3 mt-md-3">
-              <Image src="/assets/img/services/industries/medicine.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
+              <img src="/assets/img/services/industries/medicine.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
             </div>
           </div>
         </div>
@@ -118,7 +116,7 @@ export default function Clients() {
               <p>Donec consequat nibh at urna tincidunt tempor. Integer quis lobortis felis. Nulla id quam vestibulum, aliquam mauris vitae, auctor ex. Aliquam augue nulla, faucibus sed lacus ac, placerat elementum nisi. Curabitur enim nunc, dictum et accumsan.</p>
             </div>
             <div className="col-lg-6 col-md-7 mt-2 mb-3 mt-md-3">
-              <Image src="/assets/img/services/industries/real-estate.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
+              <img src="/assets/img/services/industries/real-estate.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
             </div>
           </div>
         </div>
@@ -130,7 +128,7 @@ export default function Clients() {
               <p>Morbi ullamcorper tellus eu purus dictum convallis. Duis posuere dui sit amet pellentesque malesuada. Morbi ultrices tortor ut diam molestie, vel pharetra lectus lacinia. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean varius lectus lectus.</p>
             </div>
             <div className="col-lg-6 col-md-7 mt-2 mb-3 mt-md-3">
-              <Image src="/assets/img/services/industries/wellness.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
+              <img src="/assets/img/services/industries/wellness.jpg" className="d-block rounded-3 my-lg-2 mx-auto me-md-0" width="558" height="342" alt="Image" />
             </div>
           </div>
         </div>

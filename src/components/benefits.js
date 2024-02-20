@@ -1,5 +1,4 @@
 /* eslint-disable react/jsx-key */
-import Image from "next/image";
 import { Pagination } from "swiper";
 import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -35,7 +34,7 @@ export default function Benefits({ content }) {
               <SwiperSlide key={index.toString()}>
                 <div className={`swiper-slide px-2 ${index !== content_items.length - 1 ? "border-end-lg" : ""}`}>
                   <div className="text-center">
-                    <Image src={"https://" + item.fields.icon.fields.file.url} width="48" height="48" alt="Bulb icon" className={("d-block mb-4 mx-auto", styles.margin_top_zeo)} />
+                    <img src={"https://" + item.fields.icon.fields.file.url} width="48" height="48" alt="Bulb icon" className={("d-block mb-4 mx-auto", styles.margin_top_zeo)} />
                     <h4 className="mb-2 pb-1">{item.fields.title}</h4>
                     <p className="mx-auto" style={{ maxWidth: "336px" }}>
                       {item.fields.text}

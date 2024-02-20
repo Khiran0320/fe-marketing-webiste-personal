@@ -5,10 +5,12 @@ import { getRegions } from "@utils/regions";
 // contentful
 import { fetchContent } from "@lib/contenful";
 
-export default function Contact({ content }) {
+export default function Contact({ content, socialContent }) {
+  const getContent = (type) => [socialContent].find((item) => item.type === type);
+
   return (
-    <Layout darkModeFooter={true}>
-      <div className="position-relative pt-5  ">
+    <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
+      <div className="position-relative pt-5">
         <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
           <h1 className="pb-3 pb-lg-4">Contact Us</h1>
@@ -118,14 +120,15 @@ export default function Contact({ content }) {
 
 export const getStaticProps = async () => {
   const response = await fetchContent({
-    components: ["contact"],
+    components: ["contact", "socialMedia"],
   });
 
   const getContent = (type) => response.find((item) => item.type === type);
   const content = getContent("contact");
+  const socialContent = getContent("socialMedia");
 
   return {
-    props: { content },
+    props: { content, socialContent },
     revalidate: 300,
   };
 };

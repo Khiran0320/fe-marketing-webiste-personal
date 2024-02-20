@@ -5,9 +5,9 @@ import { getRegions } from "@utils/regions";
 // contentful
 import { fetchContent } from "@lib/contenful";
 
-export default function Committees({ content }) {
+export default function Committees({ content, socialContent }) {
   return (
-    <Layout darkModeFooter={true}>
+    <Layout darkModeFooter={true} socials={socialContent}>
       <div className="position-relative pt-5  ">
         <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
@@ -39,14 +39,15 @@ export default function Committees({ content }) {
 
 export const getStaticProps = async () => {
   const response = await fetchContent({
-    components: ["committees"],
+    components: ["committees", "socialMedia"],
   });
 
   const getContent = (type) => response.find((item) => item.type === type);
   const content = getContent("committees");
+  const socialContent = getContent("socialMedia");
 
   return {
-    props: { content },
+    props: { content, socialContent },
     revalidate: 300,
   };
 };

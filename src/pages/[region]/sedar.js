@@ -5,11 +5,13 @@ import { getRegions } from "@utils/regions";
 // contentful
 import { fetchContent } from "@lib/contenful";
 
-export default function Press({ frame }) {
+export default function Press({ frame, content }) {
+  const getContent = (type) => [content].find((item) => item.type === type);
+
   return (
-    <Layout darkModeFooter={true}>
+    <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5  ">
-        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(/assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
+        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
           <div className="d-lg-none" style={{ height: "960px" }}></div>
           <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
         </div>
@@ -37,15 +39,16 @@ export default function Press({ frame }) {
 
 export const getStaticProps = async () => {
   const content = await fetchContent({
-    components: ["urls"],
+    components: ["urls", "socialMedia"],
   });
 
   const getContent = (type) => content.find((item) => item.type === type);
   const urls = getContent("urls");
+  const socialContent = getContent("socialMedia");
   const frame = urls.data.items[0].fields.sedar;
 
   return {
-    props: { frame },
+    props: { frame, content: socialContent },
     revalidate: 300,
   };
 };

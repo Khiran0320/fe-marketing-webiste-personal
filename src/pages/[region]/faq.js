@@ -5,11 +5,12 @@ import { regionAtom } from "@utils/atom";
 import { getRegions } from "@utils/regions";
 import { useAtom } from "jotai";
 
-export default function Faq({ content }) {
+export default function Faq({ content, socialContent }) {
   const [region, setRegion] = useAtom(regionAtom);
+  const getContent = (type) => [socialContent].find((item) => item.type === type);
 
   return (
-    <Layout darkModeFooter={true} className="position-relative">
+    <Layout darkModeFooter={true} socials={getContent("socialMedia")} className="position-relative">
       <div className="position-relative pt-5">
         <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
@@ -58,17 +59,19 @@ const groupBy = function (xs, key) {
 };
 export const getStaticProps = async () => {
   const response = await fetchContent({
-    components: ["faQs"],
+    components: ["faQs", "socialMedia"],
   });
 
   // map and sort to match logic
   // - The sections should be based on FAQ Category from the CMS (Aphabetically is good)
   // - The actual questions/answers will be based on the sort order (i.e. anything = or > 1)
   const getContent = (type) => response.find((item) => item.type === type);
+  const socialContent = getContent("socialMedia");
   let content = getContent("faQs");
   content = content.data?.items || [];
   content = content
     .map((d) => d.fields)
+    .filter((d) => d.faq !== "ABC Glossary")
     .map((d) => ({
       category: d.faqCategory[0] || "",
       question: d.faq || "",
@@ -83,7 +86,7 @@ export const getStaticProps = async () => {
   });
 
   return {
-    props: { content },
+    props: { content, socialContent },
     revalidate: 300,
   };
 };

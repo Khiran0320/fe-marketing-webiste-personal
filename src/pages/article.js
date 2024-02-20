@@ -1,5 +1,5 @@
 import Layout from "@components/layout";
-import { fetchAllNews } from "@lib/cision";
+import { fetchContent } from "@lib/contenful";
 import { regionAtom } from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
@@ -7,17 +7,28 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 
 // social media
+import { useEffect, useState } from "react";
 import { SiFacebook, SiLinkedin, SiTwitter, SiWhatsapp } from "react-icons/si";
 import { FacebookShareButton, LinkedinShareButton, TwitterShareButton, WhatsappShareButton } from "react-share";
 
-export default function Article({ article, host }) {
+import { documentToHtmlString } from "@contentful/rich-text-html-renderer";
+
+export default function Article({ article, content, host }) {
   const router = useRouter();
+  const [socials, setSocials] = useState(null);
   const [region, setRegion] = useAtom(regionAtom);
 
   const loc = `${host}${router.asPath}`;
 
+  useEffect(() => {
+    if (content) {
+      const getContent = (type) => [content].find((item) => item.type === type);
+      setSocials(getContent("socialMedia"));
+    }
+  }, []);
+
   return (
-    <Layout darkModeFooter={true}>
+    <Layout darkModeFooter={true} socials={socials}>
       <div className="position-relative pt-5  ">
         <div className="container position-relative  pt-5 px-3">
           <nav className="pt-md-2 pt-lg-3 pb-4 pb-md-5 mb-xl-4" aria-label="breadcrumb">
@@ -30,8 +41,8 @@ export default function Article({ article, host }) {
                 </Link>
               </li>
               <li className="breadcrumb-item active capitalize" aria-current="page">
-                <Link href={`/${regionToURI(region)}/news`} passHref>
-                  <a>News</a>
+                <Link href={`/press-releases`} passHref>
+                  <a>Press Releases</a>
                 </Link>
               </li>
               <li className="breadcrumb-item active capitalize" aria-current="page">
@@ -39,28 +50,28 @@ export default function Article({ article, host }) {
               </li>
             </ol>
           </nav>
-          {article && article.release ? (
+          {article && article.fields ? (
             <>
               <section className=" mt-4 pt-lg-2">
                 <h1 className="pb-3" style={{ maxWidth: "970px" }}>
-                  {article.release.headline[0]}
+                  {article.fields.committeeType}
                 </h1>
                 <div className="social-media-share mb-3 mt-3 card-header header-article">
                   <div style={{ color: "#f99172" }} className="border-end prs-3">
-                    {new Date(article.release.releaseDate[0]).toDateString()}
+                    {new Date(article.fields.date).toDateString()}
                   </div>
                   {loc ? (
                     <>
-                      <WhatsappShareButton url={loc} title={article.release.headline[0]}>
+                      <WhatsappShareButton url={loc} title={article.fields.committeeType}>
                         <SiWhatsapp style={{ opacity: "0.5" }} size={18} />
                       </WhatsappShareButton>
-                      <FacebookShareButton url={loc} title={article.release.headline[0]}>
+                      <FacebookShareButton url={loc} title={article.fields.committeeType}>
                         <SiFacebook style={{ opacity: "0.5" }} size={18} />
                       </FacebookShareButton>
-                      <TwitterShareButton url={loc} title={article.release.headline[0]}>
+                      <TwitterShareButton url={loc} title={article.fields.committeeType}>
                         <SiTwitter style={{ opacity: "0.5" }} size={18} />
                       </TwitterShareButton>
-                      <LinkedinShareButton url={loc} title={article.release.headline[0]}>
+                      <LinkedinShareButton url={loc} title={article.fields.committeeType}>
                         <SiLinkedin style={{ opacity: "0.5" }} size={18} />
                       </LinkedinShareButton>
                     </>
@@ -70,7 +81,15 @@ export default function Article({ article, host }) {
               <section className=" mb-5 pt-2 pb-2 py-mg-4">
                 <div className="row gy-4">
                   <div className="col-lg-9">
-                    <div dangerouslySetInnerHTML={{ __html: article.release.body }}></div>
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: documentToHtmlString(article.fields.content, {
+                          renderNode: {
+                            "embedded-asset-block": (node) => `<img class="img-fluid" src="${node.data.target.fields.file.url}"/>`,
+                          },
+                        }),
+                      }}
+                    ></div>
                   </div>
                 </div>
               </section>
@@ -85,21 +104,19 @@ export default function Article({ article, host }) {
 }
 
 export const getServerSideProps = async ({ req, query }) => {
-  let news = await fetchAllNews();
-  // map news items so we pull correct image assets as well
-  news = news
-    .map((item) => {
-      return {
-        ...item,
-        images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
-      };
-    })
-    .filter(Boolean);
-
-  const article = news.filter((item) => item.release.id[0] === query.id)[0];
   const host = req.headers.host;
 
+  const content = await fetchContent({
+    components: ["socialMedia", "committees"],
+  });
+
+  const getContent = (type) => content.find((item) => item.type === type);
+  const socialContent = getContent("socialMedia");
+  const pressReleases = getContent("committees");
+  const slug = query.id;
+  const article = pressReleases.data.items.find((item) => item.fields.slug === slug);
+
   return {
-    props: { article, host },
+    props: { article, content: socialContent, host },
   };
 };

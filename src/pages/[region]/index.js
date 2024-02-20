@@ -54,15 +54,16 @@ export default function Region({ content, page, news }) {
   }, [query, setRegion, setUri, uri]);
 
   const getContent = (type) => content.find((item) => item.type === type);
+
   return (
-    <Layout darkModeFooter={true} page={page}>
+    <Layout darkModeFooter={true} page={page} socials={getContent("socialMedia")}>
       <Hero content={getContent("homeHero")} />
       <Benefits content={getContent("homeBenefits")} />
       <Services content={getContent("homePortfolio")} />
       <Testimonials content={getContent("homeServices")} />
       <Awards content={getContent("homePartners")} />
       <div className="bg-secondary mb-5 pt-5">
-        <BlogFragment content={getContent("homeBlogType")} images={getContent("homeBlogImages")} news={news} />
+        {news && <BlogFragment content={getContent("homeBlogType")} images={getContent("homeBlogImages")} news={news} />}
         <ContactCTA />
       </div>
     </Layout>
@@ -71,7 +72,7 @@ export default function Region({ content, page, news }) {
 
 export const getServerSideProps = async () => {
   const content = await fetchContent({
-    components: ["homeHero", "homeBenefits", "homePartners", "homePortfolio", "homeServices", "homeBlogType", "homeBlogImages", "cookies", "urls"],
+    components: ["homeHero", "homeBenefits", "homePartners", "homePortfolio", "homeServices", "homeBlogType", "homeBlogImages", "cookies", "urls", "socialMedia"],
   });
 
   const getContent = (type) => content.find((item) => item.type === type);
@@ -92,7 +93,7 @@ export const getServerSideProps = async () => {
         .map((item) => {
           return {
             ...item,
-            images: item.release.assets ? item.release.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
+            images: item?.release?.assets ? item?.release?.assets[0].asset.filter((a) => a.$.type === "gallery") : null,
           };
         })
         .filter(Boolean)

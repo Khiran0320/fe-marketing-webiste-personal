@@ -3,7 +3,6 @@ import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 import { getRegions } from "@utils/regions";
-import Image from "next/image";
 import { useState } from "react";
 
 export default function Videos({ content }) {
@@ -13,7 +12,7 @@ export default function Videos({ content }) {
   const [hoverIndex, setHoverIndex] = useState(null);
 
   return (
-    <Layout darkModeFooter={true}>
+    <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5  ">
         <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(/assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
           <div className="d-lg-none" style={{ height: "960px" }}></div>
@@ -37,7 +36,7 @@ export default function Videos({ content }) {
                       return (
                         <div key={index} data-bs-toggle="modal" data-bs-target="#modalId" style={{ cursor: "pointer" }} onClick={() => setSelectedVideo(videoItem.fields.videoLink)} onMouseEnter={() => setHoverIndex(index)} onMouseLeave={() => setHoverIndex(index)}>
                           <div className="grid-item">
-                            <div className="grid-item-inner">{hoverIndex === index ? videoItem.fields.videoLink.includes("youtube") ? <iframe src={`https://www.youtube.com/embed/${videoItem.fields.videoLink.match(/([a-z0-9_-]{11})/gim)[0]}?controls=0&autoplay=1&mute=1`} width={200} height={124}></iframe> : <iframe src={`https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${videoItem.fields.videoLink.split("/").pop()}`} width={200} height={124}></iframe> : <Image src={`https://${videoItem.fields.videoHomePicture.fields.file.url}`} alt="" width={200} height={113} layout="responsive" />}</div>
+                            <div className="grid-item-inner">{hoverIndex === index ? videoItem.fields.videoLink.includes("youtube") ? <iframe src={`https://www.youtube.com/embed/${videoItem.fields.videoLink.match(/([a-z0-9_-]{11})/gim)[0]}?controls=0&autoplay=1&mute=1`} width={200} height={124}></iframe> : <iframe src={`https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${videoItem.fields.videoLink.split("/").pop()}`} width={200} height={124}></iframe> : <img src={`https://${videoItem.fields.videoHomePicture.fields.file.url}`} alt="" width={200} height={113} layout="responsive" />}</div>
                             <div className="grid-item-content">
                               <span>{videoItem.fields.videoDescription}</span>
                               <small>
@@ -65,7 +64,7 @@ export default function Videos({ content }) {
 
 export const getStaticProps = async ({ params, query }) => {
   const content = await fetchContent({
-    components: ["videos"],
+    components: ["videos", "socialMedia"],
   });
 
   return {

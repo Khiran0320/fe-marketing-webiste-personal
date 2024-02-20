@@ -1,10 +1,8 @@
 import ContactCTA from "@components/contact-cta";
 import Layout from "@components/layout";
-import SocialMedia from "@components/social";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 import { getRegions } from "@utils/regions";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function Advisory({ content }) {
@@ -15,14 +13,15 @@ export default function Advisory({ content }) {
     setSelectedMemeber(text);
   }
 
+  const getContent = (type) => content.find((item) => item.type === type);
+
   useEffect(() => {
-    const getContent = (type) => content.find((item) => item.type === type);
     const response = getContent("aboutAdvisory");
     setUsers(response.data);
   }, [content]);
 
   return (
-    <Layout darkModeFooter={true} className="position-relative">
+    <Layout darkModeFooter={true} className="position-relative" socials={getContent("socialMedia")}>
       <div className="position-absolute top-0 bottom-0 end-0 vw-100 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ filter: "grayscale(1)" }}>
         <div className="d-lg-none" style={{ height: "960px" }}></div>
         <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
@@ -41,7 +40,7 @@ export default function Advisory({ content }) {
                           <div className="col" key={item.fields.name}>
                             <div className="card card-hover border-0 bg-transparent">
                               <div className="position-relative">
-                                <Image alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
+                                <img alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
 
                                 <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
                                   <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
@@ -63,7 +62,6 @@ export default function Advisory({ content }) {
             </section>
           </div>
           <ContactCTA />
-          <SocialMedia />
         </div>
       </div>
       <div className="modal fade" id="modalId" tabIndex="-1" role="dialog">
