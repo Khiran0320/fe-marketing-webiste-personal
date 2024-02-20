@@ -13,27 +13,20 @@ const fetchNewsList = async (newsUrls) => {
     const news = await xml2js.parseStringPromise(data);
     const latest = news.releases.release;
 
-    const newsItems = await Promise.all(
+    return await Promise.all(
       latest.map(async (item) => {
-        return await fetchNewsItem(item.id[0]);
+        return await fetchNewsItem(newsUrls, item.id[0]);
       })
     );
-
-    return newsItems.filter(Boolean);
-  } catch (error) {
-    return [];
-  }
+  } catch (error) {}
 };
 
-const fetchNewsItem = async (id) => {
+const fetchNewsItem = async (newsUrls, id) => {
   try {
     const res = await fetch(`https://investors.fineqia.com/api/newsfeed_releases/get.php?id=${id}`);
     const data = await res.text();
-    const news = await xml2js.parseStringPromise(data);
-    return news;
-  } catch (error) {
-    return {};
-  }
+    return await xml2js.parseStringPromise(data);
+  } catch (error) {}
 };
 
 const returnChunk = async (newsUrls, index) => {

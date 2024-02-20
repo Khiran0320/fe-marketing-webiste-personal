@@ -78,7 +78,7 @@ export default function Newsletter() {
               <button className="btn btn-lg btn-primary">Subscribe *</button>
             </form>
             <div className="form-text fs-sm text-sm-start text-center">
-              * Yes, I agree to the <a href="#">terms</a> and <a href="#">privacy policy</a>.
+              * Yes, I agree to the <a href="#">terms</a> and <a href="#">private notice</a>.
             </div>
           </div>
         </div>

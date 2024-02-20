@@ -19,7 +19,8 @@ export default function Conesnt({ visible }) {
 
   useEffect(() => {
     const loadContent = async () => {
-      const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
+      const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
+      const contentItems = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
       const content = await contentItems.json();
       setContent(content.data[0].fields);
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);

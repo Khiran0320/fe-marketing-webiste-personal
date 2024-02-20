@@ -9,9 +9,9 @@ export default function Press({ content }) {
   const response = getContent("press");
 
   return (
-    <Layout darkModeFooter={true}>
+    <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5  ">
-        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(/assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
+        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
           <div className="d-lg-none" style={{ height: "960px" }}></div>
           <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
         </div>
@@ -36,7 +36,7 @@ export default function Press({ content }) {
                             <div className="card-header">
                               <span className={`fs-sm border-end text-muted bold prs-3`}>{new Date(item.fields.date).toDateString()}</span>
                               <span className={`fs-sm ms-3 text-muted bold prs-3`}>
-                                <span style={{ color: "#f99172" }}>{new URL(item.fields.link).hostname.replace("www.", "")}</span>
+                                <span style={{ color: "#f99172" }}>{item.fields.link.includes("https") ? new URL(item.fields.link).hostname.replace("www.", "") : ""}</span>
                               </span>
                             </div>
                             <div className="card-body">
@@ -73,7 +73,7 @@ export default function Press({ content }) {
 
 export const getStaticProps = async ({ params, query }) => {
   const content = await fetchContent({
-    components: ["press"],
+    components: ["press", "socialMedia"],
   });
 
   return {

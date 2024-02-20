@@ -56,50 +56,6 @@ export default function SocialMedia({ content }) {
                 </SwiperSlide>
               );
             })}
-        {/* <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="https://www.facebook.com/Fineqia/" target="_blank" className="btn btn-icon btn-secondary btn-facebook btn-lg stretched-link" rel="noreferrer">
-              <i className="bx bxl-facebook"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">Facebook</h6>
-              <p className="fs-sm text-muted mb-0">fineqia</p>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="https://www.instagram.com/fineqia.international/" target="_blank" className="btn btn-icon btn-secondary btn-instagram btn-lg stretched-link" rel="noreferrer">
-              <i className="bx bxl-instagram"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">Instagram</h6>
-              <p className="fs-sm text-muted mb-0">@fineqia</p>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="https://twitter.com/fineqiaplatform?lang=en" target="_blank" className="btn btn-icon btn-secondary btn-twitter btn-lg stretched-link" rel="noreferrer">
-              <i className="bx bxl-twitter"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">Twitter</h6>
-              <p className="fs-sm text-muted mb-0">@fineqia</p>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="https://www.linkedin.com/company/fineqia/" target="_blank" className="btn btn-icon btn-secondary btn-linkedin btn-lg stretched-link" rel="noreferrer">
-              <i className="bx bxl-linkedin"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">LinkedIn</h6>
-              <p className="fs-sm text-muted mb-0">fineqia Inc.</p>
-            </div>
-          </div>
-        </SwiperSlide> */}
       </Swiper>
       <div className="swiper-pagination-social position-relative bottom-0 pt-3 mt-4"></div>
     </section>

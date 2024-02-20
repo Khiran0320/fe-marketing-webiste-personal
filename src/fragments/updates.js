@@ -4,7 +4,8 @@ export default function Updates({ show, func }) {
   const [data, setData] = useState(null);
   useEffect(() => {
     const loadData = async () => {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=latestUpdate`);
+      const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
+      const response = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=latestUpdate`);
       const content = await response.json();
       setData(content.data[0]?.fields);
     };

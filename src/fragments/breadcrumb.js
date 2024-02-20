@@ -12,7 +12,7 @@ export default function Breadcrumb() {
   const [uri, setUri] = useAtom(uriAction);
 
   useEffect(() => {
-    setUri(regionToURI(region));
+    setUri(regionToURI(region) || "ca");
   }, [region, setUri]);
 
   return (
@@ -21,7 +21,7 @@ export default function Breadcrumb() {
         {route === "[region]/documents" ? (
           <>
             <li className="breadcrumb-item">
-              <Link href={`/${regionToURI(region)}`} passHref>
+              <Link href={`/${regionToURI(region) || "ca"}`} passHref>
                 <a>
                   <i className="bx bx-home-alt fs-lg me-1"></i>Home
                 </a>
@@ -34,7 +34,7 @@ export default function Breadcrumb() {
         ) : route === "products/[id]" || route === "[region]/products/[id]" ? (
           <>
             <li className="breadcrumb-item">
-              <Link href={`/${regionToURI(region)}`} passHref>
+              <Link href={`/${regionToURI(region) || "ca"}`} passHref>
                 <a>
                   <i className="bx bx-home-alt fs-lg me-1"></i>Home
                 </a>
@@ -52,7 +52,7 @@ export default function Breadcrumb() {
         ) : (
           <>
             <li className="breadcrumb-item">
-              <Link href={`/${regionToURI(region)}`} passHref>
+              <Link href={`/${regionToURI(region) || "ca"}`} passHref>
                 <a>
                   <i className="bx bx-home-alt fs-lg me-1"></i>Home
                 </a>
