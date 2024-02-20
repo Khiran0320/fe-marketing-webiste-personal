@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Logo from "@fragments/logo";
 import ThemeSwitcher from "@fragments/theme-switcher";
+import ThemeSwitcher from "@fragments/theme-switcher";
 import Updates from "@fragments/updates";
 import { consentAtom, flagAtom, investorAtom, regionAtom, uriAction } from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
@@ -17,7 +18,7 @@ export default function Header() {
   const [region, setRegion] = useAtom(regionAtom);
   const [investor, setInvestor] = useAtom(investorAtom);
   const [uri, setUri] = useAtom(uriAction);
-  const [showAlert, setShowAlert] = useState(false);
+  const [showAlert, setShowAlert] = useState(true);
   const [show, setShow] = useAtom(consentAtom);
   const router = useRouter();
   useEffect(() => {
@@ -75,7 +76,7 @@ export default function Header() {
   return (
     <>
       {showAlert ? <Updates show={setShowAlert} func={dismiss} /> : null}
-      <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : ""} ${scroll ? "navbar-stuck" : ""}`}>
+      <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : ""} ${scroll ? "navbar-stuck" : ""}`} style={{ background: "white" }}>
         <div className="container">
           <Logo link={true} region={region} />
           <div id="navbarNav" className="offcanvas offcanvas-end">
@@ -111,6 +112,11 @@ export default function Header() {
                       </Link>
                     </li> */}
                     <li>
+                      <Link href={`/${uri}/`} passHref>
+                        <a className="dropdown-item">Commitee</a>
+                      </Link>
+                    </li>
+                    <li>
                       <Link href={`/${uri}/sedar`} passHref>
                         <a className="dropdown-item">SEDAR® Filings</a>
                       </Link>
@@ -122,7 +128,7 @@ export default function Header() {
                     Products
                   </a>
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
-                    {/* <li className="nav-item dropdown dropdown-hover">
+                    <li className="nav-item dropdown dropdown-hover">
                       <>
                         <span onClick={() => checkConsent("")} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                           ETN
@@ -147,40 +153,47 @@ export default function Header() {
                           </Link>
                         </ul>
                       </>
-                    </li> */}
-                    {/* <li>
+                    </li>
+                    <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">Glass Ventures</a>
                       </Link>
-                    </li> */}
-                    {/* <li>
+                    </li>
+                    <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">NVR</a>
                       </Link>
-                    </li> */}
+                    </li>
                     <li>
                       <Link href={`/${uri}/research`} passHref>
                         <a className="dropdown-item">Research</a>
                       </Link>
                     </li>
-                    {/* <li>
+                    <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">Price Index</a>
                       </Link>
-                    </li> */}
+                    </li>
                   </ul>
                 </li>
                 <li className="nav-item dropdown dropdown-hover">
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-3" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Portfolio
+                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-3" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Portfolio
                   </a>
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-3">
+                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-3">
                     <li>
+                      <Link href={`/${uri}/investments-direct`} passHref>
+                        <a className="dropdown-item">Direct Investments</a>
                       <Link href={`/${uri}/investments-direct`} passHref>
                         <a className="dropdown-item">Direct Investments</a>
                       </Link>
                     </li>
                     <li>
+                      <Link href={`/${uri}/investments-indirect`} passHref>
+                        <a className="dropdown-item">Indirect Investments</a>
                       <Link href={`/${uri}/investments-indirect`} passHref>
                         <a className="dropdown-item">Indirect Investments</a>
                       </Link>
@@ -190,9 +203,14 @@ export default function Header() {
                 <li className="nav-item dropdown dropdown-hover">
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-4" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Media
+                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-4" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Media
                   </a>
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-4">
+                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-4">
                     <li>
+                      <Link href={`/press-releases`} passHref>
+                        <a className="dropdown-item">Press Releases</a>
                       <Link href={`/press-releases`} passHref>
                         <a className="dropdown-item">Press Releases</a>
                       </Link>
@@ -203,7 +221,7 @@ export default function Header() {
                       </a>
                       <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-41">
                         <li>
-                          <Link href={`/${uri}/articles`} passHref>
+                          <Link href={`/${uri}/press`} passHref>
                             <a className="dropdown-item">Articles</a>
                           </Link>
                         </li>
@@ -214,16 +232,16 @@ export default function Header() {
                         </li>
                       </ul>
                     </li>
-                    {/* <li>
+                    <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">Blog</a>
                       </Link>
-                    </li> */}
-                    {/* <li>
+                    </li>
+                    <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">Events</a>
                       </Link>
-                    </li> */}
+                    </li>
                   </ul>
                 </li>
                 <li className="nav-item dropdown dropdown-hover">
@@ -231,16 +249,16 @@ export default function Header() {
                     FAQs
                   </a>
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-5">
-                    {/* <li>
+                    <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">Company</a>
                       </Link>
-                    </li> */}
-                    {/* <li>
+                    </li>
+                    <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">ETNs</a>
                       </Link>
-                    </li> */}
+                    </li>
                     <li>
                       <Link href={`/${uri}/glossary`} passHref>
                         <a className="dropdown-item">ABC Glossary</a>
@@ -262,7 +280,7 @@ export default function Header() {
             </div>
           </div>
 
-          {/* <div className="d-flex flex-row me-3 country-picker">
+          <div className="d-flex flex-row me-3 country-picker">
             <div className="region border-end border-2 d-xl-block">
               <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
             </div>
@@ -272,11 +290,13 @@ export default function Header() {
               {region.toLowerCase() === "Other Country" ? <span className={`fi fi-un`}></span> : null}
               {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
             </div>
-          </div> */}
+          </div>
 
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
+
+          <ThemeSwitcher />
 
           <ThemeSwitcher />
         </div>

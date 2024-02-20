@@ -451,6 +451,7 @@ a:hover,
     min-height: 0px !important;
     padding: 1rem !important;
     z-index: 1;
+    z-index: 1;
   }
   .doc-contents .d-flex {
     flex-direction: column;
@@ -544,6 +545,10 @@ a:hover,
     width: 80%;
     margin: auto;
   }
+}
+
+.dropdown-item {
+  cursor: pointer !important;
 }
 
 .dropdown-item {
@@ -1258,6 +1263,17 @@ a.read-more-home:hover {
   pointer-events: none;
 }
 
+.overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgb(0 0 0 / 50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
 .invest-cta {
   background: #141022;
   color: white;
@@ -1488,6 +1504,7 @@ body {
 .grid-container iframe {
   height: 134px;
 }
+
 .text-dark .navbar-brand img {
   filter: invert(1);
 }
@@ -1544,16 +1561,4 @@ canvas {
   height: 100%;
   position: absolute;
   z-index: 0;
-}
-
-.header {
-  background-color: #fff;
-}
-
-.dark-mode .header {
-  background-color: transparent;
-}
-
-.dark-mode .header .navbar-brand img {
-  filter: invert(1);
 }

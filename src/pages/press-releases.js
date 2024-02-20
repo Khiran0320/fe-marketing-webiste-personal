@@ -31,20 +31,18 @@ export default function Press({ newsAlertUrl, content, pressReleases }) {
   useEffect(() => {
     if (content) {
       const getContent = (type) => [content].find((item) => item.type === type);
-      const items = pressReleases.data.items
-        .map((item) => {
-          return {
-            title: item.fields.committeeType,
-            date: item.fields.date,
-            slug: item.fields.slug,
-            content: documentToHtmlString(item.fields.content, {
-              renderNode: {
-                "embedded-asset-block": (node) => `<img class="img-fluid" src="${node.data.target.fields.file.url}"/>`,
-              },
-            }),
-          };
-        })
-        .sort((a, b) => new Date(b.date) - new Date(a.date));
+      const items = pressReleases.data.items.map((item) => {
+        return {
+          title: item.fields.committeeType,
+          date: item.fields.date,
+          slug: item.fields.slug,
+          content: documentToHtmlString(item.fields.content, {
+            renderNode: {
+              "embedded-asset-block": (node) => `<img class="img-fluid" src="${node.data.target.fields.file.url}"/>`,
+            },
+          }),
+        };
+      });
       setSocials(getContent("socialMedia"));
       setNews(items);
     }

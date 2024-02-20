@@ -55,8 +55,7 @@ export default function Documents({ categories, documents, socialContent }) {
     const investorType = sessionStorage.getItem("consentInvestor");
 
     const loadContent = async () => {
-      const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
-      const contentItems = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
+      const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
       const content = await contentItems.json();
       decline = content.data[0].fields.consentProductDecline;
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
@@ -79,7 +78,7 @@ export default function Documents({ categories, documents, socialContent }) {
     loadContent();
   }, [categories, documents, filteredCategories.length, region, router.events, setExcluded, setExtra, setShow]);
 
-  const particlesInit = useCallback(async (engine) => {
+  const particlesInit = useCallback(async engine => {
     await loadSlim(engine);
   }, []);
 
@@ -87,8 +86,8 @@ export default function Documents({ categories, documents, socialContent }) {
     <Layout darkModeFooter={true} socials={getContent("socialMedia")} className="position-relative">
       <div className={`position-relative pt-5 has-blur ${show ? "has-blur" : "no-blur"}`}>
         <div className="position-relative  pt-5">
-          <div className="heading position-relative" style={{ background: "black" }}>
-            <Particles id="tsparticles" url="/assets/particlesjs-config.json" init={particlesInit} />
+          <div className="heading position-relative" style={{background: 'black'}}>
+          <Particles id="tsparticles" url="/assets/particlesjs-config.json" init={particlesInit}/>
             <div className="overlay"></div>
             <div className="container position-relative">
               <div className="pt-3 dark-mode">
