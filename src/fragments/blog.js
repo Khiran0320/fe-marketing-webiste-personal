@@ -75,7 +75,8 @@ export default function BlogFragment({ content, images, news }) {
                   query: `id=${items[0].id[0]}`,
                 }}
                 passHref
-              >
+                legacyBehavior
+             >
                 <a className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
                   Read More
                 </a>
@@ -116,6 +117,7 @@ export default function BlogFragment({ content, images, news }) {
                   query: `id=${items[1].id[0]}`,
                 }}
                 passHref
+                legacyBehavior
               >
                 <a className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
                   Read More
@@ -156,6 +158,7 @@ export default function BlogFragment({ content, images, news }) {
                   query: `id=${items[0].id[0]}`,
                 }}
                 passHref
+                legacyBehavior
               >
                 <a className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
                   Read More
@@ -204,6 +207,7 @@ export default function BlogFragment({ content, images, news }) {
                     pathname: `/article`,
                     query: `id=${items[0].id[0]}`,
                   }}
+                  legacyBehavior
                   passHref
                 >
                   <a className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
@@ -247,6 +251,7 @@ export default function BlogFragment({ content, images, news }) {
                     query: `id=${items[1].id[0]}`,
                   }}
                   passHref
+                  legacyBehavior
                 >
                   <a className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
                     Read More
@@ -287,6 +292,7 @@ export default function BlogFragment({ content, images, news }) {
                     pathname: `/article`,
                     query: `id=${items[2].id[0]}`,
                   }}
+                  legacyBehavior
                   passHref
                 >
                   <a className="read-more-home d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">

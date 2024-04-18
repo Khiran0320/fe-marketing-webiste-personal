@@ -21,7 +21,7 @@ export default function Breadcrumb() {
         {route === "[region]/documents" ? (
           <>
             <li className="breadcrumb-item">
-              <Link href={`/${regionToURI(region) || "ca"}`} passHref>
+              <Link href={`/${regionToURI(region)}`} passHref legacyBehavior>
                 <a>
                   <i className="bx bx-home-alt fs-lg me-1"></i>Home
                 </a>
@@ -34,14 +34,14 @@ export default function Breadcrumb() {
         ) : route === "products/[id]" || route === "[region]/products/[id]" ? (
           <>
             <li className="breadcrumb-item">
-              <Link href={`/${regionToURI(region) || "ca"}`} passHref>
+              <Link href={`/${regionToURI(region)}`} passHref legacyBehavior>
                 <a>
                   <i className="bx bx-home-alt fs-lg me-1"></i>Home
                 </a>
               </Link>
             </li>
             <li className="breadcrumb-item active capitalize" aria-current="page">
-              <Link href={`/${uri}/products`} passHref>
+              <Link href={`/${uri}/products`} passHref legacyBehavior>
                 <a>Products</a>
               </Link>
             </li>
@@ -52,7 +52,7 @@ export default function Breadcrumb() {
         ) : (
           <>
             <li className="breadcrumb-item">
-              <Link href={`/${regionToURI(region) || "ca"}`} passHref>
+              <Link href={`/${regionToURI(region)}`} passHref legacyBehavior>
                 <a>
                   <i className="bx bx-home-alt fs-lg me-1"></i>Home
                 </a>

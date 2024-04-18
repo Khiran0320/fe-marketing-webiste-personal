@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
 
 export default function Header() {
+  const mode = window.localStorage.getItem("mode");
   const [products, setProducts] = useState([]);
   const [scroll, setScroll] = useState(false);
   const [flag, setFlag] = useAtom(flagAtom);
@@ -20,13 +21,18 @@ export default function Header() {
   const [uri, setUri] = useAtom(uriAction);
   const [showAlert, setShowAlert] = useState(true);
   const [show, setShow] = useAtom(consentAtom);
+
+
+    let theme = window.localStorage.getItem("mode")
+  
+
+
   const router = useRouter();
   useEffect(() => {
     const loadProducts = async () => {
       const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
       const response = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=productsEtp`);
       const content = await response.json();
-
       let products = content.data.map((product) => {
         return {
           id: product.fields.productIdName,
@@ -73,10 +79,12 @@ export default function Header() {
     router.push(`/${path}`);
   }
 
+
   return (
     <>
       {showAlert ? <Updates show={setShowAlert} func={dismiss} /> : null}
-      <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : ""} ${scroll ? "navbar-stuck" : ""}`} style={{ background: "white" }}>
+      <header className={`header navbar navbar-expand-lg navbar-light position-absolute navbar-sticky ${showAlert ? "has-alert" : ""} ${scroll ? "navbar-stuck" : "navbar-stuck"}`}
+      >
         <div className="container">
           <Logo link={true} region={region} />
           <div id="navbarNav" className="offcanvas offcanvas-end">
@@ -92,17 +100,17 @@ export default function Header() {
                   </a>
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-1">
                     <li>
-                      <Link href={`/${uri}/board`} passHref>
+                      <Link href={`/${uri}/board`} passHref legacyBehavior>
                         <a className="dropdown-item">Board</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/management`} passHref>
+                      <Link href={`/${uri}/management`} passHref legacyBehavior>
                         <a className="dropdown-item">Management</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/advisory`} passHref>
+                      <Link href={`/${uri}/advisory`} passHref legacyBehavior>
                         <a className="dropdown-item">Advisory</a>
                       </Link>
                     </li>
@@ -112,12 +120,12 @@ export default function Header() {
                       </Link>
                     </li> */}
                     <li>
-                      <Link href={`/${uri}/`} passHref>
+                      <Link href={`/${uri}/`} passHref legacyBehavior>
                         <a className="dropdown-item">Commitee</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/sedar`} passHref>
+                      <Link href={`/${uri}/sedar`} passHref legacyBehavior>
                         <a className="dropdown-item">SEDAR® Filings</a>
                       </Link>
                     </li>
@@ -146,7 +154,7 @@ export default function Header() {
                                 );
                               })}
                           </div>
-                          <Link href={`/${uri}/documents`} passHref>
+                          <Link href={`/${uri}/documents`} passHref legacyBehavior>
                             <a>
                               <div className="documents-link mt-3">Documents</div>
                             </a>
@@ -155,22 +163,22 @@ export default function Header() {
                       </>
                     </li>
                     <li>
-                      <Link href={`/${uri}/`} passHref>
+                      <Link href={`/${uri}/`} passHref legacyBehavior>
                         <a className="dropdown-item">Glass Ventures</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/`} passHref>
+                      <Link href={`/${uri}/`} passHref legacyBehavior>
                         <a className="dropdown-item">NVR</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/research`} passHref>
+                      <Link href={`/${uri}/research`} passHref legacyBehavior>
                         <a className="dropdown-item">Research</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/`} passHref>
+                      <Link href={`/${uri}/`} passHref legacyBehavior>
                         <a className="dropdown-item">Price Index</a>
                       </Link>
                     </li>
@@ -185,14 +193,14 @@ export default function Header() {
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-3">
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-3">
                     <li>
-                      <Link href={`/${uri}/investments-direct`} passHref>
+                      <Link href={`/${uri}/investments-direct`} passHref legacyBehavior>
                         <a className="dropdown-item">Direct Investments</a>
                       <Link href={`/${uri}/investments-direct`} passHref>
                         <a className="dropdown-item">Direct Investments</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/investments-indirect`} passHref>
+                      <Link href={`/${uri}/investments-indirect`} passHref legacyBehavior>
                         <a className="dropdown-item">Indirect Investments</a>
                       <Link href={`/${uri}/investments-indirect`} passHref>
                         <a className="dropdown-item">Indirect Investments</a>
@@ -209,7 +217,7 @@ export default function Header() {
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-4">
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-4">
                     <li>
-                      <Link href={`/press-releases`} passHref>
+                      <Link href={`/press-releases`} passHref legacyBehavior>
                         <a className="dropdown-item">Press Releases</a>
                       <Link href={`/press-releases`} passHref>
                         <a className="dropdown-item">Press Releases</a>
@@ -221,24 +229,24 @@ export default function Header() {
                       </a>
                       <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-41">
                         <li>
-                          <Link href={`/${uri}/press`} passHref>
+                          <Link href={`/${uri}/press`} passHref legacyBehavior>
                             <a className="dropdown-item">Articles</a>
                           </Link>
                         </li>
                         <li>
-                          <Link href={`/${uri}/videos`} passHref>
+                          <Link href={`/${uri}/videos`} passHref legacyBehavior>
                             <a className="dropdown-item">Videos</a>
                           </Link>
                         </li>
                       </ul>
                     </li>
                     <li>
-                      <Link href={`/${uri}/`} passHref>
+                      <Link href={`/${uri}/`} passHref legacyBehavior>
                         <a className="dropdown-item">Blog</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/`} passHref>
+                      <Link href={`/${uri}/`} passHref legacyBehavior>
                         <a className="dropdown-item">Events</a>
                       </Link>
                     </li>
@@ -250,36 +258,35 @@ export default function Header() {
                   </a>
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-5">
                     <li>
-                      <Link href={`/${uri}/`} passHref>
+                      <Link href={`/${uri}/`} passHref legacyBehavior>
                         <a className="dropdown-item">Company</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/`} passHref>
+                      <Link href={`/${uri}/`} passHref legacyBehavior>
                         <a className="dropdown-item">ETNs</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/glossary`} passHref>
+                      <Link href={`/${uri}/glossary`} passHref legacyBehavior>
                         <a className="dropdown-item">ABC Glossary</a>
                       </Link>
                     </li>
                     <li>
-                      <Link href={`/${uri}/faq`} passHref>
+                      <Link href={`/${uri}/faq`} passHref legacyBehavior>
                         <a className="dropdown-item">FAQ</a>
                       </Link>
                     </li>
                   </ul>
                 </li>
                 <li className="nav-item">
-                  <Link href={`/${uri}/contact`} passHref>
+                  <Link href={`/${uri}/contact`} passHref legacyBehavior>
                     <span className="nav-link pointer">Contact</span>
                   </Link>
                 </li>
               </ul>
             </div>
           </div>
-
           <div className="d-flex flex-row me-3 country-picker">
             <div className="region border-end border-2 d-xl-block">
               <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
@@ -291,11 +298,9 @@ export default function Header() {
               {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
             </div>
           </div>
-
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
-
           <ThemeSwitcher />
 
           <ThemeSwitcher />
