@@ -118,7 +118,8 @@ export default function Press({ newsAlertUrl, content, pressReleases }) {
                                         query: `id=${item.slug}`,
                                       }}
                                       passHref
-                                    >
+                                      legacyBehavior
+                                   >
                                       <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3">Read More</a>
                                     </Link>
                                   </div>

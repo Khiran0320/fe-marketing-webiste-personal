@@ -180,7 +180,7 @@ function MyApp({ Component, pageProps }) {
 
         {/* favicon */}
         {/* <link rel="mask-icon" href="assets/favicon/safari-pinned-tab.svg" color="#6366f1" /> */}
-        <link rel="shortcut icon" href="/assets/favicon/fineqia_blue.png" />
+        <link rel="shortcut icon" href="/assets/favicon/fineqia_blue.png"  />
       </Head>
 
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-MRZFG68Z58" strategy="afterInteractive" />

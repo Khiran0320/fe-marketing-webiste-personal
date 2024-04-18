@@ -4905,6 +4905,7 @@ fieldset:disabled .btn {
   text-align: left;
   background-color: #fff;
   border: 0;
+  justify-content: space-between;
   border-radius: 0;
   overflow-anchor: none;
   transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, border-radius 0.15s ease;

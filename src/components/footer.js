@@ -18,10 +18,10 @@ export default function Footer({ darkMode, page }) {
           </div>
           <p className="fs-xs text-center text-md-start pb-2 pb-lg-0 mb-0">{rights[0]?.fields?.content}</p>
           <div className="fs-xs text-center text-md-start pb-2 pb-lg-0 mb-2 mt-2">
-            <Link href="/cookies" passHref>
+            <Link href="/cookies" passHref legacyBehavior>
               <a style={{ margin: "5px 5px 5px 0" }}>Cookies</a>
             </Link>
-            <Link href="/privacy" passHref>
+            <Link href="/privacy" passHref legacyBehavior>
               <a style={{ margin: "5px" }}> Privacy Policy</a>
             </Link>
           </div>

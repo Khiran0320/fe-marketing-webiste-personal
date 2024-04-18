@@ -12,7 +12,7 @@ export default function Services({ content }) {
   return (
     <section className="container mb-5 pb-2 pb-md-4 pb-lg-5">
       <div className="card border-0 bg-secondary p-md-5 px-sm-2 pt-4 pb-3">
-        <div className="card-body mx-auto" style={{ maxWidth: "860px" }}>
+        <div className="card-body " >
           <h2 className="h1 mb-4 text-center">Our Portfolio</h2>
 
           <div className="accordion" id="accordion-services">
@@ -36,7 +36,7 @@ export default function Services({ content }) {
                         </div>
                         <div className="d-flex flex-md-row align-items-md-end justify-content-md-end w-100">
                           {item.linkUrl ? (
-                            <Link href={item.linkUrl} passHref>
+                            <Link href={item.linkUrl} passHref legacyBehavior>
                               <a target="_blank" className="btn btn-sx flex-shrink-0 me-md-4 mb-md-3 mt-md-3 mb-sm-4 mb-5 p-0" style={{ color: "purple" }}>
                                 Find out more
                               </a>

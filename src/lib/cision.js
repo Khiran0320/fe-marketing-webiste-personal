@@ -1,8 +1,8 @@
 import * as xml2js from "xml2js";
 
 function* chunks(arr, n) {
-  for (let i = 0; i < arr.length; i += n) {
-    yield arr.slice(i, i + n);
+  for (let i = 0; i < 5; i += n) {
+    // yield arr.slice(i, i + n);
   }
 }
 
