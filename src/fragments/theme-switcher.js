@@ -5,12 +5,10 @@ export default function ThemeSwitcher() {
     let modeSwitch = document.querySelector('[data-bs-toggle="mode"]');
     if (modeSwitch === null) return;
     let checkbox = modeSwitch.querySelector(".form-check-input");
-
     let mode = window.localStorage.getItem("mode"),
       root = document.getElementsByTagName("html")[0];
     if (mode !== undefined && mode === "dark") {
       root.classList.add("dark-mode");
-    
     }
 
     if (mode === "dark") {
@@ -23,7 +21,7 @@ export default function ThemeSwitcher() {
       if (root) {
         if (checkbox.checked) {
           root.classList.add("dark-mode");
-          applyDarkModeStyles(); 
+          applyDarkModeStyles();
           window.localStorage.setItem("mode", "dark");
         } else {
           applyLightModeStyles()
@@ -32,6 +30,7 @@ export default function ThemeSwitcher() {
         }
       }
     });
+    
   });
 
   const applyDarkModeStyles = () => {
@@ -46,7 +45,7 @@ export default function ThemeSwitcher() {
   const applyLightModeStyles = () => {
     document.body.style.backgroundColor = "#fff";
     document.querySelector('svg').classList.add("logos_light")
-     document.querySelector('svg').classList.remove("logos_dark")
+    document.querySelector('svg').classList.remove("logos_dark")
     document.querySelector('header').classList.add("navbar-light")
     document.querySelector('header').classList.add("lightBG")
     document.querySelector('header').classList.remove("dark-mode")

@@ -331,6 +331,160 @@ a:hover,
 /* .dark-mode .bg-size-cover {
   background-image: none !important;
 } */
+.flip-card {
+  background-color: transparent;
+  width: 400px;
+  height: 400px;
+  margin-bottom: 40px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.text_direct {
+  font-size: 33px;
+  width: 345px;
+  display: flex;
+  padding-right: 10px;
+  padding-bottom: 20px;
+  font-weight: bold;
+}
+
+.horblack {
+  width: 1px;
+  height: 60vh;
+  position: relative;
+  top: 24px;
+  margin-right: 20px;
+  background: rgb(181, 231, 231);
+}
+
+.horwhite {
+  width: 1px;
+  height: 60vh;
+  background: rgb(181, 231, 231);
+  margin-right: 10px;
+  position: relative;
+  top: 30px;
+  right: 20px;
+}
+
+.invest_section {
+  display: flex;
+  padding: 0px;
+  padding-left: 1rem;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+}
+
+.flip-card-front {
+  background-color: #bbb;
+  color: black;
+  border-radius: 20px;
+}
+
+.flip-card-back {
+  background-color: #efefef;
+  color: rgb(27, 27, 27);
+  transform: rotateY(180deg);
+  width: 400px;
+  height: auto;
+  min-height: 420px;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: left;
+}
+
+.invest_container {
+  display: flex;
+  margin-top: 20px;
+}
+
+.details {
+  width: 1000px;
+  height: auto;
+  padding: 80px;
+  background: #3b3535;
+  border-radius: 20px;
+}
+
+@keyframes example {
+  from {
+    bottom: 100px;
+  }
+
+  to {
+    bottom: 60px;
+  }
+}
+
+.preview_side {
+  position: relative;
+  bottom: 60px;
+  animation-name: example;
+  animation-duration: 1s;
+}
+
+/* *{
+  outline-color: red !important;
+  outline-style: solid
+} */
+.logo_image_hover {
+  width: 100%;
+  display: flex;
+  position: relative;
+
+}
+
+@keyframes example2 {
+  from {
+    bottom: 150px;
+  }
+
+  to {
+    bottom: 43px;
+  }
+}
+
+.logo_image_hover img {
+  width: 100%;
+  position: relative;
+  bottom: 43px;
+  left: 29px;
+  height: 100%;
+  animation-name: example2;
+  animation-duration: 1s;
+}
+
+
+/* @media screen and (max-width: 1900px) {
+  .preview_side{
+    display: none;
+  }
+} */
 
 .dark-mode .accordion-item:not(.bg-white) .accordion-button:not(.collapsed)::after {
   box-shadow: none !important;
@@ -954,6 +1108,7 @@ a.read-more-home:hover {
   display: block;
 }
 
+
 .bx-globe {
   position: absolute;
   top: 2px;
@@ -975,6 +1130,15 @@ a.read-more-home:hover {
   height: 550px;
   background-image: url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80);
   filter: grayscale(1) opacity(0.5);
+}
+
+.images {
+  background: #fff;
+
+}
+
+.images:hover {
+  box-shadow: 1px 2px 2px 2px #efefef;
 }
 
 .animated-bg {
