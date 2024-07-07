@@ -230,7 +230,7 @@ export default function InvestmentsDirect({ content }) {
                   display: "flex",
                   justifyItems: "center",
                   alignItems: "center",
-                  width: '55%',
+                  width: '56%',
                   flexWrap: "wrap",
                   height: "50vh"
                 }}
