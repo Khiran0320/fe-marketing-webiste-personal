@@ -349,6 +349,43 @@ a:hover,
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
 }
 
+.logos_Container {
+  display: flex;
+  justify-items: center;
+  align-items: "center";
+  width: 56%;
+  flex-wrap: wrap;
+  height: 50vh
+}
+
+@media (max-width: 480px) {
+  .preview_side {
+    display: none;
+  }
+
+  .logo_image_hover {
+    display: none !important;
+  }
+
+  .text_direct {
+    font-size: 21px;
+    width: 331px;
+  }
+
+  .horblack {
+    display: none;
+  }
+
+  .logos_Container {
+    display: flex;
+    justify-items: center;
+    align-items: "center";
+    width: 100%;
+    flex-wrap: wrap;
+    height: auto
+  }
+}
+
 .text_direct {
   font-size: 33px;
   width: 340px;
