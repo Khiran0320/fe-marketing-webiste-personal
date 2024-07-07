@@ -225,15 +225,8 @@ export default function InvestmentsDirect({ content }) {
           <div className="pb-5 mb-md-2 mb-lg-4 mb-xl-5 invest_container" >
             <div className="invest_section">
               <div
-                className="pb-2 pb-lg-3 invest_container"
-                style={{
-                  display: "flex",
-                  justifyItems: "center",
-                  alignItems: "center",
-                  width: '56%',
-                  flexWrap: "wrap",
-                  height: "50vh"
-                }}
+                className="pb-2 pb-lg-3 invest_container logos_Container"
+                
               >
                 <div className="text_direct">
                   Direct Investments
