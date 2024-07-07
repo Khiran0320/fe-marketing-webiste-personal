@@ -40,12 +40,12 @@ export default function Advisory({ content }) {
                           <div className="col" key={item.fields.name}>
                             <div className="card card-hover border-0 bg-transparent">
                               <div className="position-relative">
-                              <div class="flip-card">
-                                <div class="flip-card-inner">
-                                  <div class="flip-card-front">
+                              <div className="flip-card">
+                                <div className="flip-card-inner">
+                                  <div className="flip-card-front">
                                     <img alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
                                   </div>
-                                  <div class="flip-card-back">
+                                  <div className="flip-card-back">
                                     {item.fields.description.content[0].content[0].value}
                                   </div>
                                 </div>
