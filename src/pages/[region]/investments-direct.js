@@ -5,7 +5,6 @@ import { fetchContent } from "@lib/contenful";
 import { getRegions } from "@utils/regions";
 import { useEffect, useState } from "react";
 
-
 export default function InvestmentsDirect({ content }) {
   const newItems = [
     {
@@ -176,19 +175,33 @@ export default function InvestmentsDirect({ content }) {
       },
 
     },
-  ];
-  const mode = window.localStorage.getItem('mode')
+  ];;
+
+  const mode = window.localStorage.getItem('mode');
   const [items, setItems] = useState(null);
   const [slogan, setSlogan] = useState(null);
   const [previewIndex, setPreviewIndex] = useState(null);
-  const [images, setimages] = useState(<img src="/assets/img/fineqia_blue.png" width={450} height={450} />);
+  const [images, setImages] = useState(<img src="/assets/img/fineqia_blue.png" width={450} height={450} />);
   const [preview, setPreview] = useState(null);
   const [hoverIndex, setHoverIndex] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalContent, setModalContent] = useState("");
+
   const getContent = (type) => content.find((item) => item.type === type);
 
   const showPreview = (item, index) => {
     setPreviewIndex(index);
     setPreview(item.description.content[0].content[0].value);
+  };
+
+  const openModal = (content) => {
+    setModalContent(content);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setModalContent("");
   };
 
   useEffect(() => {
@@ -205,144 +218,136 @@ export default function InvestmentsDirect({ content }) {
   }, [content]);
 
   const handleMouseEnter = (item, index) => {
-    setHoverIndex(index)
+    setHoverIndex(index);
     setPreview(item.description.content[0].content[0].value);
-    setimages(null)
-  }
+    setImages(null);
+  };
 
   const handleMouseLeave = () => {
     setHoverIndex(null);
-    setimages(<img src="/assets/img/fineqia_blue.png" />)
-
-  }
+    setImages(<img src="/assets/img/fineqia_blue.png" />);
+  };
 
   return (
     <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
-      <div className="position-relative pt-[1rem]">
-        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}></div>
-        <div className="container position-relative  pt-5 px-3">
+      <div className="relative pt-4">
+        <div
+          className="absolute top-0 bottom-0 left-0 w-full bg-bottom bg-cover bg-no-repeat"
+          style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}
+        ></div>
+        <div className="container relative pt-5 px-3">
           <Breadcrumb />
-          <div className="pb-5 mb-md-2 mb-lg-4 mb-xl-5 invest_container" >
+          <div className="pb-5 mb-2 mb-lg-4 mb-xl-5 invest_container">
             <div className="invest_section">
-              <div
-                className="pb-2 pb-lg-3 invest_container logos_Container"
-                
-              >
-                <div className="text_direct">
-                  Direct Investments
-                </div>
+              <div className="pb-2 pb-lg-3 invest_container logos_Container">
+                <div className="text_direct">Direct Investments</div>
                 {items &&
-                  items.map((item, index) => {
-                    return (
-                      <>
+                  items.map((item, index) => (
+                    <div
+                      key={index}
+                      className="text-center imagesDiv"
+                      onMouseEnter={() => handleMouseEnter(item, index)}
+                      onMouseLeave={handleMouseLeave}
+                    >
+                      <img
+                        src={`${item.companyLogo.fields.file.url}`}
+                        className="rounded-3 images"
+                        alt="Image"
+                      />
+                      <button
+                        className="displaymodelbutton mt-2  hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                        onClick={() => openModal(item.description.content[0].content[0].value)}
+                      >
+                        Read More
+                      </button>
+                      {previewIndex === index && (
                         <div
-                          key={index}
-                          className="text-center"
+                          className="preview"
                           style={{
-                            maxWidth: "200px",
-                            maxHeight: "200px",
-                            minHeight: "100px",
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            position: "relative",
-                            marginRight: "30px",
-                            marginBottom: '',
-                            cursor: 'pointer'
-
+                            background: "#f99172",
+                            color: "white",
+                            borderRadius: "1.25rem",
+                            minWidth: "100px",
+                            padding: "10px",
+                            position: "absolute",
+                            textAlign: "left",
+                            zIndex: "100",
                           }}
-                          onMouseEnter={() => handleMouseEnter(item, index)}
-                          onMouseLeave={() => handleMouseLeave(item, index)}
                         >
-                          <img
-                            src={`${item.companyLogo.fields.file.url}`}
-                            className="rounded-3 images"
-                            id="a"
-                            alt="Image"
+                          <span
+                            onClick={() => setPreviewIndex(null)}
                             style={{
-                              maxWidth: "200px",
-                              maxHeight: "70px",
-                              width: "145px",
-                              height: "72px"
+                              fontSize: "1.5rem",
+                              cursor: "pointer",
+                              textAlign: "right",
+                              display: "block",
+                              marginRight: "0px",
                             }}
-                          />
-
-                          {previewIndex === index && (
-                            <div
-                              className="preview"
-                              style={{
-                                background: "#f99172",
-                                color: "white",
-                                borderRadius: " 1.25rem",
-                                minWidth: "100px",
-                                padding: "10px",
-                                position: "absolute",
-                                textAlign: "left",
-                                zIndex: "100",
-                              }}
-                            >
-                              <span
-                                onClick={() => {
-                                  setPreviewIndex(null);
-                                }}
-                                style={{
-                                  fontSize: "1.5rem",
-                                  cursor: "pointer",
-                                  textAlign: "right",
-                                  display: "block",
-                                  marginRight: "0px",
-                                }}
-                              >
-                                &#215;
-                              </span>
-                              <p style={{ fontSize: "0.8rem" }}>{preview}</p>
-                            </div>
-                          )}
+                          >
+                            &#215;
+                          </span>
+                          <p style={{ fontSize: "0.8rem" }}>{preview}</p>
                         </div>
-                      </>
-                    );
-                  })}
-
+                      )}
+                    </div>
+                  ))}
               </div>
-              <div className={`${"horblack"}`}>
-              </div>
+              <div className="horblack"></div>
               <div>
                 <div className="logo_image_hover">
-                  {images === null ? '' : <img src="/assets/img/fineqia_blue.png" width={500} height={500} />}
+                  {images === null ? "" : <img src="/assets/img/fineqia_blue.png" width={500} height={500} />}
                 </div>
                 {items &&
-                  items.map((item, index) => {
-                    return (
-                      <>
-                        {hoverIndex === index && (
-                          <>
-                            <div
-                              className="preview_side"
-                              style={{
-                                color: mode === 'dark' ? "white" : 'black',
-                                borderRadius: " 1.25rem",
-                                minWidth: "300px",
-                                padding: "10px",
-                                position: "absolute",
-                                textAlign: "left",
-                                zIndex: "100",
-                                height: "50vh"
-                              }}
-                            >
-
-                              <p style={{ fontSize: "1rem", width: '540px' }}>{preview}</p>
-                            </div>
-                          </>
-                        )}
-                      </>
-                    );
-                  })}
+                  items.map((item, index) => (
+                    <>
+                      {hoverIndex === index && (
+                        <div
+                          className="preview_side"
+                          style={{
+                            color: mode === "dark" ? "white" : "black",
+                            borderRadius: "1.25rem",
+                            minWidth: "300px",
+                            padding: "10px",
+                            position: "absolute",
+                            textAlign: "left",
+                            zIndex: "100",
+                            height: "50vh",
+                          }}
+                        >
+                          <p style={{ fontSize: "1rem", width: "540px" }}>{preview}</p>
+                        </div>
+                      )}
+                    </>
+                  ))}
               </div>
             </div>
           </div>
         </div>
       </div>
-    </Layout >
+      {modalContent &&
+        <div open={isModalOpen} onClose={closeModal} className="displaymodel  z-10 inset-0 overflow-y-auto">
+          <div className="flex items-center justify-center min-h-screen px-2 text-center">
+            <div className="fixed inset-0 bg-black opacity-30" />
+            <div className="inline-block  rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 align-middle sm:max-w-lg sm:w-full">
+              <div className=" bg-black rounded" style={{ padding: "25px" }}>
+                <div className="flex justify-between">
+                  <button
+                    style={{ border: 'none', borderRadius: '50%' }}
+                    className=" mb-3 button_readmore"
+                    onClick={closeModal}
+                  >
+                    <span className="sr-only">X</span>
+                  </button>
+                </div>
+                <div>
+                  <p className="text-lg leading-6 font-medium text-gray-900">{modalContent}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </Layout>
   );
 }
 
