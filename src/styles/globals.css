@@ -383,7 +383,7 @@ a:hover,
 
 .displaymodelbutton {
   display: none;
-  background-color:#fda45b !important;
+  background-color: #fda45b !important;
   border: none;
 }
 
@@ -404,13 +404,17 @@ a:hover,
     position: relative;
     margin-right: 30px;
     cursor: pointer;
-    
+
+  }
+
+  .container_para {
+    width: 100%;
   }
 
   .button_readmore {
     width: 30px;
     height: 30px;
-    background-color:#fda45b
+    background-color: #fda45b
   }
 
   .logo_image_hover {
@@ -424,7 +428,9 @@ a:hover,
   .displaymodel {
     display: flex;
     position: fixed;
-    top: 220px;
+    top: 100px;
+    justify-content: center;
+    width: 100%;
   }
 
   .images {

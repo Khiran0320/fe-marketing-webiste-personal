@@ -326,11 +326,11 @@ export default function InvestmentsDirect({ content }) {
       </div>
       {modalContent &&
         <div open={isModalOpen} onClose={closeModal} className="displaymodel  z-10 inset-0 overflow-y-auto">
-          <div className="flex items-center justify-center min-h-screen px-2 text-center">
+          <div className="flex items-center justify-center  min-h-screen px-2 text-center">
             <div className="fixed inset-0 bg-black opacity-30" />
             <div className="inline-block  rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 align-middle sm:max-w-lg sm:w-full">
-              <div className=" bg-black rounded" style={{ padding: "25px" }}>
-                <div className="flex justify-between">
+              <div className=" bg-black rounded " style={{ padding: "25px" }}>
+                <div className="flex justify-between ">
                   <button
                     style={{ border: 'none', borderRadius: '50%' }}
                     className=" mb-3 button_readmore"
@@ -339,8 +339,8 @@ export default function InvestmentsDirect({ content }) {
                     <span className="sr-only">X</span>
                   </button>
                 </div>
-                <div>
-                  <p className="text-lg leading-6 font-medium text-gray-900">{modalContent}</p>
+                <div >
+                  <p className="text-lg leading-6 container_para font-medium text-gray-900">{modalContent}</p>
                 </div>
               </div>
             </div>
