@@ -563,7 +563,7 @@ a:hover,
   outline-style: solid
 } */
 .logo_image_hover {
-  width: 100%;
+  width: 80%;
   display: flex;
   position: relative;
 

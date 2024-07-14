@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { blogPosts } from "../utils/block.mock";
 
@@ -26,8 +25,6 @@ export default function BlogFragment({ content, images, news }) {
       if (type === "press") {
         const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
         const contentItems = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=${type}`);
-        const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
-        const contentItems = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=${type}`);
         const content = await contentItems.json();
 
         const first = content.data
@@ -51,7 +48,6 @@ export default function BlogFragment({ content, images, news }) {
   return (
     <section className="container mb-5 py-lg-5">
       <h2 className="h1 mb-4 pb-3 text-center">Latest News</h2>
-      {items && items.length > 0 && items[0] && items[1] && items[2] && items[1].url && items[2].url && items[0].url && items[0].content ? (
       {items && items.length > 0 && items[0] && items[1] && items[2] && items[1].url && items[2].url && items[0].url && items[0].content ? (
         <div className="row">
           <div className="col-lg-5 col-12 mb-lg-0 mb-4">

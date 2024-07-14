@@ -10,11 +10,6 @@ const md = require("markdown-it")({
 import { useCallback } from "react";
 import Particles from "react-particles";
 import { loadSlim } from "tsparticles-slim";
-
-import { useCallback } from "react";
-import Particles from "react-particles";
-import { loadSlim } from "tsparticles-slim";
-
 import { fetchContent } from "@lib/contenful";
 import { useState } from "react";
 
@@ -26,7 +21,6 @@ const breakpointColumnsObj = {
 };
 
 export default function Research({ itemsHome, items, categories, content }) {
-export default function Research({ itemsHome, items, categories, content }) {
   const [picked, setPicked] = useState(items);
   const [searchInput, setSearchInput] = useState("");
 
@@ -35,7 +29,6 @@ export default function Research({ itemsHome, items, categories, content }) {
     setPicked(picks);
   };
 
-  const getContent = (type) => [content].find((item) => item.type === type);
 
   const getContent = (type) => [content].find((item) => item.type === type);
 
@@ -57,7 +50,6 @@ export default function Research({ itemsHome, items, categories, content }) {
   }, []);
 
   return (
-    <Layout darkModeFooter={true} className="position-relative" socials={getContent("socialMedia")}>
     <Layout darkModeFooter={true} className="position-relative" socials={getContent("socialMedia")}>
       <div className="position-relative pt-5">
         <div className="position-relative  pt-5">
@@ -266,7 +258,6 @@ export const getStaticProps = async () => {
   const getContent = (type) => response.find((item) => item.type === type);
   const content = getContent("research");
   const contentHome = getContent("researchHome");
-  const socialContent = getContent("socialMedia");
   const socialContent = getContent("socialMedia");
   const items = content.data.items.map((item) => item.fields);
   const itemsHome = contentHome.data.items.map((item) => item.fields);

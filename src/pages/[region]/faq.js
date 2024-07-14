@@ -6,12 +6,11 @@ import { getRegions } from "@utils/regions";
 import { useAtom } from "jotai";
 
 export default function Faq({ content, socialContent }) {
-export default function Faq({ content, socialContent }) {
   const [region, setRegion] = useAtom(regionAtom);
   const getContent = (type) => [socialContent].find((item) => item.type === type);
 
   return (
-    <Layout darkModeFooter={true} socials={getContent("socialMedia")} className="position-relative">
+   
     <Layout darkModeFooter={true} socials={getContent("socialMedia")} className="position-relative">
       <div className="position-relative pt-5">
         <div className="container position-relative  pt-5 px-3">
@@ -69,7 +68,7 @@ export const getStaticProps = async () => {
   // - The sections should be based on FAQ Category from the CMS (Aphabetically is good)
   // - The actual questions/answers will be based on the sort order (i.e. anything = or > 1)
   const getContent = (type) => response.find((item) => item.type === type);
-  const socialContent = getContent("socialMedia");
+
   const socialContent = getContent("socialMedia");
   let content = getContent("faQs");
   content = content.data?.items || [];
