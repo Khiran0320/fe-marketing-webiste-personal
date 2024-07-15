@@ -15,8 +15,8 @@ export default function ContactCTA() {
               contact@fineqia.com
             </a>
             <div className="pt-md-5 pt-4 pb-md-2">
-              <Link href={`/${uri}/contact`} passHref>
-                <a className="btn btn-lg btn-light">Contact us</a>
+              <Link href={`/${uri}/contact`} className="btn btn-lg btn-light">
+                Contact us
               </Link>
             </div>
           </div>

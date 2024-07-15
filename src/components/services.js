@@ -36,10 +36,8 @@ export default function Services({ content }) {
                         </div>
                         <div className="d-flex flex-md-row align-items-md-end justify-content-md-end w-100">
                           {item.linkUrl ? (
-                            <Link href={item.linkUrl} passHref legacyBehavior>
-                              <a target="_blank" className="btn btn-sx flex-shrink-0 me-md-4 mb-md-3 mt-md-3 mb-sm-4 mb-5 p-0" style={{ color: "purple" }}>
-                                Find out more
-                              </a>
+                            <Link href={item.linkUrl} passHref target="_blank" className="btn btn-sx flex-shrink-0 me-md-4 mb-md-3 mt-md-3 mb-sm-4 mb-5 p-0" style={{ color: "purple" }}>
+                              Find out more
                             </Link>
                           ) : null}
                         </div>

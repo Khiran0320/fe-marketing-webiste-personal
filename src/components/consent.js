@@ -113,10 +113,8 @@ export default function Conesnt({ visible }) {
                 </button>
                 <small>
                   By clicking confirm, you acknowledge our{" "}
-                  <Link href={`/${uri}/legal`} passHref legacyBehavior>
-                    <a target="_blank" style={{ color: "#f16f47" }}>
+                  <Link href={`/${uri}/legal`} passHref target="_blank" style={{ color: "#f16f47" }}>
                       disclaimer and legal notice
-                    </a>
                   </Link>
                   .
                 </small>
