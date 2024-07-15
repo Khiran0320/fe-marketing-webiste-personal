@@ -39,10 +39,10 @@ export default function Management({ content }) {
                     .map((item) => {
                       return (
                         <div className="col" key={item.fields.name}>
-                          <div className="card card-hover border-0 bg-transparent">
+                          <div className="card card-hover border-0  bg-transparent">
                             <div className="position-relative">
-                              <div className="flip-card">
-                                <div className="flip-card-inner">
+                              <div className="flip-card ">
+                                <div className="flip-card-inner ">
                                   <div className="flip-card-front">
                                     <img
                                       alt={item.fields.name}
