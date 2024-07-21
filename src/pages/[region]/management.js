@@ -27,36 +27,53 @@ export default function Management({ content }) {
         <div className="d-lg-none" style={{ height: "960px" }}></div>
         <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
       </div>
-      <div className="position-relative pt-5  ">
-        <div className="container position-relative  pt-5 px-3">
+      <div className="position-relative pt-5">
+        <div className="container position-relative pt-5 px-3">
           <Breadcrumb />
           <div style={{ marginTop: "-50px" }}>
             <section className="container py-5 my-md-3 my-lg-5">
               <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 g-4">
                 {users && users.items
                   ? users.items
-                      .sort((a, b) => a.fields.sortOrder - b.fields.sortOrder)
-                      .map((item) => {
-                        return (
-                          <div className="col" key={item.fields.name}>
-                            <div className="card card-hover border-0 bg-transparent">
-                              <div className="position-relative">
-                                <img alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
-                                <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                                  <span className="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25 rounded-3"></span>
+                    .sort((a, b) => a.fields.sortOrder - b.fields.sortOrder)
+                    .map((item) => {
+                      return (
+                        <div className="col" key={item.fields.name}>
+                          <div className="card card-hover border-0  bg-transparent">
+                            <div className="position-relative">
+                              <div className="flip-card ">
+                                <div className="flip-card-inner ">
+                                  <div className="flip-card-front">
+                                    <img
+                                      alt={item.fields.name}
+                                      src={`https://${item.fields.image?.fields.file.url}`}
+                                      className="rounded-3 team-avatar-image img-fluid"
+                                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                                    />
+                                  </div>
+                                  <div className="flip-card-back">
+                                    {item.fields.description.content[0].content[0].value}
+                                  </div>
                                 </div>
                               </div>
-                              <div className="card-body text-center p-3">
-                                <h3 className="fs-lg fw-semibold pt-1 mb-2">{item.fields.name}</h3>
-                                <p className="fs-sm mb-0">{item.fields.position}</p>
-                                <button type="button" onClick={() => setMember(item.fields.description.content[0].content[0].value)} className="mt-2 btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalId">
-                                  Read More
-                                </button>
-                              </div>
+                            </div>
+                            <div className="card-body text-center p-3">
+                              <h3 className="fs-lg fw-semibold pt-1 mb-2">{item.fields.name}</h3>
+                              <p className="fs-sm mb-0">{item.fields.position}</p>
+                              <button
+                                type="button"
+                                onClick={() => setMember(item.fields.description.content[0].content[0].value)}
+                                className="mt-2 btn btn-outline-secondary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalId"
+                              >
+                                Read More
+                              </button>
                             </div>
                           </div>
-                        );
-                      })
+                        </div>
+                      );
+                    })
                   : null}
               </div>
             </section>
