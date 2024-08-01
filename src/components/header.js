@@ -226,7 +226,7 @@ export default function Header() {
                     </li> */}
                   </ul>
                 </li>
-                <li className="nav-item dropdown dropdown-hover">
+                {/* <li className="nav-item dropdown dropdown-hover">
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-5" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     FAQs
                   </a>
@@ -241,7 +241,7 @@ export default function Header() {
                         <a className="dropdown-item">ETNs</a>
                       </Link>
                     </li> */}
-                    <li>
+                    {/* <li>
                       <Link href={`/${uri}/glossary`} passHref>
                         <a className="dropdown-item">ABC Glossary</a>
                       </Link>
@@ -252,7 +252,7 @@ export default function Header() {
                       </Link>
                     </li>
                   </ul>
-                </li>
+                </li>  */}
                 <li className="nav-item">
                   <Link href={`/${uri}/contact`} passHref>
                     <span className="nav-link pointer">Contact</span>
