@@ -1916,6 +1916,11 @@ table.admin-table tbody td {
   text-align: center;
 }
 
+.accordion-button {
+  display: flex;
+  justify-content: space-between;
+}
+
 table.admin-table tbody tr {
   background-color: #f9fafb;
 }
