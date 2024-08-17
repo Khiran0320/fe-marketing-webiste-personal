@@ -388,7 +388,7 @@ a:hover,
   border: none;
 }
 
-@media (max-width: 580px) {
+@media (max-width: 1096px) {
   .preview_side {
     display: none;
   }
@@ -435,10 +435,10 @@ a:hover,
   }
 
   .images {
-    max-width: 234px;
-    max-height: 149px;
-    width: 183px;
-    height: 157px;
+    max-width: 223px;
+    max-height: 110px;
+    width: 176px;
+    height: 150px;
   }
 
   .imagesConatainer .text_direct {
@@ -459,6 +459,46 @@ a:hover,
     height: auto
   }
 }
+
+@media (min-width: 1096px) and (max-width: 1200px) {
+  .logos_Container {
+    display: flex;
+    justify-items: center;
+    align-items: "center";
+    width: 56%;
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .logos_Container {
+    display: flex;
+    justify-items: center;
+    align-items: "center";
+    width: 43%;
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .images {
+    max-width: 200px;
+    width: 109px;
+    height: 57px;
+  }
+
+
+
+  .text_direct {
+    font-size: 18px !important;
+    width: 143px !important;
+    display: flex;
+    padding-right: 10px;
+    padding-bottom: 20px;
+    font-weight: bold;
+  }
+
+
+}
+
 
 .text_direct {
   font-size: 33px;
@@ -1914,11 +1954,6 @@ table.admin-table tbody td {
   color: #636363;
   border: 1px solid #dddfe1;
   text-align: center;
-}
-
-.accordion-button {
-  display: flex;
-  justify-content: space-between;
 }
 
 table.admin-table tbody tr {
