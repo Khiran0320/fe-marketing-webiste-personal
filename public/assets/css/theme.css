@@ -14832,7 +14832,7 @@ hr.dropdown-divider {
 }
 
 .navbar-dark.navbar-stuck {
-  background-color: #131022;
+  background-color: black;
 }
 .navbar-dark .navbar-toggler-icon,
 .navbar-dark .navbar-toggler-icon::before,
@@ -17410,7 +17410,7 @@ img-comparison-slider:focus {
   border-left-color: rgba(255, 255, 255, 0.15);
 }
 .dark-mode .navbar-light.navbar-stuck {
-  background-color: #131022;
+  background-color: black;
 }
 .dark-mode .navbar-light .navbar-brand {
   color: #fff;
