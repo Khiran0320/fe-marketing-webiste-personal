@@ -23,7 +23,7 @@ export default function Management({ content }) {
 
   return (
     <Layout darkModeFooter={true} className="position-relative" socials={getContent("socialMedia")}>
-      <div className="position-absolute top-0 bottom-0 end-0 vw-100 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ filter: "grayscale(1)" }}>
+      <div className="position-absolute header-logo-zindex top-0 bottom-0 end-0 vw-100 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ filter: "grayscale(1)" }}>
         <div className="d-lg-none" style={{ height: "960px" }}></div>
         <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
       </div>
