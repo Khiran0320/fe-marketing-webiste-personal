@@ -1,94 +1,122 @@
 import Layout from "@components/layout";
-import Breadcrumb from "@fragments/breadcrumb";
-import { getRegions } from "@utils/regions";
-// contentful
 import { fetchContent } from "@lib/contenful";
+import { regionAtom } from "@utils/atom";
+import { regionToURI } from "@utils/regionToURI";
+import { useAtom } from "jotai";
+import Link from "next/link";
+import { useRouter } from "next/router";
 
-export default function Press({ content }) {
-  const getContent = (type) => content.find((item) => item.type === type);
-  const response = getContent("press");
+import { useEffect, useState } from "react";
+import { SiFacebook, SiLinkedin, SiTwitter, SiWhatsapp } from "react-icons/si";
+import { FacebookShareButton, LinkedinShareButton, TwitterShareButton, WhatsappShareButton } from "react-share";
+
+import { documentToHtmlString } from "@contentful/rich-text-html-renderer";
+
+export default function Article({ article, content, host }) {
+  const router = useRouter();
+  const [socials, setSocials] = useState(null);
+  const [region, setRegion] = useAtom(regionAtom);
+
+  const loc = `${host}${router.asPath}`;
+ 
+
+  useEffect(() => {
+    if (content) {
+      const getContent = (type) => [content].find((item) => item.type === type);
+      setSocials(getContent("socialMedia"));
+    }
+  }, []);
 
   return (
-    <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
+    <Layout darkModeFooter={true} socials={socials}>
       <div className="position-relative pt-5  ">
-        <div className="position-absolute top-0 bottom-0 start-0 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}>
-          <div className="d-lg-none" style={{ height: "960px" }}></div>
-          <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
-        </div>
         <div className="container position-relative  pt-5 px-3">
-          <Breadcrumb />
-
-          <div className="row align-items-end gy-3 mb-4 pb-lg-3 pb-1">
-            <div className="col-lg-4 col-md-4">
-              <h1 className="mb-2 mb-md-0">Press</h1>
-            </div>
-          </div>
-
-          <section className="mb-lg-5">
-            {response.data.items
-              ? response.data.items
-                  .sort((a, b) => Date.parse(new Date(b.fields.date)) - Date.parse(new Date(a.fields.date)))
-                  .map((item, index) => {
-                    return (
-                      <article className="card border-0 shadow-sm overflow-hidden mb-4" key={index.toString()}>
-                        <div className="row g-0">
-                          <div className="col-sm-12">
-                            <div className="card-header">
-                              <span className={`fs-sm border-end text-muted bold prs-3`}>{new Date(item.fields.date).toDateString()}</span>
-                              <span className={`fs-sm ms-3 text-muted bold prs-3`}>
-                                <span style={{ color: "#f99172" }}>{item.fields.link.includes("https") ? new URL(item.fields.link).hostname.replace("www.", "") : ""}</span>
-                              </span>
-                            </div>
-                            <div className="card-body">
-                              <h3 className="h4">{item.fields.heading}</h3>
-                              <p>{item.fields.content?.content[0].content[0].value}</p>
-                              <hr className="my-4"></hr>
-                              <div className="d-flex press-footer">
-                                <div className="extra-info">
-                                  {item?.fields?.tags?.map((tag, index) => {
-                                    return (
-                                      <span key={tag} href="#" className={` ${index !== 0 ? "ms-3" : null} badge fs-sm text-nav bg-accent text-decoration-none`}>
-                                        {tag.replace(/-/g, " ")}
-                                      </span>
-                                    );
-                                  })}
-                                </div>
-                                <a href={item.fields.link} target="_blank" className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3" rel="noreferrer">
-                                  Read More
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })
-              : "no press data found"}
-          </section>
+          <nav className="pt-md-2 pt-lg-3 pb-4 pb-md-5 mb-xl-4" aria-label="breadcrumb">
+            <ol className="breadcrumb mb-0">
+              <li className="breadcrumb-item">
+                <Link href={`/${regionToURI(region)}`} passHref>
+                  <a>
+                    <i className="bx bx-home-alt fs-lg me-1"></i>Home
+                  </a>
+                </Link>
+              </li>
+              <li className="breadcrumb-item active capitalize" aria-current="page">
+                <Link href={`/press-releases`} passHref>
+                  <a>Press Releases</a>
+                </Link>
+              </li>
+              <li className="breadcrumb-item active capitalize" aria-current="page">
+                Article
+              </li>
+            </ol>
+          </nav>
+          {article && article.fields ? (
+            <>
+              <section className=" mt-4 pt-lg-2">
+                <h1 className="pb-3" style={{ maxWidth: "970px" }}>
+                  {article.fields.committeeType}
+                </h1>
+                <div className="social-media-share mb-3 mt-3 card-header header-article">
+                  <div style={{ color: "#f99172" }} className="border-end prs-3">
+                    {new Date(article.fields.date).toDateString()}
+                  </div>
+                  {loc ? (
+                    <>
+                      <WhatsappShareButton url={loc} title={article.fields.committeeType}>
+                        <SiWhatsapp style={{ opacity: "0.5" }} size={18} />
+                      </WhatsappShareButton>
+                      <FacebookShareButton url={loc} title={article.fields.committeeType}>
+                        <SiFacebook style={{ opacity: "0.5" }} size={18} />
+                      </FacebookShareButton>
+                      <TwitterShareButton url={loc} title={article.fields.committeeType}>
+                        <SiTwitter style={{ opacity: "0.5" }} size={18} />
+                      </TwitterShareButton>
+                      <LinkedinShareButton url={loc} title={article.fields.committeeType}>
+                        <SiLinkedin style={{ opacity: "0.5" }} size={18} />
+                      </LinkedinShareButton>
+                    </>
+                  ) : null}
+                </div>
+              </section>
+              <section className=" mb-5 pt-2 pb-2 py-mg-4">
+                <div className="row gy-4">
+                  <div className="col-lg-9">
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: documentToHtmlString(article.fields.content, {
+                          renderNode: {
+                            "embedded-asset-block": (node) => `<img class="img-fluid" src="${node.data.target.fields.file.url}"/>`,
+                          },
+                        }),
+                      }}
+                    ></div>
+                  </div>
+                </div>
+              </section>
+            </>
+          ) : (
+            <p className="spinner-grow spinner-grow-sm"></p>
+          )}
         </div>
       </div>
     </Layout>
   );
 }
 
-export const getStaticProps = async ({ params, query }) => {
+export const getServerSideProps = async ({ req, query }) => {
+  const host = req.headers.host;
+
   const content = await fetchContent({
-    components: ["press", "socialMedia"],
+    components: ["socialMedia", "committees"],
   });
 
+  const getContent = (type) => content.find((item) => item.type === type);
+  const socialContent = getContent("socialMedia");
+  const pressReleases = getContent("committees");
+  const slug = query.id;
+  const article = pressReleases.data.items.find((item) => item.fields.slug === slug);
+  console.log(article)
   return {
-    props: { content },
-    revalidate: 300,
+    props: { article, content: socialContent, host },
   };
 };
-
-export async function getStaticPaths() {
-  const regions = getRegions();
-
-  let pathsWithRegions = regions.map((region) => ({ params: { region: region } })).flat();
-  const paths = pathsWithRegions;
-  return {
-    paths,
-    fallback: false,
-  };
-}
