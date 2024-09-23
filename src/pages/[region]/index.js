@@ -1,8 +1,9 @@
+
+
 import { regionAtom, uriAction } from "@utils/atom";
 import { useAtom } from "jotai";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-
 import Awards from "@components/awards";
 import Benefits from "@components/benefits";
 import ContactCTA from "@components/contact-cta";
@@ -63,7 +64,7 @@ export default function Region({ content, page, news }) {
       <Testimonials content={getContent("homeServices")} />
       <Awards content={getContent("homePartners")} />
       <div className="bg-secondary mb-5 pt-5">
-        {news && <BlogFragment content={getContent("homeBlogType")} images={getContent("homeBlogImages")} news={news} />}
+        {news && <BlogFragment content={getContent("committees")} images={getContent("homeBlogImages")} news={news} />}
         <ContactCTA />
       </div>
     </Layout>
