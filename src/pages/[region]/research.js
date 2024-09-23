@@ -1,3 +1,6 @@
+
+
+
 /* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
@@ -13,6 +16,7 @@ import { loadSlim } from "tsparticles-slim";
 
 import { fetchContent } from "@lib/contenful";
 import { useState } from "react";
+import Link from "next/link";
 
 const breakpointColumnsObj = {
   default: 2,
@@ -96,6 +100,17 @@ export default function Research({ itemsHome, items, categories, content }) {
                                       <div className="d-flex align-items-center text-muted">
                                         <div className="fs-sm pe-3 me-3">{item.reportDate}</div>
                                       </div>
+                                      <div className="d-flex justify-content-end">
+                                        <Link
+                                          href={{
+                                            pathname: `/reasearch-article`,
+                                            query: `id=${item.slug}`,
+                                          }}
+                                          passHref
+                                        >
+                                          <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3 ">Read More</a>
+                                        </Link>
+                                      </div>
                                     </div>
                                   </article>
                                 </div>
@@ -131,6 +146,15 @@ export default function Research({ itemsHome, items, categories, content }) {
                                           {item.researchDescription && <div className="mb-4 prose" dangerouslySetInnerHTML={{ __html: md.render(item.researchDescription) }}></div>}
                                           <div className="d-flex align-items-center text-muted">
                                             <div className="fs-sm pe-3 me-3">{item.reportDate}</div>
+                                            <Link
+                                              href={{
+                                                pathname: `/reasearch-article`,
+                                                query: `id=${item.slug}`,
+                                              }}
+                                              passHref
+                                            >
+                                              <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3 ">Read More</a>
+                                            </Link>
                                           </div>
                                         </div>
                                       </a>
