@@ -26,6 +26,7 @@ export default function Layout({ children, title = "Fineqia", darkModeFooter = f
     <>
       <Head>
         <meta charSet="utf-8" />
+        <meta name="description" content="Fineqia is a digital asset business that builds and targets investments in early and growth stage technology companies that will be part of the next generation of the Internet. Publicly listed in Canada (CSE: FNQ) with quoted symbols on the Nasdaq and the Frankfurt Stock Exchange, Fineqia's portfolio of investments includes businesses at the forefront of tokenization, blockchain technology, NFTs, AI, and fintech."/>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
       </Head>
       <Header />
