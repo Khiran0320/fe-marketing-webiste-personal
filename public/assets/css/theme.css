@@ -14294,8 +14294,8 @@ hr.dropdown-divider {
   font-size: 1.15em;
 }
 .navbar .navbar-nav .dropdown-menu {
-  border: 0;
-  border-left: 1px solid #e2e5f1;
+  /* border: 0; */
+  /* border-left: 1px solid #e2e5f1; */
   border-radius: 0;
   background-color: transparent;
   background: none;
