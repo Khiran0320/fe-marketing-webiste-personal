@@ -247,7 +247,7 @@ export default function Header() {
                     </li>
                     <li className="nav-item dropdown dropdown-hover ">
                       <a
-                        className="move dropdown-toggle"
+                        className="move dropdown-toggle nav-link"
                         href="#"
                         id="navbarDropdown-41"
                         role="button"
