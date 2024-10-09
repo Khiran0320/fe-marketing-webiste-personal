@@ -2,7 +2,9 @@
   margin-left: 16px;
   font-weight: 500;
 }
-
+.index-top {
+  z-index: 999;
+}
 .dropdown_custom {
   text-decoration: none !important;
   list-style: none !important;
