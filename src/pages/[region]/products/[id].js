@@ -269,7 +269,7 @@ export default function Product({ product, documentation, socialContent }) {
           </div>
           <div className={`container topBar top ${showTopBar ? 'visible' : ''}`}>
             {showTopBar ? <>
-              <span class="cool-heading">YADA | YIELD | INDEXES</span>
+              <span className="cool-heading">YADA | YIELD | INDEXES</span>
             </> :
               <Breadcrumb />
             }
