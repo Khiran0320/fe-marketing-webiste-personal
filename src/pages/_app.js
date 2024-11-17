@@ -1,3 +1,4 @@
+
 import { consentAtom, flagAtom, investorAtom, regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
 import { SessionProvider } from "next-auth/react";
@@ -7,7 +8,7 @@ import NextNProgress from "nextjs-progressbar";
 import { useEffect, useState } from "react";
 import CookieConsent from "react-cookie-consent";
 import "../styles/globals.css";
-
+import "../styles/etn.css";
 function MyApp({ Component, pageProps }) {
   const [cookie, setCookie] = useState(null);
   const [flag, setFlag] = useAtom(flagAtom);
@@ -155,7 +156,8 @@ function MyApp({ Component, pageProps }) {
     }
 
     const cookies = async () => {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=websiteCookies`);
+      const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
+      const response = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=websiteCookies`);
       const content = await response.json();
       setCookie(content.data[0].fields);
     };
