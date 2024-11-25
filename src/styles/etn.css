@@ -1,34 +1,182 @@
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
 .topBar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .topBar {
-    width: 100%;
-    top: 90px;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    background-color: white;
-    transition: opacity 0.3s ease-in-out;
-    padding-top: 14px;
-    padding-bottom: 6x;
-    border-bottom: 1px solid rgb(214, 214, 214);
-  }
-  
-  .topBar.visible {
-    padding-top: 5px;
-    position: sticky;
-    opacity: 1;
-  }
-  
-  .cool-heading {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #4a5568;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  
+  width: 100%;
+  top: 90px;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: white;
+  transition: opacity 0.3s ease-in-out;
+  padding-top: 14px;
+  padding-bottom: 6x;
+  border-bottom: 1px solid rgb(214, 214, 214);
+}
+
+.topBar.visible {
+  padding-top: 5px;
+  position: sticky;
+  opacity: 1;
+}
+
+.cool-heading {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a5568;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Container styles */
+.faq-section {
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.answer_label {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  width: 100%;
+}
+
+/* FAQ Item styles */
+.faq-item {
+  border-bottom: 1px solid #ddd;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+/* Question button styles */
+.faq-question {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  text-align: left;
+  background: #f9f9f9;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question:hover {
+  background: #f1f1f1;
+}
+
+/* Toggle sign */
+.faq-toggle {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Answer styles */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 1rem;
+  color: #555;
+  font-size: 0.9rem;
+  background: #fff;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-answer.open {
+  max-height: fit-content;
+  padding: 1rem;
+}
+
+.faq-answer .grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* 3 columns with equal width */
+  gap: 19px;
+  /* Space between grid items */
+}
+
+
+
+
+.faq-answer .grid-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
+  padding-bottom: 20px;
+  margin: 0;
+  border-bottom: 1px solid rgb(191, 191, 191);
+}
+
+.faq-answer .grid-item .label {
+  font-weight: bold;
+  width: 100%;
+  justify-content: end;
+}
+
+.faq-answer .grid-item .value {
+  color: #555;
+  width: 100%;
+  justify-content: end;
+}
+
+
+
+
+
+
+
+/* ------------------------------------------ */
+
+
+
+/* Grid Container */
+.grid-container-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px; /* Space between columns */
+  padding: 20px;
+}
+
+/* Each Column */
+.grid-column-grid {
+  display: grid;
+  grid-template-rows: repeat(4, auto); /* 4 rows with flexible height */
+  gap: 10px; /* Space between rows */
+  flex: 1; /* Columns grow equally */
+}
+
+/* Grid Item */
+.grid-item-grid {
+  padding:16px 0px;
+  border-top: 2px solid #adadad; /* Stylish border at the top */
+  transition: transform 0.2s, box-shadow 0.2s; /* Smooth hover effect */
+}
+
+/* Hover Effect for Grid Item */
+
+
+/* Label Styling */
+.label-grid {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* Value Styling */
+.value-grid {
+  font-size: 0.95rem;
+  color: #777;
+}
