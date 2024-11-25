@@ -20,6 +20,8 @@ import { useEffect, useState } from "react";
 import { Line } from "react-chartjs-2";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 import { useRef } from 'react';
+import FAQSection from "@components/TradingDropdown";
+import Grid from "@components/grid";
 export default function Product({ product, documentation, socialContent }) {
   const [graph, setGraph] = useState(null);
   const [region, setRegion] = useAtom(regionAtom);
@@ -45,10 +47,11 @@ export default function Product({ product, documentation, socialContent }) {
   const sectionRefs = {
     Overview: useRef(null),
     Description: useRef(null),
-    MarketPerformance: useRef(null),
+    // MarketPerformance: useRef(null),
     ProductFeatures: useRef(null),
     ProductDetails: useRef(null),
-    ProductRisks: useRef(null)
+    ProductRisks: useRef(null),
+    TradingInformation: useRef(null)
   };
 
 
@@ -301,36 +304,44 @@ export default function Product({ product, documentation, socialContent }) {
                     Description
                   </button>
                 </li>
-                <li>
+                {/* <li>
                   <button
                     className="dropdown-item"
                     onClick={() => handleScroll('MarketPerformance', 'Market Performance')}
                   >
                     Market Performance
                   </button>
-                </li>
-                <li>
+                </li> */}
+                {/* <li>
                   <button
                     className="dropdown-item"
                     onClick={() => handleScroll('ProductFeatures', 'Product Features & Benefits')}
                   >
                     Product Features & Benefits
                   </button>
-                </li>
-                <li>
+                </li> */}
+                {/* <li>
                   <button
                     className="dropdown-item"
                     onClick={() => handleScroll('ProductDetails', 'Product Details')}
                   >
                     Product Details
                   </button>
-                </li>
+                </li> */}
                 <li>
                   <button
                     className="dropdown-item"
                     onClick={() => handleScroll('ProductRisks', 'Product Notice & Key Risks')}
                   >
                     Product Notice & Key Risks
+                  </button>
+                </li>
+                <li>
+                  <button
+                    className="dropdown-item"
+                    onClick={() => handleScroll('TradingInformation', 'Trading Information')}
+                  >
+                    Trading Information
                   </button>
                 </li>
               </ul>
@@ -376,11 +387,11 @@ export default function Product({ product, documentation, socialContent }) {
                             </div>
                           </div>
                           <div className="d-flex mb-1 mx-3 flex-row">
-                            <div className="d-flex flex-column  mt-4">
+                            <div className="d-flex center flex-column  mt-4">
                               <h2 className="badge dark-mode fc-black fw-bold fs-xl mb-2" style={{ width: "135px", background: "#f99172" }}>
                                 YADA
                               </h2>
-                              <div className="empty-divider"></div>
+                              {/* <div className="empty-divider"></div>
                               <div className="d-flex pb-4">
                                 {["YIELD", "INDEXES"].map((category) => {
                                   return (
@@ -389,7 +400,7 @@ export default function Product({ product, documentation, socialContent }) {
                                     </span>
                                   );
                                 })}
-                              </div>
+                              </div> */}
                             </div>
                           </div>
                         </div>
@@ -424,7 +435,7 @@ export default function Product({ product, documentation, socialContent }) {
                         <div className="container mt-4">
                           <ul className="list-group card">
                             <li className="list-group-item d-flex border-none  align-items-center">
-                              <a href="#">Why invest in a Bitcoin ETN?</a>
+                              {/* <a href="#">Why invest in a Bitcoin ETN?</a> */}
                             </li>
                             <li className="list-group-item d-flex border-none align-items-center">
                               <a href="#">Fact Sheet</a>
@@ -543,114 +554,21 @@ export default function Product({ product, documentation, socialContent }) {
 
                 {/* Content */}
                 <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5 content-mega-wrapper">
-                  <nav className="mb-5 product-subnav">
-                    <ul className="navbar-nav navbar-product me-auto mb-2 mb-lg-0">
-                      {/* coreProductDocumentation = true */}
-                      <li className="nav-item dropdown dropdown-hover">
-                        <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                          Core Documents
-                        </a>
-                        <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1">
-                          {documentation &&
-                            documentation
-                              .filter((doc) => doc.fields.displayOnProducts && doc.fields.coreProductDocumentation)
-                              .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
-                              .map((doc, index) => {
-                                return doc.fields.documentationFile.length > 1 ? (
-                                  <li className="nav-item dropdown dropdown-hover" key={index}>
-                                    <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-1-1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                      <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                      <span>{doc.fields.displayName}</span>
-                                    </a>
-                                    <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-1-1">
-                                      {doc.fields.documentationFile.map((file, index) => {
-                                        return (
-                                          <li key={index} className="py-1">
-                                            <Link href={`https:${file.fields.file.url}`} passHref>
-                                              <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
-                                                <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
-                                              </a>
-                                            </Link>
-                                          </li>
-                                        );
-                                      })}
-                                    </ul>
-                                  </li>
-                                ) : (
-                                  <li key={index} className="nav-item px-3">
-                                    <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
-                                      <span className="nav-link pointer">
-                                        <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                        <span>{doc.fields.displayName}</span>
-                                      </span>
-                                    </Link>
-                                  </li>
-                                );
-                              })}
-                        </ul>
-                      </li>
-
-                      {/* coreProductDocumentation = false */}
-                      <li className="nav-item dropdown dropdown-hover">
-                        <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                          Other Documents
-                        </a>
-                        <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2">
-                          {documentation &&
-                            documentation
-                              .filter((doc) => doc.fields.displayOnProducts && !doc.fields.coreProductDocumentation)
-                              .sort((a, b) => a.fields.displayName.toLowerCase().localeCompare(b.fields.displayName.toLowerCase()))
-                              .map((doc, index) => {
-                                return doc.fields.documentationFile.length > 1 ? (
-                                  <li className="nav-item dropdown dropdown-hover" key={index}>
-                                    <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                      <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                      <span>{doc.fields.displayName}</span>
-                                    </a>
-                                    <ul className="dropdown-menu dropdown-menu-md" aria-labelledby="navbarDropdown-2-2">
-                                      {doc.fields.documentationFile.map((file, index) => {
-                                        return (
-                                          <li key={index} className="py-1">
-                                            <Link href={`https:${file.fields.file.url}`} passHref>
-                                              <a className="dropdown-item pointer" download={true} target="_blank" rel="noreferrer">
-                                                <span className="badge bg-black me-2">{doc.fields.documentationLanguage[0].toUpperCase()}</span> {file.fields.title}
-                                              </a>
-                                            </Link>
-                                          </li>
-                                        );
-                                      })}
-                                    </ul>
-                                  </li>
-                                ) : (
-                                  <li key={index} className="nav-item px-3">
-                                    <Link href={`https:${doc.fields.documentationFile[0].fields.file.url}`} passHref>
-                                      <span className="nav-link pointer">
-                                        <span className={`bx bxs-${doc.fields.documentationCategoryIcon} pe-2`}></span>
-                                        <span>{doc.fields.displayName}</span>
-                                      </span>
-                                    </Link>
-                                  </li>
-                                );
-                              })}
-                        </ul>
-                      </li>
-                    </ul>
-                  </nav>
 
                   <h2 ref={sectionRefs["Description"]} className="h3 pb-md-2 pb-lg-3 heading-orange">Description</h2>
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
 
                   {/* Chart */}
-                  {product.productMarketPerformanceVisibility && (
+                  {/* {product.productMarketPerformanceVisibility && (
                     <>
                       <h2 ref={sectionRefs["MarketPerformance"]} className="h3 pt-5 pb-md-2 pb-lg-3 heading-orange">Market Performance</h2>
                       <div style={{ position: "relative", height: "380px" }}>{graph && <Line options={options} data={graph} />}</div>
                       <small className="prose prose-slate mt-3 d-block fs-xs" dangerouslySetInnerHTML={{ __html: md.render(product.productMarketPerformanceSourceAndMessage) }}></small>
                     </>
-                  )}
+                  )} */}
 
-                  <h2 ref={sectionRefs["ProductFeatures"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Features & Benefits</h2>
-                  <div className="steps steps-sm">
+                  {/* <h2 ref={sectionRefs["ProductFeatures"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Features & Benefits</h2> */}
+                  {/* <div className="steps steps-sm">
                     {product &&
                       product.productBenefits.map((prod, index) => {
                         return (
@@ -667,20 +585,31 @@ export default function Product({ product, documentation, socialContent }) {
                           </div>
                         );
                       })}
-                  </div>
-                  <h2 ref={sectionRefs["ProductDetails"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Details</h2>
-                  <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productFurtherDetails) }}></div>
-                  <h2 ref={sectionRefs["ProductRisks"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
-                  <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productNotice) }}></div>
+                  </div> */}
+                  {/* <h2 ref={sectionRefs["ProductDetails"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Details</h2> */}
+                  {/* <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productFurtherDetails) }}></div> */}
+
                 </div>
               </div>
             </section>
 
-            <div className="pt-5 pb-4 border-top">
-              <div className="container pt-3">
-                <div className="trading-info-wrap">
+            <div className="pb-4 ">
+              <div className="container">
+                <h2 ref={sectionRefs["ProductDetails"]} className="h3 pt-5 pb-md-3   heading-orange">Product details</h2>
+                <Grid productdetails={product}/>
+              </div>
+              <div className="container">
+                <h2 ref={sectionRefs["ProductRisks"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
+                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productNotice) }}></div>
+              </div>
+              <div className="container">
+                <h2 ref={sectionRefs["TradingInformation"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Trading Information</h2>
+                <FAQSection productData={product} />
+                {/* <div className="trading-info-wrap">
                   <div className="info border-end" style={{ padding: "0 30px 0 0" }}>
                     <h6>Trading Information</h6>
+
+
                     <table className="side-table info">
                       <thead>
                         <tr className="header">
@@ -732,7 +661,7 @@ export default function Product({ product, documentation, socialContent }) {
                           <th className="fs-small">Reference Price</th>
                         </tr>
                       </thead>
-                      {/* <tbody>
+                      <tbody>
                         {entries[0] &&
                           entries[0].Assets.map((asset) => {
                             return (
@@ -744,10 +673,10 @@ export default function Product({ product, documentation, socialContent }) {
                               </tr>
                             );
                           })}
-                      </tbody> */}
+                      </tbody>
                     </table>
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
 
