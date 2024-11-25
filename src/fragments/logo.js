@@ -4,7 +4,7 @@ export default function Logo({ link, region }) {
   const mode = window.localStorage.getItem('mode')
   return link ? (
     <Link href={`/${regionToURI(region)}`} passHref legacyBehavior>
-      <a className="navbar-brand pe-3" style={{ left: "-15px", position: "relative" }}>
+      <a className="index-top navbar-brand pe-3" style={{ left: "-15px", position: "relative" }}>
         <svg version="1.0" className={mode === 'dark' ? "logos_dark" : 'logos_light'} xmlns="http://www.w3.org/2000/svg"
           width="150" height="60" viewBox="0 0 787.000000 317.000000"
           preserveAspectRatio="xMidYMid meet">
