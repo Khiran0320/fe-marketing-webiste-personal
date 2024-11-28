@@ -7,7 +7,7 @@ import { fetchContent } from "@lib/contenful";
 
 export default function Contact({ content, socialContent }) {
   const getContent = (type) => [socialContent].find((item) => item.type === type);
-
+  console.log(content)
   return (
     <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5">
@@ -73,6 +73,7 @@ export default function Contact({ content, socialContent }) {
                             <div key={item.fields.contactCountry} className={`office pb-2 ${index === 0 ? "border-bottom" : "pt-3"}`}>
                               <p className="pb-1 mb-2">
                                 <strong>{item.fields.address.content[0].content[0].value}</strong> <br />
+
                                 <br />
                                 {item.fields.address.content[1]?.content[0].value} <br />
                                 {item.fields.address.content[2]?.content[0].value} <br />

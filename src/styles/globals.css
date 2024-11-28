@@ -114,7 +114,29 @@
 .navbar.position-absolute {
   z-index: 998;
 }
+.font-e{
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 0px;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.margin-b{
+  margin-bottom: 300px;
+}
+.flex{
+  justify-content: space-between;
+  display: flex;
+}
+.margin-top{
+  margin-top: 30px;
+}
 
+.title{
+  font-weight: 400;
+  font-size: 30px;
+}
 .fadeOut {
   opacity: 0;
 

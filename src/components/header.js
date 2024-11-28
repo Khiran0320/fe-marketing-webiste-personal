@@ -67,7 +67,7 @@ export default function Header() {
       router.push(`/${uri}/products/${path}`);
     }
   };
-  
+
   function route(path) {
     router.push(`/${path}`);
   }
@@ -153,6 +153,11 @@ export default function Header() {
                         <a className="dropdown-item">Glass Ventures</a>
                       </Link>
                     </li>
+                    <li>
+                      <Link href={`/${uri}/amc`} passHref>
+                        <a className="dropdown-item">AMC</a>
+                      </Link>
+                    </li>
                     {/* <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">NVR</a>
@@ -236,12 +241,12 @@ export default function Header() {
                         <a className="dropdown-item">Company</a>
                       </Link>
                     </li> */}
-                    {/* <li>
+                {/* <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">ETNs</a>
                       </Link>
                     </li> */}
-                    {/* <li>
+                {/* <li>
                       <Link href={`/${uri}/glossary`} passHref>
                         <a className="dropdown-item">ABC Glossary</a>
                       </Link>
