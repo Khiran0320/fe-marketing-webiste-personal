@@ -434,27 +434,13 @@ export default function Product({ product, documentation, socialContent }) {
                       <div className="col-md-4 col-12 border-left">
                         <div className="container mt-4">
                           <ul className="list-group card">
-                            <li className="list-group-item d-flex border-none  align-items-center">
-                              {/* <a href="#">Why invest in a Bitcoin ETN?</a> */}
-                            </li>
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              <a href="#">Fact Sheet</a>
-                            </li>
-                            <li className="list-group-item d-flex border-none  align-items-center">
-                              <a href="#">KID</a>
-                            </li>
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              <a href="#">Final Terms</a>
-                            </li>
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              <a href="#">Summary</a>
-                            </li>
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              <a href="#">Base Prospectus</a>
-                            </li>
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              <a href="#">Coin Entitlement History</a>
-                            </li>
+                            {product.pdfData?.map((pdf, index) => (
+                              <li key={index} className="list-group-item d-flex border-none align-items-center">
+                                <a href={pdf.fields.file.url} download>
+                                  {pdf.fields.title}
+                                </a>
+                              </li>
+                            ))}
                           </ul>
                         </div>
                       </div>
@@ -596,7 +582,7 @@ export default function Product({ product, documentation, socialContent }) {
             <div className="pb-4 ">
               <div className="container">
                 <h2 ref={sectionRefs["ProductDetails"]} className="h3 pt-5 pb-md-3   heading-orange">Product details</h2>
-                <Grid productdetails={product}/>
+                <Grid productdetails={product} />
               </div>
               <div className="container">
                 <h2 ref={sectionRefs["ProductRisks"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
