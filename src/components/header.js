@@ -67,7 +67,7 @@ export default function Header() {
       router.push(`/${uri}/products/${path}`);
     }
   };
-  
+
   function route(path) {
     router.push(`/${path}`);
   }
@@ -171,6 +171,17 @@ export default function Header() {
                   </ul>
                 </li>
                 <li className="nav-item dropdown dropdown-hover">
+                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Services                  </a>
+                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
+                    <li>
+                      <Link href={`/${uri}/amc`} passHref>
+                        <a className="dropdown-item">AMC</a>
+                      </Link>
+                    </li>
+                  </ul>
+                </li>
+                <li className="nav-item dropdown dropdown-hover">
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-3" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Portfolio
                   </a>
@@ -236,12 +247,12 @@ export default function Header() {
                         <a className="dropdown-item">Company</a>
                       </Link>
                     </li> */}
-                    {/* <li>
+                {/* <li>
                       <Link href={`/${uri}/`} passHref>
                         <a className="dropdown-item">ETNs</a>
                       </Link>
                     </li> */}
-                    {/* <li>
+                {/* <li>
                       <Link href={`/${uri}/glossary`} passHref>
                         <a className="dropdown-item">ABC Glossary</a>
                       </Link>
