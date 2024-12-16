@@ -6,7 +6,6 @@ import { getRegions } from "@utils/regions";
 import { useAtom } from "jotai";
 import Head from "next/head";
 import Link from "next/link";
-import useSWR from "swr";
 const md = require("markdown-it")({
   html: true,
 });
@@ -30,9 +29,70 @@ export default function Product({ product, documentation, socialContent }) {
   const [excluded, setExcluded] = useAtom(excludeRegion);
   const [uri, setUri] = useAtom(uriAction);
   const router = useRouter();
-  const [currentSection, setCurrentSection] = useState('Overview'); // State to track current section
+  const [currentSection, setCurrentSection] = useState('Overview');
   const [showTopBar, setShowTopBar] = useState(false);
+  const [data, setData] = useState(null);
+  const [kiidPdfUrl, setKiidPdfUrl] = useState('');
+  const [factsheetPdfUrl, setFactsheetPdfUrl] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
 
+  const toggleDropdown = () => setIsOpen(!isOpen);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const kiidResponse = await fetch("/api/kiid");
+        const factsheetResponse = await fetch("/api/factsheet");
+
+        if (!kiidResponse.ok || !factsheetResponse.ok) {
+          console.error("Failed to fetch one or more PDFs.");
+          return;
+        }
+
+        const kiidBlob = await kiidResponse.blob();
+        const factsheetBlob = await factsheetResponse.blob();
+
+        const kiidPdfUrl = URL.createObjectURL(kiidBlob);
+        const factsheetPdfUrl = URL.createObjectURL(factsheetBlob);
+
+        setKiidPdfUrl(kiidPdfUrl);
+        setFactsheetPdfUrl(factsheetPdfUrl);
+      } catch (error) {
+        console.error("Error fetching data: ", error);
+      }
+    }
+
+    fetchData();
+
+    // Cleanup to revoke blob URLs on component unmount
+    return () => {
+      if (kiidPdfUrl) URL.revokeObjectURL(kiidPdfUrl);
+      if (factsheetPdfUrl) URL.revokeObjectURL(factsheetPdfUrl);
+    };
+  }, []);
+
+
+
+
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("/api/proxy");
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const result = await response.json();
+        setData(result);
+        console.log(result.fundData[0].navUsd)
+        console.log(result.fundData[0])
+      } catch (err) {
+        console.log(err.message);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   const scrollToElement = (element) => {
     if (element) {
@@ -47,7 +107,6 @@ export default function Product({ product, documentation, socialContent }) {
   const sectionRefs = {
     Overview: useRef(null),
     Description: useRef(null),
-    // MarketPerformance: useRef(null),
     ProductFeatures: useRef(null),
     ProductDetails: useRef(null),
     ProductRisks: useRef(null),
@@ -254,12 +313,8 @@ export default function Product({ product, documentation, socialContent }) {
     return ["st", "nd", "rd"][((((n + 90) % 100) - 10) % 10) - 1] || "th";
   }
 
-  // const { data, error } = useSWR("/api/db", fetcher);
-  // console.log(error)
-  // const entries = data && data.filter((a) => a["EtpIdName"] === product.productIdName.toLowerCase()).sort((a, b) => b["RecordDateTime"] - a["RecordDateTime"]);
-  // if (error) return "An error has occurred.";
+
   if (region) {
-    // const entryDate = new Date(entries[0]["RecordDateTime"] * 1000);
     const getContent = (type) => [socialContent].find((item) => item.type === type);
     return (
       <>
@@ -304,30 +359,7 @@ export default function Product({ product, documentation, socialContent }) {
                     Description
                   </button>
                 </li>
-                {/* <li>
-                  <button
-                    className="dropdown-item"
-                    onClick={() => handleScroll('MarketPerformance', 'Market Performance')}
-                  >
-                    Market Performance
-                  </button>
-                </li> */}
-                {/* <li>
-                  <button
-                    className="dropdown-item"
-                    onClick={() => handleScroll('ProductFeatures', 'Product Features & Benefits')}
-                  >
-                    Product Features & Benefits
-                  </button>
-                </li> */}
-                {/* <li>
-                  <button
-                    className="dropdown-item"
-                    onClick={() => handleScroll('ProductDetails', 'Product Details')}
-                  >
-                    Product Details
-                  </button>
-                </li> */}
+
                 <li>
                   <button
                     className="dropdown-item"
@@ -350,26 +382,6 @@ export default function Product({ product, documentation, socialContent }) {
           <div className={`position-relative has-blur ${show ? "has-blur" : "no-blur"}`}>
             <div ref={sectionRefs["Overview"]} className=" pt-5 ">
               <div className="container pt-3">
-                {/* <div className="position-relative zindex-5"></div>
-                <div className="d-flex mb-1 flex-row">
-                  <img src={`https:${product.productLogo.fields.file.url}`} width={80} height={80} alt={product.productTicker} />
-                  <div className="d-flex flex-column ms-3 mt-4">
-                    <h2 className="badge dark-mode fc-black fw-bold bg-white fs-xl mb-2" style={{ width: "135px" }}>
-                      {product.productTicker}
-                    </h2>
-                    {product.productCategory && product.productCategory.length > 0 ? <div className="empty-divider"></div> : null}
-                    <div className="d-flex pb-4">
-                      {product.productCategory &&
-                        product.productCategory.map((category) => {
-                          return (
-                            <span key={category} className="badge tag-badge dark-mode bg-dark fs-sm me-2">
-                              {category}
-                            </span>
-                          );
-                        })}
-                    </div>
-                  </div>
-                </div> */}
                 <div className="position-relative   px-3">
                   <div className=" mt-3 " >
                     <div className="row" style={{ marginTop: 10 }}>
@@ -391,22 +403,30 @@ export default function Product({ product, documentation, socialContent }) {
                               <h2 className="badge dark-mode fc-black fw-bold fs-xl mb-2" style={{ width: "135px", background: "#f99172" }}>
                                 YADA
                               </h2>
-                              {/* <div className="empty-divider"></div>
-                              <div className="d-flex pb-4">
-                                {["YIELD", "INDEXES"].map((category) => {
-                                  return (
-                                    <span key={category} className="badge tag-badge dark-mode bg-dark fs-sm me-2">
-                                      {category}
-                                    </span>
-                                  );
-                                })}
-                              </div> */}
                             </div>
                           </div>
                         </div>
                         <hr className="hr-space"></hr>
                         <div className="container mt-2">
                           <div className="row g-5">
+                            <div className="col-md-4">
+                              <div className="card ">
+                                <div className="card-body">
+                                  <h3 className="card-text h5">Yield</h3>
+                                  <h2 className="card-text h4">{data?.fundData[0].yield}</h2>
+                                  {data?.fundData[0].navUsd === undefined ? "" : <p className="card-text">{`as of ${data?.fundData[0].date}`}</p>}
+                                </div>
+                              </div>
+                            </div>
+                            <div className="col-md-4">
+                              <div className="card ">
+                                <div className="card-body">
+                                  <h3 className="card-text h5">Nav USD</h3>
+                                  <h2 className="card-text h4">{data?.fundData[0].navUsd}</h2>
+                                  {data?.fundData[0].navUsd === undefined ? "" : <p className="card-text">{`as of ${data?.fundData[0].date}`}</p>}
+                                </div>
+                              </div>
+                            </div>
                             {
                               product.etpDashboardData.data?.map((e) => (
                                 <>
@@ -414,7 +434,7 @@ export default function Product({ product, documentation, socialContent }) {
                                     <div className="card ">
                                       <div className="card-body">
                                         <h3 className="card-text h5">{e.title}</h3>
-                                        <h2 className="card-text h6">{e.number}</h2>
+                                        <h2 className="card-text h4">{e.number}</h2>
                                         {e.date === undefined ? "" : <p className="card-text">{`as of ${e.date}`}</p>}
                                       </div>
                                     </div>
@@ -422,248 +442,70 @@ export default function Product({ product, documentation, socialContent }) {
                                 </>
                               ))
                             }
-
-
                           </div>
                         </div>
                         <div>
                         </div>
                       </div>
-
-
                       <div className="col-md-4 col-12 border-left">
                         <div className="container mt-4">
-                          <ul className="list-group card">
-                            {product.pdfData?.map((pdf, index) => (
-                              <li key={index} className="list-group-item d-flex border-none align-items-center">
-                                <a href={pdf.fields.file.url} download>
-                                  {pdf.fields.title}
-                                </a>
-                              </li>
-                            ))}
+                          <ul className="list-group">
+
+                            <li className="list-group-item d-flex border-none align-items-center">
+                              <a href={kiidPdfUrl} download="KIID.pdf">
+                                Kid
+                              </a>
+                            </li>
+                            <li className="list-group-item d-flex border-none align-items-center">
+                              <a href={factsheetPdfUrl} download="Factsheet.pdf">
+                                Factsheet
+                              </a>
+                            </li>
+                            <li className="list-group-item d-flex border-none align-items-center">
+                              Final form
+                            </li>
+                            <li onClick={toggleDropdown} className=" dropdown-container list-group-item d-flex border-none align-items-center">
+                              More
+                              <ul className={`dropdown-menu_1 dropdown-menu ${isOpen ? "show" : ""}`}>
+                                <li>Item 1</li>
+                                <li>Item 2</li>
+                                <li>Item 3</li>
+                                <li>Item 4</li>
+                              </ul>
+                            </li>
                           </ul>
                         </div>
                       </div>
                     </div>
                   </div>
-
-
                 </div>
-                {/* <h1>{product.productName}</h1>
-                <p className="fs-lg text-dark opacity-70">{product.productTagline}</p> */}
+
               </div>
             </div>
 
             <section className="container mt-lg-4 mt-xl-5">
               <div className="row product-mega-wrapper">
-                {/* Sidebar */}
-                {/* <aside className="col-lg-4 col-md-5 offset-xl-1 order-2 mb-5 content-mega-wrapper">
-                  <div className="hide-mobile" style={{ marginTop: "-360px" }}></div>
-                  <div className={`product-sidebar navbar-sticky position-sticky 0 pt-5`}>
-                    <div>
-                      <div className="card-header data-date">
-                        Data as of {new Date(entryDate).getDate()}
-                        {nth(new Date(entryDate).getDate())} {new Date(entryDate).toLocaleString("en-us", { month: "long" })} {new Date(entryDate).getFullYear()}
-                      </div>
-                      <div className="card-body">
-                        <Link href={`/${uri}/products/how-to-invest`} passHref>
-                          <a>
-                            <div className="card shadow-sm p-sm-3 invest-cta">How to Invest &#62;</div>
-                          </a>
-                        </Link>
-                      </div>
-                      <div className="card-body">
-                        <div className="card shadow-sm p-sm-3">
-                          <h6 className="mt-0 mb-3">Product Stats</h6>
-                          <table className="side-table">
-                            <thead></thead>
-                            <tbody>
-                              <tr>
-                                <td>AUM</td>
-                                <td>{formatter.format(entries[0]["Aum"])}</td>
-                              </tr>
-                              <tr>
-                                <td>Daily Change</td>
-                                <td style={{ color: entries[0]["DailyChange"] > 0 ? "green" : "red", fontWeight: "bold" }}>
-                                  {entries[0]["DailyChange"] > 0 ? "+" : ""} {entries[0]["DailyChange"]} {entries[0]["DailyChange"] > 0 ? "↗" : "↘"}
-                                </td>
-                              </tr>
-                              <tr>
-                                <td>NAV per Unit</td>
-                                <td>{formatter.format(entries[0]["NavPerUnit"])}</td>
-                              </tr>
-                              <tr>
-                                <td>Notes Outstanding</td>
-                                <td>{formatter.format(entries[0]["SecuritiesOutstanding"]).split("$")[1]}</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                          {product &&
-                            Object.entries(product.productKeyFacts).map((item, index) => {
-                              return (
-                                <div key={index}>
-                                  <h6 className="my-3">{item[0]}</h6>
-                                  <table className="side-table">
-                                    <thead></thead>
-                                    <tbody>
-                                      {Object.entries(item[1]).map((entry, i) => {
-                                        return (
-                                          <tr key={i}>
-                                            <td>{entry[0]}</td>
-                                            {typeof entry[1] === "object" ? (
-                                              <td>
-                                                {entry[1].map((s, j) => {
-                                                  return (
-                                                    <div key={j}>
-                                                      <span>{s}</span>
-                                                      <br />
-                                                    </div>
-                                                  );
-                                                })}
-                                              </td>
-                                            ) : (
-                                              <td key={i}>{entry[1]}</td>
-                                            )}
-                                          </tr>
-                                        );
-                                      })}
-                                    </tbody>
-                                  </table>
-                                </div>
-                              );
-                            })}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </aside> */}
-
-                {/* Content */}
                 <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5 content-mega-wrapper">
-
                   <h2 ref={sectionRefs["Description"]} className="h3 pb-md-2 pb-lg-3 heading-orange">Description</h2>
                   <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
-
-                  {/* Chart */}
-                  {/* {product.productMarketPerformanceVisibility && (
-                    <>
-                      <h2 ref={sectionRefs["MarketPerformance"]} className="h3 pt-5 pb-md-2 pb-lg-3 heading-orange">Market Performance</h2>
-                      <div style={{ position: "relative", height: "380px" }}>{graph && <Line options={options} data={graph} />}</div>
-                      <small className="prose prose-slate mt-3 d-block fs-xs" dangerouslySetInnerHTML={{ __html: md.render(product.productMarketPerformanceSourceAndMessage) }}></small>
-                    </>
-                  )} */}
-
-                  {/* <h2 ref={sectionRefs["ProductFeatures"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Features & Benefits</h2> */}
-                  {/* <div className="steps steps-sm">
-                    {product &&
-                      product.productBenefits.map((prod, index) => {
-                        return (
-                          <div className="step" key={index}>
-                            <div className="step-number">
-                              <div className="step-number-inner">
-                                <img src={prod.fields.benefitIcon.fields.file.url} alt="image" className="p-2" />
-                              </div>
-                            </div>
-                            <div className="step-body">
-                              <h4 className="mb-2">{prod.fields.benefitName}</h4>
-                              <p className="mb-0">{prod.fields.benefitDescription}</p>
-                            </div>
-                          </div>
-                        );
-                      })}
-                  </div> */}
-                  {/* <h2 ref={sectionRefs["ProductDetails"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Details</h2> */}
-                  {/* <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productFurtherDetails) }}></div> */}
-
                 </div>
               </div>
             </section>
 
             <div className="pb-4 ">
               <div className="container">
-                <h2 ref={sectionRefs["ProductDetails"]} className="h3 pt-5 pb-md-3   heading-orange">Product details</h2>
-                <Grid productdetails={product} />
+                <h2 ref={sectionRefs["ProductDetails"]} className="h3 pt-5 pb-md-3   heading-orange">Product Details</h2>
+                <Grid productdetails={product} Productdata={data} />
+              </div>
+              <div className="container">
+                <h2 ref={sectionRefs["TradingInformation"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Trading Information</h2>
+                <FAQSection productData={product} />
               </div>
               <div className="container">
                 <h2 ref={sectionRefs["ProductRisks"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
                 <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productNotice) }}></div>
               </div>
-              <div className="container">
-                <h2 ref={sectionRefs["TradingInformation"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Trading Information</h2>
-                <FAQSection productData={product} />
-                {/* <div className="trading-info-wrap">
-                  <div className="info border-end" style={{ padding: "0 30px 0 0" }}>
-                    <h6>Trading Information</h6>
 
-
-                    <table className="side-table info">
-                      <thead>
-                        <tr className="header">
-                          {product.productTradingInformation.headings.map((heading, index) => {
-                            return (
-                              <th className="fs-small" key={index}>
-                                {heading}
-                              </th>
-                            );
-                          })}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {product.productTradingInformation.data.map((d, index) => {
-                          return (
-                            <tr key={index}>
-                              {d.items.map((i, j) => {
-                                return typeof i === "object" ? (
-                                  i.length !== 1 ? (
-                                    <td>
-                                      {i.map((x, z) => (
-                                        <span className="d-block" key={z}>
-                                          {x}
-                                          <br />
-                                        </span>
-                                      ))}
-                                    </td>
-                                  ) : (
-                                    <td key={j}>{i[0]}</td>
-                                  )
-                                ) : (
-                                  <td key={j}>{i}</td>
-                                );
-                              })}
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="info" style={{ padding: "0 0 0 30px" }}>
-                    <h6>Underlying Assets</h6>
-                    <table className="side-table info right">
-                      <thead>
-                        <tr className="header">
-                          <th className="fs-small">Cryptocurrency</th>
-                          <th className="fs-small">Weighting</th>
-                          <th className="fs-small">Quantity per ETP</th>
-                          <th className="fs-small">Reference Price</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {entries[0] &&
-                          entries[0].Assets.map((asset) => {
-                            return (
-                              <tr key={asset.DigitalAsset}>
-                                <td>{asset.DigitalAsset}</td>
-                                <td>{asset.Weighting}%</td>
-                                <td>{formatter.format(asset["QuantityPerEtp"]).split("$")[1]}</td>
-                                <td>{formatter.format(asset["ReferencePrice"])}</td>
-                              </tr>
-                            );
-                          })}
-                      </tbody>
-                    </table>
-                  </div>
-                </div> */}
-              </div>
             </div>
 
             <div className="py-4" style={{ background: "#ddd" }}>
@@ -681,8 +523,8 @@ export default function Product({ product, documentation, socialContent }) {
 
             <div className="pt-5 pb-4">
               <div className="container pt-3" style={{ maxWidth: "800px" }}>
-                <h1>Research</h1>
-                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productResearchDescription) }}></div>
+                {/* <h1>Research</h1>
+                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productResearchDescription) }}></div> */}
                 <div className="research-cards">
                   {product &&
                     product.productResearchSpecifics &&
