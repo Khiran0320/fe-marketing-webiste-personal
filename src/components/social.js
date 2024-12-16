@@ -15,7 +15,7 @@ export default function SocialMedia({ content }) {
 
   return (
     <section className="container text-center py-5 my-2 my-md-4 my-lg-5">
-      <h2 className="h1 mb-4">We Have Social Networks</h2>
+      <h2 className="h1 mb-4"> Social Networks</h2>
       <p className="fs-lg text-muted pb-2 mb-5">Follow us and keep up to date with the freshest news!</p>
       <Swiper
         modules={[Pagination]}

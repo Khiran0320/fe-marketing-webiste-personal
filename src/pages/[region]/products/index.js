@@ -71,7 +71,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
         </section>
 
         <section className="py-5  bg-secondary">
-          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">{data?.productsHeading}</h2>
+          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">ETP Offering(s)</h2>
           <div className="products-intro">
             {data &&
               data.productsList
