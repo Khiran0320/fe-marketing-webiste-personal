@@ -59,20 +59,24 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
           <div className="container text-justify">This is a product that is not simple and that can be difficult to understand and therefore is available only to professional investors. Prospective investors should read the prospectus available on the Website to fully understand the potential risks and rewards of deciding to invest in the securities before making any investment decision. Approval of the prospectus by the Financial Market Authority should not be construed as an endorsement of the securities offered.</div>
         </div>
         <section className="pb-5 hero-prod">
-          <div className="row align-items-center justify-content-center pt-5" style={{ minHeight: "500px" }}>
+          <div className="rowss row align-items-center justify-content-center pt-5" style={{ minHeight: "500px" }}>
             <div className="col-md-6 order-md-1 mx-5 text-center text-md-start mb-3 mb-sm-0">
-              <h1 className="mb-4  white">{data?.productsGeneralHeading}</h1>
-              <p className="fs-xl d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data?.productsGeneralDescription.content[0].content[0].value}</p>
-              <a href="#" className="btn btn-primary shadow-primary btn-lg">
-                Explore our products
-              </a>
+              <h1 className="mb-4 text-center white">Exchange Traded Notes</h1>
+              <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">Fineqia is committed to making investing in digital assets more accessible to all investors with enhanced yields.</p>
+              <div className="center">
+                <a href="#" className=" radius_border_none btn btn-primary shadow-primary btn-lg">
+                  Explore our products
+                </a>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="py-5  bg-secondary">
-          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">ETP Offering(s)</h2>
-          <div className="products-intro">
+        <section className="py-5  ">
+          <h2 className="h2 text-center pt-2 pt-md-3  mb-2 mb-lg-3">Fineqia FTSE Cardano Enhanced Yield ETN</h2>
+          <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">Aims to generate additional yield in excess of the FTSE Cardano benchmark</p>
+
+          {/* <div className="products-intro">
             {data &&
               data.productsList
                 // .filter((p) => p.fields && p.fields.productDomicile.filter((r) => p.fields).find((p) => p.fields.regionOrCountryName === region) && p.fields.productUsers.find((p) => p.fields.userType === investorType))
@@ -111,10 +115,79 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                     </div>
                   );
                 })}
+          </div> */}
+          <div className="flex center">
+            <div className="partners_container">
+              <div className="img_logo">
+                <img src="/assets/logos/data.png"></img>
+              </div>
+              <div className="Product_data">
+                <div className="product_details">
+                  <div className="label">
+                    Exchange Ticker
+                  </div>
+                  <div className="value">
+                    YADA
+                  </div>
+                </div>
+                <div className="product_details">
+                  <div className="label">
+                    ISIN
+                  </div>
+                  <div className="value">
+                    DE000A3G4JZ5
+                  </div>
+                </div>
+                <div className="product_details">
+                  <div className="label">
+                    WKN
+                  </div>
+                  <div className="value">
+                    A3G4JZ
+                  </div>
+                </div>
+                <div className="product_details">
+                  <div className="label">
+                    BLOOMBERG
+                  </div>
+                  <div className="value">
+                    YADA
+                  </div>
+                </div>
+                <div className="product_details">
+                  <div className="label">
+                    TRADING CURRENCY
+                  </div>
+                  <div className="value">
+                    USD
+                  </div>
+                </div>
+              </div>
+              <div className="Product_partners">
+                <div className="text-center">
+                  Partners
+                </div>
+
+                <div className="partenr_images">
+                  <div className="P_img">
+                    <img src="/assets/partners/copper.png"></img>
+                  </div>
+                  <div className="P_img">
+                    <img src="/assets/partners/flow.png"></img>
+                  </div>
+                  <div className="P_img">
+                    <img src="/assets/partners/russ.png"></img>
+                  </div>
+                  <div className="P_img">
+                    <img src="/assets/partners/wavw.png"></img>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="pb-5 mt-2 mt-md-4 mt-lg-5 mb-xl-2">
+        {/* <section className="pb-5 mt-2 mt-md-4 mt-lg-5 mb-xl-2">
           <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">Products Partners</h2>
           <div className="partners">
             {data &&
@@ -126,7 +199,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                 );
               })}
           </div>
-        </section>
+        </section> */}
 
         <footer className="footer pb-4 pt-5 bg-secondary">
           <div className="container">

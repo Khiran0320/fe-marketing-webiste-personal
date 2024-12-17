@@ -73,8 +73,17 @@ export default function Product({ product, documentation, socialContent }) {
 
 
 
-
-
+  const formatDate = (dateString) => {
+    if (!dateString) return ""; // Handle undefined or empty strings
+    const parts = dateString.split("-"); // Split the string into parts
+    const fixedDate = `${parts[0]}-${parts[2]}-${parts[1]}`; // Rearrange to YYYY-MM-DD
+    const date = new Date(fixedDate); // Create a valid Date object
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }).format(date); // Format the date to "16 Dec 2024"
+  };
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -414,7 +423,13 @@ export default function Product({ product, documentation, socialContent }) {
                                 <div className="card-body">
                                   <h3 className="card-text h5">Yield</h3>
                                   <h2 className="card-text h4">{data?.fundData[0].yield}</h2>
-                                  {data?.fundData[0].navUsd === undefined ? "" : <p className="card-text">{`as of ${data?.fundData[0].date}`}</p>}
+                                  <p className="card-text">
+                                    <p className="card-text">
+                                      {data?.fundData[0].navUsd === undefined
+                                        ? ""
+                                        : `as of ${formatDate(data?.fundData[0].date)}`}
+                                    </p>
+                                  </p>
                                 </div>
                               </div>
                             </div>
@@ -423,7 +438,11 @@ export default function Product({ product, documentation, socialContent }) {
                                 <div className="card-body">
                                   <h3 className="card-text h5">Nav USD</h3>
                                   <h2 className="card-text h4">{data?.fundData[0].navUsd}</h2>
-                                  {data?.fundData[0].navUsd === undefined ? "" : <p className="card-text">{`as of ${data?.fundData[0].date}`}</p>}
+                                  <p className="card-text">
+                                    {data?.fundData[0].navUsd === undefined
+                                      ? ""
+                                      : `as of ${formatDate(data?.fundData[0].date)}`}
+                                  </p>
                                 </div>
                               </div>
                             </div>
@@ -508,8 +527,8 @@ export default function Product({ product, documentation, socialContent }) {
 
             </div>
 
-            <div className="py-4" style={{ background: "#ddd" }}>
-              <div className="container pt-3 greyscale-partners">
+            <div className="py-4" style={{ background: "#" }}>
+              <div className="container pt-3 greyscale-partners ">
                 {product &&
                   product.productPartners.map((item, index) => {
                     return (

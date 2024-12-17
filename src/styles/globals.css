@@ -1298,16 +1298,27 @@ a.read-more-home:hover {
 .region {
   position: relative;
 }
-
+.hero-prod {
+  position: relative; /* Ensure container has relative positioning */
+  height: 550px; /* Adjust container height as needed */
+}
+.p_color{
+  color: black;
+}
+.radius_border_none{
+  border-radius: 0px !important;
+}
 .hero-prod::before {
   content: "";
   position: absolute;
-  top: 50px;
+  top: 0; /* Align to the top */
   left: 0;
   z-index: -1;
   width: 100%;
-  height: 550px;
-  background-image: url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2340&q=80);
+  height: 100%; /* Fill the entire container */
+  background-image: url(https://s3-alpha-sig.figma.com/img/2e43/bd2a/e9a25b89da93dcef545a283220a0f0e6?Expires=1735516800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=h2sVEv8przYlEwkq5pQN0K9WPX-gimbRSUKYBGaZJw3yU-17uUEmh-4Rciti7KXEk7Kmd-qQtRq8Qtv2mxgZo4AY4jPZB-GnoHovKZydMRjfY7QHlykeBYZZWdhGUVY2ctJ8nQ2P1OD0a~uAm3sBjMN50pN5oZsmURICJVl~yySxnSX5Hz2QkQSdl2vxdYQCuMKMV4S-ji4zlcKGqIPN44eewMQQGQA~PyRyYoW9CgzKJrEp2yicIMRHIZj5jkf4NW0nrLx3BF9KZQSmXp2QqIYN4YocvzIVRFgLmei0KMekpPyaN2cgUsd7OMXofxpcGittFwX3zR2s7zhNhbzQmA__);
+  background-size: cover; /* Ensures the image covers the container */
+  background-position: center; /* Centers the image */
   filter: grayscale(1) opacity(0.5);
 }
 
@@ -1540,9 +1551,9 @@ a.read-more-home:hover {
   border-radius: 0.5rem;
 }
 
+
 .greyscale-partners {
   display: flex;
-  filter: grayscale(1);
   grid-gap: 50px;
   gap: 50px;
   align-content: center;
