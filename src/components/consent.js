@@ -16,6 +16,7 @@ export default function Conesnt({ visible }) {
   const [loading, setLoading] = useState(false);
   const [uri, setUri] = useAtom(uriAction);
   const router = useRouter();
+  console.log(investor, region);
 
   useEffect(() => {
     const loadContent = async () => {
@@ -26,8 +27,14 @@ export default function Conesnt({ visible }) {
       setInvestor(sessionStorage.getItem("consentInvestor"));
     };
     loadContent();
-    setShow(visible), [visible];
-  }, [investor, region, setInvestor, setShow, visible]);
+  }, [setInvestor, setContent]);
+
+  useEffect(() => {
+    // Check conditions and set visibility
+    if (investor === "Individual Investor" && region === "United Kingdom") {
+      setShow(true);
+    }
+  }, [investor, region, setShow]);
 
   async function submit(e) {
     e.preventDefault();
