@@ -50,7 +50,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
     };
 
     loadContent();
-  }, [data.productsList, investorType, region, setExtra, setShow, setUri]);
+  }, [data, investorType, region, setExtra, setShow, setUri]);
 
   return (
     <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
@@ -64,16 +64,26 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
               <h1 className="mb-4 text-center white">Exchange Traded Notes</h1>
               <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">Fineqia is committed to making investing in digital assets more accessible to all investors with enhanced yields.</p>
               <div className="center">
-                <a href="#" className=" radius_border_none btn btn-primary shadow-primary btn-lg">
+                <button
+                  onClick={() => {
+                    document
+                      .getElementById("target-section")
+                      .scrollIntoView({ behavior: "smooth", block: "center" });
+                  }}
+                  className="radius_border_none btn btn-primary shadow-primary btn-lg"
+                >
                   Explore our products
-                </a>
+                </button>
               </div>
+
             </div>
           </div>
         </section>
 
-        <section className="py-5  ">
-          <h2 className="h2 text-center pt-2 pt-md-3  mb-2 mb-lg-3">Fineqia FTSE Cardano Enhanced Yield ETN</h2>
+        <section className="py-5  " id="target-section">
+          <h2 className="h2 text-center pt-2 pt-md-3 mb-2 mb-lg-3">
+            Fineqia FTSE Cardano Enhanced Yield ETN
+          </h2>
           <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">Aims to generate additional yield in excess of the FTSE Cardano benchmark</p>
 
           {/* <div className="products-intro">
@@ -172,9 +182,9 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                   <div className="P_img">
                     <img src="/assets/partners/copper.png"></img>
                   </div>
-                  <div className="P_img">
+                  {/* <div className="P_img">
                     <img src="/assets/partners/flow.png"></img>
-                  </div>
+                  </div> */}
                   <div className="P_img">
                     <img src="/assets/partners/russ.png"></img>
                   </div>
@@ -204,7 +214,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
         <footer className="footer pb-4 pt-5 bg-secondary">
           <div className="container">
             <div className="row">
-              <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(warning || data.productsGeneralDisclaimer) }}></div>
+              <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md?.render(warning || data?.productsGeneralDisclaimer) }}></div>
             </div>
           </div>
         </footer>
@@ -230,14 +240,21 @@ export const getStaticProps = async () => {
   });
   const getContent = (type) => response.find((item) => item.type === type);
   const content = getContent("productsHome");
+
   const socialContent = getContent("socialMedia");
+
   const regionsAndCountries = getContent("regionsAndCountries");
 
   const data = content.data.items[0].fields;
-  await Promise.all(data.productsList.map((p) => p.fields));
+
+  // await Promise.all(data.productsList.map((p) => p.fields));
 
   return {
+
     props: { data, socialContent, regionsAndCountries },
+
     revalidate: 300,
+
   };
 };
+

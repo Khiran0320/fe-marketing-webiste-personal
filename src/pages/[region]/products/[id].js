@@ -422,7 +422,7 @@ export default function Product({ product, documentation, socialContent }) {
                               <div className="card ">
                                 <div className="card-body">
                                   <h3 className="card-text h5">Yield</h3>
-                                  <h2 className="card-text h4">{data?.fundData[0].yield}</h2>
+                                  <h2 className="card-text h5">{data?.fundData[0].yield}</h2>
                                   <p className="card-text">
                                     <p className="card-text">
                                       {data?.fundData[0].navUsd === undefined
@@ -437,7 +437,7 @@ export default function Product({ product, documentation, socialContent }) {
                               <div className="card ">
                                 <div className="card-body">
                                   <h3 className="card-text h5">Nav USD</h3>
-                                  <h2 className="card-text h4">{data?.fundData[0].navUsd}</h2>
+                                  <h2 className="card-text h5">{data?.fundData[0].navUsd}</h2>
                                   <p className="card-text">
                                     {data?.fundData[0].navUsd === undefined
                                       ? ""
@@ -453,7 +453,7 @@ export default function Product({ product, documentation, socialContent }) {
                                     <div className="card ">
                                       <div className="card-body">
                                         <h3 className="card-text h5">{e.title}</h3>
-                                        <h2 className="card-text h4">{e.number}</h2>
+                                        <h2 className="card-text h5">{e.number}</h2>
                                         {e.date === undefined ? "" : <p className="card-text">{`as of ${e.date}`}</p>}
                                       </div>
                                     </div>
@@ -526,7 +526,7 @@ export default function Product({ product, documentation, socialContent }) {
               </div>
 
             </div>
-
+            {/* 
             <div className="py-4" style={{ background: "#" }}>
               <div className="container pt-3 greyscale-partners ">
                 {product &&
@@ -538,13 +538,47 @@ export default function Product({ product, documentation, socialContent }) {
                     );
                   })}
               </div>
+            </div> */}
+            <div className="py-4 bg-gray" style={{ background: "#" }}>
+              <div className="container pt-3 greyscale-partners ">
+
+                <div className="partner-image">
+                  <img className="images_Product2 " src="/assets/partners/apex-logo.png" alt="partner" />
+                </div>
+                <div className="partner-image">
+                  <img className="images_Product" src="/assets/partners/copper.png" alt="partner" />
+                </div>
+                <div className="partner-image2">
+                  <img className="images_Product3" src="/assets/partners/ftse.png" alt="partner" />
+                </div>
+                <div className="partner-image">
+                  <img className="images_Product" src="/assets/partners/wavw.png" alt="partner" />
+                </div>
+
+              </div>
             </div>
 
-            <div className="pt-5 pb-4">
-              <div className="container pt-3" style={{ maxWidth: "800px" }}>
-                {/* <h1>Research</h1>
-                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productResearchDescription) }}></div> */}
+            <div className=" pb-4 mb-8 ">
+              <div className="container pt-3" >
+                <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Contact </h2>
+                <div className="flext w-full ">
+                  {product?.contact?.data.map((e, index) => (
+                    <div key={index} className="flex">
+                      <div className="flex" >
+                        <span>
+                          {e.label}:
+                        </span>
+                        <span className="flex" >
+                          {e.values}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+
+
+                </div>
                 <div className="research-cards">
+
                   {product &&
                     product.productResearchSpecifics &&
                     product.productResearchSpecifics.map((research, index) => {

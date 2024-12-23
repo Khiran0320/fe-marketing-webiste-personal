@@ -313,14 +313,33 @@
   height: 100%;
   display: flex;
   align-items: center;
+  justify-content:center;
+  margin-right: 30px;
 }
 
 .img_logo img {
-  width: 75%;
+  width: 65%;
   height: 100%;
   object-fit: contain;
 }
 
+
+
+
+.images_Product2 {
+  width: 62%;
+}
+
+.flext {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.images_Product3 {
+  width: 248px;
+  height: 126px;
+}
 
 .img_logo,
 .Product_partners {
@@ -330,8 +349,7 @@
 
 .Product_data {
   border-right: solid #bdbdbd 1px;
-  padding-right: 40px;
-  flex: 0.5;
+  flex: 0.7;
   height: 100%;
   /* Smaller width for the middle div */
   text-align: center;
@@ -362,6 +380,16 @@
   width: 100%;
   height: 100%;
   justify-content: center;
+
+}
+
+.product_details .value {
+  font-weight: normal;
+  text-align: justify;
+}
+
+.product_details .label {
+  font-weight: 900;
 
 }
 
