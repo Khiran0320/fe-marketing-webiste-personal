@@ -562,14 +562,14 @@ export default function Product({ product, documentation, socialContent }) {
               <div className="container pt-3" >
                 <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Contact </h2>
                 <div className="flext w-full ">
-                  {product?.contact?.data.map((e) => (
-                    <div className="flex">
+                  {product?.contact?.data.map((e, index) => (
+                    <div key={index} className="flex">
                       <div className="flex" >
                         <span>
                           {e.label}:
                         </span>
                         <span className="flex" >
-                             { e.values}
+                          {e.values}
                         </span>
                       </div>
                     </div>
