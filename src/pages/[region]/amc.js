@@ -18,9 +18,7 @@ const AMC = ({ content }) => {
         <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
           <div className="row align-items-end gy-3 mb-4 pb-lg-3 pb-1">
-            <div className="col-lg-4 col-md-4">
-              <h1 className="mb-2 mb-md-0 title">AMC-DABI</h1>
-            </div>
+            <h1 className="mb-2 mb-md-0 title w-full">Actively Managed Certificate (AMC)</h1>
           </div>
 
           <section className="mb-lg-5">
