@@ -1,6 +1,8 @@
-
 import { useState } from "react";
-
+import PieChart from "./PieChart";
+const values = [35, 12, 8.8, 8.8, 8.6, 7.7, 6.9, 6.9, 4.4];
+const lables = ["BTC", "ETH", "DOT", "LINK", "ADA", "SOL", "NEAR", "UNI", "Other"]
+const colors = ["#acf0cb", "#c1f5d8", "#d1fde5", "#d9f9e8", "#defdec", "#effef6", "#e5e7e6", "#c9c9c9", "#eeeeee"]; // Custom color
 const DropdownAMC = () => {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -37,12 +39,8 @@ const DropdownAMC = () => {
                                     As the issuer, SerMont creates and sells DABI. With Issuance.Swiss AG, they are responsible for establishing the certificate, performing portfolio rebalancing, and providing liquidity and pricing.
                                 </p6>
                                 <br />
-                                <div className="margin-top">
-                                    To know more about this product, click here.
-                                </div>
-
-                                <div className="margin-top">
-                                    Disclaimer:
+                                <div className="pie-Container">
+                                    <PieChart values={values} colors={colors} labels={lables} />
                                 </div>
                             </div>
                         </div>
@@ -116,8 +114,8 @@ const DropdownAMC = () => {
                                     <span>Administrator:</span>
                                     <span>Apex Corporate Services (Schweiz) GmbH</span>
                                 </div>
-                              
-                                
+
+
                             </div>
 
 
