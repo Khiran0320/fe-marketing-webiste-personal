@@ -500,20 +500,9 @@
 
 
 
-
-
 .pie-Container {
-  margin-top: 2px;
+  margin-top: 29px;
 }
-
-
-
-
-
-
-
-
-
 
 .donut-chart-container {
   display: flex;
@@ -547,26 +536,25 @@
   font-size: 24px;
   font-weight: bold;
 }
-
 .labels {
   position: absolute;
-  top: 75.5%;
-  left: 23%;
+  top: 77%;
+  left: 24%;
 }
-
+.mb-6{
+  margin-bottom: 30px;
+}
 .label-item {
   position: absolute;
   text-align: center;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
-  padding: 10px;
-  width: 67px;
-  height: 60px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: 50px;
+  height: 20px;
+  border-radius: 5px;
   transform-origin: center;
 }
+
 
 
 
