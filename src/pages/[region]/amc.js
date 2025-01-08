@@ -6,8 +6,8 @@ import Layout from "@components/layout";
 
 const AMC = ({ content }) => {
   const getContent = (type) => content.find((item) => item.type === type);
-  const response = getContent("press");
-
+  const response = getContent("productBenefits");
+     
   return (
     <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5  ">
@@ -22,7 +22,7 @@ const AMC = ({ content }) => {
           </div>
 
           <section className="mb-lg-5">
-            <DropdownAMC />
+            <DropdownAMC PieData={ response.data.items[0].fields}/>
           </section>
         </div>
       </div>
@@ -33,7 +33,7 @@ const AMC = ({ content }) => {
 export default AMC
 export const getStaticProps = async ({ params, query }) => {
   const content = await fetchContent({
-    components: ["press", "socialMedia"],
+    components: ["productBenefits", "socialMedia"],
   });
 
   return {

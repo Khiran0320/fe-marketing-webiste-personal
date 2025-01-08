@@ -1,6 +1,10 @@
 import React from "react";
 
-const PieChart = ({ values, labels, colors }) => {
+const PieChart = ({ data }) => {
+    const values = data.map(item => item.value);
+    const labels = data.map(item => item.label);
+    const colors = data.map(item => item.color);
+
     // Calculate total sum of values
     const total = values.reduce((acc, value) => acc + value, 0);
 
@@ -22,11 +26,15 @@ const PieChart = ({ values, labels, colors }) => {
     // Generate the gradient
     const gradient = createGradient(percentages, colors);
 
-    // Calculate label positions
-    const labelPositions = percentages.map((_, index) => {
-        const angle = (360 / percentages.length) * index + (360 / percentages.length) / 2;
-        return angle;
-    });
+    // Function to calculate label positions
+    const getLabelPosition = (percentage, index) => {
+        const totalPercentage = percentages.slice(0, index).reduce((acc, p) => acc + p, 0) + percentage / 2;
+        const angle = (totalPercentage / 100) * 360;
+        const radius = 156; // Increased radius for label positioning
+        const x = radius * Math.cos((angle - 90) * (Math.PI / 180));
+        const y = radius * Math.sin((angle - 90) * (Math.PI / 180));
+        return { x, y };
+    };
 
     return (
         <div className="donut-chart-container">
@@ -39,23 +47,24 @@ const PieChart = ({ values, labels, colors }) => {
                 <div className="center-circle"></div>
             </div>
             <div className="labels">
-                {values.map((value, index) => (
-                    <div
-                        key={index}
-                        className="label-item"
-                        style={{
-                            transform: `rotate(${labelPositions[index]}deg) translateX(146px) rotate(-${labelPositions[index]}deg)`,
-                        }}
-                    >
-                        {/* Display custom label or percentage */}
-                        {labels && labels[index]
-                            ? `${labels[index]} ${percentages[index].toFixed(2)}%`
-                            : `${percentages[index].toFixed(2)}%`}
-                    </div>
-                ))}
+                {values.map((value, index) => {
+                    const { x, y } = getLabelPosition(percentages[index], index);
+                    return (
+                        <div
+                            key={index}
+                            className="label-item"
+                            style={{
+                                transform: `translate(${x}px, ${y}px)`
+                            }}
+                        >
+                            {labels[index] || ""} {percentages[index].toFixed(2)}%
+                        </div>
+                    );
+                })}
             </div>
         </div>
     );
 };
 
 export default PieChart;
+
