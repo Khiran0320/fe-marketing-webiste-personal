@@ -1,14 +1,12 @@
 import { useState } from "react";
 import PieChart from "./PieChart";
-const values = [35, 12, 8.8, 8.8, 8.6, 7.7, 6.9, 6.9, 4.4];
-const lables = ["BTC", "ETH", "DOT", "LINK", "ADA", "SOL", "NEAR", "UNI", "Other"]
-const colors = ["#acf0cb", "#c1f5d8", "#d1fde5", "#d9f9e8", "#defdec", "#effef6", "#e5e7e6", "#c9c9c9", "#eeeeee"]; // Custom color
-const DropdownAMC = () => {
-    const [isOpen, setIsOpen] = useState(false);
+
+const DropdownAMC = ({ PieData }) => {
+   
+   const [isOpen, setIsOpen] = useState(false);
 
     const handleToggle = () => setIsOpen((prev) => !prev);
 
-    const content = ["Detail 1 about the topic", "Detail 2 about the topic", "Detail 3 about the topic"];
 
     return (
         <div className="relative w-64 margin-b p-4 border">
@@ -23,7 +21,7 @@ const DropdownAMC = () => {
                 <span className="float-right">{isOpen ? "▲" : "▼"}</span>
             </div>
             {isOpen && (
-                <div className="absolute left-0 w-full  bg-white">
+                <div className="absolute left-0 w-full mb-6  bg-white">
                     <div className="flex gap-5">
                         <div className="flex-1">
                             <div className="mt-4 text-sm text-gray-700  cursor-pointer"
@@ -40,7 +38,7 @@ const DropdownAMC = () => {
                                 </p6>
                                 <br />
                                 <div className="pie-Container">
-                                    <PieChart values={values} colors={colors} labels={lables} />
+                                    <PieChart data={PieData.pieData.Piedata} />
                                 </div>
                             </div>
                         </div>
