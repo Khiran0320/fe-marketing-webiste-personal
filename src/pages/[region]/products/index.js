@@ -132,30 +132,30 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                 <img src="/assets/logos/data.png"></img>
               </div>
               <div className="Product_data">
-                <div className="product_details">
+                {/* <div className="product_details">
                   <div className="label">
                     Exchange Ticker
                   </div>
                   <div className="value">
                     YADA
                   </div>
-                </div>
+                </div> */}
                 <div className="product_details">
                   <div className="label">
                     ISIN
                   </div>
                   <div className="value">
-                    DE000A3G4JZ5
+                    LI1408648106
                   </div>
                 </div>
-                <div className="product_details">
+                {/* <div className="product_details">
                   <div className="label">
                     WKN
                   </div>
                   <div className="value">
                     A3G4JZ
                   </div>
-                </div>
+                </div> */}
                 <div className="product_details">
                   <div className="label">
                     BLOOMBERG
@@ -169,12 +169,12 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                     TRADING CURRENCY
                   </div>
                   <div className="value">
-                    USD
+                    EUR
                   </div>
                 </div>
               </div>
               <div className="Product_partners">
-                <div className="text-center">
+                <div className="text-center bold-text">
                   Partners
                 </div>
 
