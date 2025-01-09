@@ -22,6 +22,7 @@ import { useRef } from 'react';
 import FAQSection from "@components/TradingDropdown";
 import Grid from "@components/grid";
 export default function Product({ product, documentation, socialContent }) {
+  console.log(product.pdfData)
   const [graph, setGraph] = useState(null);
   const [region, setRegion] = useAtom(regionAtom);
   const [show, setShow] = useAtom(consentAtom);
@@ -113,14 +114,22 @@ export default function Product({ product, documentation, socialContent }) {
     }
   };
 
-  const sectionRefs = {
-    Overview: useRef(null),
-    Description: useRef(null),
-    ProductFeatures: useRef(null),
-    ProductDetails: useRef(null),
-    ProductRisks: useRef(null),
-    TradingInformation: useRef(null)
+  const SECTIONS = {
+    OVERVIEW: 'Overview',
+    DESCRIPTION: 'Description',
+    PRODUCT_DETAILS: 'Product Details',
+    PRODUCT_RISKS: 'Product Risks',
+    TRADING_INFORMATION: 'Trading Information',
   };
+
+ const sectionRefs = {
+  [SECTIONS.OVERVIEW]: useRef(null),
+  [SECTIONS.DESCRIPTION]: useRef(null),
+  [SECTIONS.PRODUCT_DETAILS]: useRef(null),
+  [SECTIONS.PRODUCT_RISKS]: useRef(null),
+  [SECTIONS.TRADING_INFORMATION]: useRef(null),
+};
+
 
 
   const handleScroll = (section, sectionLabel) => {
@@ -322,21 +331,22 @@ export default function Product({ product, documentation, socialContent }) {
     return ["st", "nd", "rd"][((((n + 90) % 100) - 10) % 10) - 1] || "th";
   }
 
-
+  console.log(kiidPdfUrl)
   if (region) {
     const getContent = (type) => [socialContent].find((item) => item.type === type);
     return (
       <>
+
         <Head>
           <title>Fineqia - Products - {product.productName}</title>
         </Head>
         <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
-          <div className="p-2" style={{ background: "#f99172", color: "black", fontSize: "0.8em", fontWeight: "bold" }}>
+          <div className="p-2" style={{ marginTop: "95px", background: "#f99172", color: "black", fontSize: "0.8em", fontWeight: "bold" }}>
             <div className="container text-justify">{product.productsWarning}</div>
           </div>
           <div className={`container topBar top ${showTopBar ? 'visible' : ''}`}>
             {showTopBar ? <>
-              <span className="cool-heading">YADA | YIELD | INDEXES</span>
+              <span className="cool-heading">ADA | ETN</span>
             </> :
               <Breadcrumb />
             }
@@ -368,23 +378,31 @@ export default function Product({ product, documentation, socialContent }) {
                     Description
                   </button>
                 </li>
-
                 <li>
                   <button
                     className="dropdown-item"
-                    onClick={() => handleScroll('ProductRisks', 'Product Notice & Key Risks')}
+                    onClick={() => handleScroll(SECTIONS.PRODUCT_DETAILS, 'Product Details')}
                   >
-                    Product Notice & Key Risks
+                    Product Details
                   </button>
                 </li>
                 <li>
                   <button
                     className="dropdown-item"
-                    onClick={() => handleScroll('TradingInformation', 'Trading Information')}
+                    onClick={() => handleScroll(SECTIONS.TRADING_INFORMATION, 'Trading Information')}
                   >
                     Trading Information
                   </button>
                 </li>
+                <li>
+                  <button
+                    className="dropdown-item"
+                    onClick={() => handleScroll(SECTIONS.PRODUCT_RISKS, 'Product Notice & Key Risks')}
+                  >
+                    Product Notice & Key Risks
+                  </button>
+                </li>
+               
               </ul>
             </div>
           </div>
@@ -418,7 +436,7 @@ export default function Product({ product, documentation, socialContent }) {
                         <hr className="hr-space"></hr>
                         <div className="container mt-2">
                           <div className="row g-5">
-                            <div className="col-md-4">
+                            {/* <div className="col-md-4">
                               <div className="card ">
                                 <div className="card-body">
                                   <h3 className="card-text h5">Yield</h3>
@@ -436,7 +454,7 @@ export default function Product({ product, documentation, socialContent }) {
                             <div className="col-md-4">
                               <div className="card ">
                                 <div className="card-body">
-                                  <h3 className="card-text h5">Nav USD</h3>
+                                  <h3 className="card-text h5">NAV EUR</h3>
                                   <h2 className="card-text h5">{data?.fundData[0].navUsd}</h2>
                                   <p className="card-text">
                                     {data?.fundData[0].navUsd === undefined
@@ -445,7 +463,7 @@ export default function Product({ product, documentation, socialContent }) {
                                   </p>
                                 </div>
                               </div>
-                            </div>
+                            </div> */}
                             {
                               product.etpDashboardData.data?.map((e) => (
                                 <>
@@ -469,32 +487,32 @@ export default function Product({ product, documentation, socialContent }) {
                       <div className="col-md-4 col-12 border-left">
                         <div className="container mt-4">
                           <ul className="list-group">
+                            {product.pdfData.slice(0, 3).map((e) => (
+                              <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
+                                <a href={e.fields.file.url} download={`${e.fields.file.fileName}`}>
+                                  {e.fields.title}
+                                </a>
+                              </li>
+                            ))}
 
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              <a href={kiidPdfUrl} download="KIID.pdf">
-                                Kid
-                              </a>
-                            </li>
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              <a href={factsheetPdfUrl} download="Factsheet.pdf">
-                                Factsheet
-                              </a>
-                            </li>
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              Final form
-                            </li>
-                            <li onClick={toggleDropdown} className=" dropdown-container list-group-item d-flex border-none align-items-center">
-                              More
-                              <ul className={`dropdown-menu_1 dropdown-menu ${isOpen ? "show" : ""}`}>
-                                <li>Item 1</li>
-                                <li>Item 2</li>
-                                <li>Item 3</li>
-                                <li>Item 4</li>
-                              </ul>
-                            </li>
+                            {product.pdfData.length > 3 && (
+                              <li onClick={toggleDropdown} className="dropdown-container list-group-item d-flex border-none align-items-center">
+                                More Documents
+                                <ul className={`dropdown-menu_1 dropdown-menu ${isOpen ? "show" : ""}`}>
+                                  {product.pdfData.slice(3).map((e) => (
+                                    <li key={e.fields.file.fileName} className="ml-4 list-group-item d-flex border-none align-items-center">
+                                      <a href={e.fields.file.url} download={`${e.fields.file.fileName}`}>
+                                        {e.fields.title}
+                                      </a>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </li>
+                            )}
                           </ul>
                         </div>
                       </div>
+
                     </div>
                   </div>
                 </div>
@@ -513,15 +531,15 @@ export default function Product({ product, documentation, socialContent }) {
 
             <div className="pb-4 ">
               <div className="container">
-                <h2 ref={sectionRefs["ProductDetails"]} className="h3 pt-5 pb-md-3   heading-orange">Product Details</h2>
+                <h2 ref={sectionRefs[SECTIONS.PRODUCT_DETAILS]} className="h3 pt-5 pb-md-3   heading-orange">Product Details</h2>
                 <Grid productdetails={product} Productdata={data} />
               </div>
               <div className="container">
-                <h2 ref={sectionRefs["TradingInformation"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Trading Information</h2>
+                <h2 ref={sectionRefs[SECTIONS.TRADING_INFORMATION]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Trading Information</h2>
                 <FAQSection productData={product} />
               </div>
               <div className="container">
-                <h2 ref={sectionRefs["ProductRisks"]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
+                <h2 ref={sectionRefs[SECTIONS.PRODUCT_RISKS]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
                 <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productNotice) }}></div>
               </div>
 
@@ -539,6 +557,14 @@ export default function Product({ product, documentation, socialContent }) {
                   })}
               </div>
             </div> */}
+            {/* <li className="list-group-item d-flex border-none align-items-center">
+                              <a href={factsheetPdfUrl} download="Factsheet.pdf">
+                                Factsheet
+                              </a>
+                            </li>
+                            <li className="list-group-item d-flex border-none align-items-center">
+                              Final form
+                            </li> */}
             <div className="py-4 bg-gray" style={{ background: "#" }}>
               <div className="container pt-3 greyscale-partners ">
 
@@ -563,13 +589,13 @@ export default function Product({ product, documentation, socialContent }) {
                 <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Contact </h2>
                 <div className="flext w-full ">
                   {product?.contact?.data.map((e, index) => (
-                    <div key={index} className="flex">
-                      <div className="flex" >
-                        <span>
+                    <div key={index} className="flex ">
+                      <div className="flex gap-1 mb-2" >
+                        <span className="bold-text">
                           {e.label}:
                         </span>
                         <span className="flex" >
-                          {e.values}
+                          {e.value}
                         </span>
                       </div>
                     </div>
