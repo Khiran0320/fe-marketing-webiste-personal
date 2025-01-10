@@ -1308,6 +1308,8 @@ a.read-more-home:hover {
 .radius_border_none{
   border-radius: 0px !important;
 }
+
+
 .hero-prod::before {
   content: "";
   position: absolute;
@@ -1316,7 +1318,7 @@ a.read-more-home:hover {
   z-index: -1;
   width: 100%;
   height: 100%; /* Fill the entire container */
-  background-image: url(https://s3-alpha-sig.figma.com/img/2e43/bd2a/e9a25b89da93dcef545a283220a0f0e6?Expires=1735516800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=h2sVEv8przYlEwkq5pQN0K9WPX-gimbRSUKYBGaZJw3yU-17uUEmh-4Rciti7KXEk7Kmd-qQtRq8Qtv2mxgZo4AY4jPZB-GnoHovKZydMRjfY7QHlykeBYZZWdhGUVY2ctJ8nQ2P1OD0a~uAm3sBjMN50pN5oZsmURICJVl~yySxnSX5Hz2QkQSdl2vxdYQCuMKMV4S-ji4zlcKGqIPN44eewMQQGQA~PyRyYoW9CgzKJrEp2yicIMRHIZj5jkf4NW0nrLx3BF9KZQSmXp2QqIYN4YocvzIVRFgLmei0KMekpPyaN2cgUsd7OMXofxpcGittFwX3zR2s7zhNhbzQmA__);
+  background-image: url("//images.ctfassets.net/f7s89bi4a9se/6BlNcbrg524M2NPNfzA7b1/75912688f36ffd56e98f3c4583dd35f0/etnImage.png");
   background-size: cover; /* Ensures the image covers the container */
   background-position: center; /* Centers the image */
   filter: grayscale(1) opacity(0.5);
