@@ -52,7 +52,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
     loadContent();
   }, [data, investorType, region, setExtra, setShow, setUri]);
 
-  
+
   return (
     <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5" style={{ marginTop: "3em" }}>
@@ -95,16 +95,16 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                 <img src={data.sectionBLogo.fields.file.url}></img>
               </div>
               <div className="Product_data">
-               {data.sectionBData.data.map((e)=>
-                <div className="product_details">
-                  <div className="label">
-                   {e.label}
+                {data.sectionBData.data.map((e, index) =>
+                  <div key={index} className="product_details">
+                    <div className="label">
+                      {e.label}
+                    </div>
+                    <div className="value">
+                      {e.values}
+                    </div>
                   </div>
-                  <div className="value">
-                    {e.values}
-                  </div>
-                </div>
-              )}
+                )}
               </div>
               <div className="Product_partners">
                 <div className="text-center bold-text">
@@ -112,10 +112,10 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                 </div>
 
                 <div className="partenr_images">
-                  {data.sectionBImages.map((e)=><>
-                  <div className="P_img">
-                    <img src={e.fields.file.url}></img>
-                  </div>
+                  {data.sectionBImages.map((e) => <>
+                    <div className="P_img">
+                      <img src={e.fields.file.url}></img>
+                    </div>
                   </>)}
                 </div>
               </div>
@@ -123,7 +123,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
           </div>
         </section>
 
-       
+
 
         <footer className="footer pb-4 pt-5 bg-secondary">
           <div className="container">
