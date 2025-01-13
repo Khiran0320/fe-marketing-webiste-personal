@@ -52,6 +52,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
     loadContent();
   }, [data, investorType, region, setExtra, setShow, setUri]);
 
+
   return (
     <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5" style={{ marginTop: "3em" }}>
@@ -61,8 +62,10 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
         <section className="pb-5 hero-prod">
           <div className="rowss row align-items-center justify-content-center pt-5" style={{ minHeight: "500px" }}>
             <div className="col-md-6 order-md-1 mx-5 text-center text-md-start mb-3 mb-sm-0">
-              <h1 className="mb-4 text-center white">Exchange Traded Notes</h1>
-              <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">Fineqia is committed to making investing in digital assets more accessible to all investors with enhanced yields.</p>
+              <h1 className="mb-4 text-center white">{data.productsGeneralHeading}</h1>
+              <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">
+                {data.productsGeneralDescription.content[0].content[0].value}
+              </p>
               <div className="center">
                 <button
                   onClick={() => {
@@ -82,96 +85,26 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
 
         <section className="py-5  " id="target-section">
           <h2 className="h2 text-center pt-2 pt-md-3 mb-2 mb-lg-3">
-            Fineqia FTSE Cardano Enhanced Yield ETN
+            {data.sectionBTitle}
           </h2>
-          <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">Aims to generate additional yield in excess of the FTSE Cardano benchmark</p>
-
-          {/* <div className="products-intro">
-            {data &&
-              data.productsList
-                // .filter((p) => p.fields && p.fields.productDomicile.filter((r) => p.fields).find((p) => p.fields.regionOrCountryName === region) && p.fields.productUsers.find((p) => p.fields.userType === investorType))
-                .map((product, index) => {
-                  return (
-                    <div className="swiper-slide" key={index}>
-                      <Link href={`/${uri}/products/${product.fields.productIdName}`} passHref>
-                        <a>
-                          <div className="card-meta">
-                            <span className="text-muted">
-                              <table>
-                                <tbody>
-                                  {Object.entries(product.fields.productAdvertisementKeyDetails).map((entry, i) => {
-                                    return (
-                                      <tr key={i}>
-                                        <td>{entry[0]}</td>
-                                        <td>{entry[1]}</td>
-                                      </tr>
-                                    );
-                                  })}
-                                </tbody>
-                              </table>
-                            </span>
-                          </div>
-                          <div className="card card-portfolio">
-                            <div className="card-ig" style={{ margin: "0 auto" }}>
-                              <img src={`https:${product.fields.productLogo.fields.file.url}`} width="80" height="80" alt="Image" />
-                            </div>
-                            <div className="card-body">
-                              <p className="fw-bold mb-2">{product.fields.productName}</p>
-                              <small className="d-block mb-3">{product.fields.productTagline}</small>
-                            </div>
-                          </div>
-                        </a>
-                      </Link>
-                    </div>
-                  );
-                })}
-          </div> */}
+          <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data.sectionBDescription
+          }</p>
           <div className="flex center">
             <div className="partners_container">
               <div className="img_logo">
-                <img src="/assets/logos/data.png"></img>
+                <img src={data.sectionBLogo.fields.file.url}></img>
               </div>
               <div className="Product_data">
-                {/* <div className="product_details">
-                  <div className="label">
-                    Exchange Ticker
+                {data.sectionBData.data.map((e, index) =>
+                  <div key={index} className="product_details">
+                    <div className="label">
+                      {e.label}
+                    </div>
+                    <div className="value">
+                      {e.values}
+                    </div>
                   </div>
-                  <div className="value">
-                    YADA
-                  </div>
-                </div> */}
-                <div className="product_details">
-                  <div className="label">
-                    ISIN
-                  </div>
-                  <div className="value">
-                    LI1408648106
-                  </div>
-                </div>
-                {/* <div className="product_details">
-                  <div className="label">
-                    WKN
-                  </div>
-                  <div className="value">
-                    A3G4JZ
-                  </div>
-                </div> */}
-                <div className="product_details">
-                  <div className="label">
-                    BLOOMBERG
-                  </div>
-                  <div className="value">
-                    YADA
-                  </div>
-                </div>
-                <div className="product_details">
-                  <div className="label">
-                    TRADING CURRENCY
-                  </div>
-                  <div className="value">
-                    EUR
-                  </div>
-                </div>
+                )}
               </div>
               <div className="Product_partners">
                 <div className="text-center bold-text">
@@ -179,37 +112,18 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                 </div>
 
                 <div className="partenr_images">
-                  <div className="P_img">
-                    <img src="/assets/partners/copper.png"></img>
-                  </div>
-                  {/* <div className="P_img">
-                    <img src="/assets/partners/flow.png"></img>
-                  </div> */}
-                  <div className="P_img">
-                    <img src="/assets/partners/russ.png"></img>
-                  </div>
-                  <div className="P_img">
-                    <img src="/assets/partners/wavw.png"></img>
-                  </div>
+                  {data.sectionBImages.map((e) => <>
+                    <div className="P_img">
+                      <img src={e.fields.file.url}></img>
+                    </div>
+                  </>)}
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* <section className="pb-5 mt-2 mt-md-4 mt-lg-5 mb-xl-2">
-          <h2 className="h1 text-center pt-2 pt-md-3 pb-4 mb-2 mb-lg-3">Products Partners</h2>
-          <div className="partners">
-            {data &&
-              data.productGeneralPartners.map((partner, index) => {
-                return (
-                  <div className="single-partner" key={index}>
-                    <img src={`https:${partner.fields.file.url}`} alt={partner.fields.title} />
-                  </div>
-                );
-              })}
-          </div>
-        </section> */}
+
 
         <footer className="footer pb-4 pt-5 bg-secondary">
           <div className="container">
@@ -257,4 +171,7 @@ export const getStaticProps = async () => {
 
   };
 };
+
+
+
 
