@@ -1,8 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import { fetchContent } from "@lib/contenful";
 import { getRegions } from "@utils/regions";
 import Link from "next/link";
+
+
 const md = require("markdown-it")({
   html: true,
 });
