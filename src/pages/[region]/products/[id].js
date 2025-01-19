@@ -445,7 +445,7 @@ export default function Product({ product, documentation, socialContent }) {
                                     <p className="card-text">
                                       {data?.fundData[0].navUsd === undefined
                                         ? ""
-                                        : `as of ${formatDate(data?.fundData[0].date)}`}
+                                        : `as  of ${formatDate(data?.fundData[0].date)}`}
                                     </p>
                                   </p>
                                 </div>
