@@ -50,7 +50,7 @@ export default function Layout({
         },
         body: JSON.stringify(formData),
       });
-  
+
       if (response.ok) {
         localStorage.setItem("isRegistered", "true");
         setMessage("Details submitted successfully!");
@@ -64,7 +64,7 @@ export default function Layout({
       alert("An error occurred. Please try again later.");
     }
   };
-  
+
 
   return (
     <>
@@ -74,7 +74,12 @@ export default function Layout({
         <title>{title}</title>
       </Head>
       <Header />
-      <FormModal message={message} isVisible={showModal} onSubmit={handleFormSubmit} />
+      <FormModal
+        message={message}
+        isVisible={showModal}
+        onSubmit={handleFormSubmit}
+        onClose={() => setShowModal(false)}
+      />
       {children}
       {social && <SocialMedia content={socials} />}
       <Footer page={data} darkMode={darkModeFooter} />
