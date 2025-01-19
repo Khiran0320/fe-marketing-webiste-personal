@@ -1,16 +1,21 @@
 import React from "react";
 
 const Grid = ({ productdetails, Productdata }) => {
-    // Extracting values and label
+    let valueCoinEnlightment = Productdata?.fundData[0]?.totalEntitlementPerShareAda;
+    let labelCoinEnlightment = "Coin Enlightment";
+
     let values = Productdata?.fundData[0]?.sharesOutstanding;
     let label = "Notes Outstanding";
 
-    // Preparing the product details data
     const originalData = productdetails.productdetails?.data || [];
 
-    // Removing the first item and adding the new item at the fourth position
+    // Create the new item for Coin Enlightment
+    const coinEnlightmentItem = { label: labelCoinEnlightment, values: valueCoinEnlightment };
+
+    // Add new items to updatedData array
     const updatedData = [...originalData.slice(1)]; // Removing the first item
-    updatedData.splice(1, 0, { label, values }); // Inserting new item at index 3 (fourth position)
+    updatedData.splice(1, 0, { label, values }); // Inserting "Notes Outstanding" at index 1
+    updatedData.splice(4, 0, coinEnlightmentItem); // Inserting "Coin Enlightment" at index 1 (after "Notes Outstanding")
 
     const rowsPerColumn = 4;
     const columns = Array.from(

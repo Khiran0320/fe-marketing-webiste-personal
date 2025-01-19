@@ -292,14 +292,16 @@
 .dropdown-container.show .dropdown-menu_1 {
   display: block;
 }
-
+.container_border{
+  border: #bdbdbd solid 1px;
+  padding: 30px;
+}
 
 
 .partners_container {
   width: 881px;
   height: 439px;
-  border: #bdbdbd solid 1px;
-  padding: 30px;
+  
   display: flex;
   /* Use flexbox */
   justify-content: space-between;

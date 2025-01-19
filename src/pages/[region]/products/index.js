@@ -11,6 +11,7 @@ import { consentAtom, consentExtraAtom, regionAtom, uriAction } from "@utils/ato
 import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Products({ data, socialContent, regionsAndCountries }) {
   const [region, setRegion] = useAtom(regionAtom);
@@ -20,6 +21,27 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
   const [warning, setWarning] = useState("");
   const investorType = sessionStorage.getItem("consentInvestor");
   const getContent = (type) => [socialContent].find((item) => item.type === type);
+  const [products, setProducts] = useState([]);
+ const router = useRouter();
+  useEffect(() => {
+    const loadProducts = async () => {
+      const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
+      const response = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=productsEtp`);
+      const content = await response.json();
+
+      let products = content.data.map((product) => {
+        return {
+          id: product.fields.productIdName,
+          logo: product.fields.productLogo.fields.file.url,
+          name: product.fields.productName,
+          region: product.fields.productDomicile.filter((i) => i.fields).map((i) => i.fields.regionOrCountryName),
+        };
+      });
+
+      setProducts(products);
+    };
+    loadProducts();
+  }, [region]);
 
   useEffect(() => {
     let decline;
@@ -51,6 +73,14 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
 
     loadContent();
   }, [data, investorType, region, setExtra, setShow, setUri]);
+
+ const checkConsent = (path) => {
+    if (path === "") {
+      router.push(`/${uri}/products`);
+    } else {
+      router.push(`/${uri}/products/${path}`);
+    }
+  };
 
 
   return (
@@ -90,36 +120,54 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
           <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data.sectionBDescription
           }</p>
           <div className="flex center">
-            <div className="partners_container">
-              <div className="img_logo">
-                <img src={data.sectionBLogo.fields.file.url}></img>
-              </div>
-              <div className="Product_data">
-                {data.sectionBData.data.map((e, index) =>
-                  <div key={index} className="product_details">
-                    <div className="label">
-                      {e.label}
-                    </div>
-                    <div className="value">
-                      {e.values}
-                    </div>
-                  </div>
-                )}
-              </div>
-              <div className="Product_partners">
-                <div className="text-center bold-text">
-                  Partners
-                </div>
+            <div className="container_border">
 
-                <div className="partenr_images">
-                  {data.sectionBImages.map((e) => <>
-                    <div className="P_img">
-                      <img src={e.fields.file.url}></img>
+
+              <div className="partners_container">
+                <div className="img_logo">
+                  <img src={data.sectionBLogo.fields.file.url}></img>
+                </div>
+                <div className="Product_data">
+                  {data.sectionBData.data.map((e, index) =>
+                    <div key={index} className="product_details">
+                      <div className="label">
+                        {e.label}
+                      </div>
+                      <div className="value">
+                        {e.values}
+                      </div>
                     </div>
-                  </>)}
+                  )}
+                </div>
+                <div className="Product_partners">
+                  <div className="text-center bold-text">
+                    Partners
+                  </div>
+
+                  <div className="partenr_images">
+                    {data.sectionBImages.map((e) => <>
+                      <div className="P_img">
+                        <img src={e.fields.file.url}></img>
+                      </div>
+                    </>)}
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+          <div className="flex-data-button">
+
+            <button type="submit" className="btn btn-primary btn-lg ">
+              {products &&
+                products.map((product, index) => {
+                  return (
+                    <div key={index} className="pointer" onClick={() => checkConsent(product.id)}>
+                        ADA ETN
+                    </div>
+                  );
+                })}
+
+            </button>
           </div>
         </section>
 
