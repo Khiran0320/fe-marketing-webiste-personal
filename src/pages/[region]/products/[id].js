@@ -122,13 +122,13 @@ export default function Product({ product, documentation, socialContent }) {
     TRADING_INFORMATION: 'Trading Information',
   };
 
- const sectionRefs = {
-  [SECTIONS.OVERVIEW]: useRef(null),
-  [SECTIONS.DESCRIPTION]: useRef(null),
-  [SECTIONS.PRODUCT_DETAILS]: useRef(null),
-  [SECTIONS.PRODUCT_RISKS]: useRef(null),
-  [SECTIONS.TRADING_INFORMATION]: useRef(null),
-};
+  const sectionRefs = {
+    [SECTIONS.OVERVIEW]: useRef(null),
+    [SECTIONS.DESCRIPTION]: useRef(null),
+    [SECTIONS.PRODUCT_DETAILS]: useRef(null),
+    [SECTIONS.PRODUCT_RISKS]: useRef(null),
+    [SECTIONS.TRADING_INFORMATION]: useRef(null),
+  };
 
 
 
@@ -402,7 +402,7 @@ export default function Product({ product, documentation, socialContent }) {
                     Product Notice & Key Risks
                   </button>
                 </li>
-               
+
               </ul>
             </div>
           </div>
@@ -436,7 +436,7 @@ export default function Product({ product, documentation, socialContent }) {
                         <hr className="hr-space"></hr>
                         <div className="container mt-2">
                           <div className="row g-5">
-                            {/* <div className="col-md-4">
+                            <div className="col-md-4">
                               <div className="card ">
                                 <div className="card-body">
                                   <h3 className="card-text h5">Yield</h3>
@@ -445,7 +445,7 @@ export default function Product({ product, documentation, socialContent }) {
                                     <p className="card-text">
                                       {data?.fundData[0].navUsd === undefined
                                         ? ""
-                                        : `as of ${formatDate(data?.fundData[0].date)}`}
+                                        : `as  of ${formatDate(data?.fundData[0].date)}`}
                                     </p>
                                   </p>
                                 </div>
@@ -455,7 +455,33 @@ export default function Product({ product, documentation, socialContent }) {
                               <div className="card ">
                                 <div className="card-body">
                                   <h3 className="card-text h5">NAV EUR</h3>
+                                  <h2 className="card-text h5">{data?.fundData[0].navEur}</h2>
+                                  <p className="card-text">
+                                    {data?.fundData[0].navUsd === undefined
+                                      ? ""
+                                      : `as of ${formatDate(data?.fundData[0].date)}`}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="col-md-4">
+                              <div className="card ">
+                                <div className="card-body">
+                                  <h3 className="card-text h5">NAV </h3>
                                   <h2 className="card-text h5">{data?.fundData[0].navUsd}</h2>
+                                  <p className="card-text">
+                                    {data?.fundData[0].navUsd === undefined
+                                      ? ""
+                                      : `as of ${formatDate(data?.fundData[0].date)}`}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                            {/* <div className="col-md-4">
+                              <div className="card ">
+                                <div className="card-body">
+                                  <h3 className="card-text h5">Total Net Assets</h3>
+                                  <h2 className="card-text h5">{data?.fundData[0].aumUsd}</h2>
                                   <p className="card-text">
                                     {data?.fundData[0].navUsd === undefined
                                       ? ""

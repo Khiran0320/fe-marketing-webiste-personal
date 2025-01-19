@@ -40,15 +40,17 @@
   border-bottom: 5px solid rgb(249, 145, 114);
 
 }
-
+.flex-data-button{
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: 50px;
+}
 .div_border {
   width: auto;
   display: flex;
 }
 
-.card-body {
-  padding: 0% !important;
-}
 
 .border-left {
   border-left: 1px solid rgb(200, 194, 194);
@@ -1998,4 +2000,154 @@ canvas {
   height: 100%;
   position: absolute;
   z-index: 0;
+}
+
+
+
+
+
+.loaderx {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #ccc; /* Light gray border */
+  border-top: 2px solid #3498db; /* Blue border for animation */
+  border-radius: 50%; /* Makes it circular */
+  animation: spin 1s linear infinite; /* Smooth spinning animation */
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+
+
+/* ---- form popup ---------- */
+
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
+  backdrop-filter: blur(5px); /* Blur effect */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000; /* Ensure it's on top of all layout elements */
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content1 {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 450px ;
+}
+
+.modal-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.input,
+.textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.textarea {
+  resize: none;
+}
+
+.submit-button {
+  background-color: #ff6d3b;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background-color: #fcc0ab;
+}
+.form-row{
+  display: flex;
+}
+
+
+
+.notification {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-20px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.notification.success {
+  background-color: #4caf50; /* Green */
+}
+
+.notification.error {
+  background-color: #f44336; /* Red */
+}
+
+.notification.visible {
+  transform: translateY(0);
+  opacity: 1;
 }
