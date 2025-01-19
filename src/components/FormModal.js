@@ -1,8 +1,7 @@
-
 import { useState } from "react";
-import React from 'react'
+import React from "react";
 
-const FormModal = ({ onSubmit, isVisible, message }) => {
+const FormModal = ({ onSubmit, isVisible, message, onClose }) => {
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -35,10 +34,16 @@ const FormModal = ({ onSubmit, isVisible, message }) => {
   return (
     <div className="modal-overlay">
       <div className="modal-content1">
+        <div className="button-container">
+          <button className="close-button" onClick={onClose}>
+            X
+          </button>
+        </div>
         <h2 className="modal-title">Enter Your Details</h2>
         {message && (
           <div
-            className={`response-message ${message.includes('success') ? "success" : "error"}`}
+            className={`response-message ${message.includes("success") ? "success" : "error"
+              }`}
           >
             {message}
           </div>
@@ -127,15 +132,15 @@ const FormModal = ({ onSubmit, isVisible, message }) => {
           </div>
           <button
             type="submit"
-            className={`submit-button ${loading ? 'loading' : ''}`}
+            className={`submit-button ${loading ? "loading" : ""}`}
             disabled={loading}
           >
             {loading ? <span>Sending....</span> : "Submit"}
           </button>
-
         </form>
       </div>
     </div>
   );
 };
-export default FormModal
+
+export default FormModal;

@@ -292,16 +292,36 @@
 .dropdown-container.show .dropdown-menu_1 {
   display: block;
 }
-.container_border{
+
+.container_border {
   border: #bdbdbd solid 1px;
   padding: 30px;
 }
 
+.close-button {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #333;
+  border-radius: 50%;
+  font-weight: 800;
+  border-radius: 50%;
+  border: 1px solid black;
+}
+
+.button-container{
+  display: flex;
+  justify-content: flex-end;
+}
+.close-button:hover {
+  color: red;
+}
 
 .partners_container {
   width: 881px;
   height: 439px;
-  
+
   display: flex;
   /* Use flexbox */
   justify-content: space-between;
@@ -495,13 +515,13 @@
 }
 
 
-.bold-text{
+.bold-text {
   font-weight: bolder;
   color: black;
 }
 
 
-.ml-4{
+.ml-4 {
   margin-left: 14px;
   margin-top: 5px;
   margin-bottom: 5px;
@@ -545,14 +565,17 @@
   font-size: 24px;
   font-weight: bold;
 }
+
 .labels {
   position: absolute;
   top: 77%;
   left: 24%;
 }
-.mb-6{
+
+.mb-6 {
   margin-bottom: 30px;
 }
+
 .label-item {
   position: absolute;
   text-align: center;
