@@ -4,20 +4,20 @@ const FAQDropdown = ({ question, answer }) => {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <div className="faq-item">
+        <div className="faq-item accordion-item ">
             <button
-                className="faq-question"
+                className="faq-question accordion-item "
                 onClick={() => setIsOpen(!isOpen)}
             >
-                <span>{question}</span>
+                <h6 className="trade_info">{question}</h6>
                 <span className="faq-toggle">{isOpen ? "-" : "+"}</span>
             </button>
-            <div className={`faq-answer ${isOpen ? "open" : ""}`}>
-                <div className="grid-container">
+            <div className={`faq-answer accordion-item border-none ${isOpen ? "open" : ""}`}>
+                <div className="grid-container accordion-item border-none">
                     {answer.map((e, index) => (
                         <div key={index} className="grid-item">
-                            <div className="label">{e.title}</div>
-                            <div className="value">{e.value}</div>
+                            <h6 className="label">{e.title}</h6>
+                            <p className="value">{e.value}</p>
                         </div>
                     ))}
                 </div>
@@ -28,72 +28,7 @@ const FAQDropdown = ({ question, answer }) => {
 };
 
 const FAQSection = ({ productData }) => {
-    console.log()
-    const faqData = [
-        {
-            question: "Deutsche Börse EUR", answer: [
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-            ],
-        },
-        {
-            question: "Deutsche Börse EUR", answer: [
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-            ],
-        },
-        {
-            question: "Deutsche Börse EUR", answer: [
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-                { label: "Exchange Ticker", value: "EBTC" },
-                { label: "ISIN", value: "NL000A28M8D2" },
-            ],
-        },
-    ];
+
 
     return (
         <div className="faq-section">

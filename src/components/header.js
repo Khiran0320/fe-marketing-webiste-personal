@@ -23,7 +23,7 @@ export default function Header() {
   const [showAlert, setShowAlert] = useState(false);
   const [show, setShow] = useAtom(consentAtom);
   const router = useRouter();
-  
+
   useEffect(() => {
     const loadProducts = async () => {
       const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
@@ -144,11 +144,11 @@ export default function Header() {
                                 );
                               })}
                           </div>
-                          <Link href={`/${uri}/documents`} passHref legacyBehavior>
+                          {/* <Link href={`/${uri}/documents`} passHref legacyBehavior>
                             <a>
                               <div className="documents-link mt-3">Documents</div>
                             </a>
-                          </Link>
+                          </Link> */}
                         </ul>
                       </>
                     </li>

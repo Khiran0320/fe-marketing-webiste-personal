@@ -23,7 +23,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
   const investorType = sessionStorage.getItem("consentInvestor");
   const getContent = (type) => [socialContent].find((item) => item.type === type);
   const [products, setProducts] = useState([]);
- const router = useRouter();
+  const router = useRouter();
   useEffect(() => {
     const loadProducts = async () => {
       const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
@@ -75,7 +75,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
     loadContent();
   }, [data, investorType, region, setExtra, setShow, setUri]);
 
- const checkConsent = (path) => {
+  const checkConsent = (path) => {
     if (path === "") {
       router.push(`/${uri}/products`);
     } else {
@@ -115,11 +115,31 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
         </section>
 
         <section className="py-5  " id="target-section">
-          <h2 className="h2 text-center pt-2 pt-md-3 mb-2 mb-lg-3">
-            {data.sectionBTitle}
-          </h2>
-          <p className="fs-xl p_color text-center d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data.sectionBDescription
-          }</p>
+          <div className="width-auto-max">
+            <div className="ETNSECtion_2_container  ">
+              <div>
+                <h2 className="h2  pt-2 pt-md-3 mb-2 mb-lg-3">
+                  {data.sectionBTitle}
+                </h2>
+                <p className="fs-xl p_color t d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data.sectionBDescription
+                }</p>
+              </div>
+              <div className="flex-data-button">
+
+                <button type="submit" className="btn btn-primary btn-lg ">
+                  {products &&
+                    products.map((product, index) => {
+                      return (
+                        <div key={index} className="pointer" onClick={() => checkConsent(product.id)}>
+                          KNOW MORE
+                        </div>
+                      );
+                    })}
+
+                </button>
+              </div>
+            </div>
+          </div>
           <div className="flex center">
             <div className="container_border">
 
@@ -131,24 +151,24 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                 <div className="Product_data">
                   {data.sectionBData.data.map((e, index) =>
                     <div key={index} className="product_details">
-                      <div className="label">
+                      <p className="label">
                         {e.label}
-                      </div>
-                      <div className="value">
+                      </p>
+                      <p className="value">
                         {e.values}
-                      </div>
+                      </p>
                     </div>
                   )}
                 </div>
                 <div className="Product_partners">
-                  <div className="text-center bold-text">
+                  <p className="text-center m-0  bold-text">
                     Partners
-                  </div>
+                  </p>
 
                   <div className="partenr_images">
                     {data.sectionBImages.map((e) => <>
-                      <div className="P_img">
-                        <img src={e.fields.file.url}></img>
+                      <div className="P_img ">
+                        <img className="rounded-3 images" src={e.fields.file.url}></img>
                       </div>
                     </>)}
                   </div>
@@ -156,20 +176,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
               </div>
             </div>
           </div>
-          <div className="flex-data-button">
 
-            <button type="submit" className="btn btn-primary btn-lg ">
-              {products &&
-                products.map((product, index) => {
-                  return (
-                    <div key={index} className="pointer" onClick={() => checkConsent(product.id)}>
-                        ADA ETN
-                    </div>
-                  );
-                })}
-
-            </button>
-          </div>
         </section>
 
 

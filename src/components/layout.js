@@ -74,12 +74,12 @@ export default function Layout({
         <title>{title}</title>
       </Head>
       <Header />
-      <FormModal
+      {/* <FormModal
         message={message}
         isVisible={showModal}
         onSubmit={handleFormSubmit}
         onClose={() => setShowModal(false)}
-      />
+      /> */}
       {children}
       {social && <SocialMedia content={socials} />}
       <Footer page={data} darkMode={darkModeFooter} />

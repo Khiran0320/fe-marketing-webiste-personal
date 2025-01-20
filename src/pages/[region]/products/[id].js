@@ -104,15 +104,7 @@ export default function Product({ product, documentation, socialContent }) {
     fetchData();
   }, []);
 
-  const scrollToElement = (element) => {
-    if (element) {
-      const offsetTop = element.getBoundingClientRect().top + window.scrollY;
-      const centerOffset = (window.innerHeight - element.offsetHeight) / 2;
-      window.scrollTo({
-        top: offsetTop - centerOffset,
-      });
-    }
-  };
+
 
   const SECTIONS = {
     OVERVIEW: 'Overview',
@@ -131,39 +123,49 @@ export default function Product({ product, documentation, socialContent }) {
   };
 
 
-
   const handleScroll = (section, sectionLabel) => {
     const element = sectionRefs[section]?.current;
-    scrollToElement(element);
-    setCurrentSection(sectionLabel);
+    if (element) {
+      // Custom scroll with offset
+      const offset = 40; // Adjust this value to scroll up or down by custom pixels
+      const top = element.offsetTop + offset;
+  
+      window.scrollTo({
+        top: top,
+        behavior: "smooth",
+      });
+      setCurrentSection(sectionLabel);
+    }
   };
+  
   useEffect(() => {
     const handleScrollPosition = () => {
       const scrollY = window.scrollY;
       let activeSection = currentSection;
-
+  
       for (const [section, ref] of Object.entries(sectionRefs)) {
         if (ref.current) {
-          const sectionTop = ref.current.offsetTop - window.innerHeight / 2;
+          const sectionTop = ref.current.offsetTop - window.innerHeight / 4;
           const sectionBottom = sectionTop + ref.current.offsetHeight;
-
+  
           if (scrollY >= sectionTop && scrollY < sectionBottom) {
             activeSection = section;
             break;
           }
         }
       }
-
+  
       if (activeSection !== currentSection) {
         setCurrentSection(activeSection);
       }
-
+  
       setShowTopBar(scrollY > 5); // Show or hide top bar based on scroll
     };
-
-    window.addEventListener('scroll', handleScrollPosition);
-    return () => window.removeEventListener('scroll', handleScrollPosition);
+  
+    window.addEventListener("scroll", handleScrollPosition);
+    return () => window.removeEventListener("scroll", handleScrollPosition);
   }, [currentSection]);
+
   const fetcher = async (url) => {
     try {
       const res = await fetch(url);
@@ -331,7 +333,6 @@ export default function Product({ product, documentation, socialContent }) {
     return ["st", "nd", "rd"][((((n + 90) % 100) - 10) % 10) - 1] || "th";
   }
 
-  console.log(kiidPdfUrl)
   if (region) {
     const getContent = (type) => [socialContent].find((item) => item.type === type);
     return (
@@ -344,9 +345,9 @@ export default function Product({ product, documentation, socialContent }) {
           <div className="p-2" style={{ marginTop: "95px", background: "#f99172", color: "black", fontSize: "0.8em", fontWeight: "bold" }}>
             <div className="container text-justify">{product.productsWarning}</div>
           </div>
-          <div className={`container topBar top ${showTopBar ? 'visible' : ''}`}>
+          <div className={`container topBar accordion-item border-none top ${showTopBar ? 'visible' : ''}`}>
             {showTopBar ? <>
-              <span className="cool-heading">ADA | ETN</span>
+              <p className="cool-heading margin-none">ADA | ETN</p>
             </> :
               <Breadcrumb />
             }
@@ -413,13 +414,13 @@ export default function Product({ product, documentation, socialContent }) {
                   <div className=" mt-3 " >
                     <div className="row" style={{ marginTop: 10 }}>
                       <div className="col-md-8 col-12 ">
-                        <div className="d-flex  bg-light ">
+                        <div className="d-flex   ">
                           <div className="d-flex mb-1 flex-row ">
                             <img src={`https://images.ctfassets.net/f7s89bi4a9se/4KHpJTrtuT7ropS5FT0z3N/aeb998ee7a23dac914d5510046f04484/aada.svg`} width={80} height={80} alt="" />
                             <div className="d-flex flex-column ms-3 mt-4">
-                              <h2 className="badge dark-mode fc-black fw-bold  fs-xl mb-2" style={{ width: "132px" }}>
+                              <h5 className="mx-2" >
                                 Fineqia FTSE Cardano Enhanced Yield ETN
-                              </h2>
+                              </h5>
                               <div className="mx-2">
                                 Aims to generate additional yield in excess of the FTSE Cardano benchmark
                               </div>
@@ -455,7 +456,8 @@ export default function Product({ product, documentation, socialContent }) {
                               <div className="card ">
                                 <div className="card-body">
                                   <h3 className="card-text h5">NAV EUR</h3>
-                                  <h2 className="card-text h5">{data?.fundData[0].navEur}</h2>
+                                  <h2 className="card-text h5"> €{data?.fundData[0].navEur}</h2>
+                                  {console.log(data?.fundData[0].navEur)}
                                   <p className="card-text">
                                     {data?.fundData[0].navUsd === undefined
                                       ? ""
@@ -464,19 +466,7 @@ export default function Product({ product, documentation, socialContent }) {
                                 </div>
                               </div>
                             </div>
-                            <div className="col-md-4">
-                              <div className="card ">
-                                <div className="card-body">
-                                  <h3 className="card-text h5">NAV </h3>
-                                  <h2 className="card-text h5">{data?.fundData[0].navUsd}</h2>
-                                  <p className="card-text">
-                                    {data?.fundData[0].navUsd === undefined
-                                      ? ""
-                                      : `as of ${formatDate(data?.fundData[0].date)}`}
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
+
                             {/* <div className="col-md-4">
                               <div className="card ">
                                 <div className="card-body">
@@ -498,7 +488,15 @@ export default function Product({ product, documentation, socialContent }) {
                                       <div className="card-body">
                                         <h3 className="card-text h5">{e.title}</h3>
                                         <h2 className="card-text h5">{e.number}</h2>
-                                        {e.date === undefined ? "" : <p className="card-text">{`as of ${e.date}`}</p>}
+                                        {e.date === "null" ?
+                                          "" :
+                                          <p className="card-text">
+                                            {data?.fundData[0].navUsd === undefined
+                                              ? ""
+                                              : `as  of ${formatDate(data?.fundData[0].date)}`}
+                                          </p>
+                                        }
+
                                       </div>
                                     </div>
                                   </div>
@@ -617,12 +615,12 @@ export default function Product({ product, documentation, socialContent }) {
                   {product?.contact?.data.map((e, index) => (
                     <div key={index} className="flex ">
                       <div className="flex gap-1 mb-2" >
-                        <span className="bold-text">
+                        <p className="bold-text">
                           {e.label}:
-                        </span>
-                        <span className="flex" >
+                        </p>
+                        <p className="flex" >
                           {e.value}
-                        </span>
+                        </p>
                       </div>
                     </div>
                   ))}
