@@ -235,7 +235,7 @@ export default function InvestmentsDirect({ content }) {
           className="absolute top-0 bottom-0 left-0 w-full bg-bottom bg-cover bg-no-repeat"
           style={{ opacity: "0.2", filter: "grayscale(1)", backgroundImage: "url(assets/img/Fineqia_Abstract_Widescreen_33.png)" }}
         ></div>
-        <div className="container relative pt-5 px-3">
+        <div className="container relative pt-10 px-3">
           <Breadcrumb />
           <div className="pb-5 mb-2 mb-lg-4 mb-xl-5 invest_container">
             <div className="invest_section">
