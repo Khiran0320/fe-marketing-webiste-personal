@@ -84,6 +84,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
   };
 
 
+
   return (
     <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5" style={{ marginTop: "3em" }}>
@@ -118,9 +119,15 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
           <div className="width-auto-max">
             <div className="ETNSECtion_2_container  ">
               <div>
-                <h2 className="h2  pt-2 pt-md-3 mb-2 mb-lg-3">
-                  {data.sectionBTitle}
-                </h2>
+                {products &&
+                  products.map((product, index) => {
+                    return (
+                      <h2 key={index} onClick={() => checkConsent(product.id)} className="h2 pointer  pt-2 pt-md-3 mb-2 mb-lg-3">
+                        {data.sectionBTitle}
+                      </h2>
+                    );
+                  })}
+
                 <p className="fs-xl p_color t d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data.sectionBDescription
                 }</p>
               </div>
@@ -164,13 +171,12 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                   <p className="text-center m-0  bold-text">
                     Partners
                   </p>
-
-                  <div className="partenr_images">
-                    {data.sectionBImages.map((e) => <>
-                      <div className="P_img ">
-                        <img className="rounded-3 images" src={e.fields.file.url}></img>
+                  <div className="partner_images">
+                    {data.sectionBImages.map((e) => (
+                      <div key={e.fields.file.url} className="P_img">
+                        <img className="image" src={e.fields.file.url} alt="" />
                       </div>
-                    </>)}
+                    ))}
                   </div>
                 </div>
               </div>

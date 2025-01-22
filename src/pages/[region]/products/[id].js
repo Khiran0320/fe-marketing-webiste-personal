@@ -129,7 +129,7 @@ export default function Product({ product, documentation, socialContent }) {
       // Custom scroll with offset
       const offset = 40; // Adjust this value to scroll up or down by custom pixels
       const top = element.offsetTop + offset;
-  
+
       window.scrollTo({
         top: top,
         behavior: "smooth",
@@ -137,31 +137,31 @@ export default function Product({ product, documentation, socialContent }) {
       setCurrentSection(sectionLabel);
     }
   };
-  
+
   useEffect(() => {
     const handleScrollPosition = () => {
       const scrollY = window.scrollY;
       let activeSection = currentSection;
-  
+
       for (const [section, ref] of Object.entries(sectionRefs)) {
         if (ref.current) {
           const sectionTop = ref.current.offsetTop - window.innerHeight / 4;
           const sectionBottom = sectionTop + ref.current.offsetHeight;
-  
+
           if (scrollY >= sectionTop && scrollY < sectionBottom) {
             activeSection = section;
             break;
           }
         }
       }
-  
+
       if (activeSection !== currentSection) {
         setCurrentSection(activeSection);
       }
-  
+
       setShowTopBar(scrollY > 5); // Show or hide top bar based on scroll
     };
-  
+
     window.addEventListener("scroll", handleScrollPosition);
     return () => window.removeEventListener("scroll", handleScrollPosition);
   }, [currentSection]);
@@ -313,7 +313,23 @@ export default function Product({ product, documentation, socialContent }) {
     };
     loadPerformance();
   }, [product.productDomicile, product.productUsers, region, router.events, setExcluded, setExtra, setRegion, setShow]);
+  // Format numbers with commas
+  const formatNumber = (number) => {
+    if (typeof number === "number") {
+      return new Intl.NumberFormat('en-US').format(number);
+    }
+    return number;
+  };
+  const updatedData = product.etpDashboardData.data.map((item) => {
+    if (item.title === "Total Net Assets") {
+      return {
+        ...item,
+        number: `€${formatNumber(data?.fundData[0].aumEur)}` || item.values,
+      };
+    }
 
+    return item;
+  });
   const options = {
     responsive: true,
     plugins: {
@@ -471,7 +487,7 @@ export default function Product({ product, documentation, socialContent }) {
                               <div className="card ">
                                 <div className="card-body">
                                   <h3 className="card-text h5">Total Net Assets</h3>
-                                  <h2 className="card-text h5">{data?.fundData[0].aumUsd}</h2>
+                                  <h2 className="card-text h5">{data?.fundData[0].aumEur}</h2>
                                   <p className="card-text">
                                     {data?.fundData[0].navUsd === undefined
                                       ? ""
@@ -479,9 +495,10 @@ export default function Product({ product, documentation, socialContent }) {
                                   </p>
                                 </div>
                               </div>
-                            </div> */}
+                            </div>  */}
+
                             {
-                              product.etpDashboardData.data?.map((e) => (
+                              updatedData?.map((e) => (
                                 <>
                                   <div className="col-md-4">
                                     <div className="card ">
