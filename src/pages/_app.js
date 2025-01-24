@@ -6,7 +6,7 @@ import Script from "next/script";
 import NextNProgress from "nextjs-progressbar";
 import { useEffect, useState } from "react";
 import CookieConsent from "react-cookie-consent";
-
+import "../styles/etn.css";
 import "../styles/globals.css";
 
 function MyApp({ Component, pageProps }) {

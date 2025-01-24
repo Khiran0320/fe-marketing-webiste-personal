@@ -16,19 +16,25 @@ export default function Conesnt({ visible }) {
   const [loading, setLoading] = useState(false);
   const [uri, setUri] = useAtom(uriAction);
   const router = useRouter();
+  console.log(investor, region);
 
   useEffect(() => {
     const loadContent = async () => {
-      const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
-      const contentItems = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
+      const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
       const content = await contentItems.json();
       setContent(content.data[0].fields);
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
       setInvestor(sessionStorage.getItem("consentInvestor"));
     };
     loadContent();
-    setShow(visible), [visible];
-  }, [investor, region, setInvestor, setShow, visible]);
+  }, [setInvestor, setContent]);
+
+  useEffect(() => {
+    // Check conditions and set visibility
+    if (investor === "Individual Investor" && region === "United Kingdom") {
+      setShow(true);
+    }
+  }, [investor, region, setShow]);
 
   async function submit(e) {
     e.preventDefault();
@@ -113,7 +119,7 @@ export default function Conesnt({ visible }) {
                 </button>
                 <small>
                   By clicking confirm, you acknowledge our{" "}
-                  <Link href={`/${uri}/legal`} passHref>
+                  <Link href={`/${uri}/legal`} passHref legacyBehavior>
                     <a target="_blank" style={{ color: "#f16f47" }}>
                       disclaimer and legal notice
                     </a>
