@@ -5,7 +5,7 @@ import { blogPosts } from "../utils/blog.mock";
 import markdownIt from "markdown-it";
 
 const md = markdownIt({ html: true });
-
+ 
 const truncate = (str = "", len) => (str.length > len ? str.slice(0, len) + "..." : str);
 
 const BlogCard = ({ item, asset }) => (

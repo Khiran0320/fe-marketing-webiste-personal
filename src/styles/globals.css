@@ -816,8 +816,24 @@ a:hover,
     position: absolute !important;
   }
 
+  .hide_small {
+    display: none;
+  }
+
   .modal-content {
     padding: 25px !important;
+  }
+
+  .top-7 {
+    position: relative !important;
+    top: 8px !important;
+  }
+
+  .country-picker {
+    position: absolute;
+    display: contents !important;
+    right: 129px;
+    top: 45px;
   }
 
   .navbar-toggler {
@@ -1356,11 +1372,16 @@ a.read-more-home:hover {
 
 .images {
   background: #fff;
-  
+
 }
 
 .pt-10 {
   margin-top: 141px;
+}
+
+.images-bg {
+  background: white;
+  border-radius: 50%;
 }
 
 .partner_images {
@@ -1368,7 +1389,11 @@ a.read-more-home:hover {
   flex-wrap: wrap;
   gap: 16px;
   justify-content: center
-  /* Adjust spacing between images */
+    /* Adjust spacing between images */
+}
+
+.btn-BG {
+  background-color: whitesmoke;
 }
 
 .P_img {
@@ -1376,7 +1401,7 @@ a.read-more-home:hover {
   justify-content: center;
   align-items: center;
   width: 150px;
-  background : rgb(255, 255, 255);
+  background: rgb(255, 255, 255);
   overflow: hidden;
   justify-content: center;
   align-items: center;
@@ -2227,4 +2252,44 @@ canvas {
 .notification.visible {
   transform: translateY(0);
   opacity: 1;
+}
+
+
+@media (max-width: 692px) {
+  .border-left {
+    border: none;
+  }
+
+  .list-data {
+    display: flex;
+    margin-bottom: 40px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .list-group li {
+    font-size: 15px;
+    gap: 10px;
+  }
+
+  .flex-images {
+    display: flex;
+    flex-direction: row !important;
+  }
+
+  .images_Product3 {
+    width: 180px;
+    height: 47px;
+  }
+
+  .greyscale-partners {
+    display: flex;
+    gap: 30px;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    justify-items: stretch;
+  }
 }

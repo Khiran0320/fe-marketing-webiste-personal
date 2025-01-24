@@ -124,89 +124,49 @@ export default function Header() {
                     Products
                   </a>
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
-                  <li className="nav-item dropdown dropdown-hover">
+                    <li className="nav-item dropdown dropdown-hover">
                       <>
-                        <span onClick={() => checkConsent("")} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span onClick={() => checkConsent("")} className="m_nav nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                           ETN
                         </span>
-                        <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
+                        
+                        <ul
+                          className="dropdown-menu dropdown-menu-md d-none d-md-block"
+                          style={{ boxShadow: "0 0 3px 0px #b4b7c9" }}
+                          aria-labelledby="navbarDropdown-11"
+                        >
                           <div className="test-item">
                             {products &&
                               products.map((product, index) => {
                                 return (
-                                  <li key={index} className="pointer" onClick={() => checkConsent(product.id)}>
+                                  <li
+                                    key={index}
+                                    className="pointer"
+                                    onClick={() => checkConsent(product.id)}
+                                  >
                                     <span className="dropdown-item">
-                                      <img className="submenu-logo" src={`https:${product.logo}`} alt="" /> {product.name}
+                                      <img
+                                        className="submenu-logo"
+                                        src={`https:${product.logo}`}
+                                        alt=""
+                                      />{" "}
+                                      {product.name}
                                     </span>
                                   </li>
                                 );
                               })}
                           </div>
-                          {/* <Link href={`/${uri}/documents`} passHref legacyBehavior>
-                            <a>
-                              <div className="documents-link mt-3">Documents</div>
-                            </a>
-                          </Link> */}
                         </ul>
                       </>
                     </li>
-                   
-                   
-                   
-                   
-                   
-                    {/* <li className="nav-item dropdown dropdown-hover">
-                      <>
-                        <span onClick={() => checkConsent("")} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                          ETN
-                        </span>
-                        <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
-                          <div className="test-item">
-                            {products &&
-                              products.map((product, index) => {
-                                return (
-                                  <li key={index} className="pointer" onClick={() => checkConsent(product.id)}>
-                                    <span className="dropdown-item">
-                                      <img className="submenu-logo" src={`https:${product.logo}`} alt="" /> {product.name}
-                                    </span>
-                                  </li>
-                                );
-                              })}
-                          </div>
-                          <Link href={`/${uri}/documents`} passHref>
-                            <a>
-                              <div className="documents-link mt-3">Documents</div>
-                            </a>
-                          </Link>
-                        </ul>
-                      </>
-                    </li> */}
-                    {/* <li>
-                      <Link href={`/${uri}/`} passHref>
-                        <a className="dropdown-item">Glass Ventures</a>
-                      </Link>
-                    </li> */}
-                    {/* <li>
-                      <Link href={`/${uri}/`} passHref>
-                        <a className="dropdown-item">NVR</a>
-                      </Link>
-                    </li> */}
+
                     <li>
                       <Link href={`/${uri}/research`} passHref>
                         <a className="dropdown-item">Research</a>
                       </Link>
 
-
-                      {/* <Link href={`/${uri}/amc`} passHref legacyBehavior>
-                        <a className="dropdown-item">AMC</a>
-                      </Link> */}
-
                     </li>
-                    {/* <li>
-                      <Link href={`/${uri}/`} passHref>
-                        <a className="dropdown-item">Price Index</a>
-                      </Link>
-                    </li> */}
+
                   </ul>
                 </li>
                 <li className="nav-item dropdown dropdown-hover">
@@ -226,48 +186,7 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-                <li className="nav-item dropdown_hide dropdown dropdown-hover">
-                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-4" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Media
-                  </a>
-                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-4">
-                    <li>
-                      <Link href={`/press-releases`} passHref>
-                        <a className="dropdown-item">Press Releases</a>
-                      </Link>
-                    </li>
-                    <li className="nav-item dropdown dropdown-hover">
-                      <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-41" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        Features
-                      </a>
-                      <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-41">
-                        <li>
-                          <Link href={`/${uri}/articles`} passHref>
-                            <a className="dropdown-item">Articles</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href={`/${uri}/videos`} passHref>
-                            <a className="dropdown-item">Videos</a>
-                          </Link>
-                        </li>
-                      </ul>
-                    </li>
 
-
-
-                    {/* <li>
-                      <Link href={`/${uri}/`} passHref>
-                        <a className="dropdown-item">Blog</a>
-                      </Link>
-                    </li> */}
-                    {/* <li>
-                      <Link href={`/${uri}/`} passHref>
-                        <a className="dropdown-item">Events</a>
-                      </Link>
-                    </li> */}
-                  </ul>
-                </li>
                 <li className="nav-item dropdown_show dropdown dropdown-hover">
                   <a onClick={(e) => {
                     e.preventDefault();
@@ -314,33 +233,7 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-                {/* <li className="nav-item dropdown dropdown-hover">
-                  <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-5" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    FAQs
-                  </a>
-                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-5">
-                    {/* <li>
-                      <Link href={`/${uri}/`} passHref>
-                        <a className="dropdown-item">Company</a>
-                      </Link>
-                    </li> */}
-                {/* <li>
-                      <Link href={`/${uri}/`} passHref>
-                        <a className="dropdown-item">ETNs</a>
-                      </Link>
-                    </li> */}
-                {/* <li>
-                      <Link href={`/${uri}/glossary`} passHref>
-                        <a className="dropdown-item">ABC Glossary</a>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href={`/${uri}/faq`} passHref>
-                        <a className="dropdown-item">FAQ</a>
-                      </Link>
-                    </li>
-                  </ul>
-                </li>  */}
+
                 <li className="nav-item">
                   <Link href={`/${uri}/contact`} passHref>
                     <span className="nav-link pointer">Contact</span>
@@ -351,14 +244,14 @@ export default function Header() {
           </div>
 
           <div className="d-flex flex-row me-3 country-picker">
-            <div className="region border-end border-2 d-xl-block">
-              <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
+            <div className="region top-7 border-end border-2 d-xl-block">
+              <span className="bx  bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
             </div>
-            <div className="region mx-2 pointer d-xl-block" onClick={showConsent}>
+            <div className="region  mx-2 pointer d-xl-block" onClick={showConsent}>
               {region.toLowerCase() === "united states" ? <span className={`fi fi-us`}></span> : null}
               {region.toLowerCase() === "united kingdom" ? <span className={`fi fi-gb`}></span> : null}
               {region.toLowerCase() === "Other Country" ? <span className={`fi fi-un`}></span> : null}
-              {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
+              {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" ? <span className={`fi top-7 fi-${flag}`}></span> : null} <span className="fw-bold px-2 hide_small">{region}</span>
             </div>
           </div>
 
