@@ -437,8 +437,8 @@ export default function Product({ product, documentation, socialContent }) {
                   <div className=" mt-3 " >
                     <div className="row" style={{ marginTop: 10 }}>
                       <div className="col-md-8 col-12 ">
-                        <div className="d-flex   ">
-                          <div className="d-flex mb-1 flex-row ">
+                        <div className="d-flex   flex-data">
+                          <div className="d-flex mb-1 flex-data flex-row ">
                             <img src={`https://images.ctfassets.net/f7s89bi4a9se/4KHpJTrtuT7ropS5FT0z3N/aeb998ee7a23dac914d5510046f04484/aada.svg`} width={80} height={80} alt="" />
                             <div className="d-flex flex-column ms-3 mt-4">
                               <h5 className="mx-2" >
@@ -460,36 +460,6 @@ export default function Product({ product, documentation, socialContent }) {
                         <hr className="hr-space"></hr>
                         <div className="container mt-2">
                           <div className="row g-5">
-                            {/* <div className="col-md-4">
-                              <div className="card ">
-                                <div className="card-body">
-                                  <h3 className="card-text h5">Yield</h3>
-                                  <h2 className="card-text h5">{data?.fundData[0].yield}</h2>
-                                  <p className="card-text">
-                                    <p className="card-text">
-                                      {data?.fundData[0].navUsd === undefined
-                                        ? ""
-                                        : `as  of ${formatDate(data?.fundData[0].date)}`}
-                                    </p>
-                                  </p>
-                                </div>
-                              </div>
-                            </div> */}
-                            {/* <div className="col-md-4">
-                              <div className="card ">
-                                <div className="card-body">
-                                  <h3 className="card-text h5">NAV</h3>
-                                  <h2 className="card-text h5">€{data?.fundData[0]?.navEur?.toFixed(2)}</h2>
-
-                                  <p className="card-text">
-                                    {data?.fundData[0].navUsd === undefined
-                                      ? ""
-                                      : `as of ${formatDate(data?.fundData[0].date)}`}
-                                  </p>
-                                </div>
-                              </div>
-                            </div> */}
-
 
 
                             {
@@ -521,11 +491,11 @@ export default function Product({ product, documentation, socialContent }) {
                         <div>
                         </div>
                       </div>
-                      <div className="col-md-4 col-12 border-left">
+                      <div className="col-md-4 col-12 border-left ">
                         <div className="container mt-4">
-                          <ul className="list-group">
+                          <ul className="list-group list-data">
                             {product.pdfData.slice(0, 3).map((e) => (
-                              <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
+                              <li key={e.fields.file.fileName} className="list-group-item   d-flex border-none align-items-center">
                                 <a href={e.fields.file.url} download={`${e.fields.file.fileName}`}>
                                   {e.fields.title}
                                 </a>
@@ -581,29 +551,9 @@ export default function Product({ product, documentation, socialContent }) {
               </div>
 
             </div>
-            {/* 
-            <div className="py-4" style={{ background: "#" }}>
-              <div className="container pt-3 greyscale-partners ">
-                {product &&
-                  product.productPartners.map((item, index) => {
-                    return (
-                      <div key={index} className="partner-image">
-                        <img src={`https://${item.fields.file.url}`} alt="partner" />
-                      </div>
-                    );
-                  })}
-              </div>
-            </div> */}
-            {/* <li className="list-group-item d-flex border-none align-items-center">
-                              <a href={factsheetPdfUrl} download="Factsheet.pdf">
-                                Factsheet
-                              </a>
-                            </li>
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              Final form
-                            </li> */}
+          
             <div className="py-4 bg-gray" style={{ background: "#" }}>
-              <div className="container pt-3 greyscale-partners ">
+              <div className="container pt-3 greyscale-partners flex-images ">
 
                 <div className="partner-image">
                   <img className="images_Product2 " src="/assets/partners/apex-logo.png" alt="partner" />

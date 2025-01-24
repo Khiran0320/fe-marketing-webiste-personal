@@ -31,23 +31,25 @@ export default function Videos({ content }) {
             <div className="grid-container">
               {response.data.items.length > 0
                 ? response.data.items
-                    .sort((a, b) => new Date(b.fields.videoDateTime).getTime() - new Date(a.fields.videoDateTime).getTime())
-                    .map((videoItem, index) => {
-                      return (
-                        <div key={index} data-bs-toggle="modal" data-bs-target="#modalId" style={{ cursor: "pointer" }} onClick={() => setSelectedVideo(videoItem.fields.videoLink)} onMouseEnter={() => setHoverIndex(index)} onMouseLeave={() => setHoverIndex(index)}>
-                          <div className="grid-item">
-                            <div className="grid-item-inner">{hoverIndex === index ? videoItem.fields.videoLink.includes("youtube") ? <iframe src={`https://www.youtube.com/embed/${videoItem.fields.videoLink.match(/([a-z0-9_-]{11})/gim)[0]}?controls=0&autoplay=1&mute=1`} width={200} height={124}></iframe> : <iframe src={`https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${videoItem.fields.videoLink.split("/").pop()}`} width={200} height={124}></iframe> : <img src={`https://${videoItem.fields.videoHomePicture.fields.file.url}`} alt="" width={200} height={113} layout="responsive" />}</div>
-                            <div className="grid-item-content">
-                              <span>{videoItem.fields.videoDescription}</span>
+                  .sort((a, b) => new Date(b.fields.videoDateTime).getTime() - new Date(a.fields.videoDateTime).getTime())
+                  .map((videoItem, index) => {
+                    return (
+                      <div key={index} data-bs-toggle="modal" data-bs-target="#modalId" style={{ cursor: "pointer" }} onClick={() => setSelectedVideo(videoItem.fields.videoLink)} onMouseEnter={() => setHoverIndex(index)} onMouseLeave={() => setHoverIndex(index)}>
+                        <div className="grid-item">
+                          <div className="grid-item-inner">{hoverIndex === index ? videoItem.fields.videoLink.includes("youtube") ? <iframe src={`https://www.youtube.com/embed/${videoItem.fields.videoLink.match(/([a-z0-9_-]{11})/gim)[0]}?controls=0&autoplay=1&mute=1`} width={200} height={124}></iframe> : <iframe src={`https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${videoItem.fields.videoLink.split("/").pop()}`} width={200} height={124}></iframe> : <img src={`https://${videoItem.fields.videoHomePicture.fields.file.url}`} alt="" width={200} height={113} layout="responsive" />}</div>
+                          <div className="grid-item-content">
+                            <p>{videoItem.fields.videoDescription}</p>
+                            <p>
                               <small>
-                                <img src="https://cdn-icons-png.flaticon.com/512/900/900782.png" style={{ marginRight: "5px", marginTop: "-0.8px" }} width={12} height={12} alt="" />
+                                <img className="images-bg" src="https://cdn-icons-png.flaticon.com/512/900/900782.png" style={{ marginRight: "5px", marginTop: "-0.8px" }} width={12} height={12} alt="" />
                                 {videoItem.fields.videoSource}
                               </small>
-                            </div>
+                            </p>
                           </div>
                         </div>
-                      );
-                    })
+                      </div>
+                    );
+                  })
                 : "No assets of type video found."}
             </div>
           </section>
