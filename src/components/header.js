@@ -77,7 +77,7 @@ export default function Header() {
   return (
     <>
       {showAlert ? <Updates show={setShowAlert} func={dismiss} /> : null}
-      <header className={`header navbar navbar-expand-lg navbar-light  navbar-sticky ${showAlert ? "has-alert" : ""} ${scroll ? "navbar-stuck " : ""}`}>
+      <header className={`header navbar navbar-expand-lg navbar-light  navbar-sticky ${showAlert ? "has-alert" : ""} ${scroll ? "navbar-stuck " : "navbar-stuck"}`}>
         <div className="container">
           <Logo link={true} region={region} />
           <div id="navbarNav" className="offcanvas offcanvas-end">
@@ -124,6 +124,37 @@ export default function Header() {
                     Products
                   </a>
                   <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
+                  <li className="nav-item dropdown dropdown-hover">
+                      <>
+                        <span onClick={() => checkConsent("")} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                          ETN
+                        </span>
+                        <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
+                          <div className="test-item">
+                            {products &&
+                              products.map((product, index) => {
+                                return (
+                                  <li key={index} className="pointer" onClick={() => checkConsent(product.id)}>
+                                    <span className="dropdown-item">
+                                      <img className="submenu-logo" src={`https:${product.logo}`} alt="" /> {product.name}
+                                    </span>
+                                  </li>
+                                );
+                              })}
+                          </div>
+                          {/* <Link href={`/${uri}/documents`} passHref legacyBehavior>
+                            <a>
+                              <div className="documents-link mt-3">Documents</div>
+                            </a>
+                          </Link> */}
+                        </ul>
+                      </>
+                    </li>
+                   
+                   
+                   
+                   
+                   
                     {/* <li className="nav-item dropdown dropdown-hover">
                       <>
                         <span onClick={() => checkConsent("")} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -164,6 +195,12 @@ export default function Header() {
                       <Link href={`/${uri}/research`} passHref>
                         <a className="dropdown-item">Research</a>
                       </Link>
+
+
+                      {/* <Link href={`/${uri}/amc`} passHref legacyBehavior>
+                        <a className="dropdown-item">AMC</a>
+                      </Link> */}
+
                     </li>
                     {/* <li>
                       <Link href={`/${uri}/`} passHref>
@@ -313,7 +350,7 @@ export default function Header() {
             </div>
           </div>
 
-          {/* <div className="d-flex flex-row me-3 country-picker">
+          <div className="d-flex flex-row me-3 country-picker">
             <div className="region border-end border-2 d-xl-block">
               <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
             </div>
@@ -323,7 +360,7 @@ export default function Header() {
               {region.toLowerCase() === "Other Country" ? <span className={`fi fi-un`}></span> : null}
               {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" ? <span className={`fi fi-${flag}`}></span> : null} <span className="fw-bold px-2">{region}</span>
             </div>
-          </div> */}
+          </div>
 
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
