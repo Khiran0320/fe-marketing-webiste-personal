@@ -1,3 +1,4 @@
+
 /* eslint-disable @next/next/no-img-element */
 import Logo from "@fragments/logo";
 import ThemeSwitcher from "@fragments/theme-switcher";
@@ -123,13 +124,13 @@ export default function Header() {
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Products
                   </a>
-                  <ul className="dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
-                    <li className="nav-item dropdown dropdown-hover">
+                  <ul className=" dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
+                    <li className="  nav-item dropdown dropdown-hover">
                       <>
-                        <span onClick={() => checkConsent("")} className="m_nav nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span onClick={() => checkConsent("")} className="mg-2 m_nav nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                           ETN
                         </span>
-                        
+
                         <ul
                           className="dropdown-menu dropdown-menu-md d-none d-md-block"
                           style={{ boxShadow: "0 0 3px 0px #b4b7c9" }}

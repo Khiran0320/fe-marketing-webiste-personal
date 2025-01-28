@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
@@ -55,25 +54,20 @@ export default function InvestmentsInDirect({ content }) {
                   if (item.category === "Investments in Network Infrastructure") {
                     return (
                       <div
-                        className="m-5 text-center"
+                        className="m-5 text-center partner-card-data"
                         style={{
-                          maxWidth: "150px",
                           display: "flex",
                           flexDirection: "column",
                           alignItems: "center",
                           gap: "20px",
-                          justifyContent: "space-between",
                           position: "relative",
                         }}
                       >
                         <img
                           src={`${item.companyLogo.fields.file.url}`}
-                          className="rounded-3"
+                          className="rounded-3 partner-logo_data"
                           alt="Image"
-                          style={{
-                            maxWidth: "150px",
-                            maxHeight: "100px",
-                          }}
+                       
                         />
                         {item.description && (
                           <button
@@ -139,25 +133,19 @@ export default function InvestmentsInDirect({ content }) {
                   if (item.category === "Investments in dApps / Protocols") {
                     return (
                       <div
-                        className="m-5 text-center"
+                        className="m-5 text-center partner-card-data2"
                         style={{
-                          maxWidth: "150px",
                           display: "flex",
                           flexDirection: "column",
                           alignItems: "center",
                           gap: "20px",
-                          justifyContent: "space-between",
                           position: "relative",
                         }}
                       >
                         <img
                           src={`${item.companyLogo.fields.file.url}`}
-                          className="rounded-3"
+                          className="rounded-3 partner-logo_data2"
                           alt="Image"
-                          style={{
-                            maxWidth: "150px",
-                            maxHeight: "100px",
-                          }}
                         />
                         {item.description && (
                           <button
@@ -223,25 +211,19 @@ export default function InvestmentsInDirect({ content }) {
                   if (item.category === "Investments in Tokens") {
                     return (
                       <div
-                        className="m-5 text-center"
+                        className="m-5 text-center partner-card-data3"
                         style={{
-                          maxWidth: "150px",
                           display: "flex",
                           flexDirection: "column",
                           alignItems: "center",
                           gap: "20px",
-                          justifyContent: "space-between",
                           position: "relative",
                         }}
                       >
                         <img
                           src={`${item.companyLogo.fields.file.url}`}
-                          className="rounded-3"
+                          className="rounded-3 partner-logo_data3"
                           alt="Image"
-                          style={{
-                            maxWidth: "150px",
-                            maxHeight: "100px",
-                          }}
                         />
                         {item.description && (
                           <button
