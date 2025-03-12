@@ -16,7 +16,7 @@ export default function Conesnt({ visible }) {
   const [loading, setLoading] = useState(false);
   const [uri, setUri] = useAtom(uriAction);
   const router = useRouter();
-  console.log(investor, region);
+ 
 
   useEffect(() => {
     const loadContent = async () => {
@@ -57,7 +57,7 @@ export default function Conesnt({ visible }) {
         window.location.href = `/${regionToURI(region)}/${path}`;
       }
     } else {
-      window.location.href = `/${regionToURI(region)}`;
+      window.location.href = `/${regionToURI(region)}/consent-contacts`;
     }
   }
 
