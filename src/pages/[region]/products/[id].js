@@ -234,7 +234,7 @@ export default function Product({ product, documentation, socialContent }) {
       };
       const ftse = {
         label: "FTSE Cardano Index USD",
-        data: data["ftse"].map((item) => {
+        data: data["ftse"]?.map((item) => {
           return {
             data: JSON.parse(item["EtpIntegrationsData"]),
             timestamp: item["RecordDateTime"],
@@ -242,7 +242,7 @@ export default function Product({ product, documentation, socialContent }) {
         }),
       };
 
-      let graphLabels = ftse.data.map((item) => {
+      let graphLabels = ftse?.data?.map((item) => {
         const timestamp = item.timestamp;
         const date = new Date(timestamp * 1000);
         const day = date.getDate();
@@ -252,8 +252,8 @@ export default function Product({ product, documentation, socialContent }) {
         return `${day} ${month} ${hour}:${minute}`;
       });
 
-      graphLabels = graphLabels.reverse();
-      graphLabels = graphLabels.map((item, index) => {
+      graphLabels = graphLabels?.reverse();
+      graphLabels = graphLabels?.map((item, index) => {
         if (index === 0) {
           return `${item.split(" ")[0]} ${item.split(" ")[1]}`;
         } else {
@@ -281,7 +281,7 @@ export default function Product({ product, documentation, socialContent }) {
           pointHoverBorderWidth: 2,
           pointRadius: 1,
           pointHitRadius: 10,
-          data: crypto.data.map((i) => i[1]),
+          data: crypto?.data?.map((i) => i[1]),
         },
         {
           label: ftse.label,
@@ -302,7 +302,7 @@ export default function Product({ product, documentation, socialContent }) {
           pointHoverBorderWidth: 2,
           pointRadius: 1,
           pointHitRadius: 10,
-          data: ftse.data.map((i) => i.data["Settlement Price"]),
+          data: ftse.data?.map((i) => i.data["Settlement Price"]),
         },
       ];
 
