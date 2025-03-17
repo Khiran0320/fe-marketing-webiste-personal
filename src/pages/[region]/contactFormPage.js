@@ -3,7 +3,7 @@ import { getRegions } from "@utils/regions";
 import { fetchContent } from "@lib/contenful";
 import { useState } from "react";
 
-export default function contactFormPage({ content, socialContent }) {
+export default function ContactFormPage({ content, socialContent }) {
     const [message, setMessage] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [showModal, setShowModal] = useState(false);
