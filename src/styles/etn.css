@@ -19,7 +19,7 @@
 
 .button-orange {
   background: rgba(239, 100, 25, 0.6);
-  padding: 8px 60px ;
+  padding: 8px 60px;
   border-radius: 10px;
   border: none;
   font-weight: 900;
@@ -443,10 +443,6 @@
   margin-top: 34px;
 }
 
-
-
-
-/* Media Query for Tablets */
 @media (max-width: 1024px) {
   .partners_container {
     flex-direction: column;
@@ -454,11 +450,19 @@
     padding: 20px;
   }
 
+  .container-contact-info {
+    display: flex;
+  }
+
   .img_logo,
   .Product_partners {
     flex: none;
     width: 100%;
     margin-bottom: 20px;
+  }
+
+  .flex-res-col {
+    flex-direction: column;
   }
 
   .img_logo img {
@@ -482,14 +486,18 @@
 
 
 
+
 .rowss {
   --bs-gutter-x: 0rem !important
 }
 
-/* Media Query for Mobile Devices */
 @media (max-width: 768px) {
   .partners_container {
     padding: 10px;
+  }
+
+  .flex-res-col {
+    flex-direction: column;
   }
 
   .img_logo img {
@@ -625,13 +633,15 @@
   justify-content: center;
   text-align: center;
 }
-.mt-10{
+
+.mt-10 {
   margin-top: 20px;
 }
 
-.mt-20{
+.mt-20 {
   margin-top: 40px;
 }
+
 .gap-20 {
   gap: 90px;
 }
@@ -694,7 +704,7 @@
 .contact-form-consent label {
   display: block;
   margin-bottom: 10px;
-  color: #000 ;
+  color: #000;
   font-weight: 900;
 }
 

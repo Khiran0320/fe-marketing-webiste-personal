@@ -12,7 +12,7 @@ import { consentAtom, consentExtraAtom, regionAtom, uriAction } from "@utils/ato
 import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 
 export default function Products({ data, socialContent, regionsAndCountries }) {
   const [region, setRegion] = useAtom(regionAtom);
