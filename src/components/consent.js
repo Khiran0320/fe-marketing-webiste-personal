@@ -16,7 +16,7 @@ export default function Conesnt({ visible }) {
   const [loading, setLoading] = useState(false);
   const [uri, setUri] = useAtom(uriAction);
   const router = useRouter();
-  console.log(investor, region);
+
 
   useEffect(() => {
     const loadContent = async () => {
@@ -29,37 +29,40 @@ export default function Conesnt({ visible }) {
     loadContent();
   }, [setInvestor, setContent]);
 
-  useEffect(() => {
-    // Check conditions and set visibility
-    if (investor === "Individual Investor" && region === "United Kingdom") {
-      setShow(true);
-    }
-  }, [investor, region, setShow]);
-
   async function submit(e) {
     e.preventDefault();
     const region = document.querySelector("#region").value;
     const investor = document.querySelector("#investor_type").value;
-
     setUri(regionToURI(region));
-
     sessionStorage.setItem("consentAgreed", "yes");
     sessionStorage.setItem("consentRegion", region);
     sessionStorage.setItem("consentInvestor", investor);
-
     setLoading(true);
-
+    
+    const shouldRedirectToContacts = (
+      (investor === "Individual Investor" && ["United Kingdom", "United States", "Canada"].includes(region)) ||
+      (investor === "Institutional Investor" && region === "United States") || 
+      (investor === "Institutional Investor" && [ "United States", "Canada"].includes(region))
+    );
+  
+    if (shouldRedirectToContacts) {
+      window.location.href = `/${regionToURI(region)}/consent-contacts`;
+      return; 
+    }
+    
+    // If not redirecting to contacts, proceed with regular navigation
     if (window.location.pathname.split("/").length > 2) {
-      const path = window.location.pathname.split("/").pop();
       if (window.location.pathname.includes(`/products/`)) {
         window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
       } else {
-        window.location.href = `/${regionToURI(region)}/${path}`;
+        window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
       }
     } else {
-      window.location.href = `/${regionToURI(region)}`;
+      window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
     }
   }
+
+
 
   return (
     <div className={`modal fade ${show ? "show-me" : null}`} id="modalId" tabIndex="-1" role="dialog">

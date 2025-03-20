@@ -1,4 +1,3 @@
-
 /* eslint-disable @next/next/no-img-element */
 import Logo from "@fragments/logo";
 import ThemeSwitcher from "@fragments/theme-switcher";
@@ -64,10 +63,21 @@ export default function Header() {
   }
 
   function checkConsent(path) {
-    if (path === "") {
-      router.push(`/${uri}/products`);
+    const shouldRedirectToContacts = (
+      (investor === "Individual Investor" && ["United Kingdom", "United States", "Canada"].includes(region)) ||
+      (investor === "Institutional Investor" && ["United States", "Canada"].includes(region))
+    );
+  
+    if (shouldRedirectToContacts) {
+      // Redirect to consent-contacts page instead
+      router.push(`/${uri}/consent-contacts`);
     } else {
-      router.push(`/${uri}/products/${path}`);
+      // Original logic for users who don't meet the redirect conditions
+      if (path === "") {
+        router.push(`/${uri}/products`);
+      } else {
+        router.push(`/${uri}/products/${path}`);
+      }
     }
   }
 
