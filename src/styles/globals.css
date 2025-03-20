@@ -1,4 +1,3 @@
-
 .center {
   justify-content: center;
   align-items: center;
@@ -56,7 +55,7 @@
 }
 
 .m-0 {
-  margin-bottom: 1.1rem !important;
+  margin-bottom: -1.1rem !important;
 }
 
 .flex-data-button {
@@ -817,24 +816,8 @@ a:hover,
     position: absolute !important;
   }
 
-  .hide_small {
-    display: none;
-  }
-
   .modal-content {
     padding: 25px !important;
-  }
-
-  .top-7 {
-    position: relative !important;
-    top: 8px !important;
-  }
-
-  .country-picker {
-    position: absolute;
-    display: contents !important;
-    right: 129px;
-    top: 45px;
   }
 
   .navbar-toggler {
@@ -1380,21 +1363,11 @@ a.read-more-home:hover {
   margin-top: 141px;
 }
 
-.images-bg {
-  background: white;
-  border-radius: 50%;
-}
-
 .partner_images {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  justify-content: center
-    /* Adjust spacing between images */
-}
-
-.btn-BG {
-  background-color: whitesmoke;
+  /* Adjust spacing between images */
 }
 
 .P_img {
@@ -1402,21 +1375,17 @@ a.read-more-home:hover {
   justify-content: center;
   align-items: center;
   width: 150px;
-  background: rgb(255, 255, 255);
+  /* Set uniform width for the container */
+  height: 150px;
+  /* Set uniform height for the container */
   overflow: hidden;
-  justify-content: center;
-  align-items: center;
-  width: 150px;
-  height: 89px;
-  overflow: hidden;
-  padding-bottom: 30px;
-  border-radius: 15px;
+  /* Ensures content outside the box is hidden */
 }
 
 .image {
   width: 100%;
   /* Ensures the image fills the container's width */
-  /* height: 100%; */
+  height: 100%;
   /* Ensures the image fills the container's height */
   object-fit: cover;
   /* Maintains aspect ratio while covering the container */
@@ -2254,98 +2223,3 @@ canvas {
   transform: translateY(0);
   opacity: 1;
 }
-
-
-@media (max-width: 692px) {
-  .border-left {
-    border: none;
-  }
-
-  .list-data {
-    display: flex;
-    margin-bottom: 40px;
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-    flex-direction: row;
-  }
-
-  .list-group li {
-    font-size: 15px;
-    gap: 10px;
-  }
-
-  .flex-images {
-    display: flex;
-    flex-direction: row !important;
-  }
-
-  .images_Product3 {
-    width: 180px;
-    height: 47px;
-  }
-
-  .greyscale-partners {
-    display: flex;
-    gap: 30px;
-    align-content: center;
-    justify-content: center;
-    align-items: center;
-    justify-items: stretch;
-  }
-}
-
-
-
-
-
-/* Container and content layout */
-.awards-container {
-  padding: 2rem 1rem;
-  margin-bottom: 3rem;
-}
-
-.awards-content {
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.awards-title {
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 2rem;
-}
-
-/* Partners grid */
-.partners-wrapper {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  gap: 1.5rem;
-  justify-items: center;
-  padding-top: 1.5rem;
-}
-
-.partner-card {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 304px;
-  height: 204px;
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.partner-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
-}
-
-/* Partner logo styling */
-.partner-logo {
-  width: 80%;
-  height: 80%;
-}
-

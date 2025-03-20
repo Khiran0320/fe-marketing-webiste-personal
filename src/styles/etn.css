@@ -1,5 +1,3 @@
-
-
 .topBar {
   display: flex;
   justify-content: space-between;
@@ -17,6 +15,16 @@
   padding-top: 14px;
   padding-bottom: 6x;
   border-bottom: 1px solid rgb(214, 214, 214);
+}
+
+.button-orange {
+  background: rgba(239, 100, 25, 0.6);
+  padding: 8px 60px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 900;
+  margin-top: 20px;
+  color: black;
 }
 
 .topBar.visible {
@@ -188,89 +196,6 @@
   color: #777;
 }
 
-/* Responsive Grid for All Devices */
-
-/* Small devices (phones, up to 576px) */
-@media (max-width: 576px) {
-  .grid-container-grid {
-    flex-direction: column;
-    gap: 16px;
-    /* Adjust the gap for smaller screens */
-    padding: 10px;
-  }
-
-  .grid-column-grid {
-    grid-template-rows: auto;
-    gap: 8px;
-    /* Adjust the row spacing */
-  }
-
-  .grid-item-grid {
-    padding: 12px 8px;
-    border-top: 1px solid #adadad;
-  }
-
-  .label-grid {
-    font-size: 1rem;
-  }
-
-  .value-grid {
-    font-size: 0.85rem;
-  }
-}
-
-/* Medium devices (tablets, 576px to 768px) */
-@media (min-width: 577px) and (max-width: 768px) {
-  .grid-container-grid {
-    flex-wrap: wrap;
-    gap: 16px;
-    /* Adjust gap for medium devices */
-    padding: 15px;
-  }
-
-  .grid-column-grid {
-    grid-template-rows: repeat(3, auto);
-    gap: 12px;
-  }
-
-  .grid-item-grid {
-    padding: 14px 10px;
-  }
-
-  .label-grid {
-    font-size: 1.05rem;
-  }
-
-  .value-grid {
-    font-size: 0.9rem;
-  }
-}
-
-/* Large devices (desktops, 769px and above) */
-@media (min-width: 769px) {
-  .grid-container-grid {
-    padding: 20px;
-    gap: 12px;
-    /* Reset gap for larger screens */
-  }
-
-  .grid-column-grid {
-    grid-template-rows: repeat(4, auto);
-    gap: 10px;
-  }
-
-  .grid-item-grid {
-    padding: 16px 0px;
-  }
-
-  .label-grid {
-    font-size: 1.1rem;
-  }
-
-  .value-grid {
-    font-size: 0.95rem;
-  }
-}
 
 
 
@@ -518,10 +443,6 @@
   margin-top: 34px;
 }
 
-
-
-
-/* Media Query for Tablets */
 @media (max-width: 1024px) {
   .partners_container {
     flex-direction: column;
@@ -529,11 +450,19 @@
     padding: 20px;
   }
 
+  .container-contact-info {
+    display: flex;
+  }
+
   .img_logo,
   .Product_partners {
     flex: none;
     width: 100%;
     margin-bottom: 20px;
+  }
+
+  .flex-res-col {
+    flex-direction: column;
   }
 
   .img_logo img {
@@ -557,14 +486,18 @@
 
 
 
+
 .rowss {
   --bs-gutter-x: 0rem !important
 }
 
-/* Media Query for Mobile Devices */
 @media (max-width: 768px) {
   .partners_container {
     padding: 10px;
+  }
+
+  .flex-res-col {
+    flex-direction: column;
   }
 
   .img_logo img {
@@ -695,148 +628,106 @@
 
 
 
-
-@media (max-width: 692px) {
-
-
-  .topBar {
-    width: 100%;
-    top: 83px;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    background-color: white;
-    transition: opacity 0.3s ease-in-out;
-    padding-top: 14px;
-    padding-bottom: 6x;
-    border-bottom: 1px solid rgb(214, 214, 214);
-  }
-
-  .ETNSECtion_2_container {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    text-align: center;
-  }
-
-  .topBar.visible {
-    padding-top: 14px;
-    position: sticky;
-    opacity: 1;
-  }
-
-  .faq-answer .grid-container {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    grid-gap: 19px;
-    gap: 19px;
-  }
-
-  .flex-data-button {
-    bottom: 61px;
-  }
-
-  .m_nav {
-    margin-left: 18px;
-  }
-
-  .Product_partners {
-    margin-top: 20px;
-  }
-
-  .P_img img {
-    width: 117px;
-    margin-top: 15px;
-  }
-
-  .P_img {
-    width: 128px;
-    height: 104px;
-
-  }
-
-  .border {
-    border: none;
-  }
-
-  .partners_container {
-    width: 365px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .flex-data {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center;
-    width: 100%;
-    align-items: center;
-  }
+.container-contact-info {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
-.mg-2 {
-  margin-left: 3px !important;
+.mt-10 {
+  margin-top: 20px;
 }
 
-.partner-logo_data {
-  width: 50%;
-  height: 40%;
+.mt-20 {
+  margin-top: 40px;
 }
 
-.partner-logo_data2 {
-  width: 72%;
-  height: 40%;
+.gap-20 {
+  gap: 90px;
 }
 
-.partner-card-data2 {
+.content-contact-info {
+  background-color: #d9d9d9;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 36rem;
+  width: 100%;
+}
+
+.title-contact-info {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 1rem;
+}
+
+.info-contact-info {
+  margin-top: 1.5rem;
+  color: #000000;
+}
+
+.label-contact-info {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.email-contact-info {
+  font-weight: 900;
+}
+
+
+
+
+
+
+
+.form-container-consent {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 205px;
-  height: 156px;
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.partner-card-data {
+.contact-form-consent {
+  background-color: #D9D9D9;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.contact-form-consent h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.contact-form-consent label {
+  display: block;
+  margin-bottom: 10px;
+  color: #000;
+  font-weight: 900;
+}
+
+.contact-form-consent input,
+.contact-form-consent textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.contact-form-consent button {
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+
+}
+
+
+.div_data {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 242px;
-  height: 144px;
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-
-
-
-
-
-
-
-.partner-logo_data3 {
-  width: 77%;
-  height: 33%;
-}
-
-.partner-card-data3 {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 163px;
-  height: 96px;
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-
-
-
-
