@@ -234,7 +234,7 @@ export default function Product({ product, documentation, socialContent }) {
       };
       const ftse = {
         label: "FTSE Cardano Index USD",
-        data: data["ftse"].map((item) => {
+        data: data["ftse"]?.map((item) => {
           return {
             data: JSON.parse(item["EtpIntegrationsData"]),
             timestamp: item["RecordDateTime"],

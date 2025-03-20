@@ -1,47 +1,71 @@
 import nodemailer from "nodemailer";
 
 export default async function handler(req, res) {
-  if (req.method === "POST") {
-    const { firstName, lastName, company, email, address, phoneNumber } = req.body;
+  if (req.method !== "POST") {
+    return res.status(405).json({ success: false, message: `Method ${req.method} not allowed` });
+  }
 
-    try {
-      // Configure the SMTP transporter
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: process.env.SMTP_PORT,
-        secure: process.env.SMTP_SECURE === "true", // Convert string to boolean
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
-      });
+  try {
 
-      // Email content
-      const mailOptions = {
-        from: `"Website Contact Form" <${process.env.SMTP_USER}>`, // Sender
-        to: process.env.ADMIN_EMAIL, // Admin email address
-        subject: "New Form Submission",
-        html: `
-          <h2>New Form Submission</h2>
-          <p><strong>First Name:</strong> ${firstName}</p>
-          <p><strong>Last Name:</strong> ${lastName}</p>
-          <p><strong>Company:</strong> ${company}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Address:</strong> ${address}</p>
-          <p><strong>Phone Number:</strong> ${phoneNumber}</p>
-        `,
-      };
+    const { 
+      country, 
+      investorType, 
+      firstName, 
+      lastName, 
+      email, 
+      phone, 
+      company, 
+      jobTitle, 
+      message 
+    } = req.body;
 
-      // Send the email
-      await transporter.sendMail(mailOptions);
 
-      res.status(200).json({ success: true, message: "Email sent successfully to admin!" });
-    } catch (error) {
-      console.error("Error sending email:", error);
-      res.status(500).json({ success: false, message: "Failed to send email." });
-    }
-  } else {
-    res.setHeader("Allow", ["POST"]);
-    res.status(405).end(`Method ${req.method} Not Allowed`);
+
+
+    const transporter = nodemailer.createTransport({
+      service: "gmail",  
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    });
+
+    // Build email content
+    const mailOptions = {
+      from: process.env.SMTP_USER,
+      to: process.env.ADMIN_EMAIL,
+      subject: "New Contact Form Submission",
+      html: `
+        <h2>New Contact Form Submission</h2>
+        <p><strong>Country/Region:</strong> ${country || "Not provided"}</p>
+        <p><strong>Investor Type:</strong> ${investorType || "Not provided"}</p>
+        <p><strong>First Name:</strong> ${firstName || "Not provided"}</p>
+        <p><strong>Last Name:</strong> ${lastName || "Not provided"}</p>
+        <p><strong>Email:</strong> ${email || "Not provided"}</p>
+        <p><strong>Phone:</strong> ${phone || "Not provided"}</p>
+        <p><strong>Company:</strong> ${company || "Not provided"}</p>
+        <p><strong>Job Title:</strong> ${jobTitle || "Not provided"}</p>
+        <p><strong>Message:</strong> ${message || "Not provided"}</p>
+      `,
+    };
+
+
+    const info = await transporter.sendMail(mailOptions);
+
+
+
+    return res.status(200).json({ 
+      success: true, 
+      message: "Email sent successfully!",
+      messageId: info.messageId
+    });
+  } catch (error) {
+    console.error("Error in API route:", error);
+
+    return res.status(500).json({ 
+      success: false, 
+      message: "Failed to send email", 
+      error: error.message 
+    });
   }
 }
