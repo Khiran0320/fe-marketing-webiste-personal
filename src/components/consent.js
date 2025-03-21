@@ -46,11 +46,10 @@ export default function Conesnt({ visible }) {
     );
   
     if (shouldRedirectToContacts) {
-      window.location.href = `/${regionToURI(region)}/consent-contacts`;
+      window.location.href = `/${regionToURI(region)}`;
       return; 
     }
     
-    // If not redirecting to contacts, proceed with regular navigation
     if (window.location.pathname.split("/").length > 2) {
       if (window.location.pathname.includes(`/products/`)) {
         window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
