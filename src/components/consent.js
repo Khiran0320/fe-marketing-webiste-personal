@@ -38,18 +38,17 @@ export default function Conesnt({ visible }) {
     sessionStorage.setItem("consentRegion", region);
     sessionStorage.setItem("consentInvestor", investor);
     setLoading(true);
-    
+
     const shouldRedirectToContacts = (
       (investor === "Individual Investor" && ["United Kingdom", "United States", "Canada"].includes(region)) ||
-      (investor === "Institutional Investor" && region === "United States") || 
-      (investor === "Institutional Investor" && [ "United States", "Canada"].includes(region))
+      (investor === "Institutional Investor" && ["United Kingdom", "United States", "Canada"].includes(region))
     );
-  
+
     if (shouldRedirectToContacts) {
       window.location.href = `/${regionToURI(region)}`;
-      return; 
+      return;
     }
-    
+
     if (window.location.pathname.split("/").length > 2) {
       if (window.location.pathname.includes(`/products/`)) {
         window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
