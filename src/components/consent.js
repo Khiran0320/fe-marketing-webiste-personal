@@ -31,8 +31,10 @@ export default function Conesnt({ visible }) {
 
   async function submit(e) {
     e.preventDefault();
+
     const region = document.querySelector("#region").value;
     const investor = document.querySelector("#investor_type").value;
+    console.log(region, investor)
     setUri(regionToURI(region));
     sessionStorage.setItem("consentAgreed", "yes");
     sessionStorage.setItem("consentRegion", region);
@@ -40,8 +42,9 @@ export default function Conesnt({ visible }) {
     setLoading(true);
 
     const shouldRedirectToContacts = (
-      (investor === "Individual Investor" && ["United Kingdom", "United States", "Canada"].includes(region)) ||
-      (investor === "Institutional Investor" && ["United Kingdom", "United States", "Canada"].includes(region))
+      (investor === "Individual Investor" && ["United Kingdom", "Other Country", "United States", "Canada"].includes(region)) ||
+      (investor === "Institutional Investor" && ["United Kingdom", "United States", "Canada", "Other Country"].includes(region)) ||
+      (investor === "Other" && ["United Kingdom", "United States", "Canada", "Other Country"].includes(region))
     );
 
     if (shouldRedirectToContacts) {

@@ -22,7 +22,6 @@ import { useRef } from 'react';
 import FAQSection from "@components/TradingDropdown";
 import Grid from "@components/grid";
 export default function Product({ product, documentation, socialContent }) {
-  console.log(product.pdfData)
   const [graph, setGraph] = useState(null);
   const [region, setRegion] = useAtom(regionAtom);
   const [show, setShow] = useAtom(consentAtom);
@@ -94,8 +93,6 @@ export default function Product({ product, documentation, socialContent }) {
         }
         const result = await response.json();
         setData(result);
-        console.log(result.fundData[0].navUsd)
-        console.log(result.fundData[0])
       } catch (err) {
         console.log(err.message);
       }
@@ -197,7 +194,6 @@ export default function Product({ product, documentation, socialContent }) {
         setShow(true);
         document.body.classList.add("has-modal-open");
       } else if (consentAgreed !== null && region !== null && !correctRegion) {
-        console.log("agreed region not valid", region, decline);
         setShow(true);
         setExcluded(region);
         setExtra(decline);
