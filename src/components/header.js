@@ -64,8 +64,9 @@ export default function Header() {
 
   function checkConsent(path) {
     const shouldRedirectToContacts = (
-      (investor === "Individual Investor" && ["United Kingdom", "United States", "Canada"].includes(region)) ||
-      (investor === "Institutional Investor" && ["United States", "United Kingdom", "Canada"].includes(region))
+      (investor === "Individual Investor" && ["United Kingdom", "Other Country", "United States", "Canada"].includes(region)) ||
+      (investor === "Institutional Investor" && ["United Kingdom", "United States", "Canada", "Other Country"].includes(region)) ||
+      (investor === "Other" && ["United Kingdom", "United States", "Canada", "Other Country"].includes(region))
     );
 
     if (shouldRedirectToContacts) {
