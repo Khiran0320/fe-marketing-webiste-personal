@@ -65,14 +65,12 @@ export default function Header() {
   function checkConsent(path) {
     const shouldRedirectToContacts = (
       (investor === "Individual Investor" && ["United Kingdom", "United States", "Canada"].includes(region)) ||
-      (investor === "Institutional Investor" && ["United States", "Canada"].includes(region))
+      (investor === "Institutional Investor" && ["United States", "United Kingdom", "Canada"].includes(region))
     );
-  
+
     if (shouldRedirectToContacts) {
-      // Redirect to consent-contacts page instead
       router.push(`/${uri}/consent-contacts`);
     } else {
-      // Original logic for users who don't meet the redirect conditions
       if (path === "") {
         router.push(`/${uri}/products`);
       } else {
