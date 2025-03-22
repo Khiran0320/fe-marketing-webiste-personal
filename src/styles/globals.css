@@ -1374,10 +1374,6 @@ a.read-more-home:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 150px;
-  /* Set uniform width for the container */
-  height: 150px;
-  /* Set uniform height for the container */
   overflow: hidden;
   /* Ensures content outside the box is hidden */
 }
