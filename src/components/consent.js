@@ -51,12 +51,15 @@ export default function Conesnt({ visible }) {
 
     if (window.location.pathname.split("/").length > 2) {
       if (window.location.pathname.includes(`/products/`)) {
-        window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
+        window.location.href = `/${regionToURI(region)}`;
+        // window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
       } else {
-        window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+        // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+        window.location.href = `/${regionToURI(region)}`;
       }
     } else {
-      window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+      // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+      window.location.href = `/${regionToURI(region)}`;
     }
   }
 
