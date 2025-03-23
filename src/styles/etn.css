@@ -1050,7 +1050,9 @@
   text-decoration: underline;
   font-weight: 300;
 }
-
+.socialborder{
+  border: solid 1px white !important;
+}
 .bg-orange {
   background: #ffffff;
   color: rgb(0, 0, 0);
