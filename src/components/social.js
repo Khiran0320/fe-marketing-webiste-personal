@@ -44,9 +44,9 @@ export default function SocialMedia({ content }) {
             .map((media) => {
               return (
                 <SwiperSlide key={media.sortOrder}>
-                  <div className="position-relative text-center border-end mx-n1">
-                    <a href={media?.mediaUrl} target="_blank" className="btn btn-icon btn-secondary btn-facebook btn-lg stretched-link" rel="noreferrer">
-                      <i className={`bx bxl-${media?.media.toLowerCase()}`}></i>
+                  <div className="position-relative  text-center border-end mx-n1">
+                    <a  href={media?.mediaUrl} target="_blank" className="btn socialborder btn-icon btn-secondary btn-facebook btn-lg stretched-link" rel="noreferrer">
+                      <i className={`p  bx bxl-${media?.media.toLowerCase()}`}></i>
                     </a>
                     <div className="pt-4">
                       <h6 className="mb-1">{media?.media}</h6>

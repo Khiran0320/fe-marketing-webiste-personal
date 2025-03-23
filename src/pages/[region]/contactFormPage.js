@@ -7,13 +7,13 @@ export default function ContactFormPage({ content, socialContent }) {
     const [message, setMessage] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [showModal, setShowModal] = useState(false);
-    
+
     const getContent = (type) => [socialContent].find((item) => item.type === type);
 
     const handleFormSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
-        
+
         const form = e.target;
         const formData = {
             country: form.country.value,
@@ -27,7 +27,7 @@ export default function ContactFormPage({ content, socialContent }) {
             message: form.message.value
         };
         console.log(formData);
-        
+
         try {
             const response = await fetch("/api/send-email", {
                 method: "POST",
@@ -62,12 +62,12 @@ export default function ContactFormPage({ content, socialContent }) {
 
     return (
         <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
-            <div className="position-relative pt-5">
+            <div className="position-relative pt-5 ">
                 <div className="container position-relative pt-5 px-3">
                     <h4 className="mt-10">Get in touch to know more</h4>
                     <div className="flex gap-20 mt-20 flex-res-col ">
                         <div className="container-contact-info ">
-                            <div className="content-contact-info">
+                            <div className="content-contact-info light-modes card">
                                 <h2 className="title-contact-info">
                                     Please fill out the form, or send us a message to one of our addresses listed below.
                                 </h2>
@@ -81,52 +81,52 @@ export default function ContactFormPage({ content, socialContent }) {
                                 </div>
                             </div>
                         </div>
-                        <div className="flex-1">
-                            <div className="form-container-consent">
-                                <form className="contact-form-consent" onSubmit={handleFormSubmit}>
-                                    <label>
+                        <div className="flex-1 ">
+                            <div className="form-container-consent ">
+                                <form className="contact-form-consent light-modes card" onSubmit={handleFormSubmit}>
+                                    <p>
                                         Country/Region*
                                         <input type="text" name="country" required />
-                                    </label>
-                                    <label>
+                                    </p>
+                                    <p>
                                         Investor Type*
                                         <input type="text" name="investorType" required />
-                                    </label>
-                                    <label>
+                                    </p>
+                                    <p>
                                         First Name*
                                         <input type="text" name="firstName" required />
-                                    </label>
-                                    <label>
+                                    </p>
+                                    <p>
                                         Last Name*
                                         <input type="text" name="lastName" required />
-                                    </label>
-                                    <label>
+                                    </p>
+                                    <p>
                                         Work Email*
                                         <input type="email" name="email" required />
-                                    </label>
-                                    <label>
+                                    </p>
+                                    <p>
                                         Work Phone Number
                                         <input type="tel" name="phone" />
-                                    </label>
-                                    <label>
+                                    </p>
+                                    <p>
                                         Company
                                         <input type="text" name="company" />
-                                    </label>
-                                    <label>
+                                    </p>
+                                    <p>
                                         Job Title
                                         <input type="text" name="jobTitle" />
-                                    </label>
-                                    <label>
+                                    </p>
+                                    <p>
                                         Message
                                         <textarea name="message" rows="4"></textarea>
-                                    </label>
+                                    </p>
                                     <div className="div_data">
-                                        <button 
-                                            className="button-orange" 
-                                            type="submit" 
+                                        <button
+                                            className="button-orange"
+                                            type="submit"
                                             disabled={isSubmitting}
                                         >
-                                            {isSubmitting ? "Submitting..." : "Submit"}
+                                            <span className="p">{isSubmitting ? "Submitting..." : "Submit"}</span>
                                         </button>
                                     </div>
                                 </form>
@@ -135,7 +135,7 @@ export default function ContactFormPage({ content, socialContent }) {
                     </div>
                 </div>
             </div>
-            
+
             {showModal && (
                 <div className="modal-overlay">
                     <div className="modal-container">
