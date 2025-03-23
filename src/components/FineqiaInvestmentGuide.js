@@ -7,24 +7,27 @@ export default function FineqiaInvestmentGuide({ stepGuideData, images }) {
     setExpandedStep(expandedStep === 1 ? null : 1);
   };
 
-  
-
   return (
     <div className="fineqia-invest">
-      <div className="mt-10 bg-F1F0F0 min-h-screen">
-        <main className="py-12 px-4 container">
-          <h2 className="text-2xl font-bold mb-8">How to invest: A step-by-step guide</h2>
-          <div className="mb-4 rounded-lg overflow-hidden bg-gray-200">
-            <div className="p-4 flex justify-between items-center cursor-pointer" onClick={toggleStep}>
-              <h3 className="text-2xl font-medium">Step 1:  <span className='font-small' >
-                {" " + " " + stepGuideData?.stepGuideInvest.steps[0].description}
-              </span>
+      <div className="mt-6 md:mt-10 light-mode card min-h-screen">
+        <main className="py-6 md:py-12 px-4 md:px-6 lg:px-8 container mx-auto">
+          {/* Fixed heading with proper margin bottom and no duplicate properties */}
+          <h3 style={{fontSize:"18px"}} className="text-xl text_heading md:text-2xl font-bold mb-4 md:mb-8">
+            How to invest: A step-by-step guide
+          </h3>
+          
+          <div className="mb-4 accordion-item rounded-lg overflow-hidden bg-gray-200">
+            <div className="p-3 md:p-4 flex justify-between items-center cursor-pointer" onClick={toggleStep}>
+              <h3 className="text-base md:text-lg font-medium flex-grow pr-2">
+                Step 1: <span className="font-normal text-base md:text-lg">
+                  {stepGuideData?.stepGuideInvest.steps[0].description}
+                </span>
               </h3>
-              <button className="w-8 h-8 rounded-full border-none bg-white flex items-center justify-center">
+              <button className="w-6 h-6 md:w-8 md:h-8 rounded-full border-none bg-orange flex-shrink-0 flex items-center justify-center">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -39,14 +42,18 @@ export default function FineqiaInvestmentGuide({ stepGuideData, images }) {
             </div>
 
             {expandedStep === 1 && (
-              <div className="p-4">
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              <div className="p-3 md:p-4">
+                <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                   {images?.map((broker, index) => (
                     <div
                       key={index}
-                      className="p-4 flex height-logo items-center justify-center rounded-md bg-white shadow cursor-pointer hover:shadow-md transition"
+                      className="broker-logo-container p-2 md:p-4 flex items-center justify-center rounded-md bg-white shadow cursor-pointer hover:shadow-md transition"
                     >
-                      <img src={broker.fields?.file?.url} alt={broker.fields?.file?.fileName} className="wh-full" />
+                      <img 
+                        src={broker.fields?.file?.url} 
+                        alt={broker.fields?.file?.fileName} 
+                        className="broker-logo max-h-full max-w-full object-contain" 
+                      />
                     </div>
                   ))}
                 </div>
@@ -54,18 +61,16 @@ export default function FineqiaInvestmentGuide({ stepGuideData, images }) {
             )}
           </div>
 
-
           {stepGuideData?.stepGuideInvest?.steps?.slice(1).map((stepItem, index) => (
-            <div key={index} className="mb-4 rounded-lg overflow-hidden bg-gray-200">
-              <div className="p-4">
-                <h3 className="text-2xl font-medium">
+            <div key={index} className="mb-4 accordion-item rounded-lg overflow-hidden bg-gray-200">
+              <div className="p-3 md:p-4">
+                <h3 className="text-base md:text-lg font-medium">
                   {`Step ${stepItem.step}: `}
-                  <span className="font-small">{stepItem.description}</span>
+                  <span className="font-normal text-base md:text-lg">{stepItem.description}</span>
                 </h3>
               </div>
             </div>
           ))}
-
         </main>
       </div>
     </div>
