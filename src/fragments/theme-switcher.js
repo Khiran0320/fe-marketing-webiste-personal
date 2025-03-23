@@ -1,56 +1,76 @@
-import { useEffect } from "react";
+import { useEffect, useCallback } from "react";
 
 export default function ThemeSwitcher() {
-  useEffect(function mount() {
-    let modeSwitch = document.querySelector('[data-bs-toggle="mode"]');
-    if (modeSwitch === null) return;
-    let checkbox = modeSwitch.querySelector(".form-check-input");
-    let mode = window.localStorage.getItem("mode"),
-      root = document.getElementsByTagName("html")[0];
-    if (mode !== undefined && mode === "dark") {
-      root.classList.add("dark-mode");
-    }
-
-    if (mode === "dark") {
-      checkbox.checked = true;
-    } else {
-      checkbox.checked = false;
-    }
-
-    modeSwitch.addEventListener("click", (e) => {
-      if (root) {
-        if (checkbox.checked) {
-          root.classList.add("dark-mode");
-          applyDarkModeStyles();
-          window.localStorage.setItem("mode", "dark");
-        } else {
-          applyLightModeStyles()
-          root.classList.remove("dark-mode");
-          window.localStorage.setItem("mode", "light");
-        }
-      }
-    });
-    
-  });
-
-  const applyDarkModeStyles = () => {
+  const applyDarkModeStyles = useCallback(() => {
     document.body.style.backgroundColor = "#000";
-    document.querySelector('svg').classList.add("logos_dark")
-    document.querySelector('svg').classList.remove("logos_light")
-    document.querySelector('header').classList.add("dark-mode")
-    document.querySelector('header').classList.add("darkBG")
-    document.querySelector('header').classList.remove("navbar-light")
-    document.querySelector('header').classList.remove("lightBG")
-  };
-  const applyLightModeStyles = () => {
+    const svg = document.querySelector('svg');
+    const header = document.querySelector('header');
+    
+    if (svg) {
+      svg.classList.add("logos_dark");
+      svg.classList.remove("logos_light");
+    }
+    
+    if (header) {
+      header.classList.add("dark-mode", "darkBG");
+      header.classList.remove("navbar-light", "lightBG");
+    }
+  }, []);
+
+  const applyLightModeStyles = useCallback(() => {
     document.body.style.backgroundColor = "#fff";
-    document.querySelector('svg').classList.add("logos_light")
-    document.querySelector('svg').classList.remove("logos_dark")
-    document.querySelector('header').classList.add("navbar-light")
-    document.querySelector('header').classList.add("lightBG")
-    document.querySelector('header').classList.remove("dark-mode")
-    document.querySelector('header').classList.remove("darkBG")
-  };
+    const svg = document.querySelector('svg');
+    const header = document.querySelector('header');
+    
+    if (svg) {
+      svg.classList.add("logos_light");
+      svg.classList.remove("logos_dark");
+    }
+    
+    if (header) {
+      header.classList.add("navbar-light", "lightBG");
+      header.classList.remove("dark-mode", "darkBG");
+    }
+  }, []);
+
+  const applyThemeMode = useCallback((isDarkMode) => {
+    const root = document.documentElement;
+    
+    if (isDarkMode) {
+      root.classList.add("dark-mode");
+      applyDarkModeStyles();
+      window.localStorage.setItem("mode", "dark");
+    } else {
+      root.classList.remove("dark-mode");
+      applyLightModeStyles();
+      window.localStorage.setItem("mode", "light");
+    }
+  }, [applyDarkModeStyles, applyLightModeStyles]);
+
+  useEffect(() => {
+    const modeSwitch = document.querySelector('[data-bs-toggle="mode"]');
+    if (!modeSwitch) return;
+
+    const checkbox = modeSwitch.querySelector(".form-check-input");
+    if (!checkbox) return;
+
+    const savedMode = window.localStorage.getItem("mode");
+    const isDarkMode = savedMode === "dark";
+    
+    checkbox.checked = isDarkMode;
+    applyThemeMode(isDarkMode);
+
+    const handleModeSwitch = () => {
+      applyThemeMode(checkbox.checked);
+    };
+    
+    modeSwitch.addEventListener("click", handleModeSwitch);
+
+    return () => {
+      modeSwitch.removeEventListener("click", handleModeSwitch);
+    };
+  }, [applyThemeMode]);
+
   return (
     <div className="form-check form-switch mode-switch pe-lg-1 ms-auto me-4" data-bs-toggle="mode" style={{ marginTop: "3px" }}>
       <input type="checkbox" className="form-check-input pointer" id="theme-mode" />
