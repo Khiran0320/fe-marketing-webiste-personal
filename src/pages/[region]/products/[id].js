@@ -21,6 +21,7 @@ ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, T
 import { useRef } from 'react';
 import FAQSection from "@components/TradingDropdown";
 import Grid from "@components/grid";
+import { regionToURI } from "@utils/regionToURI";
 export default function Product({ product, documentation, socialContent }) {
   console.log(product.pdfData)
   const [graph, setGraph] = useState(null);
@@ -73,6 +74,11 @@ export default function Product({ product, documentation, socialContent }) {
   }, []);
 
 
+  useEffect(() => {
+    setRegion(region);
+    setUri(regionToURI(region));
+
+  }, [region, setRegion, setUri]);
 
   const formatDate = (dateString) => {
     if (!dateString) return ""; // Handle undefined or empty strings
@@ -447,6 +453,11 @@ export default function Product({ product, documentation, socialContent }) {
                               <h2 className="badge dark-mode fc-black fw-bold fs-xl mb-2" style={{ width: "135px", background: "#f99172" }}>
                                 YADA
                               </h2>
+                              <Link href={`/${uri}/products/how-to-invests`}>
+                                <h2 className="link-data mb-2" >
+                                  Invest Now
+                                </h2>
+                              </Link>
                             </div>
                           </div>
                         </div>
@@ -473,7 +484,6 @@ export default function Product({ product, documentation, socialContent }) {
                                 <div className="card-body">
                                   <h3 className="card-text h5">NAV EUR</h3>
                                   <h2 className="card-text h5"> €{data?.fundData[0].navEur}</h2>
-                                  {console.log(data?.fundData[0].navEur)}
                                   <p className="card-text">
                                     {data?.fundData[0].navUsd === undefined
                                       ? ""
@@ -578,6 +588,9 @@ export default function Product({ product, documentation, socialContent }) {
               <div className="container">
                 <h2 ref={sectionRefs[SECTIONS.TRADING_INFORMATION]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Trading Information</h2>
                 <FAQSection productData={product} />
+              </div>
+              <div className="container">
+                <h2 ref={sectionRefs[SECTIONS.PRODUCT_DETAILS]} className="h3 pt-5 pb-md-3   heading-orange">How to Invest</h2>
               </div>
               <div className="container">
                 <h2 ref={sectionRefs[SECTIONS.PRODUCT_RISKS]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
