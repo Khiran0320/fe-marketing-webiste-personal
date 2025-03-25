@@ -508,6 +508,8 @@
     padding-bottom: 10px;
   }
 
+ 
+
   .product_details {
     display: flex;
     flex-direction: column;
@@ -680,7 +682,12 @@
 
 
 
-
+.awards-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 
 .form-container-consent {
   display: flex;
