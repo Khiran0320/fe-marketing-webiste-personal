@@ -45,8 +45,25 @@ export default function SocialMedia({ content }) {
               return (
                 <SwiperSlide key={media.sortOrder}>
                   <div className="position-relative text-center border-end mx-n1">
-                    <a href={media?.mediaUrl} target="_blank" className="btn btn-icon  btn-BG btn-facebook btn-lg stretched-link" rel="noreferrer">
-                      <i className={`bx bxl-${media?.media.toLowerCase()}`}></i>
+                    <a
+                      href={media?.mediaUrl}
+                      target="_blank"
+                      className="btn btn-icon btn-BG btn-facebook btn-lg stretched-link"
+                      rel="noreferrer"
+                    >
+                      {media?.media.toLowerCase() === 'twitter' ? (
+                        <svg
+                          className="twitter-icon"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 30 30"
+                          width="25px"
+                          height="25px"
+                        >
+                          <path d="M26.37,26l-8.795-12.822l0.015,0.012L25.52,4h-2.65l-6.46,7.48L11.28,4H4.33l8.211,11.971L12.54,15.97L3.88,26h2.65 l7.182-8.322L19.42,26H26.37z M10.23,6l12.34,18h-2.1L8.12,6H10.23z" />
+                        </svg>
+                      ) : (
+                        <i className={`bx bxl-${media?.media.toLowerCase()}`}></i>
+                      )}
                     </a>
                     <div className="pt-4">
                       <h6 className="mb-1">{media?.media}</h6>
