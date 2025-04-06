@@ -152,7 +152,14 @@
   display: flex;
   align-items: center;
 }
+.twitter-icon {
+  fill: #6c757d; /* Bootstrap's text-muted color */
+  transition: fill 0.3s ease;
+}
 
+.btn-facebook:hover .twitter-icon {
+  fill: #ffffff; /* White on hover */
+}
 .empty-divider {
   border-bottom: 2px dotted;
   margin: 1px 0 8px 0px;
