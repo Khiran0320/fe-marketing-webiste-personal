@@ -677,9 +677,64 @@
 .email-contact-info {
   font-weight: 900;
 }
+.dropdown-containers {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: end;
+}
+
+label {
+  color: #888;
+  font-size: 14px;
+}
+
+select {
+  padding: 4px 8px;
+  font-size: 14px;
+  color: #555;
+  border-radius: 3px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+}
+
+.table-container {
+  margin: auto;
+  background: white;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
 
 
 
+th, td {
+  padding: 10px 1px;
+  text-align: left;
+  border-top: 1px solid #eee;
+}
+
+th {
+  font-weight: bold;
+}
+
+tr:hover {
+  background-color: #f9f9f9;
+}
+
+.pdf-icon {
+  color: red;
+  font-size: 18px;
+}
 
 
 .awards-container {

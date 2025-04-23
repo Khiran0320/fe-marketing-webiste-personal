@@ -122,11 +122,13 @@ export default function Header() {
                         <a className="dropdown-item">Commitee</a>
                       </Link>
                     </li> */}
+
                     <li>
                       <Link href={`/${uri}/sedar`} passHref>
                         <a className="dropdown-item">SEDAR® Filings</a>
                       </Link>
                     </li>
+
                   </ul>
                 </li>
                 <li className="nav-item dropdown dropdown-hover">
@@ -209,6 +211,11 @@ export default function Header() {
                     <li>
                       <Link href={`/press-releases`} passHref>
                         <a className="dropdown-item">Press Releases</a>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={`/${uri}/document`} passHref>
+                        <a className="dropdown-item">Documents</a>
                       </Link>
                     </li>
                     <li className="nav-item dropdown dropdown-hover ">
