@@ -117,7 +117,7 @@ export default function Press({ documents, socialContent }) {
                                 <FileIcon fileUrl={fileUrl} fileName={fileName} />
                               )
                             ) : (
-                              <span>No file</span>
+                              <span>No files</span>
                             )}
                           </td>
                         </tr>
@@ -156,6 +156,7 @@ export async function getStaticPaths() {
   return {
     paths,
     fallback: false,
+
   };
 }
 
