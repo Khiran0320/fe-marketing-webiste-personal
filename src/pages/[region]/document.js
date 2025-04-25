@@ -87,7 +87,7 @@ export default function Press({ documents, socialContent }) {
                   <thead>
                     <tr>
                       <th>Description</th>
-                      <th>Date</th>
+                      {/* <th>Date</th> */}
                       <th>Format</th>
                     </tr>
                   </thead>
@@ -108,7 +108,7 @@ export default function Press({ documents, socialContent }) {
                       return (
                         <tr key={doc.sys.id}>
                           <td>{doc.fields.description}</td>
-                          <td>{formattedDate}</td>
+                          {/* <td>{formattedDate}</td> */}
                           <td>
                             {fileUrl ? (
                               fileType === 'application/pdf' ? (
