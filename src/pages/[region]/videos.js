@@ -10,7 +10,7 @@ export default function Videos({ content }) {
   const response = getContent("videos");
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [hoverIndex, setHoverIndex] = useState(null);
-
+  
   // Helper function to determine video iframe source
   const getVideoEmbedSrc = (videoItem, autoplay = false) => {
     // Handle YouTube videos
@@ -25,11 +25,25 @@ export default function Videos({ content }) {
       const mediaId = videoItem.fields.videoLink.split("/").pop();
       return `https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${mediaId}`;
     }
-    // Handle video files from Contentful
-    else if (videoItem?.fields.videoFile && !videoItem?.fields.IsVideoViaURL) {
-      return `https://${videoItem.fields.videoFile.fields.file.url}`;
+    // Direct mp4 file from videoFile
+    else if (videoItem?.fields.videoFile?.fields?.file?.url) {
+      return `https:${videoItem.fields.videoFile.fields.file.url}`;
     }
 
+    return null;
+  };
+  
+  // Function to get video source for modal
+  const getModalVideoSrc = (videoLink, videoFile) => {
+    if (videoLink?.includes("youtube.com")) {
+      const youtubeId = videoLink.match(/([a-z0-9_-]{11})/gim)?.[0];
+      return `https://www.youtube.com/embed/${youtubeId}?controls=1`;
+    } else if (videoLink?.includes("stockhouse.com")) {
+      const mediaId = videoLink.split("/").pop();
+      return `https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${mediaId}`;
+    } else if (videoFile?.fields?.file?.url) {
+      return `https:${videoFile.fields.file.url}`;
+    }
     return null;
   };
 
@@ -53,7 +67,7 @@ export default function Videos({ content }) {
             <div className="grid-container">
               {response?.data.items.length > 0
                 ? response?.data.items
-                  .sort((a, b) => new Date(b.fields.videoDateTime).getTime() - new Date(a.fields.videoDateTime).getTime())
+                  .sort((a, b) => new Date(b.fields.videoDateTime || '2000-01-01').getTime() - new Date(a.fields.videoDateTime || '2000-01-01').getTime())
                   .map((videoItem, index) => {
                     const videoSrc = getVideoEmbedSrc(videoItem, hoverIndex === index);
                     const thumbnailSrc = videoItem.fields.videoHomePicture?.fields?.file?.url;
@@ -64,32 +78,49 @@ export default function Videos({ content }) {
                         data-bs-toggle="modal"
                         data-bs-target="#modalId"
                         style={{ cursor: "pointer" }}
-                        onClick={() => setSelectedVideo(videoItem?.fields.videoLink || (videoItem?.fields.videoFile ? `https://${videoItem.fields.videoFile.fields.file.url}` : null))}
+                        onClick={() => {
+                          const modalSrc = getModalVideoSrc(
+                            videoItem?.fields.videoLink,
+                            videoItem?.fields.videoFile
+                          );
+                          setSelectedVideo(modalSrc);
+                        }}
                         onMouseEnter={() => setHoverIndex(index)}
                         onMouseLeave={() => setHoverIndex(null)}
                       >
                         <div className="grid-item">
                           <div className="grid-item-inner">
                             {hoverIndex === index && videoSrc ? (
-                              <iframe
-                                src={videoSrc}
-                                width={200}
-                                height={124}
-                                allowFullScreen
-                                title={videoItem.fields.videoTitle || "Video"}
-                              ></iframe>
+                              videoSrc.includes('youtube.com') || videoSrc.includes('stockhouse.com') ? (
+                                <iframe
+                                  src={videoSrc}
+                                  width={200}
+                                  height={124}
+                                  allowFullScreen
+                                  title={videoItem.fields.videoTitle || "Video"}
+                                ></iframe>
+                              ) : (
+                                <video
+                                  src={videoSrc}
+                                  width={200}
+                                  height={124}
+                                  autoPlay
+                                  muted
+                                  title={videoItem.fields.videoTitle || "Video"}
+                                />
+                              )
                             ) : (
                               thumbnailSrc && <img
-                                src={`https://${thumbnailSrc}`}
+                                src={`https:${thumbnailSrc}`}
                                 alt={videoItem.fields.videoTitle || "Video thumbnail"}
                                 width={200}
                                 height={113}
-                                layout="responsive"
+                                style={{ objectFit: "cover" }}
                               />
                             )}
                           </div>
                           <div className="grid-item-content">
-                            <p>{videoItem.fields.videoDescription}</p>
+                            <p>{videoItem.fields.videoDescription || videoItem.fields.videoTitle}</p>
                             <p>
                               <small>
                                 <img
@@ -100,7 +131,7 @@ export default function Videos({ content }) {
                                   height={12}
                                   alt=""
                                 />
-                                {videoItem.fields.videoSource}
+                                {videoItem.fields.videoSource || "Source"}
                               </small>
                             </p>
                           </div>
@@ -120,14 +151,14 @@ export default function Videos({ content }) {
               <div className="video-modal-container">
                 {selectedVideo.includes("youtube.com") ? (
                   <iframe
-                    src={`https://www.youtube.com/embed/${selectedVideo.match(/([a-z0-9_-]{11})/gim)[0]}?controls=1`}
+                    src={selectedVideo}
                     className="video"
                     allowFullScreen
                     title="YouTube video"
                   ></iframe>
                 ) : selectedVideo.includes("stockhouse.com") ? (
                   <iframe
-                    src={`https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${selectedVideo.split("/").pop()}`}
+                    src={selectedVideo}
                     className="video"
                     allow="encrypted-media;"
                     title="Stockhouse video"
@@ -171,5 +202,3 @@ export async function getStaticPaths() {
     fallback: false,
   };
 }
-
-
