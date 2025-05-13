@@ -136,7 +136,7 @@ export default function Header() {
                     Products
                   </a>
                   <ul className=" dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
-                    {/* <li className="  nav-item dropdown dropdown-hover">
+                    <li className="  nav-item dropdown dropdown-hover">
                       <>
                         <span onClick={() => checkConsent("")} className="mg-2 m_nav nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                           ETN
@@ -170,7 +170,7 @@ export default function Header() {
                           </div>
                         </ul>
                       </>
-                    </li> */}
+                    </li>
 
                     <li>
                       <Link href={`/${uri}/research`} passHref>
