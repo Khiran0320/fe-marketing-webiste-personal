@@ -6,7 +6,7 @@ import { fetchContent } from "@lib/contenful";
 export default function Press({ documents, socialContent }) {
   const getContent = (type) => [socialContent].find((item) => item.type === type);
 
- 
+
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -87,7 +87,7 @@ export default function Press({ documents, socialContent }) {
                   <thead>
                     <tr>
                       <th>Description</th>
-                      <th>Date</th>
+                      {/* <th>Date</th> */}
                       <th>Format</th>
                     </tr>
                   </thead>
@@ -108,7 +108,7 @@ export default function Press({ documents, socialContent }) {
                       return (
                         <tr key={doc.sys.id}>
                           <td>{doc.fields.description}</td>
-                          <td>{formattedDate}</td>
+                          {/* <td>{formattedDate}</td> */}
                           <td>
                             {fileUrl ? (
                               fileType === 'application/pdf' ? (
@@ -128,6 +128,11 @@ export default function Press({ documents, socialContent }) {
               </div>
             </div>
           </section>
+
+          <div className="paragraph_docs">
+            The Base Prospectus dated 22 March 2024 for the Fineqia FTSE Cardano Yield ETN (ISIN: LI1408648106) is no longer valid as of 22 March 2025. In accordance with Article 23(1) of the Prospectus Regulation, there is no obligation to supplement this prospectus after its expiration date.
+            This page remains accessible solely for regulatory archival purposes. No public offer of securities is being made based on the expired prospectus.
+          </div>
         </div>
       </div>
     </Layout>
