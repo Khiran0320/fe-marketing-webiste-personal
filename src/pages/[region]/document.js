@@ -130,7 +130,7 @@ export default function Press({ documents, socialContent }) {
           </section>
 
           <div className="paragraph_docs">
-            The Base Prospectus dated 22 March 2024 for the Fineqia FTSE Cardano Yield ETN (ISIN: DE000A3G4JZ5) is no longer valid as of 22 March 2025. In accordance with Article 23(1) of the Prospectus Regulation, there is no obligation to supplement this prospectus after its expiration date.
+            The Base Prospectus dated 22 March 2024 for the Fineqia FTSE Cardano Yield ETN (ISIN: LI1408648106) is no longer valid as of 22 March 2025. In accordance with Article 23(1) of the Prospectus Regulation, there is no obligation to supplement this prospectus after its expiration date.
             This page remains accessible solely for regulatory archival purposes. No public offer of securities is being made based on the expired prospectus.
           </div>
         </div>
