@@ -19,9 +19,12 @@ export default function Header() {
   const [uri, setUri] = useAtom(uriAction);
   const [showAlert, setShowAlert] = useState(false);
   const [show, setShow] = useAtom(consentAtom);
-  const [isMediaOpen, setisMediaOpen] = useState(false);
+  // State variables to track dropdown visibility
+  const [isMediaOpen, setIsMediaOpen] = useState(false);
   const [isFeaturesOpen, setIsFeaturesOpen] = useState(false);
+  const [isEtnDropdownOpen, setIsEtnDropdownOpen] = useState(false);
   const router = useRouter();
+
   useEffect(() => {
     const loadProducts = async () => {
       const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
@@ -135,16 +138,30 @@ export default function Header() {
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Products
                   </a>
-                  <ul className=" dropdown-menu dropdown-menu-md" style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
-                    <li className="  nav-item dropdown dropdown-hover">
+                  <ul className=" dropdown-menu dropdown-menu-md " style={{ boxShadow: "0 0 3px 0px #b4b7c9" }} aria-labelledby="navbarDropdown-11">
+                    <li
+                      className="nav-item dropdown dropdown-hover padding-left"
+                      onMouseEnter={() => setIsEtnDropdownOpen(true)}
+                      onMouseLeave={() => setIsEtnDropdownOpen(false)}
+                    >
                       <>
-                        <span onClick={() => checkConsent("")} className="mg-2 m_nav nav-link dropdown-toggle" href="#" id="navbarDropdown-11" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span
+                          onClick={() => checkConsent("")}
+                          className="mg-2 m_nav nav-link dropdown-toggle marginEtn"
+                          href="#"
+                          id="navbarDropdown-11"
+                          role="button"
+                          aria-expanded={isEtnDropdownOpen}
+                        >
                           ETN
                         </span>
 
                         <ul
-                          className="dropdown-menu dropdown-menu-md d-none d-md-block"
-                          style={{ boxShadow: "0 0 3px 0px #b4b7c9" }}
+                          className={`dropdown-menu dropdown-menu-md ${isEtnDropdownOpen ? 'show' : 'd-none'}`}
+                          style={{
+                            boxShadow: "0 0 3px 0px #b4b7c9",
+                            display: isEtnDropdownOpen ? 'block' : 'none'
+                          }}
                           aria-labelledby="navbarDropdown-11"
                         >
                           <div className="test-item">
@@ -176,7 +193,6 @@ export default function Header() {
                       <Link href={`/${uri}/research`} passHref>
                         <a className="dropdown-item">Research</a>
                       </Link>
-
                     </li>
 
                   </ul>
@@ -199,15 +215,28 @@ export default function Header() {
                   </ul>
                 </li>
 
-                <li className="nav-item dropdown_show dropdown dropdown-hover">
-                  <a onClick={(e) => {
-                    e.preventDefault();
-                    setisMediaOpen(!isMediaOpen);
-                  }}
-                    aria-expanded={isMediaOpen} className="nav-link dropdown-toggle" href="#" id="navbarDropdown-4" role="button" data-bs-toggle="dropdown" >
+                <li
+                  className="nav-item dropdown_show dropdown dropdown-hover"
+                  onMouseEnter={() => setIsMediaOpen(true)}
+                  onMouseLeave={() => setIsMediaOpen(false)}
+                >
+                  <a
+                    className="nav-link dropdown-toggle"
+                    href="#"
+                    id="navbarDropdown-4"
+                    role="button"
+                    aria-expanded={isMediaOpen}
+                  >
                     Media
                   </a>
-                  <ul className={`${isMediaOpen ? '' : 'dropdown-menu dropdown-menu-md'} dropdown_custom`} aria-labelledby="navbarDropdown-4">
+                  <ul
+                    className={`dropdown-menu dropdown-menu-md ${isMediaOpen ? 'show' : ''}`}
+                    style={{
+                      boxShadow: "0 0 3px 0px #b4b7c9",
+                      display: isMediaOpen ? 'block' : 'none'
+                    }}
+                    aria-labelledby="navbarDropdown-4"
+                  >
                     <li>
                       <Link href={`/press-releases`} passHref>
                         <a className="dropdown-item">Press Releases</a>
@@ -218,23 +247,27 @@ export default function Header() {
                         <a className="dropdown-item">Documents</a>
                       </Link>
                     </li>
-                    <li className="nav-item dropdown dropdown-hover ">
+                    <li
+                      className="nav-item dropdown dropdown-hover marginEtn"
+                      onMouseEnter={() => setIsFeaturesOpen(true)}
+                      onMouseLeave={() => setIsFeaturesOpen(false)}
+                    >
                       <a
                         className="move dropdown-toggle nav-link"
                         href="#"
-                        id="navbarDropdown-41"
+                        id="navbarDropdown-41 "
                         role="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setIsFeaturesOpen(!isFeaturesOpen);
-                        }}
                         aria-expanded={isFeaturesOpen}
                       >
                         Features
                       </a>
                       <ul
-                        className={` move dropdown-menu dropdown-menu-md  ${isFeaturesOpen ? 'show' : ''}`}
+                        className={`move dropdown-menu dropdown-menu-md ${isFeaturesOpen ? 'show' : ''}`}
                         aria-labelledby="navbarDropdown-41"
+                        style={{
+                          boxShadow: "0 0 3px 0px #b4b7c9",
+                          display: isFeaturesOpen ? 'block' : 'none'
+                        }}
                       >
                         <li>
                           <Link href={`/${uri}/articles`} passHref>
@@ -279,6 +312,30 @@ export default function Header() {
           <ThemeSwitcher />
         </div>
       </header>
+
+      {/* Add some CSS to ensure proper hover behavior */}
+      <style jsx>{`
+        .dropdown-hover:hover > .dropdown-menu {
+          display: block !important;
+        }
+        
+        .dropdown-hover .dropdown-hover:hover > .dropdown-menu {
+          display: block !important;
+          left: 100%;
+          top: 0;
+          margin-top: 0;
+          margin-left: 0;
+        }
+        
+        /* For smaller screens */
+        @media (max-width: 768px) {
+          .dropdown-hover .dropdown-hover:hover > .dropdown-menu {
+            left: 0;
+            top: 100%;
+          }
+        }
+      `}</style>
     </>
   );
 }
+
