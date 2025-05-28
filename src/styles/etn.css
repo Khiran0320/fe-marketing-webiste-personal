@@ -849,3 +849,340 @@ tr:hover {
   }
 }
 
+
+.fineqia-invest .min-h-screen {
+  min-height: 100vh;
+}
+
+.fineqia-invest .container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.fineqia-invest .mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Main heading styles - ensuring visibility */
+.fineqia-invest .text_heading {
+  display: block;
+  color: #000;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+}
+
+.fineqia-invest .py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.fineqia-invest .py-12 {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.fineqia-invest .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.fineqia-invest .px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.fineqia-invest .px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.fineqia-invest .text-base {
+  font-size: 1rem;
+}
+
+.fineqia-invest .text-lg {
+  font-size: 1.125rem;
+}
+
+.fineqia-invest .text-xl {
+  font-size: 1.25rem;
+}
+
+.fineqia-invest .text-2xl {
+  font-size: 1.5rem;
+}
+
+.fineqia-invest .font-normal {
+  font-weight: 400;
+}
+
+.fineqia-invest .font-medium {
+  font-weight: 500;
+}
+
+.fineqia-invest .font-bold {
+  font-weight: 700;
+}
+
+.fineqia-invest .mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.fineqia-invest .mb-4 {
+  margin-bottom: 1rem;
+}
+
+.fineqia-invest .mb-8 {
+  margin-bottom: 2rem;
+}
+
+.fineqia-invest .pr-2 {
+  padding-right: 0.5rem;
+}
+
+.fineqia-invest .rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.fineqia-invest .rounded-md {
+  border-radius: 0.375rem;
+}
+
+.fineqia-invest .overflow-hidden {
+  overflow: hidden;
+}
+
+.fineqia-invest .bg-gray-200 {
+  background-color: #D9D9D9;
+}
+
+.fineqia-invest .p-2 {
+  padding: 0.5rem;
+}
+
+.fineqia-invest .p-3 {
+  padding: 0.75rem;
+}
+
+.fineqia-invest .p-4 {
+  padding: 1rem;
+}
+
+.fineqia-invest .flex {
+  display: flex;
+}
+
+.fineqia-invest .flex-grow {
+  flex-grow: 1;
+}
+
+.fineqia-invest .flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.fineqia-invest .justify-between {
+  justify-content: space-between;
+}
+
+.fineqia-invest .items-center {
+  align-items: center;
+}
+
+.fineqia-invest .cursor-pointer {
+  cursor: pointer;
+}
+
+.fineqia-invest .w-6 {
+  width: 1.5rem;
+}
+
+.fineqia-invest .h-6 {
+  height: 1.5rem;
+}
+
+.fineqia-invest .w-8 {
+  width: 2rem;
+}
+
+.fineqia-invest .h-8 {
+  height: 2rem;
+}
+
+.fineqia-invest .rounded-full {
+  border-radius: 9999px;
+}
+
+.fineqia-invest .bg-white {
+  background-color: #ffffff;
+}
+
+.fineqia-invest .grid {
+  display: grid;
+}
+
+.fineqia-invest .grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+/* Custom broker logo container styles */
+.fineqia-invest .broker-logo-container {
+  height: 60px;
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .fineqia-invest .xs\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fineqia-invest .broker-logo-container {
+    height: 70px;
+  }
+}
+
+@media (min-width: 640px) {
+  .fineqia-invest .sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fineqia-invest .broker-logo-container {
+    height: 80px;
+  }
+}
+
+@media (min-width: 768px) {
+  .fineqia-invest .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .fineqia-invest .md\:text-lg {
+    font-size: 1.125rem;
+  }
+
+  .fineqia-invest .md\:text-2xl {
+    font-size: 1.5rem;
+  }
+
+  .fineqia-invest .md\:p-4 {
+    padding: 1rem;
+  }
+
+  .fineqia-invest .md\:px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .fineqia-invest .md\:py-12 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .fineqia-invest .md\:mb-8 {
+    margin-bottom: 2rem;
+  }
+
+  .fineqia-invest .md\:mt-10 {
+    margin-top: 2.5rem;
+  }
+
+  .fineqia-invest .md\:gap-4 {
+    gap: 1rem;
+  }
+
+  .fineqia-invest .md\:w-8 {
+    width: 2rem;
+  }
+
+  .fineqia-invest .md\:h-8 {
+    height: 2rem;
+    justify-content: center;
+  }
+
+  .fineqia-invest .broker-logo-container {
+    height: 90px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fineqia-invest .lg\:grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .fineqia-invest .lg\:px-8 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .fineqia-invest .broker-logo-container {
+    height: 100px;
+    justify-content: center;
+  }
+}
+
+.fineqia-invest .gap-4 {
+  gap: 1rem;
+}
+
+.fineqia-invest .shadow {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.fineqia-invest .hover\:shadow-md:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.fineqia-invest .transition {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.fineqia-invest .max-h-full {
+  max-height: 100%;
+}
+
+.fineqia-invest .max-w-full {
+  max-width: 100%;
+}
+
+.fineqia-invest .object-contain {
+  object-fit: contain;
+}
+
+/* Broker logo specific styles */
+.fineqia-invest .broker-logo {
+  max-height: 90%;
+  max-width: 90%;
+  object-fit: contain;
+}
+
+.link-data {
+  font-size: medium;
+  cursor: pointer;
+  font-style: italic;
+  text-decoration: underline;
+  font-weight: 300;
+}
+.socialborder{
+  border: solid 1px white !important;
+}
+.bg-orange {
+  background: #ffffff;
+  color: rgb(0, 0, 0);
+}
+
+.light-mode {
+  background: #F1F0F0;
+}
+
+.fineqia-invest .mt-6 {
+  margin-top: 5rem;
+  margin-bottom: 3rem;
+}
+
+body {
+  transition: background-color 0.3s, color 0.3s;
+}
