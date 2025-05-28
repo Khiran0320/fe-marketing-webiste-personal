@@ -590,7 +590,7 @@ export default function Product({ product, documentation, socialContent }) {
                 <FAQSection productData={product} />
               </div>
               <div className="container">
-                <h2 ref={sectionRefs[SECTIONS.PRODUCT_DETAILS]} className="h3 pt-5 pb-md-3   heading-orange">How to Invest</h2>
+                <h2 ref={sectionRefs[SECTIONS.PRODUCT_DETAILS]} className="h3 pt-5 pb-md-3   heading-orange"></h2>
               </div>
               <div className="container">
                 <h2 ref={sectionRefs[SECTIONS.PRODUCT_RISKS]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
