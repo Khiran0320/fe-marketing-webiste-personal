@@ -6,8 +6,6 @@ import Head from "next/head";
 const md = require("markdown-it")({
   html: true,
 });
-
-
 import { useCallback } from "react";
 import Particles from "react-particles";
 import { loadSlim } from "tsparticles-slim";
