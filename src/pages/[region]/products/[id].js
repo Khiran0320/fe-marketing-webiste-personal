@@ -21,7 +21,6 @@ ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, T
 import { useRef } from 'react';
 import FAQSection from "@components/TradingDropdown";
 import Grid from "@components/grid";
-import { regionToURI } from "@utils/regionToURI";
 export default function Product({ product, documentation, socialContent }) {
   console.log(product.pdfData)
   const [graph, setGraph] = useState(null);
@@ -74,11 +73,6 @@ export default function Product({ product, documentation, socialContent }) {
   }, []);
 
 
-  useEffect(() => {
-    setRegion(region);
-    setUri(regionToURI(region));
-
-  }, [region, setRegion, setUri]);
 
   const formatDate = (dateString) => {
     if (!dateString) return ""; // Handle undefined or empty strings
@@ -133,7 +127,7 @@ export default function Product({ product, documentation, socialContent }) {
     const element = sectionRefs[section]?.current;
     if (element) {
       // Custom scroll with offset
-      const offset = 40; // Adjust this value to scroll up or down by custom pixels
+      const offset = 90; // Adjust this value to scroll up or down by custom pixels
       const top = element.offsetTop + offset;
 
       window.scrollTo({
@@ -308,7 +302,7 @@ export default function Product({ product, documentation, socialContent }) {
           pointHoverBorderWidth: 2,
           pointRadius: 1,
           pointHitRadius: 10,
-          data: ftse.data?.map((i) => i.data["Settlement Price"]),
+          data: ftse?.data?.map((i) => i.data["Settlement Price"]),
         },
       ];
 
@@ -332,8 +326,15 @@ export default function Product({ product, documentation, socialContent }) {
         ...item,
         number: `€${formatNumber(data?.fundData[0].aumEur)}` || item.values,
       };
+
     }
 
+    if (item.title === "NAV") {
+      return {
+        ...item,
+        number: `€${data?.fundData[0]?.navEur?.toFixed(2)}` || item.values,
+      };
+    }
     return item;
   });
   const options = {
@@ -436,8 +437,8 @@ export default function Product({ product, documentation, socialContent }) {
                   <div className=" mt-3 " >
                     <div className="row" style={{ marginTop: 10 }}>
                       <div className="col-md-8 col-12 ">
-                        <div className="d-flex   ">
-                          <div className="d-flex mb-1 flex-row ">
+                        <div className="d-flex   flex-data">
+                          <div className="d-flex mb-1 flex-data flex-row ">
                             <img src={`https://images.ctfassets.net/f7s89bi4a9se/4KHpJTrtuT7ropS5FT0z3N/aeb998ee7a23dac914d5510046f04484/aada.svg`} width={80} height={80} alt="" />
                             <div className="d-flex flex-column ms-3 mt-4">
                               <h5 className="mx-2" >
@@ -453,7 +454,7 @@ export default function Product({ product, documentation, socialContent }) {
                               <h2 className="badge dark-mode fc-black fw-bold fs-xl mb-2" style={{ width: "135px", background: "#f99172" }}>
                                 YADA
                               </h2>
-                              <Link href={`/${uri}/products/how-to-invests`}>
+                              <Link href={`/${uri}/products/how-to-invest`}>
                                 <h2 className="link-data mb-2" >
                                   Invest Now
                                 </h2>
@@ -464,48 +465,7 @@ export default function Product({ product, documentation, socialContent }) {
                         <hr className="hr-space"></hr>
                         <div className="container mt-2">
                           <div className="row g-5">
-                            <div className="col-md-4">
-                              <div className="card ">
-                                <div className="card-body">
-                                  <h3 className="card-text h5">Yield</h3>
-                                  <h2 className="card-text h5">{data?.fundData[0].yield}</h2>
-                                  <p className="card-text">
-                                    <p className="card-text">
-                                      {data?.fundData[0].navUsd === undefined
-                                        ? ""
-                                        : `as  of ${formatDate(data?.fundData[0].date)}`}
-                                    </p>
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                            <div className="col-md-4">
-                              <div className="card ">
-                                <div className="card-body">
-                                  <h3 className="card-text h5">NAV EUR</h3>
-                                  <h2 className="card-text h5"> €{data?.fundData[0].navEur}</h2>
-                                  <p className="card-text">
-                                    {data?.fundData[0].navUsd === undefined
-                                      ? ""
-                                      : `as of ${formatDate(data?.fundData[0].date)}`}
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
 
-                            {/* <div className="col-md-4">
-                              <div className="card ">
-                                <div className="card-body">
-                                  <h3 className="card-text h5">Total Net Assets</h3>
-                                  <h2 className="card-text h5">{data?.fundData[0].aumEur}</h2>
-                                  <p className="card-text">
-                                    {data?.fundData[0].navUsd === undefined
-                                      ? ""
-                                      : `as of ${formatDate(data?.fundData[0].date)}`}
-                                  </p>
-                                </div>
-                              </div>
-                            </div>  */}
 
                             {
                               updatedData?.map((e) => (
@@ -523,6 +483,7 @@ export default function Product({ product, documentation, socialContent }) {
                                               : `as  of ${formatDate(data?.fundData[0].date)}`}
                                           </p>
                                         }
+                                        <p className="card-text">{e.text}</p>
 
                                       </div>
                                     </div>
@@ -535,11 +496,11 @@ export default function Product({ product, documentation, socialContent }) {
                         <div>
                         </div>
                       </div>
-                      <div className="col-md-4 col-12 border-left">
+                      <div className="col-md-4 col-12 border-left ">
                         <div className="container mt-4">
-                          <ul className="list-group">
+                          <ul className="list-group list-data">
                             {product.pdfData.slice(0, 3).map((e) => (
-                              <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
+                              <li key={e.fields.file.fileName} className="list-group-item   d-flex border-none align-items-center">
                                 <a href={e.fields.file.url} download={`${e.fields.file.fileName}`}>
                                   {e.fields.title}
                                 </a>
@@ -590,37 +551,14 @@ export default function Product({ product, documentation, socialContent }) {
                 <FAQSection productData={product} />
               </div>
               <div className="container">
-                <h2 ref={sectionRefs[SECTIONS.PRODUCT_DETAILS]} className="h3 pt-5 pb-md-3   heading-orange"></h2>
-              </div>
-              <div className="container">
                 <h2 ref={sectionRefs[SECTIONS.PRODUCT_RISKS]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
                 <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productNotice) }}></div>
               </div>
 
             </div>
-            {/* 
-            <div className="py-4" style={{ background: "#" }}>
-              <div className="container pt-3 greyscale-partners ">
-                {product &&
-                  product.productPartners.map((item, index) => {
-                    return (
-                      <div key={index} className="partner-image">
-                        <img src={`https://${item.fields.file.url}`} alt="partner" />
-                      </div>
-                    );
-                  })}
-              </div>
-            </div> */}
-            {/* <li className="list-group-item d-flex border-none align-items-center">
-                              <a href={factsheetPdfUrl} download="Factsheet.pdf">
-                                Factsheet
-                              </a>
-                            </li>
-                            <li className="list-group-item d-flex border-none align-items-center">
-                              Final form
-                            </li> */}
+
             <div className="py-4 bg-gray" style={{ background: "#" }}>
-              <div className="container pt-3 greyscale-partners ">
+              <div className="container pt-3 greyscale-partners flex-images ">
 
                 <div className="partner-image">
                   <img className="images_Product2 " src="/assets/partners/apex-logo.png" alt="partner" />
