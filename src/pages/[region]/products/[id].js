@@ -496,13 +496,13 @@ export default function Product({ product, documentation, socialContent }) {
                         <div className="container mt-4">
                           <ul className="list-group list-data">
                             <li className="list-group-item   d-flex border-none align-items-center">
-                              <a href={factsheetPdfUrl} download={`facesheet.pdf`}>
+                              <a href={factsheetPdfUrl} download={`factsheet.pdf`}>
                                 FactSheet
                               </a>
                             </li>
                             <li className="list-group-item   d-flex border-none align-items-center">
                               <a href={kiidPdfUrl} download={`kiid.pdf`}>
-                                Kiid
+                                KID
                               </a>
                             </li>
                             {product.pdfData.slice(2, 3).map((e) => (
