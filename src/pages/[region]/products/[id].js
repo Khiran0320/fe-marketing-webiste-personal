@@ -94,8 +94,6 @@ export default function Product({ product, documentation, socialContent }) {
         }
         const result = await response.json();
         setData(result);
-        console.log(result.fundData[0].navUsd)
-        console.log(result.fundData[0])
       } catch (err) {
         console.log(err.message);
       }
@@ -465,8 +463,6 @@ export default function Product({ product, documentation, socialContent }) {
                         <hr className="hr-space"></hr>
                         <div className="container mt-2">
                           <div className="row g-5">
-
-
                             {
                               updatedData?.map((e) => (
                                 <>
@@ -499,9 +495,19 @@ export default function Product({ product, documentation, socialContent }) {
                       <div className="col-md-4 col-12 border-left ">
                         <div className="container mt-4">
                           <ul className="list-group list-data">
-                            {product.pdfData.slice(0, 3).map((e) => (
+                            <li className="list-group-item   d-flex border-none align-items-center">
+                              <a href={factsheetPdfUrl} download={`facesheet.pdf`}>
+                                FactSheet
+                              </a>
+                            </li>
+                            <li className="list-group-item   d-flex border-none align-items-center">
+                              <a href={kiidPdfUrl} download={`kiid.pdf`}>
+                                Kiid
+                              </a>
+                            </li>
+                            {product.pdfData.slice(2, 3).map((e) => (
                               <li key={e.fields.file.fileName} className="list-group-item   d-flex border-none align-items-center">
-                                <a href={e.fields.file.url} download={`${e.fields.file.fileName}`}>
+                                <a href={e.fields.file.url} download={`finalTerms.pdf`}>
                                   {e.fields.title}
                                 </a>
                               </li>
@@ -663,7 +669,6 @@ export async function getStaticPaths() {
     })
     .flat();
 
-  // const paths = content.data.items.map((item) => ({ params: { id: item.fields.productIdName, region: "eu" } }));
   const paths = pathsWithRegions;
   return {
     paths,
