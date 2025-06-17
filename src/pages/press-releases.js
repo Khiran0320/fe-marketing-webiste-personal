@@ -1,17 +1,10 @@
-/* eslint-disable jsx-a11y/alt-text */
-/* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
-// device detect
 import Link from "next/link";
 import { BrowserView, MobileView } from "react-device-detect";
-
-// cision news
-// contentful
 import { documentToHtmlString } from "@contentful/rich-text-html-renderer";
 import { fetchContent } from "@lib/contenful";
 import { useEffect, useState } from "react";
-
 import TradingViewWidget from "../fragments/ticker";
 
 const createSummary = (str, n) => {
@@ -59,7 +52,6 @@ export default function Press({ newsAlertUrl, content, pressReleases }) {
         </div>
         <div className="container position-relative  pt-5 px-3">
           <Breadcrumb />
-
           <div className="row align-items-end gy-3 mb-4 pb-lg-3 pb-1">
             <div className="col-lg-4 col-md-4">
               <h1 id="page-title" className="mb-2 mb-md-0">
@@ -86,7 +78,6 @@ export default function Press({ newsAlertUrl, content, pressReleases }) {
             <div className="news-wrapper">
               <BrowserView>
                 <div className="myIframe stocks" style={{ height: "600px", width: "500px", background: "white", borderRadius: "4px", overflow: "hidden" }}>
-                  {/* <iframe loading="eager" src={stockUrl} /> */}
                   <TradingViewWidget height={"550px"} />
                 </div>
               </BrowserView>
@@ -95,7 +86,6 @@ export default function Press({ newsAlertUrl, content, pressReleases }) {
                   <TradingViewWidget height={"200px"} />
                 </div>
               </MobileView>
-
               <div>
                 {news?.length > 0
                   ? news.map((item) => {
@@ -118,8 +108,7 @@ export default function Press({ newsAlertUrl, content, pressReleases }) {
                                         query: `id=${item.slug}`,
                                       }}
                                       passHref
-                                      legacyBehavior
-                                   >
+                                    >
                                       <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3">Read More</a>
                                     </Link>
                                   </div>
@@ -155,3 +144,4 @@ export const getServerSideProps = async () => {
     props: { newsAlertUrl, content: socialContent, pressReleases },
   };
 };
+

@@ -6,7 +6,9 @@ import Header from "./header";
 import { consentAtom } from "@utils/atom";
 import { useAtom } from "jotai";
 import SocialMedia from "./social";
+
 import "../styles/Hero.module.css"
+import FormModal from "./FormModal";
 export default function Layout({
   children,
   title = "Fineqia",
@@ -39,7 +41,29 @@ export default function Layout({
     }
   }, [setShow, show]);
 
- 
+  const handleFormSubmit = async (formData) => {
+    try {
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        localStorage.setItem("isRegistered", "true");
+        setMessage("Details submitted successfully!");
+        setShowModal(false);
+      } else {
+        const errorData = await response.json();
+        setMessage(`Failed to submit details`);
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      alert("An error occurred. Please try again later.");
+    }
+  };
 
 
   return (
@@ -50,7 +74,12 @@ export default function Layout({
         <title>{title}</title>
       </Head>
       <Header />
-      
+      {/* <FormModal
+        message={message}
+        isVisible={showModal}
+        onSubmit={handleFormSubmit}
+        onClose={() => setShowModal(false)}
+      /> */}
       {children}
       {social && <SocialMedia content={socials} />}
       <Footer page={data} darkMode={darkModeFooter} />

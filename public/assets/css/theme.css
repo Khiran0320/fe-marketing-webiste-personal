@@ -14034,7 +14034,7 @@ html:not([dir="rtl"]) .range-slider-ui.noUi-horizontal .noUi-handle {
 .btn-light:active,
 .btn-light.active,
 .btn-light.show {
-  color: #131022;
+  color:#131022;
 }
 
 .btn-secondary:disabled,
@@ -14042,6 +14042,9 @@ html:not([dir="rtl"]) .range-slider-ui.noUi-horizontal .noUi-handle {
 .btn-light:disabled,
 .btn-light.disabled {
   color: #585c7b;
+}
+.btn-BG{
+  background-color: white;
 }
 
 [class^="btn-outline-"]:hover,
@@ -18658,7 +18661,7 @@ img-comparison-slider:focus {
 
 .dark-mode .card {
   border-color: rgba(255, 255, 255, 0.15);
-  background-color: #131022;
+  background-color: black;
   color: rgba(255, 255, 255, 0.7);
 }
 
@@ -19092,4 +19095,17 @@ img-comparison-slider:focus {
 
 .dark-mode .ap-seek-slider::-webkit-slider-runnable-track {
   background: linear-gradient(to right, rgba(255, 255, 255, 0.55) var(--buffered-width), rgba(255, 255, 255, 0.3) var(--buffered-width));
+}
+
+
+@media (max-width: 692px) {
+  
+  .border-left {
+    border: none;
+  }
+
+  .px-3 {
+    padding-right: 0rem !important;
+    padding-left: 0rem !important;
+}
 }

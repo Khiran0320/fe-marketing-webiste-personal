@@ -2,7 +2,7 @@ import fetch from "node-fetch";
 
 export default async function handler(req, res) {
   const response = await fetch(
-    "https://www.etfbook.com/apiv2/api/external/fineqia/documents/factsheet/DE000A3G4JZ5",
+    "https://www.etfbook.com/apiv2/api/external/fineqia/documents/factsheet/LI1408648106",
     {
       method: "GET",
       headers: {

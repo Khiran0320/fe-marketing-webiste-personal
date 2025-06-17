@@ -11,6 +11,7 @@ const client = new DynamoDBClient({
 
 export default async function handler(req, res) {
   let { Items } = await client.send(new ScanCommand({ TableName: process.env.TABLE_NAME }));
+  // convert dynamo obj to js obj
   Items = Items.map((item) => unmarshall(item));
   return res.status(200).json(Items);
 }

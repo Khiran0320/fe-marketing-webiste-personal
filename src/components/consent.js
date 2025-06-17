@@ -20,45 +20,82 @@ export default function Conesnt({ visible }) {
 
   useEffect(() => {
     const loadContent = async () => {
+      // Set default values on website start
+      const existingRegion = sessionStorage.getItem("consentRegion");
+      const existingInvestor = sessionStorage.getItem("consentInvestor");
+
+      // Set defaults if not already set
+      if (!existingRegion) {
+        sessionStorage.setItem("consentRegion", "Canada");
+        setRegion("Canada");
+      }
+
+      if (!existingInvestor) {
+        sessionStorage.setItem("consentInvestor", "Individual Investor");
+        setInvestor("Individual Investor");
+      }
+
       const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
       const content = await contentItems.json();
       setContent(content.data[0].fields);
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
+
+      // Set investor from sessionStorage (which now has default if it was empty)
       setInvestor(sessionStorage.getItem("consentInvestor"));
     };
     loadContent();
-  }, [setInvestor, setContent]);
+  }, [setInvestor, setContent, setRegion]);
 
   async function submit(e) {
     e.preventDefault();
+
     const region = document.querySelector("#region").value;
     const investor = document.querySelector("#investor_type").value;
+
     setUri(regionToURI(region));
     sessionStorage.setItem("consentAgreed", "yes");
     sessionStorage.setItem("consentRegion", region);
     sessionStorage.setItem("consentInvestor", investor);
     setLoading(true);
-    
+
     const shouldRedirectToContacts = (
-      (investor === "Individual Investor" && ["United Kingdom", "United States", "Canada"].includes(region)) ||
-      (investor === "Institutional Investor" && region === "United States") || 
-      (investor === "Institutional Investor" && [ "United States", "Canada"].includes(region))
+      (investor === "Individual Investor" && ["United Kingdom",
+        "Other Country",
+        "United States",
+        "Canada",
+        "European Union",
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
+      ].includes(region)) ||
+      (investor === "Institutional Investor" && ["United Kingdom",
+        "Other Country",
+        "United States",
+        "Canada",
+        "European Union",
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
+      (investor === "Other" && ["United Kingdom",
+        "Other Country",
+        "United States",
+        "Canada",
+        "European Union",
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
     );
-  
+
     if (shouldRedirectToContacts) {
-      window.location.href = `/${regionToURI(region)}/consent-contacts`;
-      return; 
+      window.location.href = `/${regionToURI(region)}`;
+      return;
     }
-    
-    // If not redirecting to contacts, proceed with regular navigation
+
     if (window.location.pathname.split("/").length > 2) {
       if (window.location.pathname.includes(`/products/`)) {
-        window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
+        window.location.href = `/${regionToURI(region)}`;
+        // window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
       } else {
-        window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+        // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+        window.location.href = `/${regionToURI(region)}`;
       }
     } else {
-      window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+      // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+      window.location.href = `/${regionToURI(region)}`;
     }
   }
 
@@ -86,7 +123,6 @@ export default function Conesnt({ visible }) {
                 {extra && <small style={{ color: "#f16f47", marginTop: "15px", display: "block" }}>{extra}</small>}
               </div>
             </div>
-
             <div className="modal-body tab-content py-4">
               <form className="tab-pane fade show active" autoComplete="off" id="signin" onSubmit={submit}>
                 <div className="mb-3">
@@ -137,4 +173,3 @@ export default function Conesnt({ visible }) {
     </div>
   );
 }
-

@@ -28,8 +28,6 @@ const FAQDropdown = ({ question, answer }) => {
 };
 
 const FAQSection = ({ productData }) => {
-
-
     return (
         <div className="faq-section">
             {productData.tradingInformation.data?.map((faq, index) => (
