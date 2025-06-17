@@ -49,54 +49,53 @@ export default function Conesnt({ visible }) {
   async function submit(e) {
     e.preventDefault();
 
-    // Use state values instead of DOM queries for better reliability
-    const selectedRegion = region;
-    const selectedInvestor = investor;
+    const region = document.querySelector("#region").value;
+    const investor = document.querySelector("#investor_type").value;
 
-    setUri(regionToURI(selectedRegion));
+    setUri(regionToURI(region));
     sessionStorage.setItem("consentAgreed", "yes");
-    sessionStorage.setItem("consentRegion", selectedRegion);
-    sessionStorage.setItem("consentInvestor", selectedInvestor);
+    sessionStorage.setItem("consentRegion", region);
+    sessionStorage.setItem("consentInvestor", investor);
     setLoading(true);
 
     const shouldRedirectToContacts = (
-      (selectedInvestor === "Individual Investor" && ["United Kingdom",
+      (investor === "Individual Investor" && ["United Kingdom",
         "Other Country",
         "United States",
         "Canada",
         "European Union",
         "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
-      ].includes(selectedRegion)) ||
-      (selectedInvestor === "Institutional Investor" && ["United Kingdom",
+      ].includes(region)) ||
+      (investor === "Institutional Investor" && ["United Kingdom",
         "Other Country",
         "United States",
         "Canada",
         "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(selectedRegion)) ||
-      (selectedInvestor === "Other" && ["United Kingdom",
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
+      (investor === "Other" && ["United Kingdom",
         "Other Country",
         "United States",
         "Canada",
         "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(selectedRegion))
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
     );
 
     if (shouldRedirectToContacts) {
-      window.location.href = `/${regionToURI(selectedRegion)}`;
+      window.location.href = `/${regionToURI(region)}`;
       return;
     }
 
     if (window.location.pathname.split("/").length > 2) {
       if (window.location.pathname.includes(`/products/`)) {
-        window.location.href = `/${regionToURI(selectedRegion)}`;
-        // window.location.href = `/${regionToURI(selectedRegion)}/products/${window.location.pathname.split("/").pop()}`;
+        window.location.href = `/${regionToURI(region)}`;
+        // window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
       } else {
-        // window.location.href = `/${regionToURI(selectedRegion)}/products/ADA%20ETN`;
-        window.location.href = `/${regionToURI(selectedRegion)}`;
+        // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+        window.location.href = `/${regionToURI(region)}`;
       }
     } else {
-      // window.location.href = `/${regionToURI(selectedRegion)}/products/ADA%20ETN`;
-      window.location.href = `/${regionToURI(selectedRegion)}`;
+      // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
+      window.location.href = `/${regionToURI(region)}`;
     }
   }
 
@@ -137,13 +136,11 @@ export default function Conesnt({ visible }) {
                     >
                       <option disabled value="">Select your country/region</option>
                       {content &&
-                        content.countryOrRegion
-                          .filter(item => item.fields?.regionOrCountryName) // Filter out items without names
-                          .map((item, index) => (
-                            <option key={index} value={item.fields.regionOrCountryName}>
-                              {item.fields.regionOrCountryName}
-                            </option>
-                          ))}
+                        content.countryOrRegion.map((item, index) => (
+                          <option key={index} value={item.fields?.regionOrCountryName || ""}>
+                            {item.fields?.regionOrCountryName}
+                          </option>
+                        )).filter(option => option.props.value)} {/* Filter out empty values */}
                     </select>
                     <small className="form-text text-muted" style={{ padding: "0 5px" }}>
                       Note: Please select the option &quot;Other Country&quot; if your country is not listed

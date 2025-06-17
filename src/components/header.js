@@ -292,7 +292,7 @@ export default function Header() {
             </div>
           </div>
           {/* Country Picker */}
-          <div className="d-flex flex-row me-3 country-picker">
+          <div className="d-flex flex-row me-3 country-picker" style={{zIndex: 1000}}>
             <div className="region top-7 border-end border-2 d-xl-block">
               <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
             </div>
