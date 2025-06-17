@@ -128,19 +128,14 @@ export default function Conesnt({ visible }) {
                 <div className="mb-3">
                   <label className="form-label">Domicile or Region</label>
                   <div className="input-group">
-                    <select 
-                      className="form-select" 
-                      id="region" 
-                      value={region || ""} 
-                      onChange={(e) => setRegion(e.target.value)}
-                    >
-                      <option disabled value="">Select your country/region</option>
+                    <select className="form-select" id="region" defaultValue={region}>
+                      <option disabled>Select your country/region</option>
                       {content &&
                         content.countryOrRegion.map((item, index) => (
-                          <option key={index} value={item.fields?.regionOrCountryName || ""}>
-                            {item.fields?.regionOrCountryName}
+                          <option key={index} style={{ display: `${item.fields && item.fields.regionOrCountryName ? "block" : "none"}` }}>
+                            {item.fields ? item.fields.regionOrCountryName : null}
                           </option>
-                        )).filter(option => option.props.value)} {/* Filter out empty values */}
+                        ))}
                     </select>
                     <small className="form-text text-muted" style={{ padding: "0 5px" }}>
                       Note: Please select the option &quot;Other Country&quot; if your country is not listed
@@ -150,18 +145,9 @@ export default function Conesnt({ visible }) {
                 <div className="mb-5">
                   <label className="form-label">Investor Type</label>
                   <div className="input-group">
-                    <select 
-                      className="form-select" 
-                      id="investor_type" 
-                      value={investor || ""} 
-                      onChange={(e) => setInvestor(e.target.value)}
-                    >
-                      <option disabled value="">Select your investor type</option>
-                      {content && content.investorType.map((item, index) => (
-                        <option key={index} value={item.fields?.userType || ""}>
-                          {item.fields?.userType}
-                        </option>
-                      ))}
+                    <select className="form-select" id="investor_type" defaultValue={investor}>
+                      <option disabled>Select your investor type</option>
+                      {content && content.investorType.map((item, index) => <option key={index}>{item.fields.userType}</option>)}
                     </select>
                   </div>
                 </div>
