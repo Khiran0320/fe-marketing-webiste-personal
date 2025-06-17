@@ -49,53 +49,54 @@ export default function Conesnt({ visible }) {
   async function submit(e) {
     e.preventDefault();
 
-    const region = document.querySelector("#region").value;
-    const investor = document.querySelector("#investor_type").value;
+    // Use state values instead of DOM queries for better reliability
+    const selectedRegion = region;
+    const selectedInvestor = investor;
 
-    setUri(regionToURI(region));
+    setUri(regionToURI(selectedRegion));
     sessionStorage.setItem("consentAgreed", "yes");
-    sessionStorage.setItem("consentRegion", region);
-    sessionStorage.setItem("consentInvestor", investor);
+    sessionStorage.setItem("consentRegion", selectedRegion);
+    sessionStorage.setItem("consentInvestor", selectedInvestor);
     setLoading(true);
 
     const shouldRedirectToContacts = (
-      (investor === "Individual Investor" && ["United Kingdom",
+      (selectedInvestor === "Individual Investor" && ["United Kingdom",
         "Other Country",
         "United States",
         "Canada",
         "European Union",
         "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
-      ].includes(region)) ||
-      (investor === "Institutional Investor" && ["United Kingdom",
+      ].includes(selectedRegion)) ||
+      (selectedInvestor === "Institutional Investor" && ["United Kingdom",
         "Other Country",
         "United States",
         "Canada",
         "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
-      (investor === "Other" && ["United Kingdom",
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(selectedRegion)) ||
+      (selectedInvestor === "Other" && ["United Kingdom",
         "Other Country",
         "United States",
         "Canada",
         "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(selectedRegion))
     );
 
     if (shouldRedirectToContacts) {
-      window.location.href = `/${regionToURI(region)}`;
+      window.location.href = `/${regionToURI(selectedRegion)}`;
       return;
     }
 
     if (window.location.pathname.split("/").length > 2) {
       if (window.location.pathname.includes(`/products/`)) {
-        window.location.href = `/${regionToURI(region)}`;
-        // window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
+        window.location.href = `/${regionToURI(selectedRegion)}`;
+        // window.location.href = `/${regionToURI(selectedRegion)}/products/${window.location.pathname.split("/").pop()}`;
       } else {
-        // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
-        window.location.href = `/${regionToURI(region)}`;
+        // window.location.href = `/${regionToURI(selectedRegion)}/products/ADA%20ETN`;
+        window.location.href = `/${regionToURI(selectedRegion)}`;
       }
     } else {
-      // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
-      window.location.href = `/${regionToURI(region)}`;
+      // window.location.href = `/${regionToURI(selectedRegion)}/products/ADA%20ETN`;
+      window.location.href = `/${regionToURI(selectedRegion)}`;
     }
   }
 
@@ -128,15 +129,21 @@ export default function Conesnt({ visible }) {
                 <div className="mb-3">
                   <label className="form-label">Domicile or Region</label>
                   <div className="input-group">
-                    <select className="form-select" id="region" defaultValue={region}>
-                      <option disabled>Select your country/region</option>
-                      {region && <option hidden>{region}</option>}
+                    <select 
+                      className="form-select" 
+                      id="region" 
+                      value={region || ""} 
+                      onChange={(e) => setRegion(e.target.value)}
+                    >
+                      <option disabled value="">Select your country/region</option>
                       {content &&
-                        content.countryOrRegion.map((item, index) => (
-                          <option key={index} style={{ display: `${item.fields && item.fields.regionOrCountryName ? "block" : "none"}` }}>
-                            {item.fields ? item.fields.regionOrCountryName : null}
-                          </option>
-                        ))}
+                        content.countryOrRegion
+                          .filter(item => item.fields?.regionOrCountryName) // Filter out items without names
+                          .map((item, index) => (
+                            <option key={index} value={item.fields.regionOrCountryName}>
+                              {item.fields.regionOrCountryName}
+                            </option>
+                          ))}
                     </select>
                     <small className="form-text text-muted" style={{ padding: "0 5px" }}>
                       Note: Please select the option &quot;Other Country&quot; if your country is not listed
@@ -146,10 +153,18 @@ export default function Conesnt({ visible }) {
                 <div className="mb-5">
                   <label className="form-label">Investor Type</label>
                   <div className="input-group">
-                    <select className="form-select" id="investor_type" defaultValue={investor}>
-                      <option disabled>Select your investor type</option>
-                      {investor && <option hidden>{investor}</option>}
-                      {content && content.investorType.map((item, index) => <option key={index}>{item.fields.userType}</option>)}
+                    <select 
+                      className="form-select" 
+                      id="investor_type" 
+                      value={investor || ""} 
+                      onChange={(e) => setInvestor(e.target.value)}
+                    >
+                      <option disabled value="">Select your investor type</option>
+                      {content && content.investorType.map((item, index) => (
+                        <option key={index} value={item.fields?.userType || ""}>
+                          {item.fields?.userType}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -165,7 +180,7 @@ export default function Conesnt({ visible }) {
                   </Link>
                   .
                 </small>
-              </form>
+                </form>
             </div>
           </div>
         )}
