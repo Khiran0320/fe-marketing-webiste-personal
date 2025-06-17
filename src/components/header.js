@@ -158,11 +158,11 @@ export default function Header() {
                           data-bs-toggle="dropdown"
                           aria-expanded="false"
                         >
-                          ETP
+                         Exchange Traded Products
                         </span>
                         <ul
                           className="dropdown-menu show dropdown-menu-md"
-                          style={{ border: "0px" }}
+                        style={{ boxShadow: "0 0 3px 0px #b4b7c9" }}
                         >
                           <div
                             className="test-item">
