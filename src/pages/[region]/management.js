@@ -23,12 +23,12 @@ export default function Management({ content }) {
 
   return (
     <Layout darkModeFooter={true} className="position-relative" socials={getContent("socialMedia")}>
-      <div className="position-absolute top-0 bottom-0 end-0 vw-100 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ filter: "grayscale(1)" }}>
+      <div className="position-absolute header-logo-zindex top-0 bottom-0 end-0 vw-100 w-100 bg-position-bottom-center bg-size-cover bg-repeat-0" style={{ filter: "grayscale(1)" }}>
         <div className="d-lg-none" style={{ height: "960px" }}></div>
         <div className="d-none d-lg-block" style={{ height: "768px" }}></div>
       </div>
-      <div className="position-relative pt-5  ">
-        <div className="container position-relative  pt-5 px-3">
+      <div className="position-relative pt-5">
+        <div className="container position-relative pt-5 px-3">
           <Breadcrumb />
           <div style={{ marginTop: "-50px" }}>
             <section className="container py-5 my-md-3 my-lg-5">
@@ -39,12 +39,17 @@ export default function Management({ content }) {
                     .map((item) => {
                       return (
                         <div className="col" key={item.fields.name}>
-                          <div className="card card-hover border-0 bg-transparent">
+                          <div className="card card-hover border-0  bg-transparent">
                             <div className="position-relative">
-                              <div className="flip-card">
-                                <div className="flip-card-inner">
+                              <div className="flip-card ">
+                                <div className="flip-card-inner ">
                                   <div className="flip-card-front">
-                                    <img alt={item.fields.name} width="500" height="500" layout="responsive" src={`https://${item.fields.image?.fields.file.url}`} className="rounded-3 team-avatar-image" />
+                                    <img
+                                      alt={item.fields.name}
+                                      src={`https://${item.fields.image?.fields.file.url}`}
+                                      className="rounded-3 team-avatar-image img-fluid"
+                                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                                    />
                                   </div>
                                   <div className="flip-card-back">
                                     {item.fields.description.content[0].content[0].value}
@@ -55,7 +60,13 @@ export default function Management({ content }) {
                             <div className="card-body text-center p-3">
                               <h3 className="fs-lg fw-semibold pt-1 mb-2">{item.fields.name}</h3>
                               <p className="fs-sm mb-0">{item.fields.position}</p>
-                              <button type="button" onClick={() => setMember(item.fields.description.content[0].content[0].value)} className="mt-2 btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalId">
+                              <button
+                                type="button"
+                                onClick={() => setMember(item.fields.description.content[0].content[0].value)}
+                                className="mt-2 btn btn-outline-secondary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalId"
+                              >
                                 Read More
                               </button>
                             </div>
@@ -81,7 +92,7 @@ export default function Management({ content }) {
 
 export const getStaticProps = async () => {
   const content = await fetchContent({
-    components: ["aboutManagement"],
+    components: ["aboutManagement", "socialMedia"],
   });
 
   return {

@@ -26,4 +26,5 @@ export function regionToURI(region) {
   if (region === "Cyprus") return "cy";
   if (region === "Belgium") return "be";
   if (region === "Austria") return "at";
+  if (region === "Czech Republic") return "cz";
 }

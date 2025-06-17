@@ -7,7 +7,7 @@ import { fetchContent } from "@lib/contenful";
 
 export default function Contact({ content, socialContent }) {
   const getContent = (type) => [socialContent].find((item) => item.type === type);
-
+  console.log(content)
   return (
     <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5">
@@ -75,9 +75,9 @@ export default function Contact({ content, socialContent }) {
                                 <strong>{item.fields.address.content[0].content[0].value}</strong> <br />
                                 <br />
                                 {item.fields.address.content[1]?.content[0].value} <br />
-                                {item.fields.address.content[2]?.content[0].value} <br />
+                                {item.fields.address.content[2]?.content[0]?.value} <br />
                                 {item.fields.address.content[3]?.content[0].value} <br />
-                                {/* {item.fields.address.content[4]?.content[0].value || ""} */}
+                                {item.fields.address.content[4]?.content[0]?.value || ""}
                               </p>
                             </div>
                           );
@@ -89,6 +89,14 @@ export default function Contact({ content, socialContent }) {
                         Lansdowne House 1st Floor <br />
                         57 Berkeley Square London, England, W1J 6ER
                       </p>
+
+                      ,
+
+,
+
+ ,
+
+
                     </div>
                     <div className="office pt-3">
                       <p className="pb-1 mb-2">
@@ -107,9 +115,9 @@ export default function Contact({ content, socialContent }) {
               <div className="d-flex flex-column h-50 shadow-sm rounded-3 overflow-hidden">
                 <iframe className="d-block h-100" src="https://maps.google.com/maps?q=Fineqia International Inc 777 Hornby St, Vancouver, BC V6Z 1S4, Canada&t=&z=17&ie=UTF8&iwloc=&output=embed" style={{ border: 0, minHeight: "300px" }} allowFullScreen="" loading="lazy"></iframe>
               </div>
-              <div className="d-flex flex-column h-50 shadow-sm rounded-3 overflow-hidden">
+              {/* <div className="d-flex flex-column h-50 shadow-sm rounded-3 overflow-hidden">
                 <iframe className="d-block h-100" src="https://maps.google.com/maps?q=Lansdowne%20House%201st%20floor%2057%20Berkeley%20Square%20Mayfair,%20London%20United%20Kingdom%20W1J%206ER&t=&z=17&ie=UTF8&iwloc=&output=embed" style={{ border: 0, minHeight: "300px" }} allowFullScreen="" loading="lazy"></iframe>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

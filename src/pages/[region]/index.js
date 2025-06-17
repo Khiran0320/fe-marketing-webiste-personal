@@ -1,8 +1,9 @@
+
+
 import { regionAtom, uriAction } from "@utils/atom";
 import { useAtom } from "jotai";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-
 import Awards from "@components/awards";
 import Benefits from "@components/benefits";
 import ContactCTA from "@components/contact-cta";
@@ -63,7 +64,7 @@ export default function Region({ content, page, news }) {
       <Testimonials content={getContent("homeServices")} />
       <Awards content={getContent("homePartners")} />
       <div className="bg-secondary mb-5 pt-5">
-        {news && <BlogFragment content={getContent("homeBlogType")} images={getContent("homeBlogImages")} news={news} />}
+        {news && <BlogFragment content={getContent("committees")} images={getContent("homeBlogImages")} news={news} />}
         <ContactCTA />
       </div>
     </Layout>
@@ -88,6 +89,7 @@ export const getServerSideProps = async () => {
     const newsUrls = urls.data.items[0].fields.news;
     const response = await fetchNews(newsUrls, 0);
     // map news items so we pull correct image assets as well
+    // const filteredNews = response.data.filter((item) => Object.keys(item).length !== 0);
     news = {
       items: response.data
         .map((item) => {

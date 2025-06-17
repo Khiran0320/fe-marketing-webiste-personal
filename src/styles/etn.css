@@ -305,7 +305,7 @@
 
 .container_border {
   border: #bdbdbd solid 1px;
-  padding: 30px;
+  /* padding: 30px; */
 }
 
 .close-button {
@@ -380,9 +380,9 @@
 }
 
 .Product_data {
-  border-right: solid #bdbdbd 1px;
+  /* border-right: solid #bdbdbd 1px; */
   flex: 0.7;
-  height: 66%;
+  /* height: 66%; */
   /* Smaller width for the middle div */
   text-align: center;
   /* Optional: Center align content */
@@ -415,6 +415,14 @@
   margin: 0% !important;
 }
 
+.P_img_section_2 {
+  display: flex;
+  align-items: center;
+  width: 60px;
+  height: 48px;
+  justify-content: center;
+}
+
 .P_img {
   display: flex;
   align-items: center;
@@ -424,7 +432,6 @@
 }
 
 .P_img img {
-
   padding: 5px;
 }
 
@@ -508,6 +515,8 @@
     padding-bottom: 10px;
   }
 
+
+
   .product_details {
     display: flex;
     flex-direction: column;
@@ -543,6 +552,7 @@
 
   .partners_container {
     padding: 5px;
+    width: fit-content;
   }
 }
 
@@ -676,11 +686,73 @@
   font-weight: 900;
 }
 
+.dropdown-containers {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+label {
+  color: #888;
+  font-size: 14px;
+}
+
+select {
+  padding: 4px 8px;
+  font-size: 14px;
+  color: #555;
+  border-radius: 3px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+}
+
+.table-container {
+  margin: auto;
+  background: white;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
 
 
 
+th,
+td {
+  padding: 10px 1px;
+  text-align: left;
+  border-top: 1px solid #eee;
+}
+
+th {
+  font-weight: bold;
+}
+
+tr:hover {
+  background-color: #f9f9f9;
+}
+
+.pdf-icon {
+  color: red;
+  font-size: 18px;
+}
 
 
+.awards-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 
 .form-container-consent {
   display: flex;
@@ -732,6 +804,57 @@
   align-items: center;
 }
 
+.paragraph_docs {
+  font: 200;
+  text-align: center;
+  font-size: 16px;
+}
+
+.hw-card {
+  width: 500px;
+  height: 200px;
+}
+
+.display-cards {
+  display: flex;
+}
+
+.display-none-mob {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hw-card {
+    width: 100%;
+    height: 130px;
+  }
+
+  .display-none-mob {
+    display: contents;
+  }
+
+  .display-not {
+    display: none;
+  }
+
+  .padding-left {
+    padding-left: 15px;
+  }
+
+  .display-cards {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+
+  }
+
+  .ETNSECtion_2_container {
+    display: flex;
+    flex-direction: column;
+  }
+}
 
 
 .fineqia-invest .min-h-screen {
@@ -1050,12 +1173,22 @@
   text-decoration: underline;
   font-weight: 300;
 }
-.socialborder{
+
+.socialborder {
   border: solid 1px white !important;
 }
+
 .bg-orange {
   background: #ffffff;
   color: rgb(0, 0, 0);
+}
+
+.image_data {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .light-mode {

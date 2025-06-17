@@ -1,8 +1,6 @@
 import Layout from "@components/layout";
 import { fetchContent } from "@lib/contenful";
 import { getRegions } from "@utils/regions";
-import Link from "next/link";
-
 
 const md = require("markdown-it")({
   html: true,
@@ -13,6 +11,67 @@ import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+const bitcoinData = [
+  {
+    "label": "EXCHANGE TICKER",
+    "values": "YBTC"
+  },
+  {
+    "label": "ISIN",
+    "values": "LI1444931821"
+  },
+  {
+    "label": "WKMN",
+    "values": "ABC"
+  },
+  {
+    "label": "BLOOMBERG",
+    "values": "YBTC"
+  },
+  {
+    "label": "TRADING CURRENCY",
+    "values": "EUR"
+  }
+];
+const data22 = {
+  sectionBImages: [
+    {
+      fields: {
+        file: {
+          url: "/assets/partners/apex-logo.png",
+        },
+      },
+    },
+    {
+      fields: {
+        file: {
+          url: "/assets/partners/copper.png",
+        },
+      },
+    },
+    {
+      fields: {
+        file: {
+          url: "/assets/partners/market.png",
+        },
+      },
+    },
+    {
+      fields: {
+        file: {
+          url: "/assets/partners/psa.png",
+        },
+      },
+    },
+    {
+      fields: {
+        file: {
+          url: "/assets/partners/virtue.png",
+        },
+      },
+    },
+  ],
+};
 
 export default function Products({ data, socialContent, regionsAndCountries }) {
   const [region, setRegion] = useAtom(regionAtom);
@@ -24,12 +83,12 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
   const getContent = (type) => [socialContent].find((item) => item.type === type);
   const [products, setProducts] = useState([]);
   const router = useRouter();
+
   useEffect(() => {
     const loadProducts = async () => {
       const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
       const response = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=productsEtp`);
       const content = await response.json();
-
       let products = content.data.map((product) => {
         return {
           id: product.fields.productIdName,
@@ -83,8 +142,6 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
     }
   };
 
-
-
   return (
     <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
       <div className="position-relative pt-5" style={{ marginTop: "3em" }}>
@@ -115,12 +172,11 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
           </div>
         </section>
 
-        <section className="py-5  " id="target-section">
+        <section className="py-5" id="target-section">
           <div className="width-auto-max">
             <div className="ETNSECtion_2_container  ">
               <div>
-                {products &&
-                  products.map((product, index) => {
+                {products.map((product, index) => {
                     return (
                       <h2 key={index} onClick={() => checkConsent(product.id)} className="h2 pointer  pt-2 pt-md-3 mb-2 mb-lg-3">
                         {data.sectionBTitle}
@@ -132,12 +188,10 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                 }</p>
               </div>
               <div className="flex-data-button">
-
                 <button type="submit" className="btn btn-primary btn-lg ">
-                  {products &&
-                    products.map((product, index) => {
+                  {products.map((product, index) => {
                       return (
-                        <div key={index} className="pointer" onClick={() => checkConsent(product.id)}>
+                        <div key={index} className="pointer" onClick={() => checkConsent('ADA ETN')}>
                           KNOW MORE
                         </div>
                       );
@@ -149,8 +203,6 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
           </div>
           <div className="flex center">
             <div className="container_border">
-
-
               <div className="partners_container">
                 <div className="img_logo">
                   <img src={data.sectionBLogo.fields.file.url}></img>
@@ -167,7 +219,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                     </div>
                   )}
                 </div>
-                <div className="Product_partners">
+                <div className="Product_partners" style={{ borderLeft: '1px solid #bdbdbd', paddingBottom: "30px" }}>
                   <p className="text-center m-0  bold-text">
                     Partners
                   </p>
@@ -182,9 +234,97 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
               </div>
             </div>
           </div>
-
         </section>
+        <section className="py-5  " id="">
+          <div className="width-auto-max">
+            <div className="ETNSECtion_2_container  ">
+              <div>
+                {
+                  products.map((product, index) => {
+                    return (
+                      <h2 key={index} onClick={() => checkConsent('YBTC-ETP')} className="h2 pointer  pt-2 pt-md-3 mb-2 mb-lg-3">
+                        Fineqia BTC Yield ETP
+                      </h2>
+                    );
+                  })}
+                <p className="fs-xl p_color t d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">Aims to generate yield excess of staking-only BTC products.</p>
+              </div>
+              <div className="flex-data-button">
+                <button type="submit" className="btn btn-primary btn-lg ">
+                  {
+                    products.map((product, index) => {
+                      return (
+                        <div key={index} className="pointer" onClick={() => checkConsent('ADA ETN')}>
+                          KNOW MORE
+                        </div>
+                      );
+                    })}
 
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="flex center">
+            <div className="container_border" style={{ paddingBottom: "30px" }}>
+              <div className="partners_container">
+                <div className="img_logo">
+                  <img src='/assets/direct/btn.png' style={{ transform: 'rotate(-12.98deg)' }}></img>
+                </div>
+                <div className="Product_data">
+                  {bitcoinData?.map((e, index) =>
+                    <div key={index} className="product_details">
+                      <p className="label">
+                        {e.label}
+                      </p>
+                      <p className="value">
+                        {e.values}
+                      </p>
+                    </div>
+                  )}
+                </div>
+                <div className="Product_partners" style={{ borderLeft: '1px solid #bdbdbd', paddingBottom: "10px" }}>
+                  <p className="text-center m-0 bold-text">Partners</p>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      width: "100%",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      marginTop: "2em",
+                      gap: "1rem",
+                    }}
+                  >
+                    {data22.sectionBImages.map((e) => (
+                      <div
+                        key={e.fields.file.url}
+                        style={{
+                          width: "150px",
+                          height: "50px",
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <img
+                          src={e.fields.file.url}
+                          alt=""
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "contain",
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
 
 
         <footer className="footer pb-4 pt-5 bg-secondary">
@@ -222,8 +362,6 @@ export const getStaticProps = async () => {
   const regionsAndCountries = getContent("regionsAndCountries");
 
   const data = content.data.items[0].fields;
-
-  // await Promise.all(data.productsList.map((p) => p.fields));
 
   return {
 

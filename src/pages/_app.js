@@ -1,4 +1,3 @@
-
 import { consentAtom, flagAtom, investorAtom, regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
 import { SessionProvider } from "next-auth/react";
@@ -7,8 +6,9 @@ import Script from "next/script";
 import NextNProgress from "nextjs-progressbar";
 import { useEffect, useState } from "react";
 import CookieConsent from "react-cookie-consent";
-import "../styles/globals.css";
 import "../styles/etn.css";
+import "../styles/globals.css";
+
 function MyApp({ Component, pageProps }) {
   const [cookie, setCookie] = useState(null);
   const [flag, setFlag] = useAtom(flagAtom);
@@ -181,7 +181,7 @@ function MyApp({ Component, pageProps }) {
 
         {/* favicon */}
         {/* <link rel="mask-icon" href="assets/favicon/safari-pinned-tab.svg" color="#6366f1" /> */}
-        <link rel="shortcut icon" href="/assets/favicon/fineqia_blue.png"  />
+        <link rel="shortcut icon" href="/assets/favicon/fineqia_blue.png" />
       </Head>
 
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-MRZFG68Z58" strategy="afterInteractive" />
