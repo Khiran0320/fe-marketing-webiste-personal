@@ -15,7 +15,7 @@ export default function SocialMedia({ content }) {
 
   return (
     <section className="container text-center py-5 my-2 my-md-4 my-lg-5">
-      <h2 className="h1 mb-4"> Social Networks</h2>
+      <h2 className="h1 mb-4">We Have Social Networks</h2>
       <p className="fs-lg text-muted pb-2 mb-5">Follow us and keep up to date with the freshest news!</p>
       <Swiper
         modules={[Pagination]}
@@ -44,9 +44,26 @@ export default function SocialMedia({ content }) {
             .map((media) => {
               return (
                 <SwiperSlide key={media.sortOrder}>
-                  <div className="position-relative  text-center border-end mx-n1">
-                    <a  href={media?.mediaUrl} target="_blank" className="btn socialborder btn-icon btn-secondary btn-facebook btn-lg stretched-link" rel="noreferrer">
-                      <i className={`p  bx bxl-${media?.media.toLowerCase()}`}></i>
+                  <div className="position-relative text-center border-end mx-n1">
+                    <a
+                      href={media?.mediaUrl}
+                      target="_blank"
+                      className="btn btn-icon btn-BG btn-facebook btn-lg stretched-link"
+                      rel="noreferrer"
+                    >
+                      {media?.media.toLowerCase() === 'twitter' ? (
+                        <svg
+                          className="twitter-icon"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 30 30"
+                          width="25px"
+                          height="25px"
+                        >
+                          <path d="M26.37,26l-8.795-12.822l0.015,0.012L25.52,4h-2.65l-6.46,7.48L11.28,4H4.33l8.211,11.971L12.54,15.97L3.88,26h2.65 l7.182-8.322L19.42,26H26.37z M10.23,6l12.34,18h-2.1L8.12,6H10.23z" />
+                        </svg>
+                      ) : (
+                        <i className={`bx bxl-${media?.media.toLowerCase()}`}></i>
+                      )}
                     </a>
                     <div className="pt-4">
                       <h6 className="mb-1">{media?.media}</h6>
@@ -56,50 +73,6 @@ export default function SocialMedia({ content }) {
                 </SwiperSlide>
               );
             })}
-        {/* <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="https://www.facebook.com/Fineqia/" target="_blank" className="btn btn-icon btn-secondary btn-facebook btn-lg stretched-link" rel="noreferrer">
-              <i className="bx bxl-facebook"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">Facebook</h6>
-              <p className="fs-sm text-muted mb-0">fineqia</p>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="https://www.instagram.com/fineqia.international/" target="_blank" className="btn btn-icon btn-secondary btn-instagram btn-lg stretched-link" rel="noreferrer">
-              <i className="bx bxl-instagram"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">Instagram</h6>
-              <p className="fs-sm text-muted mb-0">@fineqia</p>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="https://twitter.com/fineqiaplatform?lang=en" target="_blank" className="btn btn-icon btn-secondary btn-twitter btn-lg stretched-link" rel="noreferrer">
-              <i className="bx bxl-twitter"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">Twitter</h6>
-              <p className="fs-sm text-muted mb-0">@fineqia</p>
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div className="position-relative text-center border-end mx-n1">
-            <a href="https://www.linkedin.com/company/fineqia/" target="_blank" className="btn btn-icon btn-secondary btn-linkedin btn-lg stretched-link" rel="noreferrer">
-              <i className="bx bxl-linkedin"></i>
-            </a>
-            <div className="pt-4">
-              <h6 className="mb-1">LinkedIn</h6>
-              <p className="fs-sm text-muted mb-0">fineqia Inc.</p>
-            </div>
-          </div>
-        </SwiperSlide> */}
       </Swiper>
       <div className="swiper-pagination-social position-relative bottom-0 pt-3 mt-4"></div>
     </section>

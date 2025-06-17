@@ -1,7 +1,6 @@
 import Layout from "@components/layout";
 import Breadcrumb from "@fragments/breadcrumb";
 import { getRegions } from "@utils/regions";
-// contentful
 import { fetchContent } from "@lib/contenful";
 
 export default function Press({ content }) {

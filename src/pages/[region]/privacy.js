@@ -8,7 +8,7 @@ const md = require("markdown-it")({
 import { fetchContent } from "@lib/contenful";
 
 export default function Privacy({ content }) {
-  const data = content.data.items.find((item) => item.fields.id === "Privacy Policy").fields;
+  const data = content.data.items.find((item) => item.fields.id === "Private Notice").fields;
   return (
     <Layout darkModeFooter={true}>
       <div className="position-relative pt-5  ">
