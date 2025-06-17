@@ -27,12 +27,10 @@ export default function Conesnt({ visible }) {
       // Set defaults if not already set
       if (!existingRegion) {
         sessionStorage.setItem("consentRegion", "Canada");
-        setRegion("Canada");
       }
 
       if (!existingInvestor) {
         sessionStorage.setItem("consentInvestor", "Individual Investor");
-        setInvestor("Individual Investor");
       }
 
       const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
@@ -130,6 +128,7 @@ export default function Conesnt({ visible }) {
                   <div className="input-group">
                     <select className="form-select" id="region" defaultValue={region}>
                       <option disabled>Select your country/region</option>
+                      {region && <option hidden>{region}</option>}
                       {content &&
                         content.countryOrRegion.map((item, index) => (
                           <option key={index} style={{ display: `${item.fields && item.fields.regionOrCountryName ? "block" : "none"}` }}>
@@ -147,6 +146,7 @@ export default function Conesnt({ visible }) {
                   <div className="input-group">
                     <select className="form-select" id="investor_type" defaultValue={investor}>
                       <option disabled>Select your investor type</option>
+                      {investor && <option hidden>{investor}</option>}
                       {content && content.investorType.map((item, index) => <option key={index}>{item.fields.userType}</option>)}
                     </select>
                   </div>
@@ -163,7 +163,7 @@ export default function Conesnt({ visible }) {
                   </Link>
                   .
                 </small>
-                </form>
+              </form>
             </div>
           </div>
         )}
