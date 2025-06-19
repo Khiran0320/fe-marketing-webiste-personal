@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import Layout from "@components/layout";
-import Breadcrumb from "@fragments/breadcrumb";
 import { fetchContent } from "@lib/contenful";
 import { getRegions } from "@utils/regions";
 import { useAtom } from "jotai";
@@ -8,8 +7,6 @@ import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState, useRef } from "react";
-import FAQSection from "@components/TradingDropdown";
-import Grid from "@components/grid";
 import { consentAtom, consentExtraAtom, excludeRegion, regionAtom, uriAction } from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
 import FAQAccordion from "@components/FAQAccordion";
@@ -23,593 +20,585 @@ const SECTIONS = {
   DESCRIPTION: 'Description',
   PRODUCT_DETAILS: 'Product Details',
   TRADING_INFORMATION: 'Trading Information',
+  PRODUCT_RISKS: 'Product Risks',
+  DISCLAIMER: 'Disclaimer',
 };
 
-
-const getKidText = (region) => {
-  const kidTextMap = {
-    'Italy': 'k i di',
-    'France': 'ka i dé',
-    'Germany': 'ka i dé',
-    'Austria': 'ka i dé'
-  };
-  return kidTextMap[region] || 'KID';
-};
-const pdfdemodata=[
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "ZkmrD2VXh6JwOby3y9eUB",
-            "type": "Asset",
-            "createdAt": "2024-12-03T16:15:54.485Z",
-            "updatedAt": "2025-05-28T09:50:33.078Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 30,
-            "revision": 7,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Fact Sheet",
-            "description": "Fact Sheet",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/ZkmrD2VXh6JwOby3y9eUB/4555e9a18952af99ab11f5c7b6ac3df0/LI1408648106_en_Factsheet.pdf",
-                "details": {
-                    "size": 147133
-                },
-                "fileName": "LI1408648106_en_Factsheet.pdf",
-                "contentType": "application/pdf"
-            }
-        }
+const pdfdemodata = [
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
     },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
+    "sys": {
+      "space": {
         "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "6Bc4Y5eTtiLaWNuAl17R0e",
-            "type": "Asset",
-            "createdAt": "2024-12-03T16:34:17.647Z",
-            "updatedAt": "2025-01-27T09:41:50.993Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 16,
-            "revision": 4,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "KID",
-            "description": "KID",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/6Bc4Y5eTtiLaWNuAl17R0e/efeeadd2cba679ea46019b6ce9ac225e/KID_fineqia_2025-01-24.pdf",
-                "details": {
-                    "size": 114078
-                },
-                "fileName": "KID_fineqia_2025-01-24.pdf",
-                "contentType": "application/pdf"
-            }
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
         }
+      },
+      "id": "ZkmrD2VXh6JwOby3y9eUB",
+      "type": "Asset",
+      "createdAt": "2024-12-03T16:15:54.485Z",
+      "updatedAt": "2025-05-28T09:50:33.078Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 30,
+      "revision": 7,
+      "locale": "en-US"
     },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
+    "fields": {
+      "title": "Fact Sheet",
+      "description": "Fact Sheet",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/ZkmrD2VXh6JwOby3y9eUB/4555e9a18952af99ab11f5c7b6ac3df0/LI1408648106_en_Factsheet.pdf",
+        "details": {
+          "size": 147133
         },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "5W8oDtLDsYoHKnB9Id5GKB",
-            "type": "Asset",
-            "createdAt": "2024-12-03T16:56:51.509Z",
-            "updatedAt": "2025-01-22T11:45:49.647Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 12,
-            "revision": 3,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Final Terms",
-            "description": "Final Terms",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/5W8oDtLDsYoHKnB9Id5GKB/bb7e060cdc2061b86fe355157aab0c92/20250116__Fineqia_FTSE_Cardano_Enhanced_Yield_ETN_Final_Terms.pdf",
-                "details": {
-                    "size": 377169
-                },
-                "fileName": "20250116_ Fineqia FTSE Cardano Enhanced Yield ETN Final Terms.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "2DBYS87yMXJET2kseI3uWD",
-            "type": "Asset",
-            "createdAt": "2025-01-08T18:13:02.316Z",
-            "updatedAt": "2025-01-22T11:46:29.585Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 12,
-            "revision": 2,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Base Prospectus",
-            "description": "Base Prospectus pdf",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/2DBYS87yMXJET2kseI3uWD/9b6cf432910ccb701b2d7434cab6fc45/2024_0731_Fineqia_FL_Base_Prospectus_22_03_2024.pdf",
-                "details": {
-                    "size": 7248788
-                },
-                "fileName": "2024 0731 Fineqia FL Base Prospectus_22_03_2024.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "BMlDVFebxKOFzm2pNMM90",
-            "type": "Asset",
-            "createdAt": "2025-01-22T11:47:49.533Z",
-            "updatedAt": "2025-01-22T11:47:49.533Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 4,
-            "revision": 1,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Articles of Association",
-            "description": "",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/BMlDVFebxKOFzm2pNMM90/01fca4ab670fc6d3bd6c070a48bc13a2/Articles_-_Statuten_Fineqia_AG_22.09.2022__1_.pdf",
-                "details": {
-                    "size": 1117528
-                },
-                "fileName": "Articles - Statuten_Fineqia AG_22.09.2022 (1).pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "79LfO9D0rWVyCsAE1rujPd",
-            "type": "Asset",
-            "createdAt": "2025-01-22T11:48:50.073Z",
-            "updatedAt": "2025-06-06T13:23:21.455Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 9,
-            "revision": 3,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "KID - Italian",
-            "description": "IT",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/79LfO9D0rWVyCsAE1rujPd/ef844324d90a2398fa23f5ae58b4d927/20250317_KID_-_Italian.pdf",
-                "details": {
-                    "size": 121951
-                },
-                "fileName": "20250317 KID - Italian.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "7671YYgOnF4A4A7fHzh5zZ",
-            "type": "Asset",
-            "createdAt": "2025-01-22T11:49:21.476Z",
-            "updatedAt": "2025-06-06T13:24:21.551Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 9,
-            "revision": 3,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "KID - German",
-            "description": "DE",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/7671YYgOnF4A4A7fHzh5zZ/cf393c868a4fd2591c86a9dcc43bc56e/20250317_KID_-_German.pdf",
-                "details": {
-                    "size": 154463
-                },
-                "fileName": "20250317 KID - German.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "2vOE542jVovwNJi4N24tn9",
-            "type": "Asset",
-            "createdAt": "2025-01-22T11:49:40.089Z",
-            "updatedAt": "2025-06-06T13:24:36.616Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 13,
-            "revision": 4,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "KID - French",
-            "description": "FR",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/2vOE542jVovwNJi4N24tn9/93b01935dcda02f27e3b6c479f656f5e/20250317_KID_-_French.pdf",
-                "details": {
-                    "size": 164240
-                },
-                "fileName": "20250317 KID - French.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "3yfXPhguO1tph5sntJzum2",
-            "type": "Asset",
-            "createdAt": "2025-01-22T11:52:49.837Z",
-            "updatedAt": "2025-06-06T13:30:58.406Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 10,
-            "revision": 3,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Issuer Specific Summary - Italian",
-            "description": "ITS",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/3yfXPhguO1tph5sntJzum2/5babab3da26e61954661edef086adcb5/20250122_Fineqia_Issuer_Specific_Summary_Italian.pdf",
-                "details": {
-                    "size": 156655
-                },
-                "fileName": "20250122 Fineqia Issuer Specific Summary Italian.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "7xEmmPlACk3P5Y7gHxYuwP",
-            "type": "Asset",
-            "createdAt": "2025-01-22T11:53:35.999Z",
-            "updatedAt": "2025-06-06T13:31:43.751Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 7,
-            "revision": 2,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Issuer Specific Summary - German",
-            "description": "DES",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/7xEmmPlACk3P5Y7gHxYuwP/dba06c2201f315f75ba596f3e83aa121/20250122_Fineqia_Issuer_Specific_Summary_Germany.pdf",
-                "details": {
-                    "size": 149529
-                },
-                "fileName": "20250122 Fineqia Issuer Specific Summary Germany.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "2vHdAGjAyoYb6OwRjqfABA",
-            "type": "Asset",
-            "createdAt": "2025-01-22T11:54:00.035Z",
-            "updatedAt": "2025-06-06T13:32:05.519Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 8,
-            "revision": 3,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Issuer Specific Summary - French",
-            "description": "FRS",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/2vHdAGjAyoYb6OwRjqfABA/23654524b55b8c7c6675f8bc9cba4c23/20250122_Fineqia_Issuer_Specific_Summary_French.pdf",
-                "details": {
-                    "size": 178380
-                },
-                "fileName": "20250122 Fineqia Issuer Specific Summary French.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "3JM5hXekxHznXRleQ2DTGs",
-            "type": "Asset",
-            "createdAt": "2025-06-06T14:06:16.966Z",
-            "updatedAt": "2025-06-06T14:29:49.535Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 7,
-            "revision": 2,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Issuer Specific Summary",
-            "description": "ISSEN",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/3JM5hXekxHznXRleQ2DTGs/4ec784a91ad47086f52a57df056e063b/20250122_Fineqia_Issuer_Specific_Summary_en.pdf",
-                "details": {
-                    "size": 157698
-                },
-                "fileName": "20250122_Fineqia_Issuer_Specific_Summary_en.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "73yxcHvDTCjrzkB8gxytBj",
-            "type": "Asset",
-            "createdAt": "2024-12-24T10:39:30.201Z",
-            "updatedAt": "2024-12-24T10:39:30.201Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 4,
-            "revision": 1,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Financial Statements",
-            "description": "",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/73yxcHvDTCjrzkB8gxytBj/290c5609b8cb8fa24c4675fd3d825b58/Audit_Report_and_Financial_Statements_2022.pdf",
-                "details": {
-                    "size": 2062069
-                },
-                "fileName": "Audit Report and Financial Statements 2022.pdf",
-                "contentType": "application/pdf"
-            }
-        }
-    },
-    {
-        "metadata": {
-            "tags": [],
-            "concepts": []
-        },
-        "sys": {
-            "space": {
-                "sys": {
-                    "type": "Link",
-                    "linkType": "Space",
-                    "id": "f7s89bi4a9se"
-                }
-            },
-            "id": "19Bdmg3KX2JEWponRJH5rO",
-            "type": "Asset",
-            "createdAt": "2025-05-28T08:37:33.952Z",
-            "updatedAt": "2025-05-28T08:37:33.952Z",
-            "environment": {
-                "sys": {
-                    "id": "master",
-                    "type": "Link",
-                    "linkType": "Environment"
-                }
-            },
-            "publishedVersion": 5,
-            "revision": 1,
-            "locale": "en-US"
-        },
-        "fields": {
-            "title": "Fineqia EMT",
-            "description": "",
-            "file": {
-                "url": "//assets.ctfassets.net/f7s89bi4a9se/19Bdmg3KX2JEWponRJH5rO/4a19ba45a5960925e0c76431fe612b30/EMT_Final_Fineqia.csv",
-                "details": {
-                    "size": 4846
-                },
-                "fileName": "EMT_Final_Fineqia.csv",
-                "contentType": "text/csv"
-            }
-        }
+        "fileName": "LI1408648106_en_Factsheet.pdf",
+        "contentType": "application/pdf"
+      }
     }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "6Bc4Y5eTtiLaWNuAl17R0e",
+      "type": "Asset",
+      "createdAt": "2024-12-03T16:34:17.647Z",
+      "updatedAt": "2025-01-27T09:41:50.993Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 16,
+      "revision": 4,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "KID",
+      "description": "KID",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/6Bc4Y5eTtiLaWNuAl17R0e/efeeadd2cba679ea46019b6ce9ac225e/KID_fineqia_2025-01-24.pdf",
+        "details": {
+          "size": 114078
+        },
+        "fileName": "KID_fineqia_2025-01-24.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "5W8oDtLDsYoHKnB9Id5GKB",
+      "type": "Asset",
+      "createdAt": "2024-12-03T16:56:51.509Z",
+      "updatedAt": "2025-01-22T11:45:49.647Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 12,
+      "revision": 3,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "Final Terms",
+      "description": "Final Terms",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/5W8oDtLDsYoHKnB9Id5GKB/bb7e060cdc2061b86fe355157aab0c92/20250116__Fineqia_FTSE_Cardano_Enhanced_Yield_ETN_Final_Terms.pdf",
+        "details": {
+          "size": 377169
+        },
+        "fileName": "20250116_ Fineqia FTSE Cardano Enhanced Yield ETN Final Terms.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "2DBYS87yMXJET2kseI3uWD",
+      "type": "Asset",
+      "createdAt": "2025-01-08T18:13:02.316Z",
+      "updatedAt": "2025-01-22T11:46:29.585Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 12,
+      "revision": 2,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "Base Prospectus",
+      "description": "Base Prospectus pdf",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/2DBYS87yMXJET2kseI3uWD/9b6cf432910ccb701b2d7434cab6fc45/2024_0731_Fineqia_FL_Base_Prospectus_22_03_2024.pdf",
+        "details": {
+          "size": 7248788
+        },
+        "fileName": "2024 0731 Fineqia FL Base Prospectus_22_03_2024.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "BMlDVFebxKOFzm2pNMM90",
+      "type": "Asset",
+      "createdAt": "2025-01-22T11:47:49.533Z",
+      "updatedAt": "2025-01-22T11:47:49.533Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 4,
+      "revision": 1,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "Articles of Association",
+      "description": "",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/BMlDVFebxKOFzm2pNMM90/01fca4ab670fc6d3bd6c070a48bc13a2/Articles_-_Statuten_Fineqia_AG_22.09.2022__1_.pdf",
+        "details": {
+          "size": 1117528
+        },
+        "fileName": "Articles - Statuten_Fineqia AG_22.09.2022 (1).pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "79LfO9D0rWVyCsAE1rujPd",
+      "type": "Asset",
+      "createdAt": "2025-01-22T11:48:50.073Z",
+      "updatedAt": "2025-06-06T13:23:21.455Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 9,
+      "revision": 3,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "KID - Italian",
+      "description": "IT",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/79LfO9D0rWVyCsAE1rujPd/ef844324d90a2398fa23f5ae58b4d927/20250317_KID_-_Italian.pdf",
+        "details": {
+          "size": 121951
+        },
+        "fileName": "20250317 KID - Italian.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "7671YYgOnF4A4A7fHzh5zZ",
+      "type": "Asset",
+      "createdAt": "2025-01-22T11:49:21.476Z",
+      "updatedAt": "2025-06-06T13:24:21.551Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 9,
+      "revision": 3,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "KID - German",
+      "description": "DE",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/7671YYgOnF4A4A7fHzh5zZ/cf393c868a4fd2591c86a9dcc43bc56e/20250317_KID_-_German.pdf",
+        "details": {
+          "size": 154463
+        },
+        "fileName": "20250317 KID - German.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "2vOE542jVovwNJi4N24tn9",
+      "type": "Asset",
+      "createdAt": "2025-01-22T11:49:40.089Z",
+      "updatedAt": "2025-06-06T13:24:36.616Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 13,
+      "revision": 4,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "KID - French",
+      "description": "FR",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/2vOE542jVovwNJi4N24tn9/93b01935dcda02f27e3b6c479f656f5e/20250317_KID_-_French.pdf",
+        "details": {
+          "size": 164240
+        },
+        "fileName": "20250317 KID - French.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "3yfXPhguO1tph5sntJzum2",
+      "type": "Asset",
+      "createdAt": "2025-01-22T11:52:49.837Z",
+      "updatedAt": "2025-06-06T13:30:58.406Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 10,
+      "revision": 3,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "Issuer Specific Summary - Italian",
+      "description": "ITS",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/3yfXPhguO1tph5sntJzum2/5babab3da26e61954661edef086adcb5/20250122_Fineqia_Issuer_Specific_Summary_Italian.pdf",
+        "details": {
+          "size": 156655
+        },
+        "fileName": "20250122 Fineqia Issuer Specific Summary Italian.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "7xEmmPlACk3P5Y7gHxYuwP",
+      "type": "Asset",
+      "createdAt": "2025-01-22T11:53:35.999Z",
+      "updatedAt": "2025-06-06T13:31:43.751Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 7,
+      "revision": 2,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "Issuer Specific Summary - German",
+      "description": "DES",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/7xEmmPlACk3P5Y7gHxYuwP/dba06c2201f315f75ba596f3e83aa121/20250122_Fineqia_Issuer_Specific_Summary_Germany.pdf",
+        "details": {
+          "size": 149529
+        },
+        "fileName": "20250122 Fineqia Issuer Specific Summary Germany.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "2vHdAGjAyoYb6OwRjqfABA",
+      "type": "Asset",
+      "createdAt": "2025-01-22T11:54:00.035Z",
+      "updatedAt": "2025-06-06T13:32:05.519Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 8,
+      "revision": 3,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "Issuer Specific Summary - French",
+      "description": "FRS",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/2vHdAGjAyoYb6OwRjqfABA/23654524b55b8c7c6675f8bc9cba4c23/20250122_Fineqia_Issuer_Specific_Summary_French.pdf",
+        "details": {
+          "size": 178380
+        },
+        "fileName": "20250122 Fineqia Issuer Specific Summary French.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "3JM5hXekxHznXRleQ2DTGs",
+      "type": "Asset",
+      "createdAt": "2025-06-06T14:06:16.966Z",
+      "updatedAt": "2025-06-06T14:29:49.535Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 7,
+      "revision": 2,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "Issuer Specific Summary",
+      "description": "ISSEN",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/3JM5hXekxHznXRleQ2DTGs/4ec784a91ad47086f52a57df056e063b/20250122_Fineqia_Issuer_Specific_Summary_en.pdf",
+        "details": {
+          "size": 157698
+        },
+        "fileName": "20250122_Fineqia_Issuer_Specific_Summary_en.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "73yxcHvDTCjrzkB8gxytBj",
+      "type": "Asset",
+      "createdAt": "2024-12-24T10:39:30.201Z",
+      "updatedAt": "2024-12-24T10:39:30.201Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 4,
+      "revision": 1,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "Financial Statements",
+      "description": "",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/73yxcHvDTCjrzkB8gxytBj/290c5609b8cb8fa24c4675fd3d825b58/Audit_Report_and_Financial_Statements_2022.pdf",
+        "details": {
+          "size": 2062069
+        },
+        "fileName": "Audit Report and Financial Statements 2022.pdf",
+        "contentType": "application/pdf"
+      }
+    }
+  },
+  {
+    "metadata": {
+      "tags": [],
+      "concepts": []
+    },
+    "sys": {
+      "space": {
+        "sys": {
+          "type": "Link",
+          "linkType": "Space",
+          "id": "f7s89bi4a9se"
+        }
+      },
+      "id": "19Bdmg3KX2JEWponRJH5rO",
+      "type": "Asset",
+      "createdAt": "2025-05-28T08:37:33.952Z",
+      "updatedAt": "2025-05-28T08:37:33.952Z",
+      "environment": {
+        "sys": {
+          "id": "master",
+          "type": "Link",
+          "linkType": "Environment"
+        }
+      },
+      "publishedVersion": 5,
+      "revision": 1,
+      "locale": "en-US"
+    },
+    "fields": {
+      "title": "Fineqia EMT",
+      "description": "",
+      "file": {
+        "url": "//assets.ctfassets.net/f7s89bi4a9se/19Bdmg3KX2JEWponRJH5rO/4a19ba45a5960925e0c76431fe612b30/EMT_Final_Fineqia.csv",
+        "details": {
+          "size": 4846
+        },
+        "fileName": "EMT_Final_Fineqia.csv",
+        "contentType": "text/csv"
+      }
+    }
+  }
 ]
 export default function Product({ product, socialContent }) {
   const filteredPdfData = pdfdemodata.filter(
@@ -673,10 +662,12 @@ export default function Product({ product, socialContent }) {
   const kidText = getKidText(region);
   const ISSTest = getIssText(region);
   const sectionRefs = {
-    [SECTIONS.OVERVIEW]: useRef(null),
-    [SECTIONS.DESCRIPTION]: useRef(null),
-    [SECTIONS.PRODUCT_DETAILS]: useRef(null),
-    [SECTIONS.TRADING_INFORMATION]: useRef(null),
+    OVERVIEW: useRef(null),
+    DESCRIPTION: useRef(null),
+    PRODUCT_DETAILS: useRef(null),
+    TRADING_INFORMATION: useRef(null),
+    PRODUCT_RISKS: useRef(null),
+    DISCLAIMER: useRef(null),
   };
 
   const formatDate = (dateString) => {
@@ -699,17 +690,16 @@ export default function Product({ product, socialContent }) {
   };
 
   // Fixed handleScroll function
-  const handleScroll = (section, sectionLabel) => {
-    const element = sectionRefs[section]?.current;
+  const handleScroll = (sectionKey) => {
+    const element = sectionRefs[sectionKey]?.current;
     if (element) {
       const offset = 90;
-      const top = element.offsetTop - offset; // Changed from + to -
+      const top = element.offsetTop - offset;
       window.scrollTo({
         top: top,
         behavior: "smooth",
       });
-      setCurrentSection(sectionLabel);
-      setIsDropdownOpen(false); // Close dropdown after selection
+      setCurrentSection(SECTIONS[sectionKey]);
     }
   };
 
@@ -773,13 +763,13 @@ export default function Product({ product, socialContent }) {
       const scrollY = window.scrollY;
       let activeSection = currentSection;
 
-      for (const [section, ref] of Object.entries(sectionRefs)) {
+      for (const [sectionKey, ref] of Object.entries(sectionRefs)) {
         if (ref.current) {
           const sectionTop = ref.current.offsetTop - window.innerHeight / 4;
           const sectionBottom = sectionTop + ref.current.offsetHeight;
 
           if (scrollY >= sectionTop && scrollY < sectionBottom) {
-            activeSection = section;
+            activeSection = SECTIONS[sectionKey]; // Convert key to label
             break;
           }
         }
@@ -868,7 +858,7 @@ export default function Product({ product, socialContent }) {
     }
 
   ]
- 
+
   useEffect(() => {
     const exitingFunction = () => setShow(false);
     router.events.on("routeChangeComplete", exitingFunction);
@@ -996,17 +986,18 @@ export default function Product({ product, socialContent }) {
               className="btn btn-primary dropdown-toggle"
               type="button"
               id="dropdownMenuButton"
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              aria-expanded={isDropdownOpen}
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
             >
               {currentSection}
             </button>
-            <ul className={`dropdown-menu ${isDropdownOpen ? 'show' : ''}`} aria-labelledby="dropdownMenuButton">
+            {/* Fixed dropdown menu */}
+            <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton">
               {Object.entries(SECTIONS).map(([key, label]) => (
                 <li key={key}>
                   <button
                     className="dropdown-item"
-                    onClick={() => handleScroll(key, label)}
+                    onClick={() => handleScroll(key)}
                   >
                     {label}
                   </button>
@@ -1018,13 +1009,13 @@ export default function Product({ product, socialContent }) {
 
         <div className={`position-relative has-blur ${show ? "has-blur" : "no-blur"}`}>
           {/* Overview Section */}
-          <div ref={sectionRefs["Overview"]} className="pt-5">
+          <div ref={sectionRefs.OVERVIEW} className="pt-5">
             <div className="container pt-3">
               <div className="position-relative px-3">
                 <div className="mt-3">
                   <div className="row" style={{ marginTop: 10 }}>
                     <div className="col-md-8 col-12">
-                      <div className="d-flex flex-data">
+                      <div className="d-flex flex-data" style={{ justifyContent: "space-between" }}>
                         <div className="d-flex mb-1 flex-data flex-row">
                           <img src={`/assets/direct/btn.png`} width={100} height={80} alt="" style={{ transform: 'rotate(-12.98deg)' }} />
                           <div className="d-flex flex-column ms-3 mt-3">
@@ -1051,7 +1042,6 @@ export default function Product({ product, socialContent }) {
                       </div>
 
                       <hr className="hr-space"></hr>
-
                       <div className="container mt-2">
                         <div className="row g-5">
                           {updatedData?.map((e, index) => (
@@ -1079,37 +1069,37 @@ export default function Product({ product, socialContent }) {
                     <div className="col-md-4 col-12 border-left">
                       <div className="container mt-4">
                         <ul className="list-group list-data">
-                          <li className="list-group-item d-flex border-none align-items-center">
+                          <li className="list-group-item d-flex border-none align-items-center"  >
                             <a href={factsheetPdfUrl} >
                               FactSheet
                             </a>
                           </li>
-                          <li className="list-group-item d-flex border-none align-items-center">
+                          <li className="list-group-item d-flex border-none align-items-center"  >
                             <a href={kidText} >
                               KID
                             </a>
                           </li>
-                          <li className="list-group-item d-flex border-none align-items-center">
+                          <li className="list-group-item d-flex border-none align-items-center"  >
                             <a href={kidText} >
                               Final Terms
                             </a>
                           </li>
                           {product?.pdfData.slice(2, 3).map((e) => (
-                            <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
-                              <a href={e.fields.file.url} download={`finalTerms.pdf`}>
+                            <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center" style={{ justifyContent: "flexEnd", textAlign: "start" }}>
+                              <a href={e.fields.file.url} download={`finalTerms.pdf`} style={{ justifyContent: "end" }}>
                                 {e.fields.title}
                               </a>
                             </li>
                           ))}
                           {filteredPdfData?.slice(3).map((e) => (
                             e.fields.description === "ISSEN" ? (
-                              <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
+                              <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center"  >
                                 <a href={ISSTest || e.fields.file.url}>
                                   {e.fields.title}
                                 </a>
                               </li>
                             ) : (
-                              <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
+                              <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center"  >
                                 <a href={e.fields.file.url}>
                                   {e.fields.title}
                                 </a>
@@ -1126,10 +1116,10 @@ export default function Product({ product, socialContent }) {
           </div>
 
           {/* Description Section */}
-          <section className="container mt-lg-4 mt-xl-5">
+          <section className="container mt-lg-4 mt-xl-5" ref={sectionRefs.DESCRIPTION}>
             <div className="row product-mega-wrapper">
               <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5 content-mega-wrapper">
-                <h2 ref={sectionRefs["Description"]} className="h3 pb-md-2 pb-lg-3 heading-orange">Description</h2>
+                <h2  className="h3 pb-md-2 pb-lg-3 heading-orange">Description</h2>
                 {/* <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product?.productDescription) }}></div> */}
                 The Fineqia Bitcoin Yield ETP (YBTC) is a fully collateralised product that enables investors to earn real BTC-denominated yield while maintaining full exposure to Bitcoin. Unlike traditional ETPs that charge fees without offering yield, this product uses yield activities to generate returns.
                 <p className="card-text">
@@ -1147,12 +1137,31 @@ export default function Product({ product, socialContent }) {
                   </p>
                 </Link>
                 <p className="fw-bold " style={{ color: '#F99172' }}>Investment Advisor - Psalion Group </p>
-                <p>And then change to “The Psalion Group is a digital asset advisor specialising in DeFi yield generation. Since 2021, they have delivered consistent, positive returns with an institutional approach to risk and execution—powering the yield behind the Fineqia BTC Yield ETP.</p>
+                <p>The Psalion Group is a digital asset advisor specialising in DeFi yield generation. Since 2021, they have delivered consistent, positive returns with an institutional approach to risk and execution—powering the yield behind the Fineqia BTC Yield ETP.</p>
               </div>
             </div>
           </section>
+          <section className="container mt-5">
+            <h2 ref={sectionRefs.PRODUCT_DETAILS} className="h3 pb-md-2 pb-lg-3 heading-orange">Products Details</h2>
+            <div className="grid-container-grid">
+              {columns.map((column, colIndex) => (
+                <div className="grid-column-grid" key={colIndex}>
+                  {column.map((item, rowIndex) => (
+                    <div className="grid-item-grid" key={rowIndex}>
+                      <h6 className="label-grid">{item.label}</h6>
+                      <p className="value-grid">{item.values}</p>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="container mt-5">
+            <h2 ref={sectionRefs.TRADING_INFORMATION} className="h3 pb-md-2 pb-lg-3 heading-orange">Trading Information</h2>
+            <FAQAccordion />
+          </section>
           <section className="container">
-            <h2 ref={sectionRefs[SECTIONS.PRODUCT_DETAILS]} className="h3 pt-5 pb-md-3 heading-orange">Product Notice and Key Risks</h2>
+            <h2 ref={sectionRefs.PRODUCT_RISKS} className="h3 pt-5 pb-md-3 heading-orange">Product Notice and Key Risks</h2>
             <ul className="mt-3 ps-4 ">
               <li>Investors’ capital is at risk and investors may not get back some or all the amount originally invested.</li>
               <li>The Fineqia Bitcoin Yield ETP is structured as a collateralised debt security, not as equity. The ETP traded on exchanges are bought and sold at market prices which may be different to the net asset value of the ETP.</li>
@@ -1167,6 +1176,12 @@ export default function Product({ product, socialContent }) {
           <section className="mt-5">
             <div className="py-4 bg-gray">
               <div className="container pt-3 greyscale-partners flex-images">
+                <div className="partner-image" style={{ width: "100px", height: "80px" }}>
+                  <img style={{ width: "100%", height: "100%" }} src="/assets/partners/apex-logo.png" alt="partner" />
+                </div>
+                <div className="partner-image">
+                  <img style={{ width: "100%", height: "100%" }} src="/assets/partners/copper.png" alt="partner" />
+                </div>
                 <div className="partner-image">
                   <img style={{ width: "100%", height: "100%" }} src="/assets/partners/psa.png" alt="partner" />
                 </div>
@@ -1198,14 +1213,14 @@ export default function Product({ product, socialContent }) {
                 <div className="flex  ">
                   <div className="flex gap-1 mb-2">
                     <p className="bold-text">Email ID:</p>
-                    <p className="flex">etn@fineqia.com</p>
+                    <p className="flex">etp@fineqia.com</p>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="container">
-              <h2 ref={sectionRefs[SECTIONS.TRADING_INFORMATION]} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Disclaimer</h2>
+              <h2 ref={sectionRefs.DISCLAIMER} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Disclaimer</h2>
               <p>
                 The content of this website and any marketing material has been created by Fineqia AG intended only to provide general and preliminary information to investors and presents the Product(s) in a summarized form. It is intended for general informational purposes only and does not constitute a prospectus, an offer document, an offer of securities, a solicitation for investment, tax advice, or any offer to sell any product, item, or asset (whether digital or otherwise). The information on this website and the marketing materials may not be exhaustive and does not imply any element of a contractual relationship. Fineqia AG, Liechtenstein and its associated and affiliated companies assume no liability with regards to any investment, divestment or retention decision taken by the investor on the basis of this information or the marketing materials. Views and opinions expressed are current as of the date of this information and are subject to change with market conditions. Certain statements contained herein may constitute projections, forecasts, and other forward-looking statements, which do not reflect actual results. Fineqia AG and its associated and affiliated companies make no representation or warranty, express or implied regarding the advisability of investing in securities or Cryptoassets generally or in the Product(s) mentioned in this information or any marketing materials or the ability of any underlying Index, if applicable, to track the performance of the relevant Cryptoassets.
               </p>
