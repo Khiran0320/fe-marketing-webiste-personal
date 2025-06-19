@@ -1,4 +1,12 @@
-import { consentAtom, consentExtraAtom, excludeRegion, flagAtom, investorAtom, regionAtom, uriAction } from "@utils/atom";
+import {
+  consentAtom,
+  consentExtraAtom,
+  excludeRegion,
+  flagAtom,
+  investorAtom,
+  regionAtom,
+  uriAction,
+} from "@utils/atom";
 import { regionToURI } from "@utils/regionToURI";
 import { useAtom } from "jotai";
 import Link from "next/link";
@@ -17,29 +25,28 @@ export default function Conesnt({ visible }) {
   const [uri, setUri] = useAtom(uriAction);
   const router = useRouter();
 
+  const [selectedRegion, setSelectedRegion] = useState("");
+  const [selectedInvestorType, setSelectedInvestorType] = useState("");
 
   useEffect(() => {
     const loadContent = async () => {
-      // Set default values on website start
-      const existingRegion = sessionStorage.getItem("consentRegion");
-      const existingInvestor = sessionStorage.getItem("consentInvestor");
+      const existingRegion = sessionStorage.getItem("consentRegion") || "Canada";
+      const existingInvestor = sessionStorage.getItem("consentInvestor") || "Individual Investor";
 
-      // Set defaults if not already set
-      if (!existingRegion) {
-        sessionStorage.setItem("consentRegion", "Canada");
-      }
+      sessionStorage.setItem("consentRegion", existingRegion);
+      sessionStorage.setItem("consentInvestor", existingInvestor);
 
-      if (!existingInvestor) {
-        sessionStorage.setItem("consentInvestor", "Individual Investor");
-      }
+      setSelectedRegion(existingRegion);
+      setSelectedInvestorType(existingInvestor);
 
-      const contentItems = await fetch(`${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`);
+      const contentItems = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}loader?needs=productsConsent`
+      );
       const content = await contentItems.json();
       setContent(content.data[0].fields);
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
 
-      // Set investor from sessionStorage (which now has default if it was empty)
-      setInvestor(sessionStorage.getItem("consentInvestor"));
+      setInvestor(existingInvestor);
     };
     loadContent();
   }, [setInvestor, setContent, setRegion]);
@@ -47,8 +54,8 @@ export default function Conesnt({ visible }) {
   async function submit(e) {
     e.preventDefault();
 
-    const region = document.querySelector("#region").value;
-    const investor = document.querySelector("#investor_type").value;
+    const region = selectedRegion;
+    const investor = selectedInvestorType;
 
     setUri(regionToURI(region));
     sessionStorage.setItem("consentAgreed", "yes");
@@ -56,58 +63,55 @@ export default function Conesnt({ visible }) {
     sessionStorage.setItem("consentInvestor", investor);
     setLoading(true);
 
-    const shouldRedirectToContacts = (
-      (investor === "Individual Investor" && ["United Kingdom",
-        "Other Country",
-        "United States",
-        "Canada",
-        "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
-      ].includes(region)) ||
-      (investor === "Institutional Investor" && ["United Kingdom",
-        "Other Country",
-        "United States",
-        "Canada",
-        "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
-      (investor === "Other" && ["United Kingdom",
-        "Other Country",
-        "United States",
-        "Canada",
-        "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
-    );
+    const blockedRegions = [
+      "United Kingdom",
+      "Other Country",
+      "United States",
+      "Canada",
+      "European Union",
+      "Liechtenstein",
+      "Sweden",
+      "Spain",
+      "Slovenia",
+      "Slovakia",
+      "Portugal",
+      "Poland",
+      "Greece",
+      "Finland",
+      "Estland",
+    ];
+
+    const shouldRedirectToContacts = blockedRegions.includes(region);
 
     if (shouldRedirectToContacts) {
       window.location.href = `/${regionToURI(region)}`;
       return;
     }
 
-    if (window.location.pathname.split("/").length > 2) {
-      if (window.location.pathname.includes(`/products/`)) {
-        window.location.href = `/${regionToURI(region)}`;
-        // window.location.href = `/${regionToURI(region)}/products/${window.location.pathname.split("/").pop()}`;
-      } else {
-        // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
-        window.location.href = `/${regionToURI(region)}`;
-      }
+    const currentPath = window.location.pathname;
+    const isProductPage = currentPath.includes(`/products/`);
+
+    if (currentPath.split("/").length > 2) {
+      window.location.href = isProductPage
+        ? `/${regionToURI(region)}`
+        : `/${regionToURI(region)}`;
     } else {
-      // window.location.href = `/${regionToURI(region)}/products/ADA%20ETN`;
       window.location.href = `/${regionToURI(region)}`;
     }
   }
 
-
-
   return (
-    <div className={`modal fade ${show ? "show-me" : null}`} id="modalId" tabIndex="-1" role="dialog">
+    <div className={`modal fade ${show ? "show-me" : ""}`} id="modalId" tabIndex="-1" role="dialog">
       <div className="modal-dialog modal-dialog-centered" role="document">
         {loading ? (
           <div className="modal-content">
             <div className="modal-header">
               <div>
                 <h3>Please wait...</h3>
-                <p>Loading products, services and content based on your selected domicile/region and investor type.</p>
+                <p>
+                  Loading products, services and content based on your selected domicile/region and
+                  investor type.
+                </p>
               </div>
             </div>
             <span className="consent-loader"></span>
@@ -117,41 +121,74 @@ export default function Conesnt({ visible }) {
             <div className="modal-header">
               <div>
                 <h3>Consent Preferences</h3>
-                <p style={{ marginBottom: "0" }}>{content && content.consentDescription}</p>
-                {extra && <small style={{ color: "#f16f47", marginTop: "15px", display: "block" }}>{extra}</small>}
+                <p style={{ marginBottom: 0 }}>{content?.consentDescription}</p>
+                {extra && (
+                  <small style={{ color: "#f16f47", marginTop: "15px", display: "block" }}>
+                    {extra}
+                  </small>
+                )}
               </div>
             </div>
             <div className="modal-body tab-content py-4">
-              <form className="tab-pane fade show active" autoComplete="off" id="signin" onSubmit={submit}>
+              <form className="tab-pane fade show active" autoComplete="off" onSubmit={submit}>
                 <div className="mb-3">
                   <label className="form-label">Domicile or Region</label>
                   <div className="input-group">
-                    <select className="form-select" id="region" defaultValue={region}>
-                      <option disabled>Select your country/region</option>
-                      {region && <option hidden>{region}</option>}
+                    <select
+                      className="form-select"
+                      id="region"
+                      value={selectedRegion}
+                      onChange={(e) => setSelectedRegion(e.target.value)}
+                    >
+                      <option value="" disabled>
+                        Select your country/region
+                      </option>
                       {content &&
-                        content.countryOrRegion.map((item, index) => (
-                          <option key={index} style={{ display: `${item.fields && item.fields.regionOrCountryName ? "block" : "none"}` }}>
-                            {item.fields ? item.fields.regionOrCountryName : null}
-                          </option>
-                        ))}
+                        content.countryOrRegion.map((item, index) => {
+                          const name = item.fields?.regionOrCountryName;
+                          return (
+                            name && (
+                              <option key={index} value={name}>
+                                {name}
+                              </option>
+                            )
+                          );
+                        })}
                     </select>
                     <small className="form-text text-muted" style={{ padding: "0 5px" }}>
-                      Note: Please select the option &quot;Other Country&quot; if your country is not listed
+                      Note: Please select the option &quot;Other Country&quot; if your country is not
+                      listed
                     </small>
                   </div>
                 </div>
+
                 <div className="mb-5">
                   <label className="form-label">Investor Type</label>
                   <div className="input-group">
-                    <select className="form-select" id="investor_type" defaultValue={investor}>
-                      <option disabled>Select your investor type</option>
-                      {investor && <option hidden>{investor}</option>}
-                      {content && content.investorType.map((item, index) => <option key={index}>{item.fields.userType}</option>)}
+                    <select
+                      className="form-select"
+                      id="investor_type"
+                      value={selectedInvestorType}
+                      onChange={(e) => setSelectedInvestorType(e.target.value)}
+                    >
+                      <option value="" disabled>
+                        Select your investor type
+                      </option>
+                      {content &&
+                        content.investorType.map((item, index) => (
+                          <option key={index} value={item.fields.userType}>
+                            {item.fields.userType}
+                          </option>
+                        ))}
                     </select>
                   </div>
                 </div>
-                <button className="btn btn-primary d-block w-100 mb-3" style={{ background: "#a1bfbe", borderColor: "#a1bfbe" }} type="submit">
+
+                <button
+                  className="btn btn-primary d-block w-100 mb-3"
+                  style={{ background: "#a1bfbe", borderColor: "#a1bfbe" }}
+                  type="submit"
+                >
                   Confirm
                 </button>
                 <small>
