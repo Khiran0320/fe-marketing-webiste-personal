@@ -237,25 +237,25 @@ export default function Product({ product, socialContent }) {
 
         // Updated shouldShowModal logic based on the pattern you provided
         const shouldShowModal = (
-         (investor === "Individual Investor" && ["United Kingdom",
-        "Other Country",
-        "United States",
-        "Canada",
-        "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
-      ].includes(region)) ||
-      (investor === "Institutional Investor" && ["United Kingdom",
-        "Other Country",
-        "United States",
-        "Canada",
-        "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
-      (investor === "Other" && ["United Kingdom",
-        "Other Country",
-        "United States",
-        "Canada",
-        "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
+          (investor === "Individual Investor" && ["United Kingdom",
+            "Other Country",
+            "United States",
+            "Canada",
+            "European Union",
+            "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
+          ].includes(region)) ||
+          (investor === "Institutional Investor" && ["United Kingdom",
+            "Other Country",
+            "United States",
+            "Canada",
+            "European Union",
+            "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
+          (investor === "Other" && ["United Kingdom",
+            "Other Country",
+            "United States",
+            "Canada",
+            "European Union",
+            "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
         );
 
         // Alternative logic if you want to show modal when consent is needed OR when region/investor combination requires it
