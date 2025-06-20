@@ -854,7 +854,7 @@ export default function Product({ product, socialContent }) {
     {
       "date": "null",
       "title": "Inception Date",
-      "number": "16 Dec 2024"
+      "number": "24 June 2025"
     }
 
   ]
