@@ -801,6 +801,7 @@ export default function Product({ product, socialContent }) {
     return () => {
       document.removeEventListener('click', handleClickOutside);
     };
+    
   }, [isDropdownOpen]);
 
   const columns = [
