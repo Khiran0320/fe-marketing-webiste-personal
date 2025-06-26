@@ -254,7 +254,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                   {
                     products.map((product, index) => {
                       return (
-                        <div key={index} className="pointer" onClick={() => checkConsent('ADA ETN')}>
+                        <div key={index} className="pointer" onClick={() => checkConsent('YBTC-ETP')}>
                           KNOW MORE
                         </div>
                       );
