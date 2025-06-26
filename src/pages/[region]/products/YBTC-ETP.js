@@ -809,7 +809,7 @@ export default function Product({ product, socialContent }) {
       { label: "Issuer", values: "Fineqia AG" },
       { label: "Net Assets", values: "€21,637,144,34" },
       { label: "Trading Currency", values: "EUR" },
-      { label: "Index", values: "EUR" },
+      { label: "Index", values: "MarketVector Bitcoin Benchmark Rate" },
     ],
     [
       { label: "Domicile", values: "Liechtenstein" },
