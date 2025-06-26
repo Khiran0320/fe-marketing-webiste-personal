@@ -61,9 +61,9 @@
   border-bottom: 1px solid #ddd;
 }
 
-.faq-item:last-child {
+/* .faq-item:last-child {
   border-bottom: none;
-}
+} */
 
 /* Question button styles */
 .faq-question {
