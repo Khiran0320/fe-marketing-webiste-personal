@@ -22,6 +22,7 @@ const faqData = [
       { title: "WKN", value: "A4A6CR" },
       { title: "Trading Date", value: "10 March 2025" }
     ]
+    
   }
 ];
 
