@@ -104,7 +104,6 @@ export default function Product({ product, socialContent }) {
     PRODUCT_RISKS: useRef(null),
   };
 
-  const toggleDropdown = () => setIsOpen(!isOpen);
 
   const formatDate = (dateString) => {
     if (!dateString) return "";
@@ -175,22 +174,27 @@ export default function Product({ product, socialContent }) {
     };
   }, []);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("/api/proxy");
-        if (!response.ok) {
-          throw new Error("Failed to fetch data");
-        }
-        const result = await response.json();
-        setData(result);
-      } catch (err) {
-        console.error("API fetch error:", err.message);
+ useEffect(() => {
+  const fetchData = async () => {
+    try {
+      const response = await fetch("/api/proxy");
+      if (!response.ok) {
+        throw new Error("Failed to fetch data");
       }
-    };
+      const result = await response.json();
+      const isin = "LI1408648106"; 
+      const dataArray =  result.fundData ;
 
-    fetchData();
-  }, []);
+      const productData = dataArray.find(item => item.isin === isin);
+
+      setData(productData);
+    } catch (err) {
+      console.error("API fetch error:", err.message);
+    }
+  };
+
+  fetchData();
+}, []);
 
   // Fixed scroll position handler
   useEffect(() => {
@@ -291,14 +295,14 @@ export default function Product({ product, socialContent }) {
     if (item.title === "Total Net Assets") {
       return {
         ...item,
-        number: `€${formatNumber(data?.fundData[0].aumEur)}` || item.values,
+        number: `€${formatNumber(data?.aumEur)}` || item.values,
       };
     }
 
     if (item.title === "NAV") {
       return {
         ...item,
-        number: `€${data?.fundData[0]?.navEur?.toFixed(2)}` || item.values,
+        number: `€${data?.navEur?.toFixed(2)}` || item.values,
       };
     }
     return item;
@@ -393,8 +397,8 @@ export default function Product({ product, socialContent }) {
                                   <h2 className="card-text h5">{e.number}</h2>
                                   {e.date !== "null" && (
                                     <p className="card-text">
-                                      {data?.fundData[0]?.navUsd !== undefined
-                                        ? `as of ${formatDate(data?.fundData[0].date)}`
+                                      {data?.navUsd !== undefined
+                                        ? `as of ${formatDate(data?.date)}`
                                         : ""}
                                     </p>
                                   )}
