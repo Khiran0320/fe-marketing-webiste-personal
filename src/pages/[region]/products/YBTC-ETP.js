@@ -601,6 +601,8 @@ const pdfdemodata = [
   }
 ]
 export default function Product({ product, socialContent }) {
+  const [data, setData] = useState(null);
+
   const filteredPdfData = pdfdemodata.filter(
     (item) => !["IT", "FR", "DE", "ITS", "FRS", "DES"].includes(item.fields.description)
   );
@@ -652,7 +654,6 @@ export default function Product({ product, socialContent }) {
   const router = useRouter();
   const [currentSection, setCurrentSection] = useState('Overview');
   const [showTopBar, setShowTopBar] = useState(false);
-  const [data, setData] = useState(null);
   const [kiidPdfUrl, setKiidPdfUrl] = useState('');
   const [factsheetPdfUrl, setFactsheetPdfUrl] = useState('');
   const [isOpen, setIsOpen] = useState(false);
@@ -740,24 +741,31 @@ export default function Product({ product, socialContent }) {
     };
   }, []);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("/api/proxy");
-        if (!response.ok) {
-          throw new Error("Failed to fetch data");
-        }
-        const result = await response.json();
-        setData(result);
-      } catch (err) {
-        console.error("API fetch error:", err.message);
+ useEffect(() => {
+  const fetchData = async () => {
+    try {
+      const response = await fetch("/api/proxy");
+      if (!response.ok) {
+        throw new Error("Failed to fetch data");
       }
-    };
+      const result = await response.json();
 
-    fetchData();
-  }, []);
+      console.log("Full API result:", result); // check what structure you get
 
+      const isin = "LI1444931821"; 
+      const dataArray =  result.fundData ;
 
+      const productData = dataArray.find(item => item.isin === isin);
+
+      setData(productData);
+    } catch (err) {
+      console.error("API fetch error:", err.message);
+    }
+  };
+
+  fetchData();
+}, []);
+  
   useEffect(() => {
     const handleScrollPosition = () => {
       const scrollY = window.scrollY;
@@ -801,7 +809,7 @@ export default function Product({ product, socialContent }) {
     return () => {
       document.removeEventListener('click', handleClickOutside);
     };
-    
+
   }, [isDropdownOpen]);
 
   const columns = [
@@ -809,7 +817,7 @@ export default function Product({ product, socialContent }) {
       { label: "Issuer", values: "Fineqia AG" },
       { label: "Net Assets", values: "€21,637,144,34" },
       { label: "Trading Currency", values: "EUR" },
-      { label: "Index", values: "MarketVector Bitcoin Benchmark Rate" },
+      { label: "Index", values: "EUR" },
     ],
     [
       { label: "Domicile", values: "Liechtenstein" },
@@ -930,14 +938,14 @@ export default function Product({ product, socialContent }) {
     if (item.title === "Total Net Assets") {
       return {
         ...item,
-        number: `€${formatNumber(data?.fundData[0].aumEur)}` || item.values,
+        number: `€${formatNumber(data?.aumEur)}` || item.values,
       };
     }
 
     if (item.title === "NAV") {
       return {
         ...item,
-        number: `€${data?.fundData[0]?.navEur?.toFixed(2)}` || item.values,
+        number: `€${data?.navEur?.toFixed(2)}` || item.values,
       };
     }
     return item;
@@ -1053,8 +1061,8 @@ export default function Product({ product, socialContent }) {
                                   <h2 className="card-text h5">{e.number}</h2>
                                   {e.date !== "null" && (
                                     <p className="card-text">
-                                      {data?.fundData[0]?.navUsd !== undefined
-                                        ? `as of ${formatDate(data?.fundData[0].date)}`
+                                      {data?.navUsd !== undefined
+                                        ? `as of ${formatDate(data?.date)}`
                                         : ""}
                                     </p>
                                   )}
@@ -1120,7 +1128,7 @@ export default function Product({ product, socialContent }) {
           <section className="container mt-lg-4 mt-xl-5" ref={sectionRefs.DESCRIPTION}>
             <div className="row product-mega-wrapper">
               <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5 content-mega-wrapper">
-                <h2  className="h3 pb-md-2 pb-lg-3 heading-orange">Description</h2>
+                <h2 className="h3 pb-md-2 pb-lg-3 heading-orange">Description</h2>
                 {/* <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product?.productDescription) }}></div> */}
                 The Fineqia Bitcoin Yield ETP (YBTC) is a fully collateralised product that enables investors to earn real BTC-denominated yield while maintaining full exposure to Bitcoin. Unlike traditional ETPs that charge fees without offering yield, this product uses yield activities to generate returns.
                 <p className="card-text">
