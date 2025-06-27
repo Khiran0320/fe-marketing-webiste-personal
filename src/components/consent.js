@@ -34,7 +34,7 @@ export default function Conesnt({ visible }) {
 
     const region = document.querySelector("#region").value;
     const investor = document.querySelector("#investor_type").value;
-    console.log(region, investor)
+
     setUri(regionToURI(region));
     sessionStorage.setItem("consentAgreed", "yes");
     sessionStorage.setItem("consentRegion", region);
