@@ -178,10 +178,9 @@ function MyApp({ Component, pageProps }) {
       <Head>
         <title>Fineqia</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-        {/* favicon */}
-        {/* <link rel="mask-icon" href="assets/favicon/safari-pinned-tab.svg" color="#6366f1" /> */}
-        <link rel="shortcut icon" href="/assets/favicon/fineqia_blue.png" />
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/assets/favicon/fineqia_blue.png" />
+        <meta name="theme-color" content="#ffffff" />
       </Head>
 
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-MRZFG68Z58" strategy="afterInteractive" />
