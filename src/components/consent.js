@@ -29,6 +29,7 @@ export default function Conesnt({ visible }) {
     loadContent();
   }, [setInvestor, setContent]);
 
+  
   async function submit(e) {
     e.preventDefault();
 
