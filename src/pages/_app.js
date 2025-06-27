@@ -177,7 +177,7 @@ function MyApp({ Component, pageProps }) {
     <>
       <Head>
         <title>Fineqia</title>
-        <meta name="google-site-verification" content="google732a38d7729af04b.html" />
+        <meta name="google-site-verification" content="hwltNJ4xzpL8Z29WxH9jEApQ9sAoDt5d2I_ykw6s5Mo" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/favicon.ico" />
