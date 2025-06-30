@@ -162,14 +162,6 @@ function MyApp({ Component, pageProps }) {
       setCookie(content.data[0].fields);
     };
 
-    // display consent on app start
-    // const consentAgreed = sessionStorage.getItem("consentAgreed");
-    // const consentRegion = sessionStorage.getItem("consentRegion");
-
-    // if (consentAgreed !== "yes" || consentRegion !== tempregion) {
-    //   if (!window.location.pathname.includes("legal")) setShow(true);
-    // }
-
     cookies();
   }, [region, setFlag, setInvestor, setRegion, setShow]);
 
@@ -179,8 +171,12 @@ function MyApp({ Component, pageProps }) {
         <title>Fineqia</title>
         <meta name="google-site-verification" content="hwltNJ4xzpL8Z29WxH9jEApQ9sAoDt5d2I_ykw6s5Mo" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/favicon.ico" />
         <meta name="theme-color" content="#ffffff" />
       </Head>
 
@@ -222,9 +218,6 @@ function MyApp({ Component, pageProps }) {
       <Script src="/assets/vendor/jarallax/dist/jarallax.min.js" />
       <Script src="/assets/vendor/@lottiefiles/lottie-player/dist/lottie-player.js" />
       <Script src="/assets/vendor/swiper/swiper-bundle.min.js" />
-
-      {/* Main Theme Script */}
-      {/* <Script async src="/assets/js/theme.min.js" /> */}
     </>
   );
 }
