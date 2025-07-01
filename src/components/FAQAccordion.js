@@ -4,12 +4,12 @@ const faqData = [
   {
     label: "Wiener Börse",
     values: [
-      { title: "Exchange Ticker", value: "YADA" },
-      { title: "ISIN", value: "LI1418648106" },
+      { title: "Exchange Ticker", value: "YBTC" },
+      { title: "ISIN", value: "LI1444931821" },
       { title: "Bloomberg", value: "YADA:AV" },
       { title: "Trading Currency", value: "EUR" },
-      { title: "WKN", value: "A4A6CR" },
-      { title: "Trading Date", value: "24 January 2025" }
+      { title: "WKN", value: "A4A5FX" },
+      { title: "Trading Date", value: "1 July 2025" }
     ]
   },
 ];
