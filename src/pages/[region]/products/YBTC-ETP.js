@@ -779,7 +779,7 @@ export default function Product({ product, socialContent }) {
       { label: "Issuer", values: "Fineqia AG" },
       { label: "Net Assets", values: "€9,121,616.83" },
       { label: "Trading Currency", values: "EUR" },
-      { label: "Index", values: "EUR" },
+      { label: "Index", values: "Market Vector Bitcoin Benchmark Rate" },
     ],
     [
       { label: "Domicile", values: "Liechtenstein" },
@@ -788,7 +788,7 @@ export default function Product({ product, socialContent }) {
       { label: "Authorised Participant", values: "Virtu Financial" },
     ],
     [
-      { label: "Notes Outstanding", values: "Moderate" },
+      { label: "Notes Outstanding", values: "2,000,000" },
       { label: "Nav", values: "Quarterly" },
       { label: "Investor Fees", values: "20% fee on daily yield" },
       { label: "Custodian", values: "Copper Technologies AG & Fineqia AG" },
