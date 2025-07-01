@@ -800,7 +800,7 @@ export default function Product({ product, socialContent }) {
       "date": "16 Dec 2024",
       "text": "*Estimate, actuals updated monthly.",
       "title": "Yield",
-      "number": "5.5%*"
+      "number": "6%*"
     },
     {
       "date": "16 Dec 2024",
@@ -1096,7 +1096,7 @@ export default function Product({ product, socialContent }) {
                   All rewards are automatically converted into Bitcoin and reinvested, compounding your BTC balance passively over time.
                 </p>
                 <ul className="mt-3 ps-4">
-                  <li>Target yield 5%–6% APY, in Bitcoin</li>
+                  <li>Target yield 6% APY, in Bitcoin</li>
                   <li>No leverage, no lock-ups, fully liquid</li>
                   <li>No need to interact with wallets or protocols</li>
                   <li>Backed 100% by physical BTC</li>
