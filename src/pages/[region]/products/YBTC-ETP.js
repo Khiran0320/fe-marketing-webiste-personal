@@ -57,7 +57,7 @@ const pdfdemodata = [
       "title": "Fact Sheet",
       "description": "Fact Sheet",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/ZkmrD2VXh6JwOby3y9eUB/4555e9a18952af99ab11f5c7b6ac3df0/LI1408648106_en_Factsheet.pdf",
+        "url": "",
         "details": {
           "size": 147133
         },
@@ -221,7 +221,7 @@ const pdfdemodata = [
       "title": "Articles of Association",
       "description": "",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/BMlDVFebxKOFzm2pNMM90/01fca4ab670fc6d3bd6c070a48bc13a2/Articles_-_Statuten_Fineqia_AG_22.09.2022__1_.pdf",
+        "url": "/assets/pdfs/Articles_-_Statuten_Fineqia_AG_22.09.2022__1_.pdf",
         "details": {
           "size": 1117528
         },
@@ -262,7 +262,7 @@ const pdfdemodata = [
       "title": "KID - Italian",
       "description": "IT",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/79LfO9D0rWVyCsAE1rujPd/ef844324d90a2398fa23f5ae58b4d927/20250317_KID_-_Italian.pdf",
+        "url": "assets/pdfs/20250630 Fineqia Bitcoin Yield ETP KID_LI1444931821_EN.pdf",
         "details": {
           "size": 121951
         },
@@ -303,7 +303,7 @@ const pdfdemodata = [
       "title": "KID - German",
       "description": "DE",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/7671YYgOnF4A4A7fHzh5zZ/cf393c868a4fd2591c86a9dcc43bc56e/20250317_KID_-_German.pdf",
+        "url": "assets/pdfs/20250630 Fineqia Bitcoin Yield ETP KID_LI1444931821_EN.pdf",
         "details": {
           "size": 154463
         },
@@ -344,7 +344,7 @@ const pdfdemodata = [
       "title": "KID - French",
       "description": "FR",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/2vOE542jVovwNJi4N24tn9/93b01935dcda02f27e3b6c479f656f5e/20250317_KID_-_French.pdf",
+        "url": "assets/pdfs/20250630 Fineqia Bitcoin Yield ETP KID_LI1444931821_EN.pdf",
         "details": {
           "size": 164240
         },
@@ -385,7 +385,7 @@ const pdfdemodata = [
       "title": "Issuer Specific Summary - Italian",
       "description": "ITS",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/3yfXPhguO1tph5sntJzum2/5babab3da26e61954661edef086adcb5/20250122_Fineqia_Issuer_Specific_Summary_Italian.pdf",
+        "url": "/assets/pdfs/20250627 Fineqia YBTC Issuer Specific Summary Italian.pdf",
         "details": {
           "size": 156655
         },
@@ -426,7 +426,7 @@ const pdfdemodata = [
       "title": "Issuer Specific Summary - German",
       "description": "DES",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/7xEmmPlACk3P5Y7gHxYuwP/dba06c2201f315f75ba596f3e83aa121/20250122_Fineqia_Issuer_Specific_Summary_Germany.pdf",
+        "url": "/assets/pdfs/20250527 Fineqia YBTC Issuer Specific Summary Germany.pdf",
         "details": {
           "size": 149529
         },
@@ -467,7 +467,7 @@ const pdfdemodata = [
       "title": "Issuer Specific Summary - French",
       "description": "FRS",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/2vHdAGjAyoYb6OwRjqfABA/23654524b55b8c7c6675f8bc9cba4c23/20250122_Fineqia_Issuer_Specific_Summary_French.pdf",
+        "url": "/assets/pdfs/20250521 Fineqia YBTC Issuer Specific Summary French.pdf",
         "details": {
           "size": 178380
         },
@@ -508,7 +508,7 @@ const pdfdemodata = [
       "title": "Issuer Specific Summary",
       "description": "ISSEN",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/3JM5hXekxHznXRleQ2DTGs/4ec784a91ad47086f52a57df056e063b/20250122_Fineqia_Issuer_Specific_Summary_en.pdf",
+        "url": "/assets/pdfs/20250521 Fineqia YBTC Issuer Specific Summary French.pdf",
         "details": {
           "size": 157698
         },
@@ -549,59 +549,19 @@ const pdfdemodata = [
       "title": "Financial Statements",
       "description": "",
       "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/73yxcHvDTCjrzkB8gxytBj/c2e3ae30307cf3daddefa1bb155390f0/Fineqia_AG_Report_of_the_independent_auditor_2023_signiert.pdf",
+        "url": "/assets/pdfs/Fineqia AG_Report of the independent auditor 2023_signiert.pdf",
         "details": {
           "size": 1930984
         },
-        "fileName": "Fineqia AG_Report of the independent auditor 2023_signiert.pdf",
+        "fileName": "/assets/pdfs/Fineqia AG_Report of the independent auditor 2023_signiert.pdf",
         "contentType": "application/pdf"
       }
     }
   },
-  {
-    "metadata": {
-      "tags": [],
-      "concepts": []
-    },
-    "sys": {
-      "space": {
-        "sys": {
-          "type": "Link",
-          "linkType": "Space",
-          "id": "f7s89bi4a9se"
-        }
-      },
-      "id": "19Bdmg3KX2JEWponRJH5rO",
-      "type": "Asset",
-      "createdAt": "2025-05-28T08:37:33.952Z",
-      "updatedAt": "2025-05-28T08:37:33.952Z",
-      "environment": {
-        "sys": {
-          "id": "master",
-          "type": "Link",
-          "linkType": "Environment"
-        }
-      },
-      "publishedVersion": 5,
-      "revision": 1,
-      "locale": "en-US"
-    },
-    "fields": {
-      "title": "Fineqia EMT",
-      "description": "",
-      "file": {
-        "url": "//assets.ctfassets.net/f7s89bi4a9se/19Bdmg3KX2JEWponRJH5rO/4a19ba45a5960925e0c76431fe612b30/EMT_Final_Fineqia.csv",
-        "details": {
-          "size": 4846
-        },
-        "fileName": "EMT_Final_Fineqia.csv",
-        "contentType": "text/csv"
-      }
-    }
-  }
+ 
 ]
+
 export default function Product({ product, socialContent }) {
-  console.log("Product data:", product);
   const [data, setData] = useState(null);
 
   const filteredPdfData = pdfdemodata.filter(
@@ -816,7 +776,7 @@ export default function Product({ product, socialContent }) {
   const columns = [
     [
       { label: "Issuer", values: "Fineqia AG" },
-      { label: "Net Assets", values: "€21,637,144,34" },
+      { label: "Net Assets", values: "€9,121,616.83" },
       { label: "Trading Currency", values: "EUR" },
       { label: "Index", values: "EUR" },
     ],
@@ -839,7 +799,7 @@ export default function Product({ product, socialContent }) {
       "date": "16 Dec 2024",
       "text": "*Estimate, actuals updated monthly.",
       "title": "Yield",
-      "number": "7%*"
+      "number": "5.5%*"
     },
     {
       "date": "16 Dec 2024",
@@ -1089,14 +1049,18 @@ export default function Product({ product, socialContent }) {
                               KID
                             </a>
                           </li>
-                          {pdfdemodata.slice(2, 3).map((e) => (
-                            <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
-                              <a href={e.fields.file.url} download={`finalTerms.pdf`}>
-                                {e.fields.title}
-                              </a>
-                            </li>
-                          ))}
-                          {filteredPdfData.slice(3).map((e) => (
+                          <li key="finalterms" className="list-group-item d-flex border-none align-items-center">
+                            <a href="/assets/pdfs/2025_06_16_Fineqia Bitcoin Yield ETP Final Terms_final.pdf" >
+                              Final Terms
+                            </a>
+                          </li>
+                          <li key="BaseProspectus" className="list-group-item d-flex border-none align-items-center">
+                            <a href="/assets/pdfs/Fineqia Base Prospectus 09.05.2025 signed.pdf" >
+                              Base Prospectus
+                            </a>
+                          </li>
+                         
+                          {filteredPdfData.slice(4).map((e) => (
                             e.fields.description === "ISSEN" ? (
                               <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
                                 <a href={ISSTest || e.fields.file.url}>

@@ -166,28 +166,37 @@ export default function Header() {
                         >
                           <div
                             className="test-item">
-                            {products &&
-                              products.map((product, index) => (
-                                <>
-                                  <li
-                                    key={index}
-                                    className="pointer"
-                                    onClick={() => checkConsent(product.id)}
-                                  >
-                                    <div className="dropdown-item " style={{ paddingLeft: "0px", border: "0px" }}>
-                                      <img
-                                        className="submenu-logo"
-                                        src={`https:${product.logo}`}
-                                        alt=""
-                                      />{" "}
-                                      {product.name}
-                                    </div>
-                                  </li>
-                            
-                                </>
-                              ))}
+                            <li
+                              className="pointer"
+                              onClick={() => checkConsent("ADA ETN")}
+                            >
+                              <div className="dropdown-item " style={{ paddingLeft: "0px", border: "0px" }}>
+                                <img
+                                  className="submenu-logo"
+                                  src={`https://images.ctfassets.net/f7s89bi4a9se/4KHpJTrtuT7ropS5FT0z3N/aeb998ee7a23dac914d5510046f04484/aada.svg`}
+                                  alt=""
+                                />{" "}
+                                Fineqia FTSE Cardano Enhanced Yield ETN
+                              </div>
+                            </li>
                           </div>
-
+                          <hr></hr>
+                          <div
+                            className="test-item">
+                            <li
+                              className="pointer"
+                              onClick={() => checkConsent('YBTC-ETP')}
+                            >
+                              <div className="dropdown-item " style={{ paddingLeft: "0px", border: "0px" }}>
+                                <img
+                                  className="submenu-logo"
+                                  src={`/assets/direct/btn.png`}
+                                  alt=""
+                                />{" "}
+                                Fineqia Bitcoin Yield ETP
+                              </div>
+                            </li>
+                          </div>
                         </ul>
                       </li>
                       <li>
