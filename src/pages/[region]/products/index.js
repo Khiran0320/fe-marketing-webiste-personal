@@ -21,12 +21,12 @@ const bitcoinData = [
     "values": "LI1444931821"
   },
   {
-    "label": "WKMN",
+    "label": "WKN",
     "values": "ABC"
   },
   {
     "label": "BLOOMBERG",
-    "values": "YBTC"
+    "values": "YBTC:AV"
   },
   {
     "label": "TRADING CURRENCY",
