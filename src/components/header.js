@@ -1,3 +1,4 @@
+
 /* eslint-disable @next/next/no-img-element */
 import Logo from "@fragments/logo";
 import ThemeSwitcher from "@fragments/theme-switcher";
@@ -9,7 +10,6 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import "/node_modules/flag-icons/css/flag-icons.min.css";
-
 export default function Header() {
   const [products, setProducts] = useState([]);
   const [scroll, setScroll] = useState(false);
@@ -28,7 +28,6 @@ export default function Header() {
       const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
       const response = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=productsEtp`);
       const content = await response.json();
-
       let products = content.data.map((product) => {
         return {
           id: product.fields.productIdName,
@@ -37,46 +36,53 @@ export default function Header() {
           region: product.fields.productDomicile.filter((i) => i.fields).map((i) => i.fields.regionOrCountryName),
         };
       });
-
       setProducts(products);
     };
     loadProducts();
   }, [region]);
-
   useEffect(() => {
     setRegion(region);
     setUri(regionToURI(region));
-
     const handleScroll = () => {
       setScroll(window.scrollY > 450);
     };
-
     window.addEventListener("scroll", handleScroll);
-
     // Cleanup event listener
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, [region, setFlag, setRegion, setUri]);
-
   function dismiss(e) {
     e.preventDefault();
     setShowAlert(false);
   }
-
   function showConsent(e) {
     e.preventDefault();
     setShow(true);
     document.body.classList.add("has-modal-open");
   }
-
   function checkConsent(path) {
     const shouldRedirectToContacts = (
-      (investor === "Individual Investor" && ["United Kingdom", "Other Country", "United States", "Canada"].includes(region)) ||
-      (investor === "Institutional Investor" && ["United Kingdom", "United States", "Canada", "Other Country"].includes(region)) ||
-      (investor === "Other" && ["United Kingdom", "United States", "Canada", "Other Country"].includes(region))
+      (investor === "Individual Investor" && ["United Kingdom",
+        "Other Country",
+        "United States",
+        "Canada",
+        "European Union",
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
+      ].includes(region)) ||
+      (investor === "Institutional Investor" && ["United Kingdom",
+        "Other Country",
+        "United States",
+        "Canada",
+        "European Union",
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
+      (investor === "Other" && ["United Kingdom",
+        "Other Country",
+        "United States",
+        "Canada",
+        "European Union",
+        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
     );
-
     if (shouldRedirectToContacts) {
       router.push(`/${uri}/consent-contacts`);
     } else {
@@ -88,15 +94,9 @@ export default function Header() {
     }
   }
 
-  function route(path) {
-    router.push(`/${path}`);
-  }
-
   return (
     <>
       {showAlert && <Updates show={setShowAlert} func={dismiss} />}
-
-
       <header className={`header navbar navbar-expand-lg navbar-light navbar-sticky ${showAlert ? "has-alert" : ""} ${scroll ? "navbar-stuck" : "navbar-stuck"}`}>
         <div className="container">
           <Logo link={true} region={region} />
@@ -134,7 +134,6 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-
                 {/* Products Dropdown */}
                 <li className="nav-item dropdown " onMouseEnter={() => setShowDropdown(true)}>
                   <span
@@ -145,7 +144,6 @@ export default function Header() {
                   >
                     Products
                   </span>
-
                   {showDropdown && (
                     <ul
                       className="dropdown-menu show   dropdown-menu-md"
@@ -160,36 +158,38 @@ export default function Header() {
                           data-bs-toggle="dropdown"
                           aria-expanded="false"
                         >
-                          ETN
+                          Exchange Traded Products
                         </span>
                         <ul
                           className="dropdown-menu show dropdown-menu-md"
-                          style={{ border: "0px" }}
+                          style={{ boxShadow: "0 0 3px 0px #b4b7c9" }}
                         >
                           <div
                             className="test-item">
                             {products &&
                               products.map((product, index) => (
-                                <li
-                                  key={index}
-
-                                  className="pointer"
-                                  onClick={() => checkConsent(product.id)}
-                                >
-                                  <div className="dropdown-item " style={{ paddingLeft: "0px", border: "0px" }}>
-                                    <img
-                                      className="submenu-logo"
-                                      src={`https:${product.logo}`}
-                                      alt=""
-                                    />{" "}
-                                    {product.name}
-                                  </div>
-                                </li>
+                                <>
+                                  <li
+                                    key={index}
+                                    className="pointer"
+                                    onClick={() => checkConsent(product.id)}
+                                  >
+                                    <div className="dropdown-item " style={{ paddingLeft: "0px", border: "0px" }}>
+                                      <img
+                                        className="submenu-logo"
+                                        src={`https:${product.logo}`}
+                                        alt=""
+                                      />{" "}
+                                      {product.name}
+                                    </div>
+                                  </li>
+                            
+                                </>
                               ))}
                           </div>
+
                         </ul>
                       </li>
-
                       <li>
                         <Link href={`/${uri}/research`} passHref legacyBehavior>
                           <a className="dropdown-item">Research</a>
@@ -198,7 +198,6 @@ export default function Header() {
                     </ul>
                   )}
                 </li>
-
                 {/* Portfolio Dropdown */}
                 <li className="nav-item dropdown dropdown-hover">
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-3" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -217,7 +216,6 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-
                 {/* Media Dropdown */}
                 <li className="nav-item dropdown dropdown-hover">
                   <a className="nav-link dropdown-toggle" href="#" id="navbarDropdown-4" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -234,14 +232,13 @@ export default function Header() {
                         <a className="dropdown-item">Documents</a>
                       </Link>
                     </li>
-
                     {/* Features Nested Dropdown */}
                     <li className="nav-item dropdown dropdown-hover padding-left">
                       <span
                         onClick={(e) => {
-                          e.preventDefault();        // Prevent default link behavior
-                          e.stopPropagation();       // Stop event from bubbling up and closing parent menu
-                          setShowFeatures(!showFeatures); // Toggle submenu
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setShowFeatures(!showFeatures);
                         }}
                         className="move dropdown-toggle nav-link pointer"
                         role="button"
@@ -249,7 +246,6 @@ export default function Header() {
                       >
                         Features
                       </span>
-
                       <ul
                         className={`move dropdown-menu dropdown-menu-md ${showFeatures ? "show" : ""}`}
                         aria-labelledby="navbarDropdown-41"
@@ -269,7 +265,6 @@ export default function Header() {
                     </li>
                   </ul>
                 </li>
-
                 {/* Contact */}
                 <li className="nav-item">
                   <Link href={`/${uri}/contact`} passHref>
@@ -279,9 +274,8 @@ export default function Header() {
               </ul>
             </div>
           </div>
-
           {/* Country Picker */}
-          <div className="d-flex flex-row me-3 country-picker">
+          <div className="d-flex flex-row me-3 country-picker" style={{ zIndex: 1000 }}>
             <div className="region top-7 border-end border-2 d-xl-block">
               <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
             </div>
@@ -293,12 +287,10 @@ export default function Header() {
               <span className="fw-bold px-2 hide_small">{region}</span>
             </div>
           </div>
-
           {/* Mobile Toggle */}
           <button type="button" className="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
-
           <ThemeSwitcher />
         </div>
       </header>

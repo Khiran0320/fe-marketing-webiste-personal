@@ -1,9 +1,13 @@
-import fetch from "node-fetch";
-
 export default async function handler(req, res) {
+  const { isin } = req.query;
+
+  if (!isin) {
+    return res.status(400).json({ error: "Missing ISIN in query params" });
+  }
+
   try {
     const response = await fetch(
-      "https://www.etfbook.com/apiv2/api/external/fineqia/documents/kiid/LI1408648106",
+      `https://www.etfbook.com/apiv2/api/external/fineqia/documents/kiid/${isin}`,
       {
         method: "GET",
         headers: {
@@ -18,9 +22,8 @@ export default async function handler(req, res) {
 
     const contentType = response.headers.get("content-type");
 
-    // Check if it's actually a PDF
     if (!contentType || !contentType.includes("pdf")) {
-      const text = await response.text(); // maybe error or JSON
+      const text = await response.text();
       console.error("Unexpected response:", text);
       return res
         .status(400)
