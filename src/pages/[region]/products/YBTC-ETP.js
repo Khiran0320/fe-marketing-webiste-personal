@@ -788,7 +788,7 @@ export default function Product({ product, socialContent }) {
       { label: "Authorised Participant", values: "Virtu Financial" },
     ],
     [
-      { label: "Notes Outstanding", values: "2,000,000" },
+      { label: "Notes Outstanding", values: "2,000,000 " },
       { label: "Nav", values: "Quarterly" },
       { label: "Investor Fees", values: "20% fee on daily yield" },
       { label: "Custodian", values: "Copper Technologies AG & Fineqia AG" },
