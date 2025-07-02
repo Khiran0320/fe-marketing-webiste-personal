@@ -112,16 +112,6 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
       localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
 
       setUri(regionToURI(region));
-      // const hasCorrectConsentValues = data.productsList.filter((product) => {
-      //   return product.fields.productDomicile.filter((r) => p.fields).find((p) => p.fields.regionOrCountryName === region) && product.fields.productUsers.find((p) => p.fields.userType === investorType);
-      // });
-
-      // if (hasCorrectConsentValues.length === 0) {
-      //   setExtra(decline);
-      //   setShow(true);
-      //   document.body.classList.add("has-modal-open");
-      // }
-
       if (region === "United Kingdom") {
         regionsAndCountries.data.items.map((item) => {
           if (item.fields.regionOrCountryName === "United Kingdom") {
@@ -176,27 +166,16 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
           <div className="width-auto-max">
             <div className="ETNSECtion_2_container  ">
               <div>
-                {products.map((product, index) => {
-                    return (
-                      <h2 key={index} onClick={() => checkConsent(product.id)} className="h2 pointer  pt-2 pt-md-3 mb-2 mb-lg-3">
-                        {data.sectionBTitle}
-                      </h2>
-                    );
-                  })}
-
-                <p className="fs-xl p_color t d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data.sectionBDescription
-                }</p>
+                <h2 onClick={() => checkConsent('ADA ETN')} className="h2 pointer  pt-2 pt-md-3 mb-2 mb-lg-3">
+                  {data.sectionBTitle}
+                </h2>
+                <p className="fs-xl p_color t d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">{data.sectionBDescription}</p>
               </div>
               <div className="flex-data-button">
                 <button type="submit" className="btn btn-primary btn-lg ">
-                  {products.map((product, index) => {
-                      return (
-                        <div key={index} className="pointer" onClick={() => checkConsent('ADA ETN')}>
-                          KNOW MORE
-                        </div>
-                      );
-                    })}
-
+                  <div className="pointer" onClick={() => checkConsent('ADA ETN')}>
+                    KNOW MORE
+                  </div>
                 </button>
               </div>
             </div>
@@ -239,27 +218,16 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
           <div className="width-auto-max">
             <div className="ETNSECtion_2_container  ">
               <div>
-                {
-                  products.map((product, index) => {
-                    return (
-                      <h2 key={index} onClick={() => checkConsent('YBTC-ETP')} className="h2 pointer  pt-2 pt-md-3 mb-2 mb-lg-3">
-                        Fineqia BTC Yield ETP
-                      </h2>
-                    );
-                  })}
+                <h2 onClick={() => checkConsent('YBTC-ETP')} className="h2 pointer  pt-2 pt-md-3 mb-2 mb-lg-3">
+                  Fineqia BTC Yield ETP
+                </h2>
                 <p className="fs-xl p_color t d-md-none d-lg-block pb-2 pb-md-4 mb-lg-3">Aims to generate yield excess of staking-only BTC products.</p>
               </div>
               <div className="flex-data-button">
                 <button type="submit" className="btn btn-primary btn-lg ">
-                  {
-                    products.map((product, index) => {
-                      return (
-                        <div key={index} className="pointer" onClick={() => checkConsent('YBTC-ETP')}>
-                          KNOW MORE
-                        </div>
-                      );
-                    })}
-
+                  <div className="pointer" onClick={() => checkConsent('YBTC-ETP')}>
+                    KNOW MORE
+                  </div>
                 </button>
               </div>
             </div>
