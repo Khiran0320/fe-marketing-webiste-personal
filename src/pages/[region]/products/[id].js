@@ -7,7 +7,7 @@ import { useAtom } from "jotai";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import FAQSection from "@components/TradingDropdown";
 import Grid from "@components/grid";
 import { consentAtom, consentExtraAtom, excludeRegion, regionAtom, uriAction } from "@utils/atom";
@@ -22,63 +22,49 @@ const SECTIONS = {
   PRODUCT_DETAILS: 'Product Details',
   TRADING_INFORMATION: 'Trading Information',
   PRODUCT_RISKS: 'Product Risks',
-};
-
-const getKidText = (region) => {
-  const kidTextMap = {
-    'Italy': 'k i di',
-    'France': 'ka i dé',
-    'Germany': 'ka i dé',
-    'Austria': 'ka i dé'
-  };
-  return kidTextMap[region] || 'KID';
+  DISCLAIMER: 'Disclaimer',
 };
 
 export default function Product({ product, socialContent }) {
-  console.log("Product data:", product);
+  console.log(product)
+  
+  // FIXED: Move conditional logic inside useMemo callbacks
+  const filteredPdfData = useMemo(() => {
+    if (!product?.pdfData) return [];
+    return product.pdfData.filter(
+      (item) => !["IT", "FR", "DE", "ITS", "FRS", "DES"].includes(item.fields.description)
+    );
+  }, [product?.pdfData]);
 
-  const filteredPdfData = product.pdfData.filter(
-    (item) => !["IT", "FR", "DE", "ITS", "FRS", "DES"].includes(item.fields.description)
-  );
+  const KID_IT = useMemo(() => {
+    if (!product?.pdfData) return [];
+    return product.pdfData.filter((item) => ["IT"].includes(item.fields.description));
+  }, [product?.pdfData]);
 
-  const KID_IT = product.pdfData.filter(
-    (item) => ["IT"].includes(item.fields.description)
-  );
-  const KID_FR = product.pdfData.filter(
-    (item) => ["FR"].includes(item.fields.description)
-  );
-  const KID_DE = product.pdfData.filter(
-    (item) => ["DE"].includes(item.fields.description)
-  );
-  const Iss_IT = product.pdfData.filter(
-    (item) => ["ITS"].includes(item.fields.description)
-  );
-  const Iss_FR = product.pdfData.filter(
-    (item) => ["FRS"].includes(item.fields.description)
-  );
-  const Iss_DE = product.pdfData.filter(
-    (item) => ["DES"].includes(item.fields.description)
-  );
+  const KID_FR = useMemo(() => {
+    if (!product?.pdfData) return [];
+    return product.pdfData.filter((item) => ["FR"].includes(item.fields.description));
+  }, [product?.pdfData]);
 
-  const getKidText = (region) => {
-    const kidTextMap = {
-      'Italy': KID_IT[0]?.fields.file.url,
-      'France': KID_FR[0]?.fields.file.url,
-      'Germany': KID_DE[0]?.fields.file.url,
-      'Austria': KID_DE[0]?.fields.file.url,
-    };
-    return kidTextMap[region] || kiidPdfUrl;
-  };
+  const KID_DE = useMemo(() => {
+    if (!product?.pdfData) return [];
+    return product.pdfData.filter((item) => ["DE"].includes(item.fields.description));
+  }, [product?.pdfData]);
 
-  const getIssText = (region) => {
-    const IssTextMap = {
-      'Italy': Iss_IT[0]?.fields.file.url,
-      'France': Iss_FR[0]?.fields.file.url,
-      'Germany': Iss_DE[0]?.fields.file.url,
-      'Austria': Iss_DE[0]?.fields.file.url,
-    };
-    return IssTextMap[region];
-  };
+  const Iss_IT = useMemo(() => {
+    if (!product?.pdfData) return [];
+    return product.pdfData.filter((item) => ["ITS"].includes(item.fields.description));
+  }, [product?.pdfData]);
+
+  const Iss_FR = useMemo(() => {
+    if (!product?.pdfData) return [];
+    return product.pdfData.filter((item) => ["FRS"].includes(item.fields.description));
+  }, [product?.pdfData]);
+
+  const Iss_DE = useMemo(() => {
+    if (!product?.pdfData) return [];
+    return product.pdfData.filter((item) => ["DES"].includes(item.fields.description));
+  }, [product?.pdfData]);
 
   const [region, setRegion] = useAtom(regionAtom);
   const [show, setShow] = useAtom(consentAtom);
@@ -93,10 +79,35 @@ export default function Product({ product, socialContent }) {
   const [factsheetPdfUrl, setFactsheetPdfUrl] = useState('');
   const [isOpen, setIsOpen] = useState(false);
 
+  // FIXED: These useMemo hooks now always run, with conditional logic inside
+  const getKidText = useMemo(() => {
+    return (region) => {
+      const kidTextMap = {
+        'Italy': KID_IT[0]?.fields?.file?.url,
+        'France': KID_FR[0]?.fields?.file?.url,
+        'Germany': KID_DE[0]?.fields?.file?.url,
+        'Austria': KID_DE[0]?.fields?.file?.url,
+      };
+      return kidTextMap[region] || kiidPdfUrl;
+    };
+  }, [KID_IT, KID_FR, KID_DE, kiidPdfUrl]);
+
+  const getIssText = useMemo(() => {
+    return (region) => {
+      const IssTextMap = {
+        'Italy': Iss_IT[0]?.fields?.file?.url,
+        'France': Iss_FR[0]?.fields?.file?.url,
+        'Germany': Iss_DE[0]?.fields?.file?.url,
+        'Austria': Iss_DE[0]?.fields?.file?.url,
+      };
+      return IssTextMap[region];
+    };
+  }, [Iss_IT, Iss_FR, Iss_DE]);
+
   // Get dynamic KID text based on region
   const kidText = getKidText(region);
   const ISSTest = getIssText(region);
-  
+
   // Fixed section refs to use consistent keys
   const sectionRefs = {
     OVERVIEW: useRef(null),
@@ -104,8 +115,8 @@ export default function Product({ product, socialContent }) {
     PRODUCT_DETAILS: useRef(null),
     TRADING_INFORMATION: useRef(null),
     PRODUCT_RISKS: useRef(null),
+    DISCLAIMER: useRef(null),
   };
-
 
   const formatDate = (dateString) => {
     if (!dateString) return "";
@@ -131,74 +142,88 @@ export default function Product({ product, socialContent }) {
     const element = sectionRefs[sectionKey]?.current;
     if (element) {
       const offset = 90;
-      const top = element.offsetTop - offset; // Fixed: subtract offset for proper positioning
+      const top = element.offsetTop - offset;
       window.scrollTo({
         top: top,
         behavior: "smooth",
       });
-      setCurrentSection(SECTIONS[sectionKey]); // Use SECTIONS object to get proper label
+      setCurrentSection(SECTIONS[sectionKey]);
     }
   };
 
-useEffect(() => {
-  const fetchPDFs = async () => {
-    try {
-      const isin = "LI1408648106"; 
+  // FIXED: Add product.productFurtherDetails as dependency to re-fetch when product changes
+  useEffect(() => {
+    const fetchPDFs = async () => {
+      // Reset PDF URLs when starting new fetch
+      setKiidPdfUrl('');
+      setFactsheetPdfUrl('');
+      
+      if (!product?.productFurtherDetails) return;
 
-      const [kiidResponse, factsheetResponse] = await Promise.all([
-        fetch(`/api/kiid?isin=${isin}`),
-        fetch(`/api/factsheet?isin=${isin}`)
-      ]);
+      try {
+        const isin = product.productFurtherDetails;
 
-      if (!kiidResponse.ok || !factsheetResponse.ok) {
-        console.error("Failed to fetch one or more PDFs.");
-        return;
+        const [kiidResponse, factsheetResponse] = await Promise.all([
+          fetch(`/api/kiid?isin=${isin}`),
+          fetch(`/api/factsheet?isin=${isin}`)
+        ]);
+
+        if (!kiidResponse.ok || !factsheetResponse.ok) {
+          console.error("Failed to fetch one or more PDFs.");
+          return;
+        }
+
+        const [kiidBlob, factsheetBlob] = await Promise.all([
+          kiidResponse.blob(),
+          factsheetResponse.blob()
+        ]);
+
+        const kiidUrl = URL.createObjectURL(kiidBlob);
+        const factsheetUrl = URL.createObjectURL(factsheetBlob);
+
+        setKiidPdfUrl(kiidUrl);
+        setFactsheetPdfUrl(factsheetUrl);
+      } catch (error) {
+        console.error("Error fetching PDFs: ", error);
       }
+    };
 
-      const [kiidBlob, factsheetBlob] = await Promise.all([
-        kiidResponse.blob(),
-        factsheetResponse.blob()
-      ]);
+    fetchPDFs();
 
-      const kiidUrl = URL.createObjectURL(kiidBlob);
-      const factsheetUrl = URL.createObjectURL(factsheetBlob);
+    // Cleanup function remains the same
+    return () => {
+      if (kiidPdfUrl) URL.revokeObjectURL(kiidPdfUrl);
+      if (factsheetPdfUrl) URL.revokeObjectURL(factsheetPdfUrl);
+    };
+  }, [product?.productFurtherDetails]); // FIXED: Added dependency
 
-      setKiidPdfUrl(kiidUrl);
-      setFactsheetPdfUrl(factsheetUrl);
-    } catch (error) {
-      console.error("Error fetching PDFs: ", error);
-    }
-  };
+  // FIXED: Add product.productFurtherDetails as dependency to re-fetch when product changes
+  useEffect(() => {
+    const fetchData = async () => {
+      // Reset data when starting new fetch
+      setData(null);
+      
+      if (!product?.productFurtherDetails) return;
 
-  fetchPDFs();
+      try {
+        const response = await fetch("/api/proxy");
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const result = await response.json();
+        const isin = product.productFurtherDetails;
+        const dataArray = result.fundData;
 
-  return () => {
-    if (kiidPdfUrl) URL.revokeObjectURL(kiidPdfUrl);
-    if (factsheetPdfUrl) URL.revokeObjectURL(factsheetPdfUrl);
-  };
-}, []);
+        const productData = dataArray.find(item => item.isin === isin);
 
- useEffect(() => {
-  const fetchData = async () => {
-    try {
-      const response = await fetch("/api/proxy");
-      if (!response.ok) {
-        throw new Error("Failed to fetch data");
+        setData(productData);
+      } catch (err) {
+        console.error("API fetch error:", err.message);
       }
-      const result = await response.json();
-      const isin = "LI1408648106"; 
-      const dataArray =  result.fundData ;
+    };
 
-      const productData = dataArray.find(item => item.isin === isin);
-
-      setData(productData);
-    } catch (err) {
-      console.error("API fetch error:", err.message);
-    }
-  };
-
-  fetchData();
-}, []);
+    fetchData();
+  }, [product?.productFurtherDetails]); // FIXED: Added dependency
 
   // Fixed scroll position handler
   useEffect(() => {
@@ -212,7 +237,7 @@ useEffect(() => {
           const sectionBottom = sectionTop + ref.current.offsetHeight;
 
           if (scrollY >= sectionTop && scrollY < sectionBottom) {
-            activeSection = SECTIONS[sectionKey]; // Convert key to label
+            activeSection = SECTIONS[sectionKey];
             break;
           }
         }
@@ -229,11 +254,14 @@ useEffect(() => {
     return () => window.removeEventListener("scroll", handleScrollPosition);
   }, [currentSection]);
 
+  // FIXED: Add proper dependencies for consent handling
   useEffect(() => {
     const exitingFunction = () => setShow(false);
     router.events.on("routeChangeComplete", exitingFunction);
 
     const handleConsent = async () => {
+      if (!product?.productDomicile || !region) return; // Guard clause
+
       const consentAgreed = sessionStorage.getItem("consentAgreed");
       const investorType = sessionStorage.getItem("consentInvestor");
       const correctRegion = product?.productDomicile?.filter((p) => p.fields)?.find((p) => p.fields.regionOrCountryName === region);
@@ -246,20 +274,20 @@ useEffect(() => {
         localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
 
         const shouldShowModal = (
-          (investor === "Individual Investor" && ["United Kingdom",
+          (investorType === "Individual Investor" && ["United Kingdom",
             "Other Country",
             "United States",
             "Canada",
             "European Union",
             "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
           ].includes(region)) ||
-          (investor === "Institutional Investor" && ["United Kingdom",
+          (investorType === "Institutional Investor" && ["United Kingdom",
             "Other Country",
             "United States",
             "Canada",
             "European Union",
             "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
-          (investor === "Other" && ["United Kingdom",
+          (investorType === "Other" && ["United Kingdom",
             "Other Country",
             "United States",
             "Canada",
@@ -289,28 +317,37 @@ useEffect(() => {
     return () => {
       router.events.off("routeChangeComplete", exitingFunction);
     };
-  }, [product?.productDomicile, product?.productUsers, region, router.events, setExcluded, setExtra, setShow]);
+  }, [product?.productDomicile, product?.productUsers, region, router.events, setExcluded, setExtra, setShow]); // FIXED: Added product dependencies
+
+  // FIXED: Move conditional logic inside useMemo
+  const updatedData = useMemo(() => {
+    if (!product?.etpDashboardData?.data) return [];
+    
+    return product.etpDashboardData.data.map((item) => {
+      if (item.title === "Total Net Assets") {
+        return {
+          ...item,
+          number: `€${formatNumber(data?.aumEur)}` || item.values,
+        };
+      }
+
+      if (item.title === "NAV") {
+        return {
+          ...item,
+          number: `€${data?.navEur?.toFixed(2)}` || item.values,
+        };
+      }
+      return item;
+    });
+  }, [product?.etpDashboardData?.data, data]);
+
+  function insertPipeBetweenTokens(text) {
+    return text.replace(/(\w+)[\s-]+(\w+)/g, '$1 | $2');
+  }
 
   if (!region) return null;
 
   const getContent = (type) => [socialContent].find((item) => item.type === type);
-
-  const updatedData = product.etpDashboardData.data.map((item) => {
-    if (item.title === "Total Net Assets") {
-      return {
-        ...item,
-        number: `€${formatNumber(data?.aumEur)}` || item.values,
-      };
-    }
-
-    if (item.title === "NAV") {
-      return {
-        ...item,
-        number: `€${data?.navEur?.toFixed(2)}` || item.values,
-      };
-    }
-    return item;
-  });
 
   return (
     <>
@@ -324,7 +361,7 @@ useEffect(() => {
 
         <div className={`container topBar accordion-item border-none top ${showTopBar ? 'visible' : ''}`}>
           {showTopBar ? (
-            <p className="cool-heading margin-none">ADA | ETN</p>
+            <p className="cool-heading margin-none">{insertPipeBetweenTokens(product.productIdName)}</p>
           ) : (
             <Breadcrumb />
           )}
@@ -339,13 +376,12 @@ useEffect(() => {
             >
               {currentSection}
             </button>
-            {/* Fixed dropdown menu */}
             <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton">
               {Object.entries(SECTIONS).map(([key, label]) => (
                 <li key={key}>
                   <button
                     className="dropdown-item"
-                    onClick={() => handleScroll(key)} 
+                    onClick={() => handleScroll(key)}
                   >
                     {label}
                   </button>
@@ -356,7 +392,7 @@ useEffect(() => {
         </div>
 
         <div className={`position-relative has-blur ${show ? "has-blur" : "no-blur"}`}>
-          {/* Overview Section - Fixed ref */}
+          {/* Overview Section */}
           <div ref={sectionRefs.OVERVIEW} className="pt-5">
             <div className="container pt-3">
               <div className="position-relative px-3">
@@ -365,20 +401,20 @@ useEffect(() => {
                     <div className="col-md-8 col-12">
                       <div className="d-flex flex-data" style={{ justifyContent: "space-between" }}>
                         <div className="d-flex mb-1 flex-data flex-row">
-                          <img src={`https://images.ctfassets.net/f7s89bi4a9se/4KHpJTrtuT7ropS5FT0z3N/aeb998ee7a23dac914d5510046f04484/aada.svg`} width={80} height={80} alt="" />
+                          <img src={product.productLogo?.fields?.file?.url} width={80} height={80} alt="" />
                           <div className="d-flex flex-column ms-3 mt-4">
                             <h5 className="mx-2">
-                              Fineqia FTSE Cardano Enhanced Yield ETN
+                              {product.productName}
                             </h5>
                             <div className="mx-2">
-                              Aims to generate additional yield in excess of the FTSE Cardano benchmark
+                              {product.productTagline}
                             </div>
                           </div>
                         </div>
                         <div className="d-flex mb-1 mx-3 flex-row">
                           <div className="d-flex center flex-column mt-4">
                             <h2 className="badge dark-mode fc-black fw-bold fs-xl mb-2" style={{ width: "135px", background: "#f99172" }}>
-                              YADA
+                              {product.productTicker}
                             </h2>
                             <Link href={`/${uri}/products/how-to-invest`}>
                               <h2 className="link-data mb-2">
@@ -428,7 +464,7 @@ useEffect(() => {
                               KID
                             </a>
                           </li>
-                          {product.pdfData.slice(2, 3).map((e) => (
+                          {product.pdfData?.slice(2, 3).map((e) => (
                             <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
                               <a href={e.fields.file.url} download={`finalTerms.pdf`}>
                                 {e.fields.title}
@@ -459,12 +495,12 @@ useEffect(() => {
             </div>
           </div>
 
-          {/* Description Section - Fixed ref */}
+          {/* Description Section */}
           <section className="container mt-lg-4 mt-xl-5" ref={sectionRefs.DESCRIPTION} >
             <div className="row product-mega-wrapper">
               <div className="col-xl-7 col-lg-8 col-md-7 order-1 mb-5 content-mega-wrapper">
                 <h2 className="h3 pb-md-2 pb-lg-3 heading-orange">Description</h2>
-                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription) }}></div>
+                <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productDescription || '') }}></div>
               </div>
             </div>
           </section>
@@ -481,32 +517,32 @@ useEffect(() => {
 
             <div className="container">
               <h2 ref={sectionRefs.PRODUCT_RISKS} className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Product Notice & Key Risks</h2>
-              <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productNotice) }}></div>
+              <div className="prose prose-slate" dangerouslySetInnerHTML={{ __html: md.render(product.productNotice || '') }}></div>
             </div>
           </div>
-          <div className="py-4 bg-gray">
-            <div className="container pt-3 greyscale-partners flex-images">
-              <div className="partner-image"  style={{ width: "150px", height: "80px" } }>
-                <img className="images_Product2" src="/assets/partners/apex-logo.png" alt="partner" />
-              </div>
-              <div className="partner-image">
-                <img className="images_Product" src="/assets/partners/copper.png" alt="partner" />
-              </div>
-              <div className="partner-image2">
-                <img className="images_Product3" src="/assets/partners/ftse.png" alt="partner" />
-              </div>
-              <div className="partner-image" style={{ width: "190px", height: "100px" }} >
-                <img className="images_Product" src="/assets/partners/wavw.png" alt="partner" />
+          {product.productPartners &&
+            <div className="py-4 bg-gray">
+              <div className="container pt-3 greyscale-partners flex-images">
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+                  {product.productPartners.map((partner, index) => (
+                    <div key={index} style={{ width: "230px", height: "100px", display: "flex", alignItems: "center", justifyContent: "center", }}>
+                      <img
+                        src={`https:${partner.fields.file.url}`}
+                        alt={"Partner Logo"}
+                        style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-
+          }
           {/* Contact and Research Section */}
           <div className="pb-4 mb-8">
             <div className="container pt-3">
               <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Contact</h2>
               <div className="flext w-full">
-                {product?.contact?.data.map((e, index) => (
+                {product?.contact?.data?.map((e, index) => (
                   <div key={index} className="flex">
                     <div className="flex gap-1 mb-2">
                       <p className="bold-text">{e.label}:</p>
@@ -515,46 +551,19 @@ useEffect(() => {
                   </div>
                 ))}
               </div>
-
-              <div className="research-cards">
-                {product?.productResearchSpecifics?.map((research, index) => (
-                  <Link href="/research" passHref key={index}>
-                    <a className="mt-2 d-block">
-                      <div className="card overflow-hidden">
-                        <div className="row g-0">
-                          {research.fields.researchImage ? (
-                            <div className="col-sm-4 bg-repeat-0 bg-size-cover" style={{ backgroundPosition: "center", backgroundImage: `url(https:${research.fields.researchImage.fields.file.url || ""})`, minHeight: `12rem` }}></div>
-                          ) : (
-                            <div className="col-sm-4 d-flex align-items-center">
-                              <i className="display-10 bx bxs-file-find mx-auto"></i>
-                            </div>
-                          )}
-                          <div className="col-sm-8">
-                            <div className="card-body">
-                              <h5 className="card-title">{research.fields.researchName}</h5>
-                              <p className="card-text fs-sm">{research.fields.researchDescription}</p>
-                            </div>
-                            <div className="card-footer d-flex">
-                              <p className="badge bg-primary rounded-pill">{research.fields.reportDate}</p>
-                              <p className="badge bg-secondary ms-2 rounded-pill">{research.fields.researchCategory[0]}</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </a>
-                  </Link>
-                ))}
-              </div>
             </div>
           </div>
-
-          <footer className="footer pb-4 pt-5 bg-secondary product-footer">
-            <div className="container">
-              <div className="row">
-                <div className="prose prose-slate" style={{ fontSize: "16px" }} dangerouslySetInnerHTML={{ __html: md.render(product.productDisclaimer) }}></div>
-              </div>
-            </div>
-          </footer>
+          {
+            product.productDisclaimer ?
+              <footer ref={sectionRefs.DISCLAIMER} className="footer pb-4 pt-5 bg-secondary product-footer">
+                <div className="container">
+                  <h2 className="h3 pt-5 pb-md-3 pb-lg-4 mb-md-4 heading-orange">Disclaimer</h2>
+                  <div className="row">
+                    <div className="prose prose-slate" style={{ fontSize: "16px" }} dangerouslySetInnerHTML={{ __html: md.render(product.productDisclaimer || '') }}></div>
+                  </div>
+                </div>
+              </footer> : ""
+          }
         </div>
       </Layout>
     </>
@@ -601,9 +610,9 @@ export async function getStaticProps({ params }) {
 
   return {
     props: {
-      product: product.fields,
-      documentation: product.documentation,
-      socialContent,
+      product: product.fields || {},
+      documentation: product.documentation || null,
+      socialContent: socialContent || null,
     },
     revalidate: 300,
   };

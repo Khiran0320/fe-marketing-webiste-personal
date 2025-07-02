@@ -2,7 +2,7 @@ import React from "react";
 
 const Grid = ({ productdetails, Productdata }) => {
     const originalData = productdetails?.productdetails?.data || [];
-
+    console.log("Productdata", Productdata);
     // Format numbers with commas
     const formatNumber = (number) => {
         if (typeof number === "number") {
@@ -15,19 +15,19 @@ const Grid = ({ productdetails, Productdata }) => {
         if (item.label === "Notes Outstanding") {
             return {
                 ...item,
-                values: formatNumber(Productdata?.fundData?.[0]?.sharesOutstanding) || item.values,
+                values: formatNumber(Productdata?.sharesOutstanding) || item.values,
             };
         }
         if (item.label === "Net Assets") {
             return {
                 ...item,
-                values: `€${formatNumber(Productdata?.fundData?.[0]?.aumEur)}` || item.values,
+                values: `€${formatNumber(Productdata?.aumEur)}` || item.values,
             };
         }
         if (item.label === "NAV") {
             return {
                 ...item,
-                values: `€${formatNumber(Productdata?.fundData?.[0]?.navEur.toFixed(2))}` || item.values,
+                values: `€${formatNumber(Productdata?.navEur.toFixed(2))}` || item.values,
             };
         }
         return item;
