@@ -227,6 +227,7 @@ export default function Products({ data, socialContent, regionsAndCountries }) {
                 <button type="submit" className="btn btn-primary btn-lg ">
                   <div className="pointer" onClick={() => checkConsent('YBTC-ETP')}>
                     KNOW MORE
+
                   </div>
                 </button>
               </div>
