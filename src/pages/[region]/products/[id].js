@@ -27,7 +27,7 @@ const SECTIONS = {
 
 export default function Product({ product, socialContent }) {
   console.log(product)
-  
+
   // FIXED: Move conditional logic inside useMemo callbacks
   const filteredPdfData = useMemo(() => {
     if (!product?.pdfData) return [];
@@ -82,6 +82,13 @@ export default function Product({ product, socialContent }) {
   // FIXED: These useMemo hooks now always run, with conditional logic inside
   const getKidText = useMemo(() => {
     return (region) => {
+      // For supported countries, use the API-fetched PDF URL
+      const supportedCountries = ['Italy', 'France', 'Germany', 'Austria'];
+      if (supportedCountries.includes(region) && kiidPdfUrl) {
+        return kiidPdfUrl;
+      }
+
+      // Fallback to static URLs from Contentful
       const kidTextMap = {
         'Italy': KID_IT[0]?.fields?.file?.url,
         'France': KID_FR[0]?.fields?.file?.url,
@@ -157,14 +164,19 @@ export default function Product({ product, socialContent }) {
       // Reset PDF URLs when starting new fetch
       setKiidPdfUrl('');
       setFactsheetPdfUrl('');
-      
+
       if (!product?.productFurtherDetails) return;
 
       try {
         const isin = product.productFurtherDetails;
 
+        // Build the KID URL with country parameter for supported countries
+        const kidUrl = shouldUseCountrySpecificKID(region)
+          ? `/api/kiid?isin=${isin}&country=${region}`
+          : `/api/kiid?isin=${isin}`;
+
         const [kiidResponse, factsheetResponse] = await Promise.all([
-          fetch(`/api/kiid?isin=${isin}`),
+          fetch(kidUrl),
           fetch(`/api/factsheet?isin=${isin}`)
         ]);
 
@@ -195,14 +207,19 @@ export default function Product({ product, socialContent }) {
       if (kiidPdfUrl) URL.revokeObjectURL(kiidPdfUrl);
       if (factsheetPdfUrl) URL.revokeObjectURL(factsheetPdfUrl);
     };
-  }, [product?.productFurtherDetails]); // FIXED: Added dependency
+  }, [product?.productFurtherDetails, region]); // Added region as dependency
 
+  // Helper function to check if country supports specific KID
+  const shouldUseCountrySpecificKID = (region) => {
+    const supportedCountries = ['Italy', 'France', 'Germany', 'Austria'];
+    return supportedCountries.includes(region);
+  };
   // FIXED: Add product.productFurtherDetails as dependency to re-fetch when product changes
   useEffect(() => {
     const fetchData = async () => {
       // Reset data when starting new fetch
       setData(null);
-      
+
       if (!product?.productFurtherDetails) return;
 
       try {
@@ -322,7 +339,7 @@ export default function Product({ product, socialContent }) {
   // FIXED: Move conditional logic inside useMemo
   const updatedData = useMemo(() => {
     if (!product?.etpDashboardData?.data) return [];
-    
+
     return product.etpDashboardData.data.map((item) => {
       if (item.title === "Total Net Assets") {
         return {
