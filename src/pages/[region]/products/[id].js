@@ -169,8 +169,6 @@ export default function Product({ product, socialContent }) {
 
       try {
         const isin = product.productFurtherDetails;
-
-        // Build the KID URL with country parameter for supported countries
         const kidUrl = shouldUseCountrySpecificKID(region)
           ? `/api/kiid?isin=${isin}&country=${region}`
           : `/api/kiid?isin=${isin}`;
@@ -202,22 +200,20 @@ export default function Product({ product, socialContent }) {
 
     fetchPDFs();
 
-    // Cleanup function remains the same
     return () => {
       if (kiidPdfUrl) URL.revokeObjectURL(kiidPdfUrl);
       if (factsheetPdfUrl) URL.revokeObjectURL(factsheetPdfUrl);
     };
-  }, [product?.productFurtherDetails, region]); // Added region as dependency
+  }, [product?.productFurtherDetails, region]);
 
-  // Helper function to check if country supports specific KID
   const shouldUseCountrySpecificKID = (region) => {
     const supportedCountries = ['Italy', 'France', 'Germany', 'Austria'];
     return supportedCountries.includes(region);
   };
-  // FIXED: Add product.productFurtherDetails as dependency to re-fetch when product changes
+
   useEffect(() => {
     const fetchData = async () => {
-      // Reset data when starting new fetch
+
       setData(null);
 
       if (!product?.productFurtherDetails) return;
@@ -418,7 +414,19 @@ export default function Product({ product, socialContent }) {
                     <div className="col-md-8 col-12">
                       <div className="d-flex flex-data" style={{ justifyContent: "space-between" }}>
                         <div className="d-flex mb-1 flex-data flex-row">
-                          <img src={product.productLogo?.fields?.file?.url} width={80} height={80} alt="" />
+                          <div style={{ width: "100px", height: "110px" }}>
+                            <img
+                              src={product.productLogo?.fields?.file?.url}
+                              alt=""
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "contain"
+                              }}
+                            />
+                          </div>
+
+
                           <div className="d-flex flex-column ms-3 mt-4">
                             <h5 className="mx-2">
                               {product.productName}
