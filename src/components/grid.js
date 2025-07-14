@@ -27,7 +27,7 @@ const Grid = ({ productdetails, Productdata }) => {
         if (item.label === "NAV") {
             return {
                 ...item,
-                values: `€${formatNumber(Productdata?.navEur.toFixed(2))}` || item.values,
+                values: `€${formatNumber(Productdata?.navEur)}` || item.values,
             };
         }
         return item;

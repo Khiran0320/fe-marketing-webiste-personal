@@ -13,16 +13,24 @@ export default function Videos({ content }) {
   
   // Helper function to determine video iframe source
   const getVideoEmbedSrc = (videoItem, autoplay = false) => {
+    const videoLink = videoItem?.fields.videoLink;
+    
     // Handle YouTube videos
-    if (videoItem?.fields.videoLink?.includes("youtube")) {
-      const youtubeId = videoItem.fields.videoLink.match(/([a-z0-9_-]{11})/gim)?.[0];
+    if (videoLink?.includes("youtube")) {
+      const youtubeId = videoLink.match(/([a-z0-9_-]{11})/gim)?.[0];
       return youtubeId ?
         `https://www.youtube.com/embed/${youtubeId}?controls=${autoplay ? '0' : '1'}&autoplay=${autoplay ? '1' : '0'}&mute=${autoplay ? '1' : '0'}` :
         null;
     }
+    // Handle JW Player videos
+    else if (videoLink?.includes("jwplayer.com") || videoLink?.includes("cdn.jwplayer.com")) {
+      // Extract the media ID from JW Player URL
+      const mediaId = videoLink.split("/").pop();
+      return `https://cdn.jwplayer.com/players/${mediaId}-botr0cXJ.html`;
+    }
     // Handle Stockhouse videos
-    else if (videoItem?.fields.videoLink?.includes("stockhouse.com")) {
-      const mediaId = videoItem.fields.videoLink.split("/").pop();
+    else if (videoLink?.includes("stockhouse.com")) {
+      const mediaId = videoLink.split("/").pop();
       return `https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${mediaId}`;
     }
     // Direct mp4 file from videoFile
@@ -38,6 +46,10 @@ export default function Videos({ content }) {
     if (videoLink?.includes("youtube.com")) {
       const youtubeId = videoLink.match(/([a-z0-9_-]{11})/gim)?.[0];
       return `https://www.youtube.com/embed/${youtubeId}?controls=1`;
+    } else if (videoLink?.includes("jwplayer.com") || videoLink?.includes("cdn.jwplayer.com")) {
+      // Extract the media ID from JW Player URL
+      const mediaId = videoLink.split("/").pop();
+      return `https://cdn.jwplayer.com/players/${mediaId}-botr0cXJ.html`;
     } else if (videoLink?.includes("stockhouse.com")) {
       const mediaId = videoLink.split("/").pop();
       return `https://assets.stockhouse.com/social/playerv1/tpptwitter.html?mediaid=${mediaId}`;
@@ -91,7 +103,7 @@ export default function Videos({ content }) {
                         <div className="grid-item">
                           <div className="grid-item-inner">
                             {hoverIndex === index && videoSrc ? (
-                              videoSrc.includes('youtube.com') || videoSrc.includes('stockhouse.com') ? (
+                              videoSrc.includes('youtube.com') || videoSrc.includes('stockhouse.com') || videoSrc.includes('jwplayer.com') ? (
                                 <iframe
                                   src={videoSrc}
                                   width={200}
@@ -155,6 +167,13 @@ export default function Videos({ content }) {
                     className="video"
                     allowFullScreen
                     title="YouTube video"
+                  ></iframe>
+                ) : selectedVideo.includes("jwplayer.com") ? (
+                  <iframe
+                    src={selectedVideo}
+                    className="video"
+                    allowFullScreen
+                    title="JW Player video"
                   ></iframe>
                 ) : selectedVideo.includes("stockhouse.com") ? (
                   <iframe

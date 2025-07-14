@@ -8,6 +8,8 @@
 
 }
 
+
+
 .list-group-item {
   padding: 0% !important;
 }
@@ -1982,9 +1984,9 @@ body {
 
 .grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  grid-template-rows: 1fr;
-  grid-gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(216px, 10fr));
+  grid-template-rows: 4fr;
+  grid-gap: 21px;
 }
 
 .grid-item {
