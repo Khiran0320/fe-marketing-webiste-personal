@@ -26,7 +26,6 @@ const SECTIONS = {
 };
 
 export default function Product({ product, socialContent }) {
-  console.log(product)
 
   // FIXED: Move conditional logic inside useMemo callbacks
   const filteredPdfData = useMemo(() => {
