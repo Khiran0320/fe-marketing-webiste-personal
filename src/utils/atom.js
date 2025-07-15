@@ -1,7 +1,7 @@
 import { atom } from "jotai";
 const consentAtom = atom(false);
-const flagAtom = atom("ca");
-const regionAtom = atom("Canada");
+const flagAtom = atom("");
+const regionAtom = atom("");
 const investorAtom = atom(null);
 const consentExtraAtom = atom(null);
 const excludeRegion = atom(null);
