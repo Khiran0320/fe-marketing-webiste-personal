@@ -1,70 +1,53 @@
 import Head from "next/head";
 import { useEffect, useState } from "react";
-import Conesnt from "./consent";
+import Consent from "./consent";
 import Footer from "./footer";
 import Header from "./header";
-import { consentAtom } from "@utils/atom";
-import { useAtom } from "jotai";
 import SocialMedia from "./social";
+import { useAtom } from "jotai";
+import { consentAtom } from "@utils/atom";
+import "../styles/Hero.module.css";
 
-import "../styles/Hero.module.css"
-import FormModal from "./FormModal";
 export default function Layout({
   children,
   title = "Fineqia",
   darkModeFooter = false,
-  page,
   socials,
   social = true,
 }) {
-  const [data, setData] = useState(null);
-  const [show, setShow] = useAtom(consentAtom);
-  const [showModal, setShowModal] = useState(false);
-  const [message, setMessage] = useState("");
-
+  const [pageData, setPageData] = useState(null);
+  const [showConsent, setShowConsent] = useAtom(consentAtom);
 
   useEffect(() => {
-    const loadData = async () => {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}loader?needs=cookies`
-      );
-      const content = await response.json();
-      setData(content.data);
+    const fetchConsentData = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}loader?needs=cookies`
+        );
+        const result = await response.json();
+        setPageData(result.data);
+      } catch (error) {
+        console.error("Failed to fetch consent data:", error);
+      }
     };
 
-    loadData();
+    fetchConsentData();
 
-    // Check if the user is already registered
-    const isRegistered = localStorage.getItem("isRegistered");
-    if (!isRegistered) {
-      setShowModal(true);
-    }
-  }, [setShow, show]);
+    if (typeof window !== "undefined") {
+      const hasConsented = sessionStorage.getItem("consentAgreed");
+      const consentRegion = sessionStorage.getItem("consentRegion");
+      const path = window.location.pathname;
+      const region = path.split("/")[1];
 
-  const handleFormSubmit = async (formData) => {
-    try {
-      const response = await fetch("/api/send-email", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const shouldShow =
+        !hasConsented || !consentRegion || region === "en" || region === "" || path === "/";
 
-      if (response.ok) {
-        localStorage.setItem("isRegistered", "true");
-        setMessage("Details submitted successfully!");
-        setShowModal(false);
-      } else {
-        const errorData = await response.json();
-        setMessage(`Failed to submit details`);
+      if (shouldShow) {
+        setShowConsent(true);
+        document.body.classList.add("has-modal-open");
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
-      alert("An error occurred. Please try again later.");
     }
-  };
-
+  }, [setShowConsent]);
 
   return (
     <>
@@ -74,17 +57,10 @@ export default function Layout({
         <title>{title}</title>
       </Head>
       <Header />
-      {/* <FormModal
-        message={message}
-        isVisible={showModal}
-        onSubmit={handleFormSubmit}
-        onClose={() => setShowModal(false)}
-      /> */}
       {children}
       {social && <SocialMedia content={socials} />}
-      <Footer page={data} darkMode={darkModeFooter} />
-      <Conesnt visible={show} />
+      <Footer page={pageData} darkMode={darkModeFooter} />
+      <Consent visible={showConsent} />
     </>
   );
 }
-

@@ -38,8 +38,8 @@ export default function Home({ content, page, news }) {
     if (query === "at") setRegion("Austria");
     // redirect
     if (query === null || query === "") {
-      setRegion("Canada");
-      router.push(`/ca`);
+      // setRegion("Canada");
+      router.push(`/en`);
     } else {
       router.push(`/${query}`);
     }
