@@ -1,212 +1,160 @@
-import { consentAtom, flagAtom, investorAtom, regionAtom } from "@utils/atom";
 import { useAtom } from "jotai";
-import { SessionProvider } from "next-auth/react";
+import { useEffect, useState } from "react";
 import Head from "next/head";
 import Script from "next/script";
 import NextNProgress from "nextjs-progressbar";
-import { useEffect, useState } from "react";
 import CookieConsent from "react-cookie-consent";
+import { SessionProvider } from "next-auth/react";
+
+import { consentAtom, flagAtom, investorAtom, regionAtom } from "@utils/atom";
+
 import "../styles/etn.css";
 import "../styles/globals.css";
 
+const regionMap = {
+  ca: ["Canada", "ca"],
+  eu: ["European Union", "eu"],
+  uk: ["United Kingdom", "uk"],
+  us: ["United States", "us"],
+  li: ["Liechtenstein", "li"],
+  xx: ["Other Country", "xx"],
+  se: ["Sweden", "se"],
+  es: ["Spain", "es"],
+  sl: ["Slovenia", "sl"],
+  sk: ["Slovakia", "sk"],
+  pt: ["Portugal", "pt"],
+  pl: ["Poland", "pl"],
+  no: ["Norway", "no"],
+  nl: ["Netherlands", "nl"],
+  mt: ["Malta", "mt"],
+  lu: ["Luxembourg", "lu"],
+  it: ["Italy", "it"],
+  ir: ["Ireland", "ir"],
+  gr: ["Greece", "gr"],
+  de: ["Germany", "de"],
+  fr: ["France", "fr"],
+  fi: ["Finland", "fi"],
+  ee: ["Estland", "ee"],
+  dk: ["Denmark", "dk"],
+  cy: ["Cyprus", "cy"],
+  be: ["Belgium", "be"],
+  at: ["Austria", "at"],
+};
+
 function MyApp({ Component, pageProps }) {
   const [cookie, setCookie] = useState(null);
-  const [flag, setFlag] = useAtom(flagAtom);
-  const [region, setRegion] = useAtom(regionAtom);
   const [theme, setTheme] = useState(false);
   const [splash, setSplash] = useState(false);
   const [splashReady, setSplashReady] = useState(false);
+
+  const [flag, setFlag] = useAtom(flagAtom);
+  const [region, setRegion] = useAtom(regionAtom);
   const [investor, setInvestor] = useAtom(investorAtom);
   const [show, setShow] = useAtom(consentAtom);
 
   useEffect(() => {
-    let mode = window.localStorage.getItem("mode"),
-      root = document.getElementsByTagName("html")[0];
-    if (mode !== undefined && mode === "dark") {
-      root.classList.add("dark-mode");
-      setTheme(true);
+    const root = document.documentElement;
+    const mode = localStorage.getItem("mode");
+
+    root.classList.toggle("dark-mode", mode === "dark");
+    setTheme(true);
+
+    const hasConsented = sessionStorage.getItem("consentAgreed");
+    const consentRegion = sessionStorage.getItem("consentRegion");
+
+    if (!hasConsented || !consentRegion) {
+      setShow(true);
+      document.body.classList.add("has-modal-open");
     } else {
-      root.classList.remove("dark-mode");
-      setTheme(true);
+      setRegion(consentRegion);
+      setInvestor(sessionStorage.getItem("consentInvestor"));
     }
 
-    async function setTextAnimation(duration) {
-      setSplash(false);
-      await new Promise((r) => setTimeout(r, duration * 1000 + 1000));
-      setSplashReady(false);
-      sessionStorage.setItem("splashcookie", "yes");
-    }
-
-    const splashActivated = sessionStorage.getItem("splashcookie");
-    if (splashActivated !== "yes") {
+    // Splash animation
+    if (sessionStorage.getItem("splashcookie") !== "yes") {
       setSplash(true);
       setSplashReady(true);
-      setTextAnimation(2);
+      setTimeout(() => {
+        setSplash(false);
+        setSplashReady(false);
+        sessionStorage.setItem("splashcookie", "yes");
+      }, 3000); // 2s animation + 1s buffer
     }
 
-    const locate = location.pathname.split("/")[1];
-
-    if (locate === "ca" || !locate) {
-      setRegion("Canada");
-      setFlag("ca");
-    }
-    if (locate === "eu") {
-      setRegion("European Union");
-      setFlag("eu");
-    }
-    if (locate === "uk") {
-      setRegion("United Kingdom");
-      setFlag("uk");
-    }
-    if (locate === "us") {
-      setRegion("United States");
-      setFlag("us");
-    }
-    if (locate === "li") {
-      setRegion("Liechtenstein");
-      setFlag("li");
-    }
-    if (locate === "xx") {
-      setRegion("Other Country");
-      setFlag("xx");
-    }
-    if (locate === "se") {
-      setRegion("Sweden");
-      setFlag("se");
-    }
-    if (locate === "es") {
-      setRegion("Spain");
-      setFlag("es");
-    }
-    if (locate === "sl") {
-      setRegion("Slovenia");
-      setFlag("sl");
-    }
-    if (locate === "sk") {
-      setRegion("Slovakia");
-      setFlag("sk");
-    }
-    if (locate === "pt") {
-      setRegion("Portugal");
-      setFlag("pt");
-    }
-    if (locate === "pl") {
-      setRegion("Poland");
-      setFlag("pl");
-    }
-    if (locate === "no") {
-      setRegion("Norway");
-      setFlag("no");
-    }
-    if (locate === "nl") {
-      setRegion("Netherlands");
-      setFlag("nl");
-    }
-    if (locate === "mt") {
-      setRegion("Malta");
-      setFlag("mt");
-    }
-    if (locate === "lu") {
-      setRegion("Luxembourg");
-      setFlag("lu");
-    }
-    if (locate === "it") {
-      setRegion("Italy");
-      setFlag("it");
-    }
-    if (locate === "ir") {
-      setRegion("Ireland");
-      setFlag("ir");
-    }
-    if (locate === "gr") {
-      setRegion("Greece");
-      setFlag("gr");
-    }
-    if (locate === "de") {
-      setRegion("Germany");
-      setFlag("de");
-    }
-    if (locate === "fr") {
-      setRegion("France");
-      setFlag("fr");
-    }
-    if (locate === "fi") {
-      setRegion("Finland");
-      setFlag("fi");
-    }
-    if (locate === "ee") {
-      setRegion("Estland");
-      setFlag("ee");
-    }
-    if (locate === "dk") {
-      setRegion("Denmark");
-      setFlag("dk");
-    }
-    if (locate === "cy") {
-      setRegion("Cyprus");
-      setFlag("cy");
-    }
-    if (locate === "be") {
-      setRegion("Belgium");
-      setFlag("be");
-    }
-    if (locate === "at") {
-      setRegion("Austria");
-      setFlag("at");
+    // Set region based on pathname
+    if (hasConsented && consentRegion) {
+      const locate = window.location.pathname.split("/")[1];
+      if (regionMap[locate]) {
+        const [regionName, regionFlag] = regionMap[locate];
+        setRegion(regionName);
+        setFlag(regionFlag);
+      }
     }
 
-    const cookies = async () => {
-      const hasSubdomainProd = window.location.hostname === "www.fineqia.com";
-      const response = await fetch(`${hasSubdomainProd ? `https://www.fineqia.com/api/` : process.env.NEXT_PUBLIC_API_URL}loader?needs=websiteCookies`);
-      const content = await response.json();
-      setCookie(content.data[0].fields);
+    // Fetch cookie consent content
+    const fetchCookies = async () => {
+      const isProd = window.location.hostname === "www.fineqia.com";
+      const endpoint = `${isProd ? `https://www.fineqia.com` : process.env.NEXT_PUBLIC_API_URL}/api/loader?needs=websiteCookies`;
+
+      try {
+        const res = await fetch(endpoint);
+        const data = await res.json();
+        setCookie(data.data?.[0]?.fields || null);
+      } catch (err) {
+        console.error("Failed to load cookie content", err);
+      }
     };
 
-    cookies();
-  }, [region, setFlag, setInvestor, setRegion, setShow]);
+    fetchCookies();
+  }, [setFlag, setRegion, setInvestor, setShow]);
 
   return (
     <>
       <Head>
         <title>Fineqia</title>
-        <meta name="google-site-verification" content="hwltNJ4xzpL8Z29WxH9jEApQ9sAoDt5d2I_ykw6s5Mo" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
-        <link rel="icon" href="/favicon.ico" />
+        <meta name="google-site-verification" content="hwltNJ4xzpL8Z29WxH9jEApQ9sAoDt5d2I_ykw6s5Mo" />
+        <link rel="icon" href="/favicon.png" sizes="48x48" type="image/png" />
+        <link rel="apple-touch-icon" href="/favicon.png" sizes="180x180" />
         <meta name="theme-color" content="#ffffff" />
       </Head>
 
+      {/* Google Analytics */}
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-MRZFG68Z58" strategy="afterInteractive" />
       <Script id="google-analytics" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
-          function gtag(){window.dataLayer.push(arguments);}
+          function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-
           gtag('config', 'G-MRZFG68Z58');
         `}
       </Script>
 
+      {/* Progress bar */}
       <NextNProgress color="#000" startPosition={0.3} stopDelayMs={300} height={5} showOnShallow={true} />
+
+      {/* Session and Theme wrapper */}
       <SessionProvider session={pageProps.session} basePath="/api/auth">
         {theme && <Component {...pageProps} />}
       </SessionProvider>
 
+      {/* Splash screen */}
       {splashReady && (
         <div className="splash splash__content">
           <video autoPlay muted loop id="myVideo">
-            <source src="assets/bg_vid.mp4" type="video/mp4" />
+            <source src="/assets/bg_vid.mp4" type="video/mp4" />
           </video>
-          <img src="assets/splash_logo_anim.gif" alt="" />
+          <img src="/assets/splash_logo_anim.gif" alt="Splash Animation" />
         </div>
       )}
 
+      {/* Cookie Consent */}
       {cookie && (
-        <CookieConsent buttonText={cookie.cookieButton} style={{ background: "black" }} buttonStyle={{ fontWeight: "bold", color: "white", background: "#f99172" }}>
+        <CookieConsent
+          buttonText={cookie.cookieButton}
+          style={{ background: "black" }}
+          buttonStyle={{ fontWeight: "bold", color: "white", background: "#f99172" }}
+        >
           {cookie.cookieText}
         </CookieConsent>
       )}
