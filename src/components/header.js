@@ -280,7 +280,7 @@ export default function Header() {
               {region.toLowerCase() === "united kingdom" && <span className="fi fi-gb"></span>}
               {region.toLowerCase() === "canada" && <span className="fi fi-ca"></span>}
               {region.toLowerCase() === "other country" && <span className="fi fi-un"></span>}
-              {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" && <span className={`fi top-7 fi-${flag}`}></span>}
+              {flag !== "uk" && flag !== "us" && flag !== "ca" && flag !== "xx" && <span className={`fi top-7 fi-${flag}`}></span>}
               <span className="fw-bold px-2 hide_small">{region}</span>
             </div>
           </div>
