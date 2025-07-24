@@ -87,6 +87,9 @@ export default function Conesnt({ visible }) {
     sessionStorage.setItem("consentRegion", region);
     sessionStorage.setItem("consentInvestor", investor);
 
+    // Store the current URL to prevent other redirects
+    sessionStorage.setItem("originalUrl", window.location.href);
+
     setLoading(true);
 
     // Small delay to show loading state
@@ -114,23 +117,61 @@ export default function Conesnt({ visible }) {
       "Estland",
     ];
 
+    // Check if current path already has a country code FIRST
+    const currentPath = window.location.pathname;
+    const currentSearch = window.location.search;
+    const currentHash = window.location.hash;
+    const pathSegments = currentPath.split('/').filter(segment => segment);
+    const hasCountryCode = pathSegments.length > 0 &&
+      (pathSegments[0].length === 2 || ['uk', 'us', 're', 'xx'].includes(pathSegments[0]));
+
     const shouldRedirectToContacts = blockedRegions.includes(region);
 
     if (shouldRedirectToContacts) {
-      window.location.href = `/${uri}`;
+      if (hasCountryCode) {
+        // URL has country code - follow normal redirect to contacts
+        window.location.href = `/${uri}`;
+      } else {
+        // URL has NO country code - preserve current URL
+        if (currentPath === '/' || currentPath === '') {
+          window.location.href = `/${uri}`;
+        } else {
+          setLoading(false);
+          window.location.reload();
+        }
+      }
       return;
     }
 
-    const currentPath = window.location.pathname;
-    const isProductPage = currentPath.includes(`/products/`);
+    // For non-blocked regions
+    let fullUrl;
 
-    if (currentPath.split("/").length > 2) {
-      window.location.href = isProductPage
-        ? `/${uri}`
-        : `/${uri}`;
+    if (hasCountryCode) {
+      // Replace existing country code with new URI and follow normal navigation
+      pathSegments[0] = uri;
+      const newPath = '/' + pathSegments.join('/');
+
+      // Follow the original logic for pages with country codes
+      const isProductPage = currentPath.includes(`/products/`);
+
+      if (currentPath.split("/").length > 2) {
+        fullUrl = isProductPage ? `/${uri}` : `/${uri}`;
+      } else {
+        fullUrl = `/${uri}`;
+      }
     } else {
-      window.location.href = `/${uri}`;
+      // Stay on the same URL without adding URI prefix
+      if (currentPath === '/' || currentPath === '') {
+        // Only for homepage, redirect to URI homepage
+        fullUrl = `/${uri}`;
+      } else {
+        // For all other pages without country code, stay on the same URL
+        setLoading(false);
+        return;
+      }
     }
+
+    window.location.href = fullUrl;
   }
 
   // Don't render if not visible
