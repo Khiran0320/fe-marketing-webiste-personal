@@ -123,7 +123,7 @@ export default function Conesnt({ visible }) {
     const currentHash = window.location.hash;
     const pathSegments = currentPath.split('/').filter(segment => segment);
     const hasCountryCode = pathSegments.length > 0 &&
-      (pathSegments[0].length === 2 || ['uk', 'us', 're', 'xx'].includes(pathSegments[0]));
+      (pathSegments[0].length === 2 || ['uk', 'us', 'ca', 'xx'].includes(pathSegments[0]));
 
     const shouldRedirectToContacts = blockedRegions.includes(region);
 

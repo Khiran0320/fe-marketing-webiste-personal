@@ -275,9 +275,10 @@ export default function Header() {
             <div className="region top-7 border-end border-2 d-xl-block">
               <span className="bx bx-globe lead"></span> <span className="fw-bold px-2">EN</span>
             </div>
-            <div className="region mx-2 pointer d-xl-block" onClick={showConsent}>
+            <div className="region ms-1 me-0 pointer d-xl-block" onClick={showConsent}>
               {region.toLowerCase() === "united states" && <span className="fi fi-us"></span>}
               {region.toLowerCase() === "united kingdom" && <span className="fi fi-gb"></span>}
+              {region.toLowerCase() === "canada" && <span className="fi fi-ca"></span>}
               {region.toLowerCase() === "other country" && <span className="fi fi-un"></span>}
               {flag !== "uk" && flag !== "us" && flag !== "re" && flag !== "xx" && <span className={`fi top-7 fi-${flag}`}></span>}
               <span className="fw-bold px-2 hide_small">{region}</span>
