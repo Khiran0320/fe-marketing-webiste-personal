@@ -336,6 +336,16 @@ export default function Product({ product, socialContent }) {
     if (!product?.etpDashboardData?.data) return [];
 
     return product.etpDashboardData.data.map((item) => {
+      if (item.title === "Yield") {
+        const decimal = data?.yield;
+        const percentage = (decimal * 100).toFixed(2);
+
+        return {
+          ...item,
+          number: percentage === "0.00" ? item.number : `${formatNumber(percentage)} %` || item.number,
+        };
+      }
+
       if (item.title === "Total Net Assets") {
         return {
           ...item,
