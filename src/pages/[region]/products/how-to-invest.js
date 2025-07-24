@@ -13,7 +13,6 @@ export default function HowToInvest({ content }) {
     const response = getContent("productsHowToInvest");
     const pageContent = response.data.items.map((item) => item.fields).sort((a, b) => a.sortOrder - b.sortOrder);
     const stepGuideData = pageContent.find(item => item.heading === "step guide data");
-    console.log(stepGuideData)
     return (
         <>
 

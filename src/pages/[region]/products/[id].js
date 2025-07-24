@@ -346,13 +346,20 @@ export default function Product({ product, socialContent }) {
         };
       }
 
+      if (item.title === "YTD Performance") {
+        const ytdValue = data?.performanceCustomPeriods?.find(item => item.name === "YTD")?.value;
+        const percentageYTD = (ytdValue * 100).toFixed(2);
+        return {
+          ...item,
+          number: `${formatNumber(percentageYTD)}%` || item.values,
+        };
+      }
       if (item.title === "Total Net Assets") {
         return {
           ...item,
           number: `€${formatNumber(data?.aumEur)}` || item.values,
         };
       }
-
       if (item.title === "NAV") {
         return {
           ...item,
