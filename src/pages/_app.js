@@ -14,6 +14,7 @@ import "../styles/globals.css";
 const regionMap = {
   ca: ["Canada", "ca"],
   eu: ["European Union", "eu"],
+  cz: ["Czech Republic", "cz"],
   uk: ["United Kingdom", "uk"],
   us: ["United States", "us"],
   li: ["Liechtenstein", "li"],
