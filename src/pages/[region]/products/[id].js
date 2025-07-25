@@ -361,13 +361,13 @@ export default function Product({ product, socialContent }) {
       if (item.title === "Total Net Assets") {
         return {
           ...item,
-          number: `${formatNumber(data?.aumUsd)} $` || item.values,
+          number: `$${formatNumber(data?.aumUsd)} ` || item.values,
         };
       }
       if (item.title === "NAV") {
         return {
           ...item,
-          number: `${data?.navUsd?.toFixed(2)} $` || item.values,
+          number: `$${data?.navUsd?.toFixed(2)} ` || item.values,
         };
       }
       return item;
