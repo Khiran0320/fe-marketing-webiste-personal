@@ -2,8 +2,6 @@ import React from "react";
 
 const Grid = ({ productdetails, Productdata }) => {
     const originalData = productdetails?.productdetails?.data || [];
-    console.log("Productdata", Productdata);
-    // Format numbers with commas
     const formatNumber = (number) => {
         if (typeof number === "number") {
             return new Intl.NumberFormat('en-US').format(number);
@@ -21,13 +19,13 @@ const Grid = ({ productdetails, Productdata }) => {
         if (item.label === "Net Assets") {
             return {
                 ...item,
-                values: `€${formatNumber(Productdata?.aumEur)}` || item.values,
+                values: `${formatNumber(Productdata?.aumUsd)} $` || item.values,
             };
         }
         if (item.label === "NAV") {
             return {
                 ...item,
-                values: `€${formatNumber(Productdata?.navEur)}` || item.values,
+                values: `${formatNumber(Productdata?.navUsd)} $` || item.values,
             };
         }
         return item;
