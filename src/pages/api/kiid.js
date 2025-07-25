@@ -10,7 +10,8 @@ export default async function handler(req, res) {
     'Italy': '/it',
     'France': '/fr', 
     'Germany': '/de',
-    'Austria': '/de' // Austria uses German version
+    'Austria': '/de',
+    'Liechtenstein': '/de' // Austria uses German version
   };
 
   // Get the URL suffix for the country, default to empty string

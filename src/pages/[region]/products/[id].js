@@ -82,7 +82,7 @@ export default function Product({ product, socialContent }) {
   const getKidText = useMemo(() => {
     return (region) => {
       // For supported countries, use the API-fetched PDF URL
-      const supportedCountries = ['Italy', 'France', 'Germany', 'Austria'];
+      const supportedCountries = ['Italy', 'France', 'Germany', 'Austria', "Liechtenstein"];
       if (supportedCountries.includes(region) && kiidPdfUrl) {
         return kiidPdfUrl;
       }
@@ -92,6 +92,7 @@ export default function Product({ product, socialContent }) {
         'Italy': KID_IT[0]?.fields?.file?.url,
         'France': KID_FR[0]?.fields?.file?.url,
         'Germany': KID_DE[0]?.fields?.file?.url,
+        'Liechtenstein': KID_DE[0]?.fields?.file?.url,
         'Austria': KID_DE[0]?.fields?.file?.url,
       };
       return kidTextMap[region] || kiidPdfUrl;
@@ -105,6 +106,7 @@ export default function Product({ product, socialContent }) {
         'France': Iss_FR[0]?.fields?.file?.url,
         'Germany': Iss_DE[0]?.fields?.file?.url,
         'Austria': Iss_DE[0]?.fields?.file?.url,
+        'Liechtenstein': Iss_DE[0]?.fields?.file?.url,
       };
       return IssTextMap[region];
     };
@@ -206,7 +208,7 @@ export default function Product({ product, socialContent }) {
   }, [product?.productFurtherDetails, region]);
 
   const shouldUseCountrySpecificKID = (region) => {
-    const supportedCountries = ['Italy', 'France', 'Germany', 'Austria'];
+    const supportedCountries = ['Italy', 'France', 'Germany', 'Austria', "Liechtenstein"];
     return supportedCountries.includes(region);
   };
 
@@ -291,20 +293,20 @@ export default function Product({ product, socialContent }) {
             "United States",
             "Canada",
             "European Union",
-            "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
+            "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
           ].includes(region)) ||
           (investorType === "Institutional Investor" && ["United Kingdom",
             "Other Country",
             "United States",
             "Canada",
             "European Union",
-            "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
+            "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
           (investorType === "Other" && ["United Kingdom",
             "Other Country",
             "United States",
             "Canada",
             "European Union",
-            "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
+            "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
         );
 
         if (shouldShowModal) {
@@ -351,19 +353,21 @@ export default function Product({ product, socialContent }) {
         const percentageYTD = (ytdValue * 100).toFixed(2);
         return {
           ...item,
-          number: `${formatNumber(percentageYTD)}%` || item.values,
+          number: product.productFurtherDetails === "LI1444931821"
+            ? item.number
+            : `${formatNumber(percentageYTD)}%`,
         };
       }
       if (item.title === "Total Net Assets") {
         return {
           ...item,
-          number: `€${formatNumber(data?.aumEur)}` || item.values,
+          number: `${formatNumber(data?.aumUsd)} $` || item.values,
         };
       }
       if (item.title === "NAV") {
         return {
           ...item,
-          number: `€${data?.navEur?.toFixed(2)}` || item.values,
+          number: `${data?.navUsd?.toFixed(2)} $` || item.values,
         };
       }
       return item;

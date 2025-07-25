@@ -105,7 +105,6 @@ export default function Conesnt({ visible }) {
       "United States",
       "Canada",
       "European Union",
-      "Liechtenstein",
       "Sweden",
       "Spain",
       "Slovenia",

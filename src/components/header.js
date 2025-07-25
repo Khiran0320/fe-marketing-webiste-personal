@@ -68,20 +68,20 @@ export default function Header() {
         "United States",
         "Canada",
         "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
+         "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
       ].includes(region)) ||
       (investor === "Institutional Investor" && ["United Kingdom",
         "Other Country",
         "United States",
         "Canada",
         "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
+         "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
       (investor === "Other" && ["United Kingdom",
         "Other Country",
         "United States",
         "Canada",
         "European Union",
-        "Liechtenstein", "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
+         "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
     );
     if (shouldRedirectToContacts) {
       router.push(`/${uri}/consent-contacts`);
