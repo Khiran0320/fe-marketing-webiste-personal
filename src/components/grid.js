@@ -19,13 +19,13 @@ const Grid = ({ productdetails, Productdata }) => {
         if (item.label === "Net Assets") {
             return {
                 ...item,
-                values: `${formatNumber(Productdata?.aumUsd)} $` || item.values,
+                values: `$${formatNumber(Productdata?.aumUsd)}` || item.values,
             };
         }
         if (item.label === "NAV") {
             return {
                 ...item,
-                values: `${formatNumber(Productdata?.navUsd)} $` || item.values,
+                values: `$${formatNumber(Productdata?.navUsd)}` || item.values,
             };
         }
         return item;
