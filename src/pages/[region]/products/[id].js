@@ -10,7 +10,8 @@ import { useRouter } from "next/router";
 import { useEffect, useState, useRef, useMemo } from "react";
 import FAQSection from "@components/TradingDropdown";
 import Grid from "@components/grid";
-import { consentAtom, consentExtraAtom, excludeRegion, regionAtom, uriAction } from "@utils/atom";
+import { consentAtom, flagAtom, consentExtraAtom, excludeRegion, regionAtom, uriAction } from "@utils/atom";
+import { regionToURI } from "@utils/regionToURI";
 
 const md = require("markdown-it")({
   html: true,
@@ -23,6 +24,22 @@ const SECTIONS = {
   TRADING_INFORMATION: 'Trading Information',
   PRODUCT_RISKS: 'Product Risks',
   DISCLAIMER: 'Disclaimer',
+};
+
+// Helper function to map URL regions to full region names
+const getRegionFromPath = (router) => {
+  const { region } = router.query;
+  // Map URL regions to full region names
+  const regionMap = {
+    'lu': 'Luxembourg',
+    'it': 'Italy',
+    'fr': 'France',
+    'de': 'Germany',
+    'at': 'Austria',
+    'li': 'Liechtenstein',
+  };
+
+  return regionMap[region] || region;
 };
 
 export default function Product({ product, socialContent }) {
@@ -77,6 +94,66 @@ export default function Product({ product, socialContent }) {
   const [kiidPdfUrl, setKiidPdfUrl] = useState('');
   const [factsheetPdfUrl, setFactsheetPdfUrl] = useState('');
   const [isOpen, setIsOpen] = useState(false);
+  const [flag, setFlag] = useAtom(flagAtom);
+
+  // Initialize region from URL if not set in atom
+  useEffect(() => {
+    const urlRegion = getRegionFromPath(router);
+    if (urlRegion && !region) {
+      setRegion(urlRegion);
+    }
+    // Set URI from router query
+    if (router.query.region && !uri) {
+      setUri(router.query.region);
+    }
+  }, [router.query, region, setRegion, uri, setUri]);
+  useEffect(() => {
+    if (router.query.region) {
+      const regionCode = router.query.region;
+      setFlag(regionCode); // setFlag("it" | "fr" | etc.)
+
+      if (!region) {
+        const fullRegion = getRegionFromPath(router);
+        setRegion(fullRegion);
+      }
+
+      if (!uri) {
+        setUri(regionCode);
+      }
+    }
+  }, [router.query, region, setRegion, uri, setUri, setFlag]);
+
+  // Initialize default session storage values if they don't exist
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const urlRegion = getRegionFromPath(router);
+
+      // Check if the current region is an authenticated/allowed country
+      const authenticatedCountries = ['Italy', 'France', 'Germany', 'Austria', 'Liechtenstein', 'Luxembourg'];
+      const isAuthenticatedCountry = authenticatedCountries.includes(urlRegion);
+
+      // Set default values if they don't exist
+      if (!sessionStorage.getItem("consentAgreed")) {
+        // If it's an authenticated country, automatically set consent to true
+        sessionStorage.setItem("consentAgreed", isAuthenticatedCountry ? "true" : "false");
+      }
+
+      if (!sessionStorage.getItem("consentInvestor")) {
+        sessionStorage.setItem("consentInvestor", "Individual Investor");
+      }
+
+      if (!sessionStorage.getItem("consentRegion")) {
+        if (urlRegion) {
+          sessionStorage.setItem("consentRegion", urlRegion);
+        }
+      }
+
+      if (!sessionStorage.getItem("originalUrl")) {
+        sessionStorage.setItem("originalUrl", window.location.href);
+      }
+
+    }
+  }, [router]);
 
   // FIXED: These useMemo hooks now always run, with conditional logic inside
   const getKidText = useMemo(() => {
@@ -113,8 +190,9 @@ export default function Product({ product, socialContent }) {
   }, [Iss_IT, Iss_FR, Iss_DE]);
 
   // Get dynamic KID text based on region
-  const kidText = getKidText(region);
-  const ISSTest = getIssText(region);
+  const currentRegion = region || getRegionFromPath(router);
+  const kidText = getKidText(currentRegion);
+  const ISSTest = getIssText(currentRegion);
 
   // Fixed section refs to use consistent keys
   const sectionRefs = {
@@ -170,8 +248,9 @@ export default function Product({ product, socialContent }) {
 
       try {
         const isin = product.productFurtherDetails;
-        const kidUrl = shouldUseCountrySpecificKID(region)
-          ? `/api/kiid?isin=${isin}&country=${region}`
+        const currentRegionForApi = region || getRegionFromPath(router);
+        const kidUrl = shouldUseCountrySpecificKID(currentRegionForApi)
+          ? `/api/kiid?isin=${isin}&country=${currentRegionForApi}`
           : `/api/kiid?isin=${isin}`;
 
         const [kiidResponse, factsheetResponse] = await Promise.all([
@@ -205,7 +284,7 @@ export default function Product({ product, socialContent }) {
       if (kiidPdfUrl) URL.revokeObjectURL(kiidPdfUrl);
       if (factsheetPdfUrl) URL.revokeObjectURL(factsheetPdfUrl);
     };
-  }, [product?.productFurtherDetails, region]);
+  }, [product?.productFurtherDetails, region, router]);
 
   const shouldUseCountrySpecificKID = (region) => {
     const supportedCountries = ['Italy', 'France', 'Germany', 'Austria', "Liechtenstein"];
@@ -268,17 +347,32 @@ export default function Product({ product, socialContent }) {
     return () => window.removeEventListener("scroll", handleScrollPosition);
   }, [currentSection]);
 
-  // FIXED: Add proper dependencies for consent handling
+  // Modified consent handling effect
   useEffect(() => {
     const exitingFunction = () => setShow(false);
     router.events.on("routeChangeComplete", exitingFunction);
 
     const handleConsent = async () => {
-      if (!product?.productDomicile || !region) return; // Guard clause
+      // Wait for region to be set
+      const currentRegionForConsent = region || getRegionFromPath(router);
+      if (!product?.productDomicile || !currentRegionForConsent) return;
 
       const consentAgreed = sessionStorage.getItem("consentAgreed");
-      const investorType = sessionStorage.getItem("consentInvestor");
-      const correctRegion = product?.productDomicile?.filter((p) => p.fields)?.find((p) => p.fields.regionOrCountryName === region);
+      const investorType = sessionStorage.getItem("consentInvestor") || "Individual Investor";
+
+      // Define authenticated countries that don't need consent popup
+      const authenticatedCountries = ['Italy', 'France', 'Germany', 'Austria', 'Liechtenstein', 'Luxembourg'];
+      const isAuthenticatedCountry = authenticatedCountries.includes(currentRegionForConsent);
+
+      // If it's an authenticated country, don't show consent modal
+      if (isAuthenticatedCountry) {
+        setShow(false);
+        setExcluded(null);
+        setExtra(null);
+        return;
+      }
+
+      const correctRegion = product?.productDomicile?.filter((p) => p.fields)?.find((p) => p.fields.regionOrCountryName === currentRegionForConsent);
       const correctInvestorType = product?.productUsers?.find((p) => p.fields.userType === investorType);
 
       try {
@@ -287,34 +381,27 @@ export default function Product({ product, socialContent }) {
         const decline = content.data[0].fields.consentProductDecline;
         localStorage.setItem("consent-legal", content.data[0].fields.productsLegalNotice);
 
+        const restrictedRegions = [
+          "United Kingdom", "Other Country", "United States", "Canada", "European Union",
+          "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece",
+          "Finland", "Estonia"
+        ];
+
         const shouldShowModal = (
-          (investorType === "Individual Investor" && ["United Kingdom",
-            "Other Country",
-            "United States",
-            "Canada",
-            "European Union",
-            "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"
-          ].includes(region)) ||
-          (investorType === "Institutional Investor" && ["United Kingdom",
-            "Other Country",
-            "United States",
-            "Canada",
-            "European Union",
-            "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region)) ||
-          (investorType === "Other" && ["United Kingdom",
-            "Other Country",
-            "United States",
-            "Canada",
-            "European Union",
-            "Sweden", "Spain", "Slovenia", "Slovakia", "Portugal", "Poland", "Greece", "Finland", "Estland"].includes(region))
+          (investorType === "Individual Investor" && restrictedRegions.includes(currentRegionForConsent)) ||
+          (investorType === "Institutional Investor" && restrictedRegions.includes(currentRegionForConsent)) ||
+          (investorType === "Other" && restrictedRegions.includes(currentRegionForConsent))
         );
 
         if (shouldShowModal) {
-          setShow(true);
-          document.body.classList.add("has-modal-open");
+          // Only show modal if consent hasn't been agreed to yet
+          if (consentAgreed !== "true") {
+            setShow(true);
+            document.body.classList.add("has-modal-open");
+          }
 
           if (!correctRegion || !correctInvestorType) {
-            setExcluded(region || investorType);
+            setExcluded(currentRegionForConsent || investorType);
             setExtra(decline);
           }
         } else {
@@ -326,12 +413,16 @@ export default function Product({ product, socialContent }) {
       }
     };
 
-    handleConsent();
+    // Add a small delay to ensure region is set
+    const timer = setTimeout(() => {
+      handleConsent();
+    }, 100);
 
     return () => {
       router.events.off("routeChangeComplete", exitingFunction);
+      clearTimeout(timer);
     };
-  }, [product?.productDomicile, product?.productUsers, region, router.events, setExcluded, setExtra, setShow]); // FIXED: Added product dependencies
+  }, [product?.productDomicile, product?.productUsers, region, router, setExcluded, setExtra, setShow]);
 
   // FIXED: Move conditional logic inside useMemo
   const updatedData = useMemo(() => {
@@ -361,15 +452,16 @@ export default function Product({ product, socialContent }) {
       if (item.title === "Total Net Assets") {
         return {
           ...item,
-          number: `$${formatNumber(data?.aumUsd)} ` || item.values,
+          number: `$${formatNumber(data?.aumUsd?.toFixed(0))}` || item.values,
         };
       }
       if (item.title === "NAV") {
         return {
           ...item,
-          number: `$${data?.navUsd?.toFixed(2)} ` || item.values,
+          number: `$${data?.navUsd?.toFixed(0)}` || item.values,
         };
       }
+
       return item;
     });
   }, [product?.etpDashboardData?.data, data]);
@@ -378,7 +470,16 @@ export default function Product({ product, socialContent }) {
     return text.replace(/(\w+)[\s-]+(\w+)/g, '$1 | $2');
   }
 
-  if (!region) return null;
+  // Don't render until region is available
+  if (!currentRegion) {
+    return (
+      <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
+        <div className="container mt-5 pt-5">
+          <div className="text-center">Loading...</div>
+        </div>
+      </Layout>
+    );
+  }
 
   const getContent = (type) => [socialContent].find((item) => item.type === type);
 
@@ -445,7 +546,6 @@ export default function Product({ product, socialContent }) {
                               }}
                             />
                           </div>
-
 
                           <div className="d-flex flex-column ms-3 mt-4">
                             <h5 className="mx-2">
