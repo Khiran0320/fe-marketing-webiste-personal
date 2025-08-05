@@ -155,6 +155,7 @@ export default function Product({ product, socialContent }) {
 
     }
   }, [router,isAuthenticatedCountry]);
+  
 
   // FIXED: These useMemo hooks now always run, with conditional logic inside
   const getKidText = useMemo(() => {
