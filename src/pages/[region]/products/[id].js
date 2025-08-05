@@ -43,8 +43,61 @@ const getRegionFromPath = (router) => {
 };
 
 export default function Product({ product, socialContent }) {
+  // HELPER FUNCTIONS FIRST (before any hooks that use them)
+  const formatDate = (dateString) => {
+    if (!dateString) return "";
+    const parts = dateString.split("-");
+    const fixedDate = `${parts[0]}-${parts[2]}-${parts[1]}`;
+    const date = new Date(fixedDate);
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }).format(date);
+  };
 
-  // FIXED: Move conditional logic inside useMemo callbacks
+  const formatNumber = (number) => {
+    if (typeof number === "number") {
+      return new Intl.NumberFormat('en-US').format(number);
+    }
+    return number;
+  };
+
+  const shouldUseCountrySpecificKID = (region) => {
+    const supportedCountries = ['Italy', 'France', 'Germany', 'Austria', "Liechtenstein"];
+    return supportedCountries.includes(region);
+  };
+
+  function insertPipeBetweenTokens(text) {
+    return text.replace(/(\w+)[\s-]+(\w+)/g, '$1 | $2');
+  }
+
+  // ALL STATE AND ATOMS FIRST
+  const [region, setRegion] = useAtom(regionAtom);
+  const [show, setShow] = useAtom(consentAtom);
+  const [extra, setExtra] = useAtom(consentExtraAtom);
+  const [excluded, setExcluded] = useAtom(excludeRegion);
+  const [uri, setUri] = useAtom(uriAction);
+  const [flag, setFlag] = useAtom(flagAtom);
+  const router = useRouter();
+  const [currentSection, setCurrentSection] = useState('Overview');
+  const [showTopBar, setShowTopBar] = useState(false);
+  const [data, setData] = useState(null);
+  const [kiidPdfUrl, setKiidPdfUrl] = useState('');
+  const [factsheetPdfUrl, setFactsheetPdfUrl] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+
+  // ALL REFS
+  const sectionRefs = {
+    OVERVIEW: useRef(null),
+    DESCRIPTION: useRef(null),
+    PRODUCT_DETAILS: useRef(null),
+    TRADING_INFORMATION: useRef(null),
+    PRODUCT_RISKS: useRef(null),
+    DISCLAIMER: useRef(null),
+  };
+
+  // ALL COMPUTED VALUES AND MEMOS MUST BE HERE BEFORE ANY EFFECTS
   const filteredPdfData = useMemo(() => {
     if (!product?.pdfData) return [];
     return product.pdfData.filter(
@@ -82,82 +135,12 @@ export default function Product({ product, socialContent }) {
     return product.pdfData.filter((item) => ["DES"].includes(item.fields.description));
   }, [product?.pdfData]);
 
-  const [region, setRegion] = useAtom(regionAtom);
-  const [show, setShow] = useAtom(consentAtom);
-  const [extra, setExtra] = useAtom(consentExtraAtom);
-  const [excluded, setExcluded] = useAtom(excludeRegion);
-  const [uri, setUri] = useAtom(uriAction);
-  const router = useRouter();
-  const [currentSection, setCurrentSection] = useState('Overview');
-  const [showTopBar, setShowTopBar] = useState(false);
-  const [data, setData] = useState(null);
-  const [kiidPdfUrl, setKiidPdfUrl] = useState('');
-  const [factsheetPdfUrl, setFactsheetPdfUrl] = useState('');
-  const [isOpen, setIsOpen] = useState(false);
-  const [flag, setFlag] = useAtom(flagAtom);
+  // Computed values that depend on router/region
+  const currentRegion = region || getRegionFromPath(router);
+  const currentRegionForConsent = region || getRegionFromPath(router);
+  const authenticatedCountries = ['Italy', 'France', 'Germany', 'Austria', 'Liechtenstein', 'Luxembourg'];
+  const isAuthenticatedCountry = authenticatedCountries.includes(currentRegionForConsent);
 
-  // Initialize region from URL if not set in atom
-  useEffect(() => {
-    const urlRegion = getRegionFromPath(router);
-    if (urlRegion && !region) {
-      setRegion(urlRegion);
-    }
-    // Set URI from router query
-    if (router.query.region && !uri) {
-      setUri(router.query.region);
-    }
-  }, [router.query, region, setRegion, uri, setUri]);
-
-  useEffect(() => {
-    if (router.query.region) {
-      const regionCode = router.query.region;
-      setFlag(regionCode); // setFlag("it" | "fr" | etc.)
-
-      if (!region) {
-        const fullRegion = getRegionFromPath(router);
-        setRegion(fullRegion);
-      }
-
-      if (!uri) {
-        setUri(regionCode);
-      }
-    }
-  }, [router.query, region, setRegion, uri, setUri, setFlag]);
-
-  // Initialize default session storage values if they don't exist
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const urlRegion = getRegionFromPath(router);
-
-      // Check if the current region is an authenticated/allowed country
-      const authenticatedCountries = ['Italy', 'France', 'Germany', 'Austria', 'Liechtenstein', 'Luxembourg'];
-      const isAuthenticatedCountry = authenticatedCountries.includes(urlRegion);
-
-      // Set default values if they don't exist
-      if (!sessionStorage.getItem("consentAgreed")) {
-        // If it's an authenticated country, automatically set consent to true
-        sessionStorage.setItem("consentAgreed", isAuthenticatedCountry ? "true" : "false");
-      }
-
-      if (!sessionStorage.getItem("consentInvestor")) {
-        sessionStorage.setItem("consentInvestor", "Individual Investor");
-      }
-
-      if (!sessionStorage.getItem("consentRegion")) {
-        if (urlRegion) {
-          sessionStorage.setItem("consentRegion", urlRegion);
-        }
-      }
-
-      if (!sessionStorage.getItem("originalUrl")) {
-        sessionStorage.setItem("originalUrl", window.location.href);
-      }
-
-    }
-  }, [router,isAuthenticatedCountry]);
-  
-
-  // FIXED: These useMemo hooks now always run, with conditional logic inside
   const getKidText = useMemo(() => {
     return (region) => {
       // For supported countries, use the API-fetched PDF URL
@@ -191,55 +174,111 @@ export default function Product({ product, socialContent }) {
     };
   }, [Iss_IT, Iss_FR, Iss_DE]);
 
+  const updatedData = useMemo(() => {
+    if (!product?.etpDashboardData?.data) return [];
+
+    return product.etpDashboardData.data.map((item) => {
+      if (item.title === "Yield") {
+        const decimal = data?.yield;
+        const percentage = (decimal * 100).toFixed(2);
+
+        return {
+          ...item,
+          number: percentage === "0.00" ? item.number : `${formatNumber(percentage)} %` || item.number,
+        };
+      }
+
+      if (item.title === "YTD Performance") {
+        const ytdValue = data?.performanceCustomPeriods?.find(item => item.name === "YTD")?.value;
+        const percentageYTD = (ytdValue * 100).toFixed(2);
+        return {
+          ...item,
+          number: product.productFurtherDetails === "LI1444931821"
+            ? item.number
+            : `${formatNumber(percentageYTD)}%`,
+        };
+      }
+      if (item.title === "Total Net Assets") {
+        return {
+          ...item,
+          number:
+            data?.aumUsd !== undefined
+              ? `$${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(data.aumUsd)}`
+              : item.values,
+        };
+      }
+      if (item.title === "NAV") {
+        return {
+          ...item,
+          number: `$${data?.navUsd?.toFixed(0)}` || item.values,
+        };
+      }
+
+      return item;
+    });
+  }, [product?.etpDashboardData?.data, data, product.productFurtherDetails]);
+
   // Get dynamic KID text based on region
-  const currentRegion = region || getRegionFromPath(router);
   const kidText = getKidText(currentRegion);
   const ISSTest = getIssText(currentRegion);
 
-  // Fixed section refs to use consistent keys
-  const sectionRefs = {
-    OVERVIEW: useRef(null),
-    DESCRIPTION: useRef(null),
-    PRODUCT_DETAILS: useRef(null),
-    TRADING_INFORMATION: useRef(null),
-    PRODUCT_RISKS: useRef(null),
-    DISCLAIMER: useRef(null),
-  };
-
-  const formatDate = (dateString) => {
-    if (!dateString) return "";
-    const parts = dateString.split("-");
-    const fixedDate = `${parts[0]}-${parts[2]}-${parts[1]}`;
-    const date = new Date(fixedDate);
-    return new Intl.DateTimeFormat("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    }).format(date);
-  };
-
-  const formatNumber = (number) => {
-    if (typeof number === "number") {
-      return new Intl.NumberFormat('en-US').format(number);
+  // ALL EFFECTS MUST COME AFTER ALL MEMOS AND COMPUTED VALUES
+  // Initialize region from URL if not set in atom
+  useEffect(() => {
+    const urlRegion = getRegionFromPath(router);
+    if (urlRegion && !region) {
+      setRegion(urlRegion);
     }
-    return number;
-  };
-
-  // Fixed handleScroll function
-  const handleScroll = (sectionKey) => {
-    const element = sectionRefs[sectionKey]?.current;
-    if (element) {
-      const offset = 90;
-      const top = element.offsetTop - offset;
-      window.scrollTo({
-        top: top,
-        behavior: "smooth",
-      });
-      setCurrentSection(SECTIONS[sectionKey]);
+    // Set URI from router query
+    if (router.query.region && !uri) {
+      setUri(router.query.region);
     }
-  };
+  }, [router.query, region, setRegion, uri, setUri]);
 
-  // FIXED: Add product.productFurtherDetails as dependency to re-fetch when product changes
+  useEffect(() => {
+    if (router.query.region) {
+      const regionCode = router.query.region;
+      setFlag(regionCode); // setFlag("it" | "fr" | etc.)
+
+      if (!region) {
+        const fullRegion = getRegionFromPath(router);
+        setRegion(fullRegion);
+      }
+
+      if (!uri) {
+        setUri(regionCode);
+      }
+    }
+  }, [router.query, region, setRegion, uri, setUri, setFlag]);
+
+  // Initialize default session storage values if they don't exist
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const urlRegion = getRegionFromPath(router);
+
+      // Set default values if they don't exist
+      if (!sessionStorage.getItem("consentAgreed")) {
+        // If it's an authenticated country, automatically set consent to true
+        sessionStorage.setItem("consentAgreed", isAuthenticatedCountry ? "true" : "false");
+      }
+
+      if (!sessionStorage.getItem("consentInvestor")) {
+        sessionStorage.setItem("consentInvestor", "Individual Investor");
+      }
+
+      if (!sessionStorage.getItem("consentRegion")) {
+        if (urlRegion) {
+          sessionStorage.setItem("consentRegion", urlRegion);
+        }
+      }
+
+      if (!sessionStorage.getItem("originalUrl")) {
+        sessionStorage.setItem("originalUrl", window.location.href);
+      }
+    }
+  }, [router, isAuthenticatedCountry]);
+
+  // Fetch PDFs effect
   useEffect(() => {
     const fetchPDFs = async () => {
       // Reset PDF URLs when starting new fetch
@@ -286,16 +325,11 @@ export default function Product({ product, socialContent }) {
       if (kiidPdfUrl) URL.revokeObjectURL(kiidPdfUrl);
       if (factsheetPdfUrl) URL.revokeObjectURL(factsheetPdfUrl);
     };
-  }, [product?.productFurtherDetails, region, router]);
+  }, [product?.productFurtherDetails, region, router, kiidPdfUrl, factsheetPdfUrl]);
 
-  const shouldUseCountrySpecificKID = (region) => {
-    const supportedCountries = ['Italy', 'France', 'Germany', 'Austria', "Liechtenstein"];
-    return supportedCountries.includes(region);
-  };
-
+  // Fetch data effect
   useEffect(() => {
     const fetchData = async () => {
-
       setData(null);
 
       if (!product?.productFurtherDetails) return;
@@ -318,9 +352,9 @@ export default function Product({ product, socialContent }) {
     };
 
     fetchData();
-  }, [product?.productFurtherDetails]); // FIXED: Added dependency
+  }, [product?.productFurtherDetails]);
 
-  // Fixed scroll position handler
+  // Scroll position handler
   useEffect(() => {
     const handleScrollPosition = () => {
       const scrollY = window.scrollY;
@@ -348,25 +382,18 @@ export default function Product({ product, socialContent }) {
     window.addEventListener("scroll", handleScrollPosition);
     return () => window.removeEventListener("scroll", handleScrollPosition);
   }, [currentSection]);
-  const currentRegionForConsent = region || getRegionFromPath(router);
-  if (!product?.productDomicile || !currentRegionForConsent) return;
-  const authenticatedCountries = ['Italy', 'France', 'Germany', 'Austria', 'Liechtenstein', 'Luxembourg'];
-  const isAuthenticatedCountry = authenticatedCountries.includes(currentRegionForConsent);
-  // Modified consent handling effect
+
+  // Consent handling effect
   useEffect(() => {
     const exitingFunction = () => setShow(false);
     router.events.on("routeChangeComplete", exitingFunction);
 
     const handleConsent = async () => {
       // Wait for region to be set
-      const currentRegionForConsent = region || getRegionFromPath(router);
       if (!product?.productDomicile || !currentRegionForConsent) return;
 
       const consentAgreed = sessionStorage.getItem("consentAgreed");
       const investorType = sessionStorage.getItem("consentInvestor") || "Individual Investor";
-
-      // Define authenticated countries that don't need consent popup
-
 
       // If it's an authenticated country, don't show consent modal
       if (isAuthenticatedCountry) {
@@ -426,58 +453,24 @@ export default function Product({ product, socialContent }) {
       router.events.off("routeChangeComplete", exitingFunction);
       clearTimeout(timer);
     };
-  }, [product?.productDomicile, product?.productUsers, region, router, setExcluded, setExtra, setShow]);
+  }, [product?.productDomicile, product?.productUsers, region, router, setExcluded, setExtra, setShow, currentRegionForConsent, isAuthenticatedCountry]);
 
-  // FIXED: Move conditional logic inside useMemo
-  const updatedData = useMemo(() => {
-    if (!product?.etpDashboardData?.data) return [];
+  const handleScroll = (sectionKey) => {
+    const element = sectionRefs[sectionKey]?.current;
+    if (element) {
+      const offset = 90;
+      const top = element.offsetTop - offset;
+      window.scrollTo({
+        top: top,
+        behavior: "smooth",
+      });
+      setCurrentSection(SECTIONS[sectionKey]);
+    }
+  };
 
-    return product.etpDashboardData.data.map((item) => {
-      if (item.title === "Yield") {
-        const decimal = data?.yield;
-        const percentage = (decimal * 100).toFixed(2);
+  const getContent = (type) => [socialContent].find((item) => item.type === type);
 
-        return {
-          ...item,
-          number: percentage === "0.00" ? item.number : `${formatNumber(percentage)} %` || item.number,
-        };
-      }
-
-      if (item.title === "YTD Performance") {
-        const ytdValue = data?.performanceCustomPeriods?.find(item => item.name === "YTD")?.value;
-        const percentageYTD = (ytdValue * 100).toFixed(2);
-        return {
-          ...item,
-          number: product.productFurtherDetails === "LI1444931821"
-            ? item.number
-            : `${formatNumber(percentageYTD)}%`,
-        };
-      }
-      if (item.title === "Total Net Assets") {
-        return {
-          ...item,
-          number:
-            data?.aumUsd !== undefined
-              ? `$${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(data.aumUsd)}`
-              : item.values,
-        };
-      }
-      if (item.title === "NAV") {
-        return {
-          ...item,
-          number: `$${data?.navUsd?.toFixed(0)}` || item.values,
-        };
-      }
-
-      return item;
-    });
-  }, [product?.etpDashboardData?.data, data]);
-
-  function insertPipeBetweenTokens(text) {
-    return text.replace(/(\w+)[\s-]+(\w+)/g, '$1 | $2');
-  }
-
-  // Don't render until region is available
+  // EARLY RETURN ONLY AFTER ALL HOOKS
   if (!currentRegion) {
     return (
       <Layout darkModeFooter={true} socials={getContent("socialMedia")}>
@@ -487,8 +480,6 @@ export default function Product({ product, socialContent }) {
       </Layout>
     );
   }
-
-  const getContent = (type) => [socialContent].find((item) => item.type === type);
 
   return (
     <>
@@ -754,6 +745,8 @@ export async function getStaticProps({ params }) {
   const getContent = (type) => response.find((item) => item.type === type);
   const content = getContent("productsEtp");
   const socialContent = getContent("socialMedia");
+
+  // Fix for docs
 
   // Fix for docs
   content.data.items = content.data.items.map((item) => {
