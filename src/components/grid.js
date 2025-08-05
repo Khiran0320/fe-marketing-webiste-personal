@@ -19,7 +19,10 @@ const Grid = ({ productdetails, Productdata }) => {
         if (item.label === "Net Assets") {
             return {
                 ...item,
-                values: `$${formatNumber(Productdata?.aumUsd?.toFixed(0))}` || item.values,
+                values:
+                    Productdata?.aumUsd !== undefined
+                        ? `$${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Productdata.aumUsd)}`
+                        : item.values,
             };
         }
         if (item.label === "NAV") {

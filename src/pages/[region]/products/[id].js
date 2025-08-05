@@ -107,7 +107,7 @@ export default function Product({ product, socialContent }) {
       setUri(router.query.region);
     }
   }, [router.query, region, setRegion, uri, setUri]);
-  
+
   useEffect(() => {
     if (router.query.region) {
       const regionCode = router.query.region;
@@ -347,7 +347,10 @@ export default function Product({ product, socialContent }) {
     window.addEventListener("scroll", handleScrollPosition);
     return () => window.removeEventListener("scroll", handleScrollPosition);
   }, [currentSection]);
-
+  const currentRegionForConsent = region || getRegionFromPath(router);
+  if (!product?.productDomicile || !currentRegionForConsent) return;
+  const authenticatedCountries = ['Italy', 'France', 'Germany', 'Austria', 'Liechtenstein', 'Luxembourg'];
+  const isAuthenticatedCountry = authenticatedCountries.includes(currentRegionForConsent);
   // Modified consent handling effect
   useEffect(() => {
     const exitingFunction = () => setShow(false);
@@ -362,8 +365,7 @@ export default function Product({ product, socialContent }) {
       const investorType = sessionStorage.getItem("consentInvestor") || "Individual Investor";
 
       // Define authenticated countries that don't need consent popup
-      const authenticatedCountries = ['Italy', 'France', 'Germany', 'Austria', 'Liechtenstein', 'Luxembourg'];
-      const isAuthenticatedCountry = authenticatedCountries.includes(currentRegionForConsent);
+
 
       // If it's an authenticated country, don't show consent modal
       if (isAuthenticatedCountry) {
@@ -453,7 +455,10 @@ export default function Product({ product, socialContent }) {
       if (item.title === "Total Net Assets") {
         return {
           ...item,
-          number: `$${formatNumber(data?.aumUsd?.toFixed(0))}` || item.values,
+          number:
+            data?.aumUsd !== undefined
+              ? `$${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(data.aumUsd)}`
+              : item.values,
         };
       }
       if (item.title === "NAV") {
@@ -619,11 +624,15 @@ export default function Product({ product, socialContent }) {
                           ))}
                           {filteredPdfData.slice(3).map((e) => (
                             e.fields.description === "ISSEN" ? (
-                              <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
-                                <a href={ISSTest || e.fields.file.url}>
-                                  {e.fields.title}
-                                </a>
-                              </li>
+                              (product.productFurtherDetails === "LI1444931821" && !isAuthenticatedCountry) ?
+                                (
+                                  ""
+                                )
+                                : <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
+                                  <a href={ISSTest || e.fields.file.url}>
+                                    {e.fields.title}
+                                  </a>
+                                </li>
                             ) : (
                               <li key={e.fields.file.fileName} className="list-group-item d-flex border-none align-items-center">
                                 <a href={e.fields.file.url}>
