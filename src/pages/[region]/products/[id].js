@@ -107,6 +107,7 @@ export default function Product({ product, socialContent }) {
       setUri(router.query.region);
     }
   }, [router.query, region, setRegion, uri, setUri]);
+  
   useEffect(() => {
     if (router.query.region) {
       const regionCode = router.query.region;
