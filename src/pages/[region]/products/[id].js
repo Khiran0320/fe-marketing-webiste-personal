@@ -210,7 +210,7 @@ export default function Product({ product, socialContent }) {
       if (item.title === "NAV") {
         return {
           ...item,
-          number: `$${data?.navUsd?.toFixed(0)}` || item.values,
+          number: `$${data?.navUsd}` || item.values,
         };
       }
 
