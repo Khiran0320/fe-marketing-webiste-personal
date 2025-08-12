@@ -302,6 +302,7 @@ export default function Consent({ visible }) {
             </div>
           </div>
         )}
+        
       </div>
     </div>
   );
