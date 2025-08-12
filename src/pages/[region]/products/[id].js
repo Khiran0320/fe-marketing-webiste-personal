@@ -581,7 +581,15 @@ export default function Product({ product, socialContent }) {
                                   {e.date !== "null" && (
                                     <p className="card-text">
                                       {data?.navUsd !== undefined
-                                        ? `as of ${formatDate(data?.date)}`
+                                        ? `as of ${(() => {
+                                          const yesterday = new Date();
+                                          yesterday.setDate(yesterday.getDate() - 1);
+                                          return yesterday.toLocaleDateString('en-GB', {
+                                            day: 'numeric',
+                                            month: 'short',
+                                            year: 'numeric'
+                                          });
+                                        })()}`
                                         : ""}
                                     </p>
                                   )}
