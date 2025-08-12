@@ -24,7 +24,13 @@ const breakpointColumnsObj = {
   700: 1,
   500: 1,
 };
-
+const getTruncatedDescription = (description) => {
+  if (!description || typeof description !== 'string') {
+    return '';
+  }
+  const truncated = description.substring(0, 300);
+  return `${truncated}${description.length > 300 ? '...' : ''}`;
+};
 export default function Research({ itemsHome, items, categories, content }) {
   const [picked, setPicked] = useState(items);
   const [searchInput, setSearchInput] = useState("");
@@ -87,28 +93,53 @@ export default function Research({ itemsHome, items, categories, content }) {
                                 <div className="masonry-grid-item col pb-2 pb-lg-3">
                                   <article className="card border-0 bg-transparent">
                                     <div className="position-relative overflow-hidden rounded-3">
-                                      {item.isResearchReportFileAvailable ? <a href={item.researchLink} download={true} className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more" rel="noreferrer"></a> : <a href={item.researchLink} target="_blank" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more" rel="noreferrer"></a>}
-                                      <a href={item.researchLink} target="_blank" className="position-absolute top-0 start-0 w-100 h-100" aria-label="Read more" rel="noreferrer"></a>
+                                      {/* Single anchor tag with conditional target */}
+                                      {item.isResearchReportFileAvailable ? (
+                                        <a
+                                          href={item.researchLink}
+                                          download={true}
+                                          className="position-absolute top-0 start-0 w-100 h-100"
+                                          aria-label="Read more"
+                                          rel="noreferrer"
+                                        ></a>
+                                      ) : (
+                                        <a
+                                          href={item.researchLink}
+                                          target="_blank"
+                                          className="position-absolute top-0 start-0 w-100 h-100"
+                                          aria-label="Read more"
+                                          rel="noreferrer"
+                                        ></a>
+                                      )}
                                       <img src={`https:${item.researchImage.fields.file.url}`} alt="Image" />
                                     </div>
                                     <div className="card-body pb-1 px-0">
-                                      <a href="#" className="badge fs-sm text-black bg-secondary shadow-secondary text-decoration-none mb-3">
-                                        {item.researchCategory[0]}
-                                      </a>
-                                      <h3 className="h4">{item.researchName}</h3>
-                                      <div className="mb-4 prose" dangerouslySetInnerHTML={{ __html: md.render(`${item.researchDescription.substring(0, 300)} ${item.researchDescription.length >= 300 && "..."}`) }}></div>
+                                      <span className="badge fs-sm text-black bg-secondary shadow-secondary text-decoration-none mb-3">
+                                        {item.researchCategory?.[0] || 'Uncategorized'}
+                                      </span>
+                                      <h3 className="h4">{item.researchName || 'Untitled'}</h3>
+                                      {item.researchDescription && (
+                                        <div
+                                          className="mb-4 prose"
+                                          dangerouslySetInnerHTML={{
+                                            __html: md.render(getTruncatedDescription(item.researchDescription))
+                                          }}
+                                        ></div>
+                                      )}
                                       <div className="d-flex align-items-center text-muted">
-                                        <div className="fs-sm pe-3 me-3">{item.reportDate}</div>
+                                        <div className="fs-sm pe-3 me-3">{item.reportDate || 'No date'}</div>
                                       </div>
                                       <div className="d-flex justify-content-end">
                                         <Link
                                           href={{
-                                            pathname: `/reasearch-article`,
+                                            pathname: `/research-article`, // Fixed typo: "reasearch" -> "research"
                                             query: `id=${item.slug}`,
                                           }}
                                           passHref
                                         >
-                                          <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3 ">Read More</a>
+                                          <a className="d-flex justify-content-end fw-bold text-dark text-decoration-none me-3">
+                                            Read More
+                                          </a>
                                         </Link>
                                       </div>
                                     </div>
