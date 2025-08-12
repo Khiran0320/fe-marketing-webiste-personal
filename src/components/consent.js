@@ -13,7 +13,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
-export default function Conesnt({ visible }) {
+export default function Consent({ visible }) {
   const [show, setShow] = useAtom(consentAtom);
   const [extra, setExtra] = useAtom(consentExtraAtom);
   const [excluded, setExcluded] = useAtom(excludeRegion);
@@ -116,7 +116,7 @@ export default function Conesnt({ visible }) {
       "Estland",
     ];
 
-    // Check if current path already has a country code FIRST
+    // Get current path information
     const currentPath = window.location.pathname;
     const currentSearch = window.location.search;
     const currentHash = window.location.hash;
@@ -126,12 +126,14 @@ export default function Conesnt({ visible }) {
 
     const shouldRedirectToContacts = blockedRegions.includes(region);
 
+    // Check if we're on the research page
+    const isResearchPage = currentPath.includes('/research') || currentPath.includes('/reasearch');
+
     if (shouldRedirectToContacts) {
+      // For blocked regions, redirect to contacts page
       if (hasCountryCode) {
-        // URL has country code - follow normal redirect to contacts
         window.location.href = `/${uri}`;
       } else {
-        // URL has NO country code - preserve current URL
         if (currentPath === '/' || currentPath === '') {
           window.location.href = `/${uri}`;
         } else {
@@ -143,34 +145,48 @@ export default function Conesnt({ visible }) {
     }
 
     // For non-blocked regions
+    if (isResearchPage) {
+      // If we're on a research page, stay on the research page
+      if (hasCountryCode) {
+        // Replace the existing country code with the new URI
+        pathSegments[0] = uri;
+        const newPath = '/' + pathSegments.join('/');
+        window.location.href = newPath + currentSearch + currentHash;
+      } else {
+        // Add the URI prefix to the current research path
+        const newPath = `/${uri}${currentPath}`;
+        window.location.href = newPath + currentSearch + currentHash;
+      }
+      return;
+    }
+
+    // For other pages, follow the original logic
     let fullUrl;
 
     if (hasCountryCode) {
-      // Replace existing country code with new URI and follow normal navigation
+      // Replace existing country code with new URI
       pathSegments[0] = uri;
       const newPath = '/' + pathSegments.join('/');
 
-      // Follow the original logic for pages with country codes
       const isProductPage = currentPath.includes(`/products/`);
 
       if (currentPath.split("/").length > 2) {
-        fullUrl = isProductPage ? `/${uri}` : `/${uri}`;
+        fullUrl = isProductPage ? `/${uri}` : newPath;
       } else {
-        fullUrl = `/${uri}`;
+        fullUrl = newPath;
       }
     } else {
-      // Stay on the same URL without adding URI prefix
+      // Stay on the same URL without adding URI prefix for most pages
       if (currentPath === '/' || currentPath === '') {
         // Only for homepage, redirect to URI homepage
         fullUrl = `/${uri}`;
       } else {
-        // For all other pages without country code, stay on the same URL
-        setLoading(false);
-        return;
+        // For all other pages without country code, add URI prefix
+        fullUrl = `/${uri}${currentPath}`;
       }
     }
 
-    window.location.href = fullUrl;
+    window.location.href = fullUrl + currentSearch + currentHash;
   }
 
   // Don't render if not visible
@@ -239,7 +255,6 @@ export default function Conesnt({ visible }) {
                     <small className="form-text text-muted">
                       Note: Please select the option &quot;Other Country&quot; if your country is not listed.
                     </small>
-
                   </div>
                 </div>
 
