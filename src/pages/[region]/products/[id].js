@@ -279,53 +279,86 @@ export default function Product({ product, socialContent }) {
   }, [router, isAuthenticatedCountry]);
 
   // Fetch PDFs effect
-  useEffect(() => {
-    const fetchPDFs = async () => {
-      // Reset PDF URLs when starting new fetch
-      setKiidPdfUrl('');
-      setFactsheetPdfUrl('');
+ useEffect(() => {
+  const fetchPDFs = async () => {
+    // Reset PDF URLs when starting new fetch
+    setKiidPdfUrl('');
+    setFactsheetPdfUrl('');
 
-      if (!product?.productFurtherDetails) return;
+    if (!product?.productFurtherDetails) return;
 
-      try {
-        const isin = product.productFurtherDetails;
-        const currentRegionForApi = region || getRegionFromPath(router);
-        const kidUrl = shouldUseCountrySpecificKID(currentRegionForApi)
-          ? `/api/kiid?isin=${isin}&country=${currentRegionForApi}`
-          : `/api/kiid?isin=${isin}`;
+    try {
+      const isin = product.productFurtherDetails;
+      const currentRegionForApi = region || getRegionFromPath(router);
+      const kidUrl = shouldUseCountrySpecificKID(currentRegionForApi)
+        ? `/api/kiid?isin=${isin}&country=${currentRegionForApi}`
+        : `/api/kiid?isin=${isin}`;
 
-        const [kiidResponse, factsheetResponse] = await Promise.all([
-          fetch(kidUrl),
-          fetch(`/api/factsheet?isin=${isin}`)
-        ]);
+      const [kiidResponse, factsheetResponse] = await Promise.all([
+        fetch(kidUrl),
+        fetch(`/api/factsheet?isin=${isin}`)
+      ]);
 
-        if (!kiidResponse.ok || !factsheetResponse.ok) {
-          console.error("Failed to fetch one or more PDFs.");
-          return;
-        }
-
-        const [kiidBlob, factsheetBlob] = await Promise.all([
-          kiidResponse.blob(),
-          factsheetResponse.blob()
-        ]);
-
-        const kiidUrl = URL.createObjectURL(kiidBlob);
-        const factsheetUrl = URL.createObjectURL(factsheetBlob);
-
-        setKiidPdfUrl(kiidUrl);
-        setFactsheetPdfUrl(factsheetUrl);
-      } catch (error) {
-        console.error("Error fetching PDFs: ", error);
+      // Better error handling
+      if (!kiidResponse.ok) {
+        console.error("KIID fetch failed:", kiidResponse.status, kiidResponse.statusText);
       }
-    };
+      
+      if (!factsheetResponse.ok) {
+        console.error("Factsheet fetch failed:", factsheetResponse.status, factsheetResponse.statusText);
+        return; // Don't proceed if factsheet fails
+      }
 
-    fetchPDFs();
+      // Check content types
+      const kiidContentType = kiidResponse.headers.get('content-type');
+      const factsheetContentType = factsheetResponse.headers.get('content-type');
+      
+      console.log("KIID Content-Type:", kiidContentType);
+      console.log("Factsheet Content-Type:", factsheetContentType);
 
-    return () => {
-      if (kiidPdfUrl) URL.revokeObjectURL(kiidPdfUrl);
-      if (factsheetPdfUrl) URL.revokeObjectURL(factsheetPdfUrl);
-    };
-  }, [product?.productFurtherDetails, region, router, kiidPdfUrl, factsheetPdfUrl]);
+      const promises = [];
+      
+      if (kiidResponse.ok && (kiidContentType?.includes('pdf') || kiidContentType?.includes('octet-stream'))) {
+        promises.push(kiidResponse.blob());
+      } else {
+        promises.push(null);
+      }
+      
+      if (factsheetResponse.ok && (factsheetContentType?.includes('pdf') || factsheetContentType?.includes('octet-stream'))) {
+        promises.push(factsheetResponse.blob());
+      } else {
+        promises.push(null);
+      }
+
+      const [kiidBlob, factsheetBlob] = await Promise.all(promises);
+
+      if (kiidBlob) {
+        const kiidUrl = URL.createObjectURL(kiidBlob);
+        setKiidPdfUrl(kiidUrl);
+      }
+      
+      if (factsheetBlob) {
+        const factsheetUrl = URL.createObjectURL(factsheetBlob);
+        setFactsheetPdfUrl(factsheetUrl);
+      }
+
+    } catch (error) {
+      console.error("Error fetching PDFs: ", error);
+    }
+  };
+
+  fetchPDFs();
+
+  // Cleanup function to revoke URLs
+  return () => {
+    if (kiidPdfUrl) {
+      URL.revokeObjectURL(kiidPdfUrl);
+    }
+    if (factsheetPdfUrl) {
+      URL.revokeObjectURL(factsheetPdfUrl);
+    }
+  };
+}, [product?.productFurtherDetails, region, router]); 
 
   // Fetch data effect
   useEffect(() => {
