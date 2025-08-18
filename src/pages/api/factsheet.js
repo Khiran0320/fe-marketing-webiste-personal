@@ -21,8 +21,10 @@ export default async function handler(req, res) {
     }
 
     const contentType = response.headers.get("content-type");
+    console.log("Content-Type:", contentType); // Debug log
 
-    if (!contentType || !contentType.includes("pdf")) {
+    // More flexible content type checking
+    if (!contentType || (!contentType.includes("pdf") && !contentType.includes("application/octet-stream"))) {
       const text = await response.text();
       console.error("Unexpected response:", text);
       return res
@@ -32,8 +34,12 @@ export default async function handler(req, res) {
 
     const buffer = await response.arrayBuffer();
 
+    // Set proper headers for PDF viewing
     res.setHeader("Content-Type", "application/pdf");
-    res.setHeader("Content-Disposition", "inline; filename=kiid.pdf");
+    res.setHeader("Content-Disposition", "inline; filename=factsheet.pdf");
+    res.setHeader("Content-Length", buffer.byteLength);
+    res.setHeader("Cache-Control", "public, max-age=3600"); // Cache for 1 hour
+
     res.send(Buffer.from(buffer));
   } catch (error) {
     console.error("Error fetching PDF:", error);
