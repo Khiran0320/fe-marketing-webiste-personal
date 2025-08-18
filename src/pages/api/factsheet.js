@@ -34,6 +34,7 @@ export default async function handler(req, res) {
 
     const buffer = await response.arrayBuffer();
 
+    
     // Set proper headers for PDF viewing
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader("Content-Disposition", "inline; filename=factsheet.pdf");
