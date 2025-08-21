@@ -28,6 +28,20 @@ export default function Consent({ visible }) {
   const [selectedRegion, setSelectedRegion] = useState("");
   const [selectedInvestorType, setSelectedInvestorType] = useState("");
 
+  // FIX: Restore flag from sessionStorage when component mounts
+  useEffect(() => {
+    const storedFlag = sessionStorage.getItem("consentFlag");
+    const storedRegion = sessionStorage.getItem("consentRegion");
+    const storedInvestor = sessionStorage.getItem("consentInvestor");
+    
+    if (storedFlag && storedRegion && storedInvestor) {
+      setFlag(storedFlag);
+      setRegion(storedRegion);
+      setInvestor(storedInvestor);
+      setUri(storedFlag);
+    }
+  }, [setFlag, setRegion, setInvestor, setUri]);
+
   useEffect(() => {
     const loadContent = async () => {
       // Check if user has already made selections
@@ -80,9 +94,12 @@ export default function Consent({ visible }) {
     setUri(uri);
     setRegion(region);
     setInvestor(investor);
+    
+    // FIX: Set flag and ensure it persists across page reloads
     setFlag(uri);
-
-    // Set consent as agreed
+    
+    // Store all consent data in sessionStorage for persistence
+    sessionStorage.setItem("consentFlag", uri);
     sessionStorage.setItem("consentAgreed", "yes");
     sessionStorage.setItem("consentRegion", region);
     sessionStorage.setItem("consentInvestor", investor);
@@ -126,8 +143,15 @@ export default function Consent({ visible }) {
 
     const shouldRedirectToContacts = blockedRegions.includes(region);
 
-    // Check if we're on the research page
-    const isResearchPage = currentPath.includes('/research') || currentPath.includes('/reasearch');
+    // Only match exact research paths, not research-article
+    const isResearchPage = currentPath === '/research' || 
+                          currentPath.startsWith('/research/') ||
+                          currentPath === '/reasearch' || 
+                          currentPath.startsWith('/reasearch/');
+
+    // Add reasearch-article to pages that should NOT get URI prefix
+    const pagesWithoutUriPrefix = ['/article', '/reasearch-article'];
+    const shouldExcludeUriPrefix = pagesWithoutUriPrefix.some(page => currentPath.includes(page));
 
     if (shouldRedirectToContacts) {
       // For blocked regions, redirect to contacts page
@@ -180,6 +204,9 @@ export default function Consent({ visible }) {
       if (currentPath === '/' || currentPath === '') {
         // Only for homepage, redirect to URI homepage
         fullUrl = `/${uri}`;
+      } else if (shouldExcludeUriPrefix) {
+        // For excluded pages (like /article and /reasearch-article), stay on current path without URI prefix
+        fullUrl = currentPath;
       } else {
         // For all other pages without country code, add URI prefix
         fullUrl = `/${uri}${currentPath}`;
